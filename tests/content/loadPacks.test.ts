@@ -29,11 +29,18 @@ describe('bundled content', () => {
     expect(packs.length).toBe(Object.keys(bundledPackSources).length);
   });
 
-  it('the A1 pack can fill three lanes for every Persian item', () => {
-    const pack = loadPacks(bundledPackSources, () => undefined).find((p) => p.id === 'en-a1-core');
-    expect(pack).toBeDefined();
-    const pool = playableItems(pack!.items, 'fa');
-    expect(pool.length).toBe(pack!.items.length);
+  const packs = loadPacks(bundledPackSources, () => undefined);
+
+  it('includes the A1 and A2 core packs with unique ids', () => {
+    const ids = packs.map((p) => p.id);
+    expect(ids).toEqual(expect.arrayContaining(['en-a1-core', 'en-a2-core']));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each(packs.map((p) => [p.id, p] as const))('%s can fill three lanes for every Persian item', (_id, pack) => {
+    const pool = playableItems(pack.items, 'fa');
+    expect(pool.length).toBe(pack.items.length);
+    expect(new Set(pool.map((i) => i.translations['fa'])).size).toBe(pool.length);
     for (const item of pool) expect(pickDistractors(item, pool, 'fa', 2, createSeededRng(1))).toHaveLength(2);
   });
 });

@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (A2 pack)
+
+- `en-a2-core` word pack: 67 A2 words with Persian translations, in 17 hint groups of
+  3+ words each. Not playable until level selection lands (#5).
+
 ### Added (multi-agent setup)
 
 - AGENTS.md §9: which file each tool reads (Claude Code, Codex, Antigravity, Jules),

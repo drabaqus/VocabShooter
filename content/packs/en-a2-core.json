@@ -1,0 +1,882 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-core",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "kitchen",
+      "target": {
+        "text": "kitchen",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آشپزخانه"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "bedroom",
+      "target": {
+        "text": "bedroom",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اتاق خواب"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "garden",
+      "target": {
+        "text": "garden",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "باغچه"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "bathroom",
+      "target": {
+        "text": "bathroom",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حمام"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "hospital",
+      "target": {
+        "text": "hospital",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بیمارستان"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "library",
+      "target": {
+        "text": "library",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کتابخانه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "market",
+      "target": {
+        "text": "market",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بازار"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "airport",
+      "target": {
+        "text": "airport",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرودگاه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "station",
+      "target": {
+        "text": "station",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ایستگاه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "doctor",
+      "target": {
+        "text": "doctor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پزشک"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "nurse",
+      "target": {
+        "text": "nurse",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرستار"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "driver",
+      "target": {
+        "text": "driver",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "راننده"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "farmer",
+      "target": {
+        "text": "farmer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کشاورز"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "rain",
+      "target": {
+        "text": "rain",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "باران"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "snow",
+      "target": {
+        "text": "snow",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برف"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "wind",
+      "target": {
+        "text": "wind",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "باد"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "cloud",
+      "target": {
+        "text": "cloud",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ابر"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "summer",
+      "target": {
+        "text": "summer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تابستان"
+      },
+      "distractorHints": [
+        "season"
+      ]
+    },
+    {
+      "id": "winter",
+      "target": {
+        "text": "winter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زمستان"
+      },
+      "distractorHints": [
+        "season"
+      ]
+    },
+    {
+      "id": "spring",
+      "target": {
+        "text": "spring",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بهار"
+      },
+      "distractorHints": [
+        "season"
+      ]
+    },
+    {
+      "id": "autumn",
+      "target": {
+        "text": "autumn",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پاییز"
+      },
+      "distractorHints": [
+        "season"
+      ]
+    },
+    {
+      "id": "breakfast",
+      "target": {
+        "text": "breakfast",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صبحانه"
+      },
+      "distractorHints": [
+        "meal"
+      ]
+    },
+    {
+      "id": "lunch",
+      "target": {
+        "text": "lunch",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ناهار"
+      },
+      "distractorHints": [
+        "meal"
+      ]
+    },
+    {
+      "id": "dinner",
+      "target": {
+        "text": "dinner",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شام"
+      },
+      "distractorHints": [
+        "meal"
+      ]
+    },
+    {
+      "id": "cheese",
+      "target": {
+        "text": "cheese",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پنیر"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "soup",
+      "target": {
+        "text": "soup",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سوپ"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "meat",
+      "target": {
+        "text": "meat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گوشت"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "vegetable",
+      "target": {
+        "text": "vegetable",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سبزیجات"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "shirt",
+      "target": {
+        "text": "shirt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیراهن"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "shoes",
+      "target": {
+        "text": "shoes",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کفش"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "hat",
+      "target": {
+        "text": "hat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلاه"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "coat",
+      "target": {
+        "text": "coat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کت"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "head",
+      "target": {
+        "text": "head",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سر"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "hand",
+      "target": {
+        "text": "hand",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دست"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "foot",
+      "target": {
+        "text": "foot",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پا"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "eye",
+      "target": {
+        "text": "eye",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چشم"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "cheap",
+      "target": {
+        "text": "cheap",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ارزان"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "expensive",
+      "target": {
+        "text": "expensive",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "گران"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "rich",
+      "target": {
+        "text": "rich",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ثروتمند"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "poor",
+      "target": {
+        "text": "poor",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فقیر"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "fast",
+      "target": {
+        "text": "fast",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سریع"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "slow",
+      "target": {
+        "text": "slow",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آهسته"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "easy",
+      "target": {
+        "text": "easy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آسان"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "difficult",
+      "target": {
+        "text": "difficult",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سخت"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "dangerous",
+      "target": {
+        "text": "dangerous",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خطرناک"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "hungry",
+      "target": {
+        "text": "hungry",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "گرسنه"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "tired",
+      "target": {
+        "text": "tired",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خسته"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "angry",
+      "target": {
+        "text": "angry",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عصبانی"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "bored",
+      "target": {
+        "text": "bored",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بی‌حوصله"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "buy",
+      "target": {
+        "text": "buy",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خریدن"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "sell",
+      "target": {
+        "text": "sell",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فروختن"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "pay",
+      "target": {
+        "text": "pay",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پرداختن"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "travel",
+      "target": {
+        "text": "travel",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سفر کردن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "swim",
+      "target": {
+        "text": "swim",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شنا کردن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "drive",
+      "target": {
+        "text": "drive",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رانندگی کردن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "fly",
+      "target": {
+        "text": "fly",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پرواز کردن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "learn",
+      "target": {
+        "text": "learn",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "یاد گرفتن"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "teach",
+      "target": {
+        "text": "teach",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "درس دادن"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "understand",
+      "target": {
+        "text": "understand",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فهمیدن"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "remember",
+      "target": {
+        "text": "remember",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به یاد آوردن"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "always",
+      "target": {
+        "text": "always",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "همیشه"
+      },
+      "distractorHints": [
+        "frequency"
+      ]
+    },
+    {
+      "id": "never",
+      "target": {
+        "text": "never",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "هرگز"
+      },
+      "distractorHints": [
+        "frequency"
+      ]
+    },
+    {
+      "id": "often",
+      "target": {
+        "text": "often",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "اغلب"
+      },
+      "distractorHints": [
+        "frequency"
+      ]
+    },
+    {
+      "id": "sometimes",
+      "target": {
+        "text": "sometimes",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "گاهی"
+      },
+      "distractorHints": [
+        "frequency"
+      ]
+    },
+    {
+      "id": "yesterday",
+      "target": {
+        "text": "yesterday",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "دیروز"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "today",
+      "target": {
+        "text": "today",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "امروز"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "tomorrow",
+      "target": {
+        "text": "tomorrow",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "فردا"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    }
+  ]
+}
