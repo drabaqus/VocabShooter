@@ -9,10 +9,21 @@ export const LAYOUT = {
   fallBottomY: 1040,
   cannonY: 1170,
   targetHeight: 110,
-  targetPaddingX: 14,
+  targetPaddingX: 8,
   targetCornerRadius: 22,
-  bulletRadius: 12,
-  bulletFlightMs: 120,
+  bulletRadius: 9,
+  /** Bullets drawn at once; more than can be in flight with the fire rate in game.ts. */
+  bulletPoolSize: 24,
+  cannonWidth: 80,
+  cannonHeight: 60,
+  cannonMoveMs: 90,
+  recoilPx: 8,
+  recoilMs: 50,
+  /** How much an option grows by the time it has taken all the hits it needs. */
+  targetGrowMax: 0.25,
+  hitPunchScale: 0.06,
+  hitPunchMs: 70,
+  hitOutlineWidth: 6,
   laneDividerWidth: 2,
 } as const;
 
@@ -33,6 +44,7 @@ export const COLORS = {
   targetWrong: 0xe0475b,
   cannon: 0xf2c14e,
   bullet: 0xfff3c4,
+  hitOutline: 0xffffff,
   text: '#ffffff',
   promptText: '#f2c14e',
 } as const;

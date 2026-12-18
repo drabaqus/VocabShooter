@@ -60,6 +60,7 @@ async function main(): Promise<void> {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
+    hitsToSelect: GAME_RULES.hitsToSelect,
     createSession: () => new GameSession(mode, ctx),
     onGameOver: (score, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, answered, mode: mode.id });

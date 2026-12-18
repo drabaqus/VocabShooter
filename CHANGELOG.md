@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed
+
+- Shooting is now automatic: the player only aims (tap, drag, 1–3 or arrow keys) and the
+  cannon fires a stream of bullets on its own. An option is chosen after it takes
+  `hitsToSelect` (10) hits; it grows and its outline brightens with each hit, then turns
+  green (right) or red (wrong). A short pause at the start of each question lets the
+  player aim before the first shot. All numbers are in `src/config/`.
+
 ### Added
 
 - `AGENTS.md` (project guide for all agents) and `CLAUDE.md` pointing to it.

@@ -56,4 +56,18 @@ export interface GameRules {
   readonly maxTickMs: number;
   /** Do not repeat a word within this many questions (when the pool allows). */
   readonly noRepeatWindow: number;
+  /** The cannon fires on its own; the player only aims. */
+  readonly fireIntervalMs: number;
+  /** Quiet moment at the start of each question so the player can aim before options take hits. */
+  readonly firstShotDelayMs: number;
+  /** Hits an option needs before it counts as the player's answer. */
+  readonly hitsToSelect: number;
+  /**
+   * Field units: 0 is where options start falling, 1 is where they are missed.
+   * The cannon sits below 1; bullets travel upward at bulletSpeed units per second.
+   */
+  readonly cannonPosition: number;
+  readonly bulletSpeed: number;
+  /** Half the option's height in field units, so bullets hit its bottom edge. */
+  readonly targetHalfHeight: number;
 }
