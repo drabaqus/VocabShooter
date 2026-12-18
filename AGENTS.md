@@ -135,6 +135,31 @@ answer:
 - Keep this file current: if you add an extension point or rule, document it here
   in the same PR.
 
+### Tools and their entry files
+
+This file is the single source of truth. Tool-specific files only point here; never put
+rules in them, or the agents will drift apart.
+
+| Tool | Reads | Branch prefix |
+|---|---|---|
+| Claude Code | `CLAUDE.md` → `@AGENTS.md` | `claude/` |
+| OpenAI Codex | `AGENTS.md` (native) | `codex/` |
+| Google Antigravity | `AGENTS.md` (native) + `.agents/rules/project.md` (pointer) | `antigravity/` |
+| Jules | `AGENTS.md` (native) | `jules/` |
+| Humans | `AGENTS.md`, `README.md` | `<name>/` |
+
+### Working alongside other agents
+
+- Setup for any agent or cloud sandbox: Node 22 (`.nvmrc`), then `npm ci`. No secrets or
+  network access are needed to build or test.
+- Start every task from the latest `main`. Before starting, look at open PRs; if one
+  touches the same files, wait for it or pick another task.
+- Never push to another agent's branch. To build on unmerged work, branch from it and
+  say so in the PR.
+- `CHANGELOG.md` conflicts are expected when PRs run in parallel: keep both entries.
+- Do not reformat files you did not need to change; `.editorconfig` and `.gitattributes`
+  (LF line endings) keep editors from creating noise diffs.
+
 ## 10. Out of scope for the MVP
 
 Backend, accounts, payments, ads, leaderboards, store builds. Leave the interfaces ready;

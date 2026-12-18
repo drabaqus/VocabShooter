@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (multi-agent setup)
+
+- AGENTS.md §9: which file each tool reads (Claude Code, Codex, Antigravity, Jules),
+  branch prefixes, and rules for agents working in parallel.
+- `.agents/rules/project.md`: pointer to AGENTS.md for Google Antigravity.
+- `.gitattributes` (LF line endings) and `.editorconfig` to avoid noise diffs across tools.
+- ADR 0002: one rules file for all agents.
+
 ### Changed
 
 - Shooting is now automatic: the player only aims (tap, drag, 1–3 or arrow keys) and the
