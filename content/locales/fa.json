@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "lang": "fa",
+  "name": "فارسی",
+  "dir": "rtl",
+  "strings": {
+    "app.title": "شکار واژه",
+    "menu.howToPlay": "واژه‌ی انگلیسی بالای صفحه می‌آید. پیش از آنکه گزینه‌ها پایین برسند، روی ستونِ ترجمه‌ی درست بزن.",
+    "menu.play": "شروع",
+    "menu.bestScore": "بهترین امتیاز: {score}",
+    "hud.score": "امتیاز: {score}",
+    "hud.lives": "جان: {lives}",
+    "gameOver.title": "بازی تمام شد",
+    "gameOver.score": "امتیاز تو: {score}",
+    "gameOver.newBest": "رکورد تازه! {score}",
+    "gameOver.playAgain": "دوباره بازی کن",
+    "error.noContent": "واژه‌ای برای بازی پیدا نشد."
+  }
+}
