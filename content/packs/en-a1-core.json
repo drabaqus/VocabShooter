@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-core",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "apple",
+      "target": {
+        "text": "apple",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سیب"
+      },
+      "distractorHints": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "banana",
+      "target": {
+        "text": "banana",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "موز"
+      },
+      "distractorHints": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "orange",
+      "target": {
+        "text": "orange",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرتقال"
+      },
+      "distractorHints": [
+        "fruit"
+      ]
+    },
+    {
+      "id": "bread",
+      "target": {
+        "text": "bread",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نان"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "egg",
+      "target": {
+        "text": "egg",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تخم‌مرغ"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "rice",
+      "target": {
+        "text": "rice",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برنج"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "water",
+      "target": {
+        "text": "water",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آب"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "milk",
+      "target": {
+        "text": "milk",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شیر"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "tea",
+      "target": {
+        "text": "tea",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چای"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "cat",
+      "target": {
+        "text": "cat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گربه"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "dog",
+      "target": {
+        "text": "dog",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سگ"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "bird",
+      "target": {
+        "text": "bird",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرنده"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "fish",
+      "target": {
+        "text": "fish",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماهی"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "horse",
+      "target": {
+        "text": "horse",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اسب"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "house",
+      "target": {
+        "text": "house",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خانه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "school",
+      "target": {
+        "text": "school",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مدرسه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "city",
+      "target": {
+        "text": "city",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شهر"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "book",
+      "target": {
+        "text": "book",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کتاب"
+      },
+      "distractorHints": [
+        "object"
+      ]
+    },
+    {
+      "id": "pen",
+      "target": {
+        "text": "pen",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خودکار"
+      },
+      "distractorHints": [
+        "object"
+      ]
+    },
+    {
+      "id": "table",
+      "target": {
+        "text": "table",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "میز"
+      },
+      "distractorHints": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "chair",
+      "target": {
+        "text": "chair",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صندلی"
+      },
+      "distractorHints": [
+        "furniture"
+      ]
+    },
+    {
+      "id": "window",
+      "target": {
+        "text": "window",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پنجره"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "car",
+      "target": {
+        "text": "car",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماشین"
+      },
+      "distractorHints": [
+        "vehicle"
+      ]
+    },
+    {
+      "id": "bus",
+      "target": {
+        "text": "bus",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اتوبوس"
+      },
+      "distractorHints": [
+        "vehicle"
+      ]
+    },
+    {
+      "id": "mother",
+      "target": {
+        "text": "mother",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مادر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "father",
+      "target": {
+        "text": "father",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پدر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "sister",
+      "target": {
+        "text": "sister",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خواهر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "brother",
+      "target": {
+        "text": "brother",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برادر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "friend",
+      "target": {
+        "text": "friend",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوست"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "teacher",
+      "target": {
+        "text": "teacher",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معلم"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "sun",
+      "target": {
+        "text": "sun",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خورشید"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "tree",
+      "target": {
+        "text": "tree",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "درخت"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "day",
+      "target": {
+        "text": "day",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روز"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "night",
+      "target": {
+        "text": "night",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شب"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "red",
+      "target": {
+        "text": "red",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قرمز"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "blue",
+      "target": {
+        "text": "blue",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آبی"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "green",
+      "target": {
+        "text": "green",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سبز"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "black",
+      "target": {
+        "text": "black",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سیاه"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "white",
+      "target": {
+        "text": "white",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سفید"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "big",
+      "target": {
+        "text": "big",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بزرگ"
+      },
+      "distractorHints": [
+        "size"
+      ]
+    },
+    {
+      "id": "small",
+      "target": {
+        "text": "small",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کوچک"
+      },
+      "distractorHints": [
+        "size"
+      ]
+    },
+    {
+      "id": "happy",
+      "target": {
+        "text": "happy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خوشحال"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "sad",
+      "target": {
+        "text": "sad",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "غمگین"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "eat",
+      "target": {
+        "text": "eat",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خوردن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "drink",
+      "target": {
+        "text": "drink",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نوشیدن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "sleep",
+      "target": {
+        "text": "sleep",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خوابیدن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "read",
+      "target": {
+        "text": "read",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خواندن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "write",
+      "target": {
+        "text": "write",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نوشتن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "run",
+      "target": {
+        "text": "run",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دویدن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "walk",
+      "target": {
+        "text": "walk",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "راه رفتن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "one",
+      "target": {
+        "text": "one",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "یک"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "two",
+      "target": {
+        "text": "two",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "دو"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "three",
+      "target": {
+        "text": "three",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "سه"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    }
+  ]
+}

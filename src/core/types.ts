@@ -1,0 +1,59 @@
+/** Language codes are BCP 47 tags such as "en", "fa", "fi". */
+export type LanguageCode = string;
+
+export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
+export type CefrLevel = (typeof CEFR_LEVELS)[number];
+
+export interface TargetWord {
+  readonly text: string;
+  readonly pos?: string;
+}
+
+/**
+ * One concept. Stored by concept (not by language pair) so any language can be
+ * prompt or answer. Unknown optional fields are ignored by the loader.
+ */
+export interface WordItem {
+  readonly id: string;
+  readonly target: TargetWord;
+  readonly translations: Readonly<Record<LanguageCode, string>>;
+  readonly distractorHints?: readonly string[];
+}
+
+export interface WordPack {
+  readonly schemaVersion: number;
+  readonly id: string;
+  readonly targetLanguage: LanguageCode;
+  readonly level: CefrLevel;
+  readonly topics: readonly string[];
+  readonly items: readonly WordItem[];
+}
+
+/** One prompt with its lane options; exactly one option is correct. */
+export interface Question {
+  readonly itemId: string;
+  readonly prompt: string;
+  readonly options: readonly string[];
+  readonly correctLane: number;
+}
+
+/** Tunable numbers; values live in src/config, core only reads them. */
+export interface GameRules {
+  readonly laneCount: number;
+  readonly startLives: number;
+  /** Time for an option to fall from top to bottom on the first question. */
+  readonly baseFallMs: number;
+  /** Fastest allowed fall time, however long the run. */
+  readonly minFallMs: number;
+  /** How much faster each following question falls. */
+  readonly fallSpeedupMs: number;
+  readonly pointsPerCorrect: number;
+  /** Extra points per consecutive correct answer, added on top. */
+  readonly streakBonus: number;
+  /** Pause after an answer so the player can see the result. */
+  readonly feedbackMs: number;
+  /** Caps one tick so a long frame (tab switch) cannot skip a whole question. */
+  readonly maxTickMs: number;
+  /** Do not repeat a word within this many questions (when the pool allows). */
+  readonly noRepeatWindow: number;
+}
