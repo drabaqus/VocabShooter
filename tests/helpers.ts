@@ -11,6 +11,12 @@ export const RULES: GameRules = {
   feedbackMs: 200,
   maxTickMs: 100,
   noRepeatWindow: 2,
+  fireIntervalMs: 100,
+  firstShotDelayMs: 0,
+  hitsToSelect: 3,
+  cannonPosition: 1.2,
+  bulletSpeed: 10,
+  targetHalfHeight: 0.05,
 };
 
 export function item(id: string, fa: string, pos = 'noun', hints: string[] = []): WordItem {

@@ -13,6 +13,7 @@ export interface GameSceneDeps {
   readonly text: UiText;
   readonly audio: AudioService;
   readonly laneCount: number;
+  readonly hitsToSelect: number;
   createSession(): GameSession;
   onGameOver(score: number, answered: number): void;
 }
@@ -35,30 +36,37 @@ export class GameScene extends Phaser.Scene {
     this.lanes = new LaneLayout(this.deps.laneCount);
     this.field = new Field(this, this.lanes);
     this.targets = new TargetRow(this, this.lanes);
+    this.field.bringBulletsToTop();
     this.hud = new Hud(this, this.deps.text);
     this.session = this.deps.createSession();
 
-    this.input.on('pointerdown', (p: Phaser.Input.Pointer) => this.shoot(this.lanes.laneAt(p.x)));
-    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
-      // Digit keys 1..N pick a lane on desktop.
-      const lane = Number.parseInt(e.key, 10) - 1;
-      if (lane >= 0 && lane < this.lanes.laneCount) this.shoot(lane);
-    });
+    // The player only aims: touch or drag over a lane; the cannon fires on its own.
+    const aimAtPointer = (p: Phaser.Input.Pointer): void => {
+      if (p.isDown) this.session.aim(this.lanes.laneAt(p.x));
+    };
+    this.input.on('pointerdown', aimAtPointer);
+    this.input.on('pointermove', aimAtPointer);
+    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.aimByKey(e.key));
 
     this.handle(this.session.start());
   }
 
   update(_time: number, delta: number): void {
     this.handle(this.session.tick(delta));
-    this.targets.setProgress(this.session.state.progress);
-    this.hud.update(this.session.state.score, this.session.state.lives);
+    const state = this.session.state;
+    this.field.aimAt(state.aimLane);
+    this.field.drawBullets(state.bullets);
+    this.targets.setProgress(state.progress);
+    this.hud.update(state.score, state.lives);
   }
 
-  private shoot(lane: number): void {
-    if (this.session.state.phase !== 'falling') return;
-    this.deps.audio.play(SOUNDS.shoot);
-    this.field.fire(lane, this.lanes.fallY(this.session.state.progress));
-    this.handle(this.session.shoot(lane));
+  /** Digit keys pick a lane; arrow keys step left and right. */
+  private aimByKey(key: string): void {
+    const current = this.session.state.aimLane;
+    const digit = Number.parseInt(key, 10) - 1;
+    if (digit >= 0 && digit < this.lanes.laneCount) this.session.aim(digit);
+    else if (key === 'ArrowLeft') this.session.aim(Math.max(0, current - 1));
+    else if (key === 'ArrowRight') this.session.aim(Math.min(this.lanes.laneCount - 1, current + 1));
   }
 
   private handle(events: readonly SessionEvent[]): void {
@@ -67,6 +75,13 @@ export class GameScene extends Phaser.Scene {
         case 'question':
           this.field.setPrompt(e.question.prompt);
           this.targets.setOptions(e.question.options);
+          break;
+        case 'fired':
+          this.deps.audio.play(SOUNDS.shoot);
+          this.field.recoil();
+          break;
+        case 'hit':
+          this.targets.showHit(e.lane, e.hits / this.deps.hitsToSelect);
           break;
         case 'correct':
           this.deps.audio.play(SOUNDS.correct);

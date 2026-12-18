@@ -1,64 +1,121 @@
 import { describe, expect, it } from 'vitest';
-import { GameSession } from '../../src/core/session';
+import { GameSession, type SessionEvent } from '../../src/core/session';
 import { classicMode } from '../../src/core/modes/classic';
 import { createSeededRng } from '../../src/core/rng';
 import { ITEMS, RULES } from '../helpers';
 
-function newSession(items = ITEMS) {
-  return new GameSession(classicMode, { items, nativeLanguage: 'fa', rules: RULES, rng: createSeededRng(9) });
+function newSession(items = ITEMS, rules = RULES) {
+  return new GameSession(classicMode, { items, nativeLanguage: 'fa', rules, rng: createSeededRng(9) });
 }
 
-function runFor(session: GameSession, ms: number) {
-  const events = [];
-  for (let t = 0; t < ms; t += 50) events.push(...session.tick(50));
+function runFor(session: GameSession, ms: number, step = 20): SessionEvent[] {
+  const events: SessionEvent[] = [];
+  for (let t = 0; t < ms; t += step) events.push(...session.tick(step));
   return events;
 }
 
+function runUntil(session: GameSession, type: SessionEvent['type'], limitMs = 5000): SessionEvent[] {
+  const events: SessionEvent[] = [];
+  for (let t = 0; t < limitMs; t += 20) {
+    events.push(...session.tick(20));
+    if (events.some((e) => e.type === type)) return events;
+  }
+  throw new Error(`no ${type} event within ${limitMs} ms`);
+}
+
 describe('GameSession', () => {
-  it('starts with a falling question', () => {
+  it('starts with a falling question, aiming at the middle lane', () => {
     const s = newSession();
-    const events = s.start();
-    expect(events[0]?.type).toBe('question');
+    expect(s.start()[0]?.type).toBe('question');
     expect(s.state.phase).toBe('falling');
-    expect(s.state.lives).toBe(3);
+    expect(s.state.aimLane).toBe(1);
+    expect(s.state.hits).toEqual([0, 0, 0]);
     expect(s.start()).toEqual([]);
   });
 
-  it('scores a correct shot, then asks the next question after feedback', () => {
+  it('fires on its own at the configured rate', () => {
+    const s = newSession();
+    s.start();
+    const fired = runFor(s, 300).filter((e) => e.type === 'fired');
+    expect(fired).toHaveLength(3);
+    expect(fired.every((e) => e.type === 'fired' && e.lane === 1)).toBe(true);
+  });
+
+  it('waits before the first shot of each question', () => {
+    const s = newSession(ITEMS, { ...RULES, firstShotDelayMs: 200 });
+    s.start();
+    expect(runFor(s, 180).filter((e) => e.type === 'fired')).toEqual([]);
+    expect(runFor(s, 40).filter((e) => e.type === 'fired')).toHaveLength(1);
+  });
+
+  it('bullets fly up and hit the aimed option', () => {
+    const s = newSession();
+    s.start();
+    s.tick(20);
+    expect(s.state.bullets.length).toBe(1);
+    const hit = runUntil(s, 'hit').find((e) => e.type === 'hit');
+    expect(hit).toEqual({ type: 'hit', lane: 1, hits: 1 });
+    expect(s.state.hits[1]).toBe(1);
+  });
+
+  it('selects the option after enough hits and scores a correct one', () => {
     const s = newSession();
     s.start();
     const lane = s.state.question!.correctLane;
-    expect(s.shoot(lane)).toEqual([{ type: 'correct', lane, points: 10 }]);
+    s.aim(lane);
+    const events = runUntil(s, 'correct');
+    expect(events.filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect);
+    expect(events.at(-1)).toEqual({ type: 'correct', lane, points: 10 });
     expect(s.state.score).toBe(10);
     expect(s.state.phase).toBe('feedback');
-    expect(s.shoot(lane)).toEqual([]);
-    const events = runFor(s, RULES.feedbackMs);
-    expect(events.map((e) => e.type)).toEqual(['question']);
-    expect(s.state.questionIndex).toBe(1);
+    expect(s.state.bullets).toEqual([]);
   });
 
-  it('costs a life and resets the streak on a wrong shot', () => {
+  it('stops firing during feedback, then asks the next question', () => {
+    const s = newSession();
+    s.start();
+    s.aim(s.state.question!.correctLane);
+    runUntil(s, 'correct');
+    const events = runFor(s, RULES.feedbackMs);
+    expect(events.filter((e) => e.type === 'fired')).toEqual([]);
+    expect(events.filter((e) => e.type === 'question')).toHaveLength(1);
+    expect(s.state.hits).toEqual([0, 0, 0]);
+  });
+
+  it('costs a life and resets the streak when a wrong option is selected', () => {
     const s = newSession();
     s.start();
     const correct = s.state.question!.correctLane;
     const wrong = (correct + 1) % RULES.laneCount;
-    expect(s.shoot(wrong)).toEqual([{ type: 'wrong', lane: wrong, correctLane: correct }]);
+    s.aim(wrong);
+    const last = runUntil(s, 'wrong').at(-1);
+    expect(last).toEqual({ type: 'wrong', lane: wrong, correctLane: correct });
     expect(s.state.lives).toBe(2);
     expect(s.state.streak).toBe(0);
   });
 
-  it('ignores invalid lanes', () => {
-    const s = newSession();
+  it('keeps hits per lane when the player switches aim', () => {
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 100 });
     s.start();
-    expect(s.shoot(-1)).toEqual([]);
-    expect(s.shoot(3)).toEqual([]);
-    expect(s.shoot(0.5)).toEqual([]);
+    s.aim(0);
+    runUntil(s, 'hit');
+    s.aim(2);
+    runFor(s, 400);
+    expect(s.state.hits[0]).toBeGreaterThan(0);
+    expect(s.state.hits[2]).toBeGreaterThan(0);
   });
 
-  it('counts a miss when options reach the bottom', () => {
+  it('ignores invalid aim', () => {
     const s = newSession();
     s.start();
-    const events = runFor(s, RULES.baseFallMs + 50);
+    for (const lane of [-1, 3, 0.5]) s.aim(lane);
+    expect(s.state.aimLane).toBe(1);
+  });
+
+  it('counts a miss when options reach the bottom unselected', () => {
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 1000 });
+    s.start();
+    const events = runFor(s, RULES.baseFallMs + 40);
     expect(events.some((e) => e.type === 'missed')).toBe(true);
     expect(s.state.lives).toBe(2);
   });
@@ -71,10 +128,9 @@ describe('GameSession', () => {
   });
 
   it('ends after the last life', () => {
-    const s = newSession();
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 1000 });
     s.start();
-    const all = runFor(s, 10_000);
-    const over = all.find((e) => e.type === 'gameOver');
+    const over = runFor(s, 10_000).find((e) => e.type === 'gameOver');
     expect(over).toEqual({ type: 'gameOver', score: 0, answered: 3 });
     expect(s.state.phase).toBe('over');
     expect(s.tick(1000)).toEqual([]);
