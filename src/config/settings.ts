@@ -3,13 +3,13 @@ export const DEFAULT_SETTINGS = {
   nativeLanguage: 'fa',
   fallbackLanguage: 'fa',
   targetLanguage: 'en',
-  level: 'A1',
   modeId: 'classic',
 } as const;
 
 export const STORAGE_NAMESPACE = 'vocab-shooter';
 
 export const STORAGE_KEYS = {
+  lastLevel: 'lastLevel',
   bestScore: 'bestScore',
 } as const;
 

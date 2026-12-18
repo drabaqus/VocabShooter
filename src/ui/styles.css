@@ -28,7 +28,9 @@ html, body {
   position: absolute;
   inset: 0;
   display: grid;
-  place-items: center;
+  place-items: safe center;
+  overflow-y: auto;
+  touch-action: pan-y;
   padding: 24px;
   background: rgb(20 24 43 / 0.85);
   z-index: 10;
@@ -63,3 +65,32 @@ html, body {
   cursor: pointer;
   touch-action: manipulation;
 }
+
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.levels legend { margin: 0 auto 8px; }
+
+.levels label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  border: 2px solid var(--muted);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.levels input { margin: 0; accent-color: var(--accent); }
+.levels label:has(:checked) { border-color: var(--accent); color: var(--accent); background: var(--bg); }
+.levels label:focus-within { outline: 2px solid white; outline-offset: 2px; }
+.card button + button { background: transparent; color: var(--accent); }

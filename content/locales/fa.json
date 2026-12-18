@@ -6,6 +6,8 @@
   "strings": {
     "app.title": "شکار واژه",
     "menu.howToPlay": "واژه‌ی انگلیسی بالای صفحه می‌آید. پیش از آنکه گزینه‌ها پایین برسند، روی ستونِ ترجمه‌ی درست بزن.",
+    "menu.level": "سطح را انتخاب کن",
+    "gameOver.changeLevel": "تغییر سطح",
     "menu.play": "شروع",
     "menu.bestScore": "بهترین امتیاز: {score}",
     "hud.score": "امتیاز: {score}",
