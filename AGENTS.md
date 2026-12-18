@@ -1,0 +1,141 @@
+# AGENTS.md — Vocab Shooter
+
+Guide for every AI agent and human working in this repo (Claude Code, Jules, Codex, ChatGPT).
+Read this whole file before changing anything. If a change would break a rule here, stop and
+propose the change to this file in the PR instead.
+
+## 1. What we are building
+
+A mobile-first web game: a three-lane shooter for learning vocabulary.
+A prompt word appears; three answer options fall down three lanes; the player shoots the
+correct lane. First target: learning **English** (CEFR levels A1–C2) from **any native
+language**, starting with Persian.
+
+The app will grow. Expected future additions (design for them now, build none of them yet):
+more native and target languages, new game modes, power-ups, user accounts, a backend,
+leaderboards, payments, Android/iOS store apps, analytics, sound/voice.
+
+**Main rule: adding one of these later must mean adding new files or new data, not
+rewriting existing code.**
+
+## 2. Stack (do not change without an ADR, see §9)
+
+- TypeScript (strict), Vite, Phaser 3 for rendering
+- Vitest for tests
+- Static hosting on GitHub Pages (deployed by GitHub Actions from `main`)
+- Later, store apps via Capacitor wrapping the same web build (no rewrite)
+- No backend in the MVP
+
+## 3. Architecture: four layers, one direction
+
+```
+src/
+  core/       pure game logic: no Phaser, no DOM, no localStorage, no fetch
+  content/    loading + validating word packs and locales
+  services/   adapters to the outside world (storage, analytics, audio, later API/auth)
+  ui/         Phaser scenes and DOM menus; the only place that draws
+  config/     game settings (speeds, lane count, scores, timings)
+  main.ts     wiring: builds services, loads content, starts ui
+content/
+  packs/      word packs (JSON)
+  locales/    UI text per language (JSON)
+docs/
+  decisions/  ADRs
+tests/
+```
+
+Dependencies only point inward: `ui → core`, `ui → services`, `content → core types`.
+`core` imports nothing from the other layers. This keeps the game logic testable and
+lets us swap Phaser, storage or hosting without touching it.
+
+## 4. Extension points (how future features plug in)
+
+| Future feature | How it is added |
+|---|---|
+| New native language | add `content/locales/<lang>.json` + translations in packs. No code change |
+| New taught language | add a new pack. No code change |
+| New CEFR level / topic | add a pack or entries. No code change |
+| New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
+| Power-up | implement `PowerUp` in `src/core/powerups/`, register it |
+| Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
+| Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
+| Analytics / ads / payments | new service behind an interface in `src/services/` |
+| Accounts | new `AuthService`; game works logged-out by default |
+| Store app | Capacitor wrapper around `dist/`; no game code changes |
+
+Registries (modes, power-ups) are plain maps of `id → implementation`. Nothing in `ui` may
+`switch` on a mode id or power-up id.
+
+## 5. Content model (most important for long-term stability)
+
+Words are stored by **concept**, not by language pair, so any language can be prompt or
+answer:
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "en-a1-core",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": ["daily-life"],
+  "items": [
+    {
+      "id": "apple",
+      "target": { "text": "apple", "pos": "noun" },
+      "translations": { "fa": "سیب", "fi": "omena", "ar": "تفاحة" },
+      "distractorHints": ["fruit"]
+    }
+  ]
+}
+```
+
+- Every pack has `schemaVersion`. When the format changes, bump it and write a migration in
+  `src/content/migrations/`; never break old packs.
+- Packs are validated at load time (schema check). Invalid entries are skipped and logged,
+  never crash the game.
+- Distractors are chosen by code from the same pack/level, not stored by hand.
+- Optional fields (audio, image, example sentence) may be added later; code must treat
+  unknown and missing optional fields safely.
+
+## 6. UI text and languages
+
+- No user-visible text in code. All strings come from `content/locales/<lang>.json` by key.
+- Support RTL (fa, ar) from day one: direction comes from the locale file, layout must
+  mirror correctly.
+- Fonts must cover Persian/Arabic script.
+
+## 7. Code rules
+
+- TypeScript `strict`; no `any` without a comment explaining why.
+- Interfaces for every service (`StorageService`, `AudioService`, `AnalyticsService`…);
+  code depends on the interface, `main.ts` picks the implementation.
+- Small files (aim < 200 lines), one responsibility each.
+- No magic numbers or strings in logic: use `src/config/` or constants.
+- Names in English. Comments explain *why*, not *what*.
+- Deterministic core: randomness comes from an injected RNG so tests can seed it.
+- Mobile first: touch controls, portrait layout, 60 fps target on mid-range phones,
+  assets kept small.
+
+## 8. Tests and checks
+
+- Every `core` and `content` module has unit tests. UI needs no unit tests in the MVP.
+- Before opening a PR: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`
+  must all pass. CI runs the same on every PR.
+
+## 9. Workflow for multiple agents
+
+- `main` is always deployable. Nobody pushes to `main` directly.
+- One branch per task, named `<agent>/<short-task>`, e.g. `claude/lane-input`,
+  `jules/pack-validator`.
+- One task = one small PR with a short description: what, why, how to test.
+- Do not refactor code outside your task. If you think it needs it, say so in the PR.
+- Big decisions (new library, new folder, format change) get a short ADR in
+  `docs/decisions/NNNN-title.md`: context, decision, consequences.
+- Update `CHANGELOG.md` under "Unreleased" in every PR.
+- Keep this file current: if you add an extension point or rule, document it here
+  in the same PR.
+
+## 10. Out of scope for the MVP
+
+Backend, accounts, payments, ads, leaderboards, store builds. Leave the interfaces ready;
+do not implement them.
