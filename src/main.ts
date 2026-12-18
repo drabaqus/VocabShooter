@@ -2,7 +2,7 @@ import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/700.css';
 import './ui/styles.css';
 
-import { createSeededRng, getGameMode, GameSession, type ModeContext } from './core';
+import { CEFR_LEVELS, createSeededRng, getGameMode, GameSession, playableItems, type CefrLevel } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { createUiText, loadLocales, loadPacks } from './content';
 import {
@@ -34,11 +34,12 @@ async function main(): Promise<void> {
   document.title = text.t('app.title');
 
   const menu = new Menu(host, text);
-  const items = loadPacks(bundledPackSources, log)
-    .filter((p) => p.targetLanguage === DEFAULT_SETTINGS.targetLanguage && p.level === DEFAULT_SETTINGS.level)
-    .flatMap((p) => p.items);
+  const packs = loadPacks(bundledPackSources, log)
+    .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
+  const levels = CEFR_LEVELS.filter((level) => packs.some((pack) => pack.level === level));
+  const firstLevel = levels[0];
   const mode = getGameMode(DEFAULT_SETTINGS.modeId);
-  if (mode === undefined || items.length < GAME_RULES.laneCount) {
+  if (mode === undefined || firstLevel === undefined) {
     menu.showError('error.noContent');
     return;
   }
@@ -53,7 +54,11 @@ async function main(): Promise<void> {
   ]).catch(() => undefined);
 
   const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
-  const ctx: ModeContext = { items, nativeLanguage: locale.lang, rules: GAME_RULES, rng: createSeededRng(seed) };
+  const rng = createSeededRng(seed);
+  const saved = await storage.load<unknown>(STORAGE_KEYS.lastLevel);
+  let selected = levels.find((level) => level === saved) ?? firstLevel;
+  const itemsFor = (level: CefrLevel) => packs.filter((pack) => pack.level === level).flatMap((pack) => pack.items);
+  let items = itemsFor(selected);
   let best = (await storage.load<number>(STORAGE_KEYS.bestScore)) ?? 0;
 
   const game = createGame(host, {
@@ -61,7 +66,7 @@ async function main(): Promise<void> {
     audio,
     laneCount: GAME_RULES.laneCount,
     hitsToSelect: GAME_RULES.hitsToSelect,
-    createSession: () => new GameSession(mode, ctx),
+    createSession: () => new GameSession(mode, { items, nativeLanguage: locale.lang, rules: GAME_RULES, rng }),
     onGameOver: (score, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, answered, mode: mode.id });
       const isNewBest = score > best;
@@ -69,17 +74,31 @@ async function main(): Promise<void> {
         best = score;
         void storage.save(STORAGE_KEYS.bestScore, best);
       }
-      menu.showGameOver(score, best, isNewBest, play);
+      menu.showGameOver(score, best, isNewBest, play, changeLevel);
     },
   });
 
+  const changeLevel = levels.length > 1 ? showStart : undefined;
+
+  function showStart(): void {
+    menu.showStart(best, levels, selected, (level) => {
+      selected = level;
+      items = itemsFor(level);
+      void storage.save(STORAGE_KEYS.lastLevel, level);
+    }, play);
+  }
+
   function play(): void {
+    if (playableItems(items, text.lang).length < GAME_RULES.laneCount) {
+      menu.showError('error.noContent', changeLevel);
+      return;
+    }
     menu.hide();
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     game.play();
   }
 
-  menu.showStart(best, play);
+  showStart();
 }
 
 void main();

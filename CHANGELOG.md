@@ -5,10 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (level selection)
+
+- Choose a CEFR level before playing. The game remembers the selection and lets players
+  replay or change levels after game over (#5).
+
 ### Added (A2 pack)
 
 - `en-a2-core` word pack: 67 A2 words with Persian translations, in 17 hint groups of
-  3+ words each. Not playable until level selection lands (#5).
+  3+ words each.
 
 ### Added (multi-agent setup)
 

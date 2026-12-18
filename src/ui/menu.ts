@@ -1,3 +1,4 @@
+import type { CefrLevel } from '../core/types';
 import type { UiText } from '../core/text';
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
@@ -10,26 +11,65 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart(bestScore: number, onPlay: () => void): void {
+  showStart(
+    bestScore: number,
+    levels: readonly CefrLevel[],
+    selected: CefrLevel,
+    onSelect: (level: CefrLevel) => void,
+    onPlay: () => void,
+  ): void {
     this.render([
       this.el('h1', this.text.t('app.title')),
       this.el('p', this.text.t('menu.howToPlay')),
       ...(bestScore > 0 ? [this.el('p', this.text.t('menu.bestScore', { score: bestScore }), 'muted')] : []),
+      ...(levels.length > 1 ? [this.levelPicker(levels, selected, onSelect)] : []),
       this.button(this.text.t('menu.play'), onPlay),
     ]);
   }
 
-  showGameOver(score: number, bestScore: number, isNewBest: boolean, onPlay: () => void): void {
+  private levelPicker(
+    levels: readonly CefrLevel[],
+    selected: CefrLevel,
+    onSelect: (level: CefrLevel) => void,
+  ): HTMLElement {
+    const group = this.el('fieldset', '', 'levels');
+    group.append(this.el('legend', this.text.t('menu.level')));
+    for (const level of levels) {
+      const label = this.el('label', level);
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'level';
+      input.value = level;
+      input.checked = level === selected;
+      input.addEventListener('change', () => onSelect(level));
+      label.prepend(input);
+      group.append(label);
+    }
+    return group;
+  }
+
+  showGameOver(
+    score: number,
+    bestScore: number,
+    isNewBest: boolean,
+    onPlay: () => void,
+    onChangeLevel?: () => void,
+  ): void {
     this.render([
       this.el('h2', this.text.t('gameOver.title')),
       this.el('p', this.text.t('gameOver.score', { score }), 'big'),
       this.el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
       this.button(this.text.t('gameOver.playAgain'), onPlay),
+      ...this.changeLevelButton(onChangeLevel),
     ]);
   }
 
-  showError(messageKey: string): void {
-    this.render([this.el('p', this.text.t(messageKey))]);
+  private changeLevelButton(onChangeLevel?: () => void): HTMLElement[] {
+    return onChangeLevel ? [this.button(this.text.t('gameOver.changeLevel'), onChangeLevel)] : [];
+  }
+
+  showError(messageKey: string, onChangeLevel?: () => void): void {
+    this.render([this.el('p', this.text.t(messageKey)), ...this.changeLevelButton(onChangeLevel)]);
   }
 
   hide(): void {
@@ -42,7 +82,7 @@ export class Menu {
     card.replaceChildren(...children);
     this.root.replaceChildren(card);
     this.root.hidden = false;
-    this.root.querySelector('button')?.focus();
+    this.root.querySelector<HTMLElement>('input:checked, button')?.focus();
   }
 
   private el(tag: string, content: string, className?: string): HTMLElement {
