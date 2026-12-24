@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { UiText } from '../../core/text';
 import type { CanvasTheme } from '../../config/theme';
 import { BOSS, FONT, VIEW } from '../../config/layout';
+import { addText } from './addText';
 import { TEXTURES } from './textures';
 
 /** The monster of forgetting; it rides on the falling options during the last questions, or a whole battle. */
@@ -12,7 +13,7 @@ export class Boss {
 
   constructor(private readonly scene: Phaser.Scene, private readonly text: UiText, theme: CanvasTheme) {
     this.picture = scene.add.image(0, 0, TEXTURES.boss);
-    this.hearts = scene.add.text(BOSS.heartsX, 0, '', { fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: theme.text, padding: { top: 6, bottom: 6 } }).setOrigin(0, 0.5);
+    this.hearts = addText(scene, BOSS.heartsX, 0, { fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: theme.text, padding: { top: 6, bottom: 6 } }).setOrigin(0, 0.5);
     this.root = scene.add.container(VIEW.width / 2, 0, [this.picture, this.hearts]).setDepth(BOSS.depth).setVisible(false);
   }
 

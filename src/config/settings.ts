@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
   farm: 'farm',
   sound: 'sound',
   theme: 'theme',
+  listening: 'listening',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */

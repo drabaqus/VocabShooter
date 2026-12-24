@@ -5,6 +5,7 @@ import type { Question } from '../../core/types';
 import type { CanvasTheme } from '../../config/theme';
 import { FONT, LAYOUT, optionWidth } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
+import { addText } from './addText';
 import { crackStage } from './cracks';
 import { Shatter } from './Shatter';
 import { crackTexture, TEXTURES, WHOLE_FRAME, type BoxTexture } from './textures';
@@ -35,8 +36,8 @@ export class TargetRow {
     for (let lane = 0; lane < lanes.laneCount; lane++) {
       const box = scene.add.image(0, 0, TEXTURES.target, WHOLE_FRAME);
       const crack = scene.add.image(0, 0, crackTexture(1)).setVisible(false);
-      const label = this.addText(theme.text);
-      const meaning = this.addText(theme.prompt);
+      const label = this.addLabel(theme.text);
+      const meaning = this.addLabel(theme.prompt);
       // Each option in its own container so it scales around its own centre.
       const root = scene.add.container(lanes.centerX(lane), 0, [box, crack, label, meaning]);
       this.slots.push({ root, box, crack, label, meaning });
@@ -120,8 +121,8 @@ export class TargetRow {
     });
   }
 
-  private addText(color: string): Phaser.GameObjects.Text {
-    return this.scene.add.text(0, 0, '', { fontStyle: 'bold', padding: { top: 5, bottom: 5 }, fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color }).setOrigin(0.5);
+  private addLabel(color: string): Phaser.GameObjects.Text {
+    return addText(this.scene, 0, 0, { fontStyle: 'bold', padding: { top: 5, bottom: 5 }, fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color }).setOrigin(0.5);
   }
 
   /** Long words shrink instead of overflowing their box. */

@@ -1,3 +1,4 @@
+import { addText } from './addText';
 import { POWER_EVENT, POWERS, powerFor } from './power';
 import Phaser from 'phaser';
 import type { Bullet } from '../../core/bullets';
@@ -13,15 +14,13 @@ export class Field {
   private readonly cannon: Phaser.GameObjects.Image;
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme, onPromptTap: () => void) {
+  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme, onPromptTap: (pointer: Phaser.Input.Pointer) => void) {
     // A rounded track, because the canvas may end before the screen does.
     scene.add.graphics().setDepth(-4).fillStyle(theme.ground, 1)
       .fillRoundedRect(HUD.gap, VIEW.height - HUD.groundHeight - HUD.gap, VIEW.width - HUD.gap * 2, HUD.groundHeight, HUD.radius * 2);
-    this.prompt = scene.add
-      .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.prompt })
+    this.prompt = addText(scene, VIEW.width / 2, LAYOUT.promptY, { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.prompt })
       .setOrigin(0.5);
-    this.caption = scene.add
-      .text(VIEW.width / 2, LAYOUT.captionY, '', { fontFamily: FONT.family, fontSize: `${FONT.captionSize}px`, color: theme.text })
+    this.caption = addText(scene, VIEW.width / 2, LAYOUT.captionY, { fontFamily: FONT.family, fontSize: `${FONT.captionSize}px`, color: theme.text })
       .setOrigin(0.5);
     scene.add.zone(VIEW.width / 2, LAYOUT.promptY, VIEW.width - HUD.touchSize * 2, HUD.touchSize).setInteractive().on('pointerdown', onPromptTap);
     // Keep labels above projectiles even at the bottom of the field.

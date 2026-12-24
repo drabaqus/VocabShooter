@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import type { UiText } from '../../core/text';
 import type { CanvasTheme } from '../../config/theme';
 import { BANNER, FONT, VIEW } from '../../config/layout';
+import { addText } from './addText';
 
 /** A short message over the field, for power-ups, the golden word and the boss. */
 export class Banner {
@@ -30,7 +31,7 @@ export class Banner {
   }
 
   private addLine(): Phaser.GameObjects.Text {
-    const label = this.scene.add.text(0, 0, '', {
+    const label = addText(this.scene, 0, 0, {
       fontFamily: FONT.family, fontSize: `${FONT.bannerSize}px`, fontStyle: 'bold', color: this.theme.prompt,
       rtl: this.text.dir === 'rtl', padding: { x: 10, top: 8, bottom: 8 },
     }).setOrigin(0.5);

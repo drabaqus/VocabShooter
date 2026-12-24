@@ -4,6 +4,7 @@ import type { UiText } from '../../core/text';
 import type { CefrLevel } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
 import type { PracticeGameId } from '../../config/games';
+import type { ListeningChoice } from '../../config/speech';
 import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
 import type { FarmView } from '../../services/FarmService';
@@ -44,6 +45,8 @@ export interface PageContext {
   setSpeed(speed: GameSpeed): void;
   theme(): ThemeChoice;
   setTheme(theme: ThemeChoice): void;
+  listening(): ListeningChoice;
+  setListening(choice: ListeningChoice): void;
   readonly sound: SoundSwitch;
   readonly say: SayWord;
   readonly voice: VoiceTest;

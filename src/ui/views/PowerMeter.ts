@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import type { CanvasTheme } from '../../config/theme';
 import { FONT, METER, VIEW } from '../../config/layout';
+import { addText } from './addText';
 
 /** On the cannon's track: how close the next power-up is, or the one at work. */
 export class PowerMeter {
@@ -8,7 +9,7 @@ export class PowerMeter {
   private shown = '';
 
   constructor(scene: Phaser.Scene, theme: CanvasTheme, private readonly needed: number) {
-    this.label = scene.add.text(VIEW.width / 2, METER.y, '', {
+    this.label = addText(scene, VIEW.width / 2, METER.y, {
       fontFamily: FONT.family, fontSize: `${FONT.meterSize}px`, color: theme.prompt, padding: { top: 6, bottom: 6 },
     }).setOrigin(0.5).setDepth(METER.depth);
   }

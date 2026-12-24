@@ -9,7 +9,7 @@ import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
 import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
-import { SPEECH_LOCALES } from './config/speech';
+import { LISTEN_PAUSE_MS, LISTENING_CHOICES, SPEECH_LOCALES, type ListeningChoice } from './config/speech';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
   createWebAudio,
@@ -96,6 +96,7 @@ async function main(): Promise<void> {
     goal: oneOf<GoalId | null>(STORAGE_KEYS.goal, GOAL_IDS, null),
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
     theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
+    listening: oneOf<ListeningChoice>(STORAGE_KEYS.listening, LISTENING_CHOICES, 'on'),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: score(STORAGE_KEYS.bestScore),
     sprint: score(STORAGE_KEYS.bestGames.sprint),
@@ -133,7 +134,8 @@ async function main(): Promise<void> {
   const say = (spoken: string): void => void speech.say(spoken);
   // 'stopped' only means that the next word came in between.
   const isHeard = (status: SpeechStatus): boolean => status === 'started' || status === 'stopped';
-  const canListen = (): boolean => sound.isOn() && (speech.status() === 'ready' || isHeard(speech.status()));
+  let listenAgainAt = 0;
+  const canListen = (): boolean => sound.isOn() && prefs.get('listening') === 'on' && systemClock.now() >= listenAgainAt && (speech.status() === 'ready' || isHeard(speech.status()));
   const [sampleWord = ''] = spokenById.values();
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
@@ -167,6 +169,10 @@ async function main(): Promise<void> {
       const spoken = spokenById.get(itemId);
       if (!sound.isOn() || spoken === undefined) return false;
       return isHeard(await speech.say(spoken));
+    },
+    onCannotListen: () => {
+      speech.stop();
+      listenAgainAt = systemClock.now() + LISTEN_PAUSE_MS;
     },
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
@@ -257,6 +263,11 @@ async function main(): Promise<void> {
     say,
     voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
+    listening: () => prefs.get('listening'),
+    setListening: (value) => {
+      prefs.set('listening', value);
+      listenAgainAt = 0;
+    },
     theme: () => prefs.get('theme'),
     setTheme: (value) => {
       prefs.set('theme', value);

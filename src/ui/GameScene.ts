@@ -12,6 +12,7 @@ import { Boss } from './views/Boss';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
 import { PowerMeter } from './views/PowerMeter';
+import { SkipButton } from './views/SkipButton';
 import { TargetRow } from './views/TargetRow';
 import { createTextures } from './views/textures';
 
@@ -25,6 +26,8 @@ export interface GameSceneDeps {
   /** Says a word aloud. */
   /** Resolves to false when nothing could be heard. */
   sayWord(itemId: string): Promise<boolean>;
+  /** The player cannot listen now, so no more words are asked by ear for a while. */
+  onCannotListen(): void;
   onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
   onGameOver(score: number, correct: number, answered: number, boss: BossResult): void;
@@ -42,6 +45,9 @@ export class GameScene extends Phaser.Scene {
   private boss!: Boss;
   private banner!: Banner;
   private meter!: PowerMeter;
+  private skip!: SkipButton;
+  /** A finger that pressed a button must not fire as well. */
+  private busyPointer: Phaser.Input.Pointer | null = null;
   private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
   private fireKey: Phaser.Input.Keyboard.Key | undefined;
   private steering = false;
@@ -56,7 +62,10 @@ export class GameScene extends Phaser.Scene {
     const themeId = this.deps.theme();
     const theme = CANVAS_THEMES[themeId];
     createTextures(this, optionWidth(this.deps.laneCount), themeId);
-    this.field = new Field(this, this.lanes, theme, () => this.sayPrompt());
+    this.field = new Field(this, this.lanes, theme, (pointer) => {
+      if (this.sayPrompt()) this.busyPointer = pointer;
+    });
+    this.skip = new SkipButton(this, this.deps.text, theme, (pointer) => this.skipListening(pointer));
     this.boss = new Boss(this, this.deps.text, theme);
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
@@ -66,10 +75,14 @@ export class GameScene extends Phaser.Scene {
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
-      if (p.isDown) this.session.aim(this.lanes.toLaneX(p.x));
+      if (p.isDown && p !== this.busyPointer) this.session.aim(this.lanes.toLaneX(p.x));
     };
     this.input.on('pointerdown', aimAtPointer);
     this.input.on('pointermove', aimAtPointer);
+    this.busyPointer = null;
+    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
+      if (p === this.busyPointer) this.busyPointer = null;
+    });
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.aimByKey(e.key));
 
     this.arrows = this.input.keyboard?.createCursorKeys();
@@ -96,7 +109,7 @@ export class GameScene extends Phaser.Scene {
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
   private isFiring(): boolean {
-    return (this.fireKey?.isDown ?? false) || this.input.manager.pointers.some((p) => p.isDown);
+    return (this.fireKey?.isDown ?? false) || this.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
   }
 
   /** Digit keys send the cannon to the middle of a lane. */
@@ -113,19 +126,39 @@ export class GameScene extends Phaser.Scene {
     this.steering = direction !== 0;
   }
 
-  /** Says the word of a question that is asked by ear; shows it when the device stays silent. */
-  private sayPrompt(): void {
+  /** Says the word of a question that is asked by ear; shows it when the device stays silent. False for other questions. */
+  private sayPrompt(): boolean {
+    const { question, phase } = this.session.state;
+    if (!question?.isSpoken || phase !== 'falling') return false;
+    void this.deps.sayWord(question.itemId).then((isHeard) => {
+      if (!isHeard && this.session.state.question === question) this.showSpokenWord();
+    });
+    return true;
+  }
+
+  private showSpokenWord(): void {
+    this.skip.show(false);
+    this.field.revealPrompt(this.session.state.question?.solution ?? '');
+  }
+
+  private skipListening(pointer: Phaser.Input.Pointer): void {
     const { question, phase } = this.session.state;
     if (!question?.isSpoken || phase !== 'falling') return;
-    void this.deps.sayWord(question.itemId).then((isHeard) => {
-      if (!isHeard && this.session.state.question === question) this.field.revealPrompt(question.solution ?? '');
-    });
+    this.busyPointer = pointer;
+    this.showSpokenWord();
+    this.deps.onCannotListen();
+    this.showNews(['news.listenPaused']);
+  }
+
+  private showNews(keys: readonly string[]): void {
+    this.banner.show(keys, this.lanes.fallY(this.session.state.progress));
   }
 
   private reportAnswer(correct: boolean): void {
     const question = this.session.state.question;
     if (question === null) return;
     this.deps.onAnswer(question.itemId, correct);
+    this.skip.show(false);
     if (question.solution !== undefined) this.field.revealPrompt(question.solution);
     this.time.delayedCall(SPEECH.delayMs, () => void this.deps.sayWord(question.itemId));
   }
@@ -143,7 +176,7 @@ export class GameScene extends Phaser.Scene {
           this.targets.setQuestion(e.question, this.session.state.isGolden);
           this.targets.place(0, this.session.state.centres);
           if (this.session.state.isGolden) news.push('news.golden');
-          this.sayPrompt();
+          this.skip.show(this.sayPrompt());
           break;
         case 'power':
           this.playSound('power');
@@ -191,6 +224,6 @@ export class GameScene extends Phaser.Scene {
           break;
       }
     }
-    this.banner.show(news, this.lanes.fallY(this.session.state.progress));
+    this.showNews(news);
   }
 }
