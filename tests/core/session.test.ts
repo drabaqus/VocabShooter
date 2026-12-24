@@ -35,13 +35,13 @@ describe('GameSession', () => {
     expect(s.start()).toEqual([]);
   });
 
-  it('never fires untouched, and the unanswered word costs a life', () => {
+  it('never fires untouched, and the unanswered word counts as missed', () => {
     const s = newSession(ITEMS, RULES, false);
     s.start();
     const events = runFor(s, RULES.baseFallMs + 40);
     expect(events.some((e) => e.type === 'fired')).toBe(false);
     expect(events.some((e) => e.type === 'missed')).toBe(true);
-    expect(s.state.lives).toBe(2);
+    expect(s.state.phase).toBe('feedback');
   });
 
   it('fires shortly after a touch and stops when it ends', () => {
@@ -103,7 +103,7 @@ describe('GameSession', () => {
     expect(s.state.hits).toEqual([0, 0, 0]);
   });
 
-  it('costs a life and resets the streak when a wrong option is selected', () => {
+  it('resets the streak and pauses longer when a wrong option is selected', () => {
     const s = newSession();
     s.start();
     const correct = s.state.question!.correctLane;
@@ -111,8 +111,10 @@ describe('GameSession', () => {
     s.aim(wrong + 0.5);
     const last = runUntil(s, 'wrong').at(-1);
     expect(last).toEqual({ type: 'wrong', lane: wrong, correctLane: correct });
-    expect(s.state.lives).toBe(2);
+    expect(s.state.correct).toBe(0);
     expect(s.state.streak).toBe(0);
+    expect(runFor(s, RULES.feedbackMs).some((e) => e.type === 'question')).toBe(false);
+    expect(runFor(s, RULES.mistakeFeedbackMs - RULES.feedbackMs).some((e) => e.type === 'question')).toBe(true);
   });
 
   it('keeps hits per lane when the player switches aim', () => {
@@ -166,7 +168,7 @@ describe('GameSession', () => {
     s.start();
     const events = runFor(s, RULES.baseFallMs + 40);
     expect(events.some((e) => e.type === 'missed')).toBe(true);
-    expect(s.state.lives).toBe(2);
+    expect(s.state.phase).toBe('feedback');
   });
 
   it('caps a long frame so a question cannot be skipped', () => {
@@ -176,11 +178,11 @@ describe('GameSession', () => {
     expect(s.state.progress).toBeCloseTo(RULES.maxTickMs / RULES.baseFallMs);
   });
 
-  it('ends after the last life', () => {
+  it('ends after a full round, even when every word was missed', () => {
     const s = newSession(ITEMS, { ...RULES, hitsToSelect: 1000 });
     s.start();
     const over = runFor(s, 10_000).find((e) => e.type === 'gameOver');
-    expect(over).toEqual({ type: 'gameOver', score: 0, answered: 3 });
+    expect(over).toEqual({ type: 'gameOver', score: 0, correct: 0, answered: RULES.wordsPerRound });
     expect(s.state.phase).toBe('over');
     expect(s.tick(1000)).toEqual([]);
   });

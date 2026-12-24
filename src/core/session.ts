@@ -7,7 +7,8 @@ export type Phase = 'idle' | 'falling' | 'feedback' | 'over';
 export interface SessionState {
   readonly phase: Phase;
   readonly score: number;
-  readonly lives: number;
+  /** Questions answered right so far. */
+  readonly correct: number;
   readonly streak: number;
   readonly questionIndex: number;
   readonly question: Question | null;
@@ -27,7 +28,7 @@ export type SessionEvent =
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }
   | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
   | { readonly type: 'missed'; readonly correctLane: number }
-  | { readonly type: 'gameOver'; readonly score: number; readonly answered: number };
+  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number };
 
 /**
  * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
@@ -48,11 +49,11 @@ export class GameSession {
     private readonly mode: GameMode,
     private readonly ctx: ModeContext,
   ) {
-    const { laneCount, startLives } = ctx.rules;
+    const { laneCount } = ctx.rules;
     this.s = {
       phase: 'idle',
       score: 0,
-      lives: startLives,
+      correct: 0,
       streak: 0,
       questionIndex: -1,
       question: null,
@@ -92,7 +93,7 @@ export class GameSession {
     if (this.s.phase === 'falling') return this.fall(dt);
     if (this.s.phase === 'feedback') {
       this.feedbackLeftMs -= dt;
-      if (this.feedbackLeftMs <= 0) return this.s.lives > 0 ? this.nextQuestion() : this.finish();
+      if (this.feedbackLeftMs <= 0) return this.isRoundDone() ? this.finish() : this.nextQuestion();
     }
     return [];
   }
@@ -136,7 +137,7 @@ export class GameSession {
 
     if (progress >= 1) {
       events.push({ type: 'missed', correctLane: this.s.question?.correctLane ?? 0 });
-      this.loseLife();
+      this.countMistake();
     }
     return events;
   }
@@ -147,22 +148,26 @@ export class GameSession {
     if (lane === q.correctLane) {
       const streak = this.s.streak + 1;
       const points = this.mode.pointsForCorrect(streak, this.ctx.rules);
-      this.s = { ...this.s, score: this.s.score + points, streak };
-      this.enterFeedback();
+      this.s = { ...this.s, score: this.s.score + points, correct: this.s.correct + 1, streak };
+      this.enterFeedback(this.ctx.rules.feedbackMs);
       return [{ type: 'correct', lane, points }];
     }
-    this.loseLife();
+    this.countMistake();
     return [{ type: 'wrong', lane, correctLane: q.correctLane }];
   }
 
-  private loseLife(): void {
-    this.s = { ...this.s, lives: this.s.lives - 1, streak: 0 };
-    this.enterFeedback();
+  private isRoundDone(): boolean {
+    return this.s.questionIndex + 1 >= this.ctx.rules.wordsPerRound;
   }
 
-  private enterFeedback(): void {
+  private countMistake(): void {
+    this.s = { ...this.s, streak: 0 };
+    this.enterFeedback(this.ctx.rules.mistakeFeedbackMs);
+  }
+
+  private enterFeedback(durationMs: number): void {
     this.s = { ...this.s, phase: 'feedback', bullets: [] };
-    this.feedbackLeftMs = this.ctx.rules.feedbackMs;
+    this.feedbackLeftMs = durationMs;
   }
 
   private nextQuestion(): SessionEvent[] {
@@ -181,6 +186,6 @@ export class GameSession {
 
   private finish(): SessionEvent[] {
     this.s = { ...this.s, phase: 'over', bullets: [] };
-    return [{ type: 'gameOver', score: this.s.score, answered: this.s.questionIndex + 1 }];
+    return [{ type: 'gameOver', score: this.s.score, correct: this.s.correct, answered: this.s.questionIndex + 1 }];
   }
 }

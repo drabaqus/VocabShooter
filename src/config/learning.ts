@@ -10,7 +10,7 @@ export const LEARNING_RULES: LearningRules = {
   maxOverdueBoost: 2,
   lapseFactor: 0.2,
   maxStabilityDays: 365,
-  relearnDelayMs: MINUTE_MS,
+  relearnDelayMs: MINUTE_MS / 2,
   strongStabilityDays: 6,
   newWordsPerDay: 15,
   dailyGoal: 20,

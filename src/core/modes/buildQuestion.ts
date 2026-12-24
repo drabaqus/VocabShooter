@@ -13,9 +13,15 @@ export function withoutRecent(pool: readonly WordItem[], recentItemIds: readonly
 /** Puts the answer in a random lane among distractors; null when the pool is too small. */
 export function buildQuestion(ctx: ModeContext, pool: readonly WordItem[], answer: WordItem): Question | null {
   const count = ctx.rules.laneCount - 1;
-  const options = pickDistractors(answer, pool, ctx.nativeLanguage, count, ctx.rng);
-  if (options.length < count) return null;
+  const choices = pickDistractors(answer, pool, ctx.nativeLanguage, count, ctx.rng);
+  if (choices.length < count) return null;
   const correctLane = randomInt(ctx.rng, ctx.rules.laneCount);
-  options.splice(correctLane, 0, answer.translations[ctx.nativeLanguage] ?? '');
-  return { itemId: answer.id, prompt: answer.target.text, options, correctLane };
+  choices.splice(correctLane, 0, answer);
+  return {
+    itemId: answer.id,
+    prompt: answer.target.text,
+    options: choices.map((item) => item.translations[ctx.nativeLanguage] ?? ''),
+    optionPrompts: choices.map((item) => item.target.text),
+    correctLane,
+  };
 }

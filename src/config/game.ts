@@ -8,15 +8,17 @@ const LANE_COUNT = 3;
 
 export const GAME_RULES: GameRules = {
   laneCount: LANE_COUNT,
-  startLives: 3,
+  wordsPerRound: 10,
   baseFallMs: 11000,
   minFallMs: 6500,
   fallSpeedupMs: 120,
   pointsPerCorrect: 10,
   streakBonus: 2,
-  feedbackMs: 900,
+  feedbackMs: 1300,
+  mistakeFeedbackMs: 2600,
   maxTickMs: 100,
-  noRepeatWindow: 8,
+  // Short enough for a missed word to return within the same round.
+  noRepeatWindow: 3,
   fireIntervalMs: 160,
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,

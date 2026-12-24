@@ -22,8 +22,23 @@ export const LAYOUT = {
   targetGrowMax: 0.25,
   hitPunchScale: 0.06,
   hitPunchMs: 70,
-  hitOutlineWidth: 6,
-  laneDividerWidth: 2,
+  crackWidth: 4,
+  /** Distance of the two result lines (word and meaning) from the option's centre. */
+  resultLineOffset: 25,
+  /** Options that played no part fade so the player reads the ones that matter. */
+  unrelatedAlpha: 0.25,
+} as const;
+
+/** The broken option's pieces; the negative depth keeps them behind the words. */
+export const SHATTER = {
+  columns: 5,
+  rows: 2,
+  spreadPx: 70,
+  fallPx: 260,
+  spinDeg: 80,
+  rowSpinDeg: 25,
+  ms: 650,
+  depth: -1,
 } as const;
 
 /** Width of an option before it is hit; leaves room to grow and still stay inside its lane. */
@@ -36,19 +51,18 @@ export const FONT = {
   promptSize: 72,
   optionSize: 44,
   optionMinSize: 22,
+  resultSize: 36,
   hudSize: 34,
 } as const;
 
 export const COLORS = {
   background: 0x14182b,
-  lane: 0x1c2240,
-  laneDivider: 0x2c3560,
   target: 0x2f6fde,
   targetCorrect: 0x2fbf71,
   targetWrong: 0xe0475b,
   cannon: 0xf2c14e,
   bullet: 0xfff3c4,
-  hitOutline: 0xffffff,
+  crack: 0x0d1226,
   text: '#ffffff',
   promptText: '#f2c14e',
 } as const;

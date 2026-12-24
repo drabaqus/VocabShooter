@@ -34,13 +34,16 @@ export interface Question {
   readonly itemId: string;
   readonly prompt: string;
   readonly options: readonly string[];
+  /** The prompt-side word of each option, so a wrong choice can teach what it really was. */
+  readonly optionPrompts: readonly string[];
   readonly correctLane: number;
 }
 
 /** Tunable numbers; values live in src/config, core only reads them. */
 export interface GameRules {
   readonly laneCount: number;
-  readonly startLives: number;
+  /** A round is a fixed number of words; mistakes never end it early. */
+  readonly wordsPerRound: number;
   /** Time for an option to fall from top to bottom on the first question. */
   readonly baseFallMs: number;
   /** Fastest allowed fall time, however long the run. */
@@ -50,8 +53,10 @@ export interface GameRules {
   readonly pointsPerCorrect: number;
   /** Extra points per consecutive correct answer, added on top. */
   readonly streakBonus: number;
-  /** Pause after an answer so the player can see the result. */
+  /** Pause after a right answer so the player can see the result. */
   readonly feedbackMs: number;
+  /** Longer pause after a wrong or missed one: there is something new to read. */
+  readonly mistakeFeedbackMs: number;
   /** Caps one tick so a long frame (tab switch) cannot skip a whole question. */
   readonly maxTickMs: number;
   /** Do not repeat a word within this many questions (when the pool allows). */

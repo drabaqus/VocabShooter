@@ -17,7 +17,7 @@ export function pickDistractors(
   native: LanguageCode,
   count: number,
   rng: Rng,
-): string[] {
+): WordItem[] {
   const correct = answer.translations[native];
   const hints = new Set(answer.distractorHints ?? []);
   const tier = (item: WordItem): number => {
@@ -31,13 +31,13 @@ export function pickDistractors(
     pool.filter((item) => item.id !== answer.id),
   ).sort((a, b) => tier(a) - tier(b));
 
-  const picked: string[] = [];
+  const picked: WordItem[] = [];
   const seen = new Set([correct]);
   for (const item of candidates) {
     const text = item.translations[native];
     if (text === undefined || seen.has(text)) continue;
     seen.add(text);
-    picked.push(text);
+    picked.push(item);
     if (picked.length === count) break;
   }
   return picked;

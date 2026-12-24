@@ -8,16 +8,17 @@ import { LaneLayout } from './LaneLayout';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
 import { TargetRow } from './views/TargetRow';
-import { createTextures, TEXTURES } from './views/textures';
+import { createTextures } from './views/textures';
 
 export interface GameSceneDeps {
   readonly text: UiText;
   readonly audio: AudioService;
   readonly laneCount: number;
   readonly hitsToSelect: number;
+  readonly wordsPerRound: number;
   createSession(): GameSession;
   onAnswer(itemId: string, correct: boolean): void;
-  onGameOver(score: number, answered: number): void;
+  onGameOver(score: number, correct: number, answered: number): void;
 }
 
 export const GAME_SCENE_KEY = 'game';
@@ -42,7 +43,7 @@ export class GameScene extends Phaser.Scene {
     createTextures(this, optionWidth(this.deps.laneCount));
     this.field = new Field(this, this.lanes);
     this.targets = new TargetRow(this, this.lanes);
-    this.hud = new Hud(this, this.deps.text);
+    this.hud = new Hud(this, this.deps.text, this.deps.wordsPerRound);
     this.session = this.deps.createSession();
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
@@ -68,7 +69,7 @@ export class GameScene extends Phaser.Scene {
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     this.targets.setProgress(state.progress);
-    this.hud.update(state.score, state.lives);
+    this.hud.update(state.score, state.questionIndex + 1);
   }
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
@@ -100,7 +101,7 @@ export class GameScene extends Phaser.Scene {
       switch (e.type) {
         case 'question':
           this.field.setPrompt(e.question.prompt);
-          this.targets.setOptions(e.question.options);
+          this.targets.setQuestion(e.question);
           break;
         case 'fired':
           this.deps.audio.play(SOUNDS.shoot);
@@ -112,22 +113,21 @@ export class GameScene extends Phaser.Scene {
         case 'correct':
           this.reportAnswer(true);
           this.deps.audio.play(SOUNDS.correct);
-          this.targets.mark(e.lane, TEXTURES.correct);
+          this.targets.showResult(e.lane, e.lane);
           break;
         case 'wrong':
           this.reportAnswer(false);
           this.deps.audio.play(SOUNDS.wrong);
-          this.targets.mark(e.lane, TEXTURES.wrong);
-          this.targets.mark(e.correctLane, TEXTURES.correct);
+          this.targets.showResult(e.correctLane, e.lane);
           break;
         case 'missed':
           this.reportAnswer(false);
           this.deps.audio.play(SOUNDS.wrong);
-          this.targets.mark(e.correctLane, TEXTURES.correct);
+          this.targets.showResult(e.correctLane, null);
           break;
         case 'gameOver':
           this.scene.pause();
-          this.deps.onGameOver(e.score, e.answered);
+          this.deps.onGameOver(e.score, e.correct, e.answered);
           break;
       }
     }

@@ -23,8 +23,9 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 - Touch and hold to fire; the cannon follows your finger. Lift it to stop and think.
 - Keyboard: hold Space to fire, aim with 1–3 or ←→.
-- An option is chosen after 10 hits; it grows as it is hit, then turns green or red.
-- Right answer: points, with a bonus for streaks. Wrong answer or a missed word: lose a life.
+- An option cracks as it is hit and breaks after 10 hits; that is your answer. Until then you can switch.
+- After an answer you see the English word of the option you chose, so mistakes teach too.
+- Right answer: points, with a bonus for streaks. A round is 10 words and mistakes never end it; missed words come back.
 - Words you are about to forget come first; new words are limited per day.
 - Daily goal: 20 correct answers. Reach it every day to keep the streak.
 - ☰ opens your profile, word list, learning path (choose a level) and game speed.

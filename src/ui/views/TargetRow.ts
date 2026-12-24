@@ -1,51 +1,59 @@
 import Phaser from 'phaser';
 import { detectDirection } from '../../core/text';
+import type { Question } from '../../core/types';
 import { COLORS, FONT, LAYOUT, optionWidth } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
-import { TEXTURES, type BoxTexture } from './textures';
+import { crackStage } from './cracks';
+import { Shatter } from './Shatter';
+import { crackTexture, TEXTURES, WHOLE_FRAME } from './textures';
 
 interface Slot {
   readonly root: Phaser.GameObjects.Container;
   readonly box: Phaser.GameObjects.Image;
-  readonly outline: Phaser.GameObjects.Image;
+  readonly crack: Phaser.GameObjects.Image;
   readonly label: Phaser.GameObjects.Text;
+  /** The word in the taught language; shown once the question is answered. */
+  readonly meaning: Phaser.GameObjects.Text;
 }
 
-/** The falling row of answer options, one per lane; each grows as it takes hits. */
+/** The falling row of answer options, one per lane; each grows and cracks as it takes hits. */
 export class TargetRow {
   private readonly slots: Slot[] = [];
   private readonly row: Phaser.GameObjects.Container;
+  private readonly shatter: Shatter;
   private readonly maxTextWidth: number;
+  private prompts: readonly string[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
+    const width = optionWidth(lanes.laneCount);
     this.row = scene.add.container(0, 0);
-    this.maxTextWidth = optionWidth(lanes.laneCount) - LAYOUT.targetPaddingX * 2;
+    this.maxTextWidth = width - LAYOUT.targetPaddingX * 2;
     for (let lane = 0; lane < lanes.laneCount; lane++) {
       const box = scene.add.image(0, 0, TEXTURES.target);
-      const outline = scene.add.image(0, 0, TEXTURES.outline).setAlpha(0);
-      const label = scene.add
-        .text(0, 0, '', { fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color: COLORS.text })
-        .setOrigin(0.5);
+      const crack = scene.add.image(0, 0, crackTexture(1)).setVisible(false);
+      const label = this.addText(COLORS.text);
+      const meaning = this.addText(COLORS.promptText);
       // Each option in its own container so it scales around its own centre.
-      const root = scene.add.container(lanes.centerX(lane), 0, [box, outline, label]);
-      this.slots.push({ root, box, outline, label });
+      const root = scene.add.container(lanes.centerX(lane), 0, [box, crack, label, meaning]);
+      this.slots.push({ root, box, crack, label, meaning });
       this.row.add(root);
     }
-    this.setOptions([]);
+    this.shatter = new Shatter(scene, width, LAYOUT.targetHeight);
+    this.row.setVisible(false);
   }
 
-  setOptions(options: readonly string[]): void {
-    this.slots.forEach(({ root, box, outline, label }, lane) => {
-      const text = options[lane] ?? '';
-      label.setRTL(detectDirection(text) === 'rtl');
-      label.setText(text);
-      this.fit(label);
+  setQuestion(question: Question): void {
+    this.prompts = question.optionPrompts;
+    this.slots.forEach(({ root, box, crack, label, meaning }, lane) => {
+      this.write(label, question.options[lane] ?? '', FONT.optionSize);
+      label.setY(0);
+      meaning.setVisible(false);
       this.scene.tweens.killTweensOf(root);
-      root.setScale(1);
-      box.setTexture(TEXTURES.target);
-      outline.setAlpha(0);
+      root.setScale(1).setAlpha(1);
+      box.setTexture(TEXTURES.target).setVisible(true);
+      crack.setVisible(false);
     });
-    this.row.setVisible(options.length > 0);
+    this.row.setVisible(true);
   }
 
   setProgress(progress: number): void {
@@ -62,18 +70,40 @@ export class TargetRow {
     this.scene.tweens.killTweensOf(slot.root);
     slot.root.setScale(scale + LAYOUT.hitPunchScale);
     this.scene.tweens.add({ targets: slot.root, scale, duration: LAYOUT.hitPunchMs, ease: 'Quad.Out' });
-    slot.outline.setAlpha(amount);
+    // Cracks look the same on every option, so they never give the answer away.
+    slot.crack.setTexture(crackTexture(crackStage(amount))).setVisible(true);
   }
 
-  mark(lane: number, texture: BoxTexture): void {
-    this.slots[lane]?.box.setTexture(texture);
+  /** Breaks the chosen option and shows what every involved word means. */
+  showResult(correctLane: number, chosenLane: number | null): void {
+    this.slots.forEach((slot, lane) => {
+      const isCorrect = lane === correctLane;
+      if (!isCorrect && lane !== chosenLane) {
+        slot.root.setAlpha(LAYOUT.unrelatedAlpha);
+        return;
+      }
+      const texture = isCorrect ? TEXTURES.correct : TEXTURES.wrong;
+      slot.crack.setVisible(false);
+      slot.box.setTexture(texture, WHOLE_FRAME).setVisible(lane !== chosenLane);
+      if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, texture);
+      this.write(slot.label, slot.label.text, FONT.resultSize);
+      this.write(slot.meaning, this.prompts[lane] ?? '', FONT.resultSize);
+      slot.label.setY(-LAYOUT.resultLineOffset);
+      slot.meaning.setY(LAYOUT.resultLineOffset).setVisible(true);
+    });
+  }
+
+  private addText(color: string): Phaser.GameObjects.Text {
+    return this.scene.add.text(0, 0, '', { fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color }).setOrigin(0.5);
   }
 
   /** Long words shrink instead of overflowing their box. */
-  private fit(label: Phaser.GameObjects.Text): void {
-    label.setFontSize(FONT.optionSize);
+  private write(label: Phaser.GameObjects.Text, text: string, size: number): void {
+    label.setRTL(detectDirection(text) === 'rtl');
+    label.setText(text);
+    label.setFontSize(size);
     if (label.width <= this.maxTextWidth) return;
     // Text width scales with font size, so one step is enough; each resize redraws the text.
-    label.setFontSize(Math.max(FONT.optionMinSize, Math.floor((FONT.optionSize * this.maxTextWidth) / label.width)));
+    label.setFontSize(Math.max(FONT.optionMinSize, Math.floor((size * this.maxTextWidth) / label.width)));
   }
 }

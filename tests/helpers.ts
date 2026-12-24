@@ -2,13 +2,14 @@ import type { GameRules, WordItem } from '../src/core/types';
 
 export const RULES: GameRules = {
   laneCount: 3,
-  startLives: 3,
+  wordsPerRound: 3,
   baseFallMs: 1000,
   minFallMs: 400,
   fallSpeedupMs: 100,
   pointsPerCorrect: 10,
   streakBonus: 2,
   feedbackMs: 200,
+  mistakeFeedbackMs: 400,
   maxTickMs: 100,
   noRepeatWindow: 2,
   fireIntervalMs: 100,

@@ -1,5 +1,5 @@
 import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, type DailyProgress } from '../core/learning/daily';
-import { isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
+import { DAY_MS, isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
 import type { StorageService } from './StorageService';
 
 export interface Clock {
@@ -30,7 +30,7 @@ function upgrade(saved: SavedRecord, rules: LearningRules): WordRecord {
   return {
     ...saved,
     correct: Number.isFinite(saved.correct) ? (saved.correct ?? 0) : Number(saved.stabilityDays > 0),
-    lastCorrect: typeof saved.lastCorrect === 'boolean' ? saved.lastCorrect : saved.dueAt - saved.lastSeen > rules.relearnDelayMs,
+    lastCorrect: typeof saved.lastCorrect === 'boolean' ? saved.lastCorrect : saved.dueAt - saved.lastSeen > (rules.firstStabilityDays * DAY_MS) / 2,
   };
 }
 

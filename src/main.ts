@@ -83,6 +83,7 @@ async function main(): Promise<void> {
     audio,
     laneCount: GAME_RULES.laneCount,
     hitsToSelect: GAME_RULES.hitsToSelect,
+    wordsPerRound: GAME_RULES.wordsPerRound,
     createSession: () => {
       missedIds.clear();
       const rules = rulesForSpeed(speed);
@@ -92,8 +93,8 @@ async function main(): Promise<void> {
       if (!correct) missedIds.add(itemId);
       void progress.recordAnswer(itemId, correct);
     },
-    onGameOver: (score, answered) => {
-      analytics.track(ANALYTICS_EVENTS.gameOver, { score, answered, mode: mode.id });
+    onGameOver: (score, correct, answered) => {
+      analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
       const isNewBest = score > best;
       if (isNewBest) {
         best = score;
@@ -102,7 +103,7 @@ async function main(): Promise<void> {
       const missed = itemsFor(selected)
         .filter((item) => missedIds.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
-      const result = { score, bestScore: best, isNewBest, progress: levelProgress(selected), missed };
+      const result = { score, correct, answered, bestScore: best, isNewBest, progress: levelProgress(selected), missed };
       showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(LEVEL_PAGE_ID));
       showHome();
     },

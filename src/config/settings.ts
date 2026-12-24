@@ -10,7 +10,8 @@ export const STORAGE_NAMESPACE = 'vocab-shooter';
 
 export const STORAGE_KEYS = {
   lastLevel: 'lastLevel',
-  bestScore: 'bestScore',
+  // Renamed when rounds got a fixed length: scores of the old endless game are not comparable.
+  bestScore: 'bestRoundScore',
   daily: 'daily',
   speed: 'speed',
 } as const;
