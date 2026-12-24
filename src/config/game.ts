@@ -18,7 +18,8 @@ export const GAME_RULES: GameRules = {
   mistakeFeedbackMs: 2600,
   maxTickMs: 100,
   // Short enough for a missed word to return within the same round.
-  noRepeatWindow: 3,
+  noRepeatWindow: 5,
+  maxAsksPerWord: 2,
   fireIntervalMs: 160,
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,

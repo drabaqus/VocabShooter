@@ -19,10 +19,10 @@ export class RoundLog {
     this.farm.view();
   }
 
-  record(itemId: string, correct: boolean): void {
+  record(itemId: string, correct: boolean, isTest = false): void {
     const plant = this.progress.plant(itemId);
     const status = this.progress.status(itemId);
-    void this.progress.recordAnswer(itemId, correct);
+    void this.progress.recordAnswer(itemId, correct, isTest);
     const stage = this.progress.plant(itemId)?.stage ?? 'sprout';
     if (!correct) this.missed.add(itemId);
     if (stage === 'flower' && plant?.stage !== 'flower') this.bloomed.add(itemId);

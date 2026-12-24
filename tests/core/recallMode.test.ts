@@ -62,6 +62,23 @@ describe('recall mode', () => {
     expect(ask({ apple: seen(1, 5) }, 0)).toBe('apple');
   });
 
+  it('asks a word at most twice in a round, even one that stays wrong', () => {
+    const wrong = { ...seen(2, -1), lastCorrect: false };
+    expect(ask({ cat: wrong }, 5, ['cat', 'run', 'eat'])).toBe('cat');
+    for (let seed = 0; seed < 10; seed++) expect(ask({ cat: wrong }, 5, ['cat', 'run', 'eat', 'cat', 'dog', 'run', 'eat'], seed)).not.toBe('cat');
+  });
+
+  it('goes over the daily limit rather than repeat known words within a round', () => {
+    const known = { apple: seen(1, 5), cat: seen(1, 5), dog: seen(1, 5) };
+    expect(['banana', 'orange', 'run', 'eat']).toContain(ask(known, 0, ['apple', 'cat', 'dog']));
+  });
+
+  it('repeats only when a tiny pool leaves nothing else', () => {
+    const all = Object.fromEntries(ITEMS.map(({ id }) => [id, seen(1, 5)]));
+    const twice = [...ITEMS, ...ITEMS].map(({ id }) => id);
+    expect(ask(all, 0, twice)).toBeDefined();
+  });
+
   it('still finds a word for a beginner over the limit, and without a memory', () => {
     expect(ask({}, 0)).toBeDefined();
     const ctx = { items: ITEMS, nativeLanguage: 'fa', rules: RULES, rng: createSeededRng(1) };

@@ -43,7 +43,7 @@ export class GameSession {
   private nextBulletId = 0;
   /** Where the player points; the cannon glides there. */
   private aimX: number;
-  private readonly recent: string[] = [];
+  private readonly asked: string[] = [];
 
   constructor(
     private readonly mode: GameMode,
@@ -176,10 +176,9 @@ export class GameSession {
   }
 
   private nextQuestion(): SessionEvent[] {
-    const question = this.mode.nextQuestion(this.ctx, this.recent);
+    const question = this.mode.nextQuestion(this.ctx, this.asked);
     if (question === null) return this.finish();
-    this.recent.push(question.itemId);
-    if (this.recent.length > this.ctx.rules.noRepeatWindow) this.recent.shift();
+    this.asked.push(question.itemId);
 
     const questionIndex = this.s.questionIndex + 1;
     this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, this.ctx.rules));

@@ -70,8 +70,10 @@ export class ProgressService implements LearningView {
   }
 
   /** Saved after every answer, so closing the tab mid-game loses nothing. */
-  async recordAnswer(itemId: string, correct: boolean): Promise<void> {
-    this.words.set(itemId, reviewWord(this.words.get(itemId), correct, this.now(), this.rules));
+  async recordAnswer(itemId: string, correct: boolean, isTest = false): Promise<void> {
+    const previous = this.words.get(itemId);
+    const next = reviewWord(previous, correct, this.now(), this.rules);
+    this.words.set(itemId, isTest && previous === undefined ? { ...next, fromTest: true } : next);
     if (correct) this.daily = addCorrectAnswer(this.daily, this.today(), this.rules);
     await Promise.all([
       this.storage.save(this.keys.words, Object.fromEntries(this.words)),
@@ -126,11 +128,13 @@ export class ProgressService implements LearningView {
     return record && wordStatus(record, this.rules);
   }
 
+  /** Each daily goal reached opens another portion, so playing on does not mean the same words again. */
   newWordsLeft(): number {
     const today = this.today();
     let introduced = 0;
-    for (const record of this.words.values()) if (this.dayOf(record.firstSeen) === today) introduced += 1;
-    return Math.max(0, this.rules.newWordsPerDay - introduced);
+    for (const record of this.words.values()) if (!record.fromTest && this.dayOf(record.firstSeen) === today) introduced += 1;
+    const portions = 1 + Math.floor(correctToday(this.daily, today) / this.rules.dailyGoal);
+    return Math.max(0, this.rules.newWordsPerDay * portions - introduced);
   }
 
   /** Progress saved before shields existed gets the first one too. */

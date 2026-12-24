@@ -151,8 +151,9 @@ async function main(): Promise<void> {
     },
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
-      if (kind.type === 'placement') placementAnswers.push(correct);
-      round.record(itemId, correct);
+      const isTest = kind.type === 'placement';
+      if (isTest) placementAnswers.push(correct);
+      round.record(itemId, correct, isTest);
     },
     onGameOver: (score, correct, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });

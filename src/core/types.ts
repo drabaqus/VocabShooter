@@ -70,6 +70,8 @@ export interface GameRules {
   readonly maxTickMs: number;
   /** Do not repeat a word within this many questions (when the pool allows). */
   readonly noRepeatWindow: number;
+  /** A missed word returns within its round, but no word is asked more often than this. */
+  readonly maxAsksPerWord: number;
   /** The cannon fires on its own; the player only aims. */
   readonly fireIntervalMs: number;
   /** Quiet moment at the start of each question so the player can aim before options take hits. */

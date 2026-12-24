@@ -12,6 +12,7 @@ export const RULES: GameRules = {
   mistakeFeedbackMs: 400,
   maxTickMs: 100,
   noRepeatWindow: 2,
+  maxAsksPerWord: 2,
   fireIntervalMs: 100,
   firstShotDelayMs: 0,
   triggerDelayMs: 0,
