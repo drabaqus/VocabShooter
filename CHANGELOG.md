@@ -5,6 +5,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (B2 vocabulary)
+
+- Added 150 B2 English words with Persian meanings and 30 same-part-of-speech distractor groups.
+
 ### Added (varied rounds)
 
 - Known words are asked in four ways: meaning, the other way round, by ear, or with a missing
