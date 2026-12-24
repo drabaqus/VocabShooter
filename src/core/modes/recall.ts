@@ -15,28 +15,34 @@ function pickFresh(fresh: readonly WordItem[], { focus, rng }: ModeContext): Wor
   return pool[randomInt(rng, pool.length)];
 }
 
-/** Words about to be forgotten first, then new words up to the daily limit, then the rest. */
-function chooseWord(items: readonly WordItem[], learning: LearningView, ctx: ModeContext): WordItem | undefined {
+/**
+ * Words about to be forgotten first, then new words up to the daily limit, then known words
+ * this round has not asked yet. A round never fills up with repeats: more new words are better.
+ */
+function chooseWord(items: readonly WordItem[], asked: readonly string[], learning: LearningView, ctx: ModeContext): WordItem | undefined {
   const now = learning.now();
   const fresh: WordItem[] = [];
-  let mostOverdue: WordItem | undefined;
-  let highest = -Infinity;
-  let anyDue = false;
+  const due: WordItem[] = [];
+  const rested: WordItem[] = [];
   for (const item of items) {
     const record = learning.record(item.id);
-    if (record === undefined) {
-      fresh.push(item);
-      continue;
-    }
-    anyDue ||= isDue(record, now);
-    const ratio = overdueRatio(record, now);
-    if (ratio > highest) {
-      highest = ratio;
-      mostOverdue = item;
-    }
+    if (record === undefined) fresh.push(item);
+    else if (isDue(record, now)) due.push(item);
+    else if (!asked.includes(item.id)) rested.push(item);
   }
-  const mayIntroduce = fresh.length > 0 && (learning.newWordsLeft() > 0 || mostOverdue === undefined);
-  return !anyDue && mayIntroduce ? pickFresh(fresh, ctx) : mostOverdue;
+  const mostOverdue = (words: readonly WordItem[]): WordItem | undefined => {
+    let best: WordItem | undefined;
+    let highest = -Infinity;
+    for (const word of words) {
+      const record = learning.record(word.id);
+      const ratio = record === undefined ? -Infinity : overdueRatio(record, now);
+      if (ratio > highest) [best, highest] = [word, ratio];
+    }
+    return best;
+  };
+  if (due.length > 0) return mostOverdue(due);
+  if (fresh.length > 0 && learning.newWordsLeft() > 0) return pickFresh(fresh, ctx);
+  return mostOverdue(rested) ?? pickFresh(fresh, ctx);
 }
 
 /** Classic play, but the player's memory decides which word comes next. */
@@ -44,12 +50,15 @@ export const recallMode: GameMode = {
   ...classicMode,
   id: 'recall',
 
-  nextQuestion(ctx, recentItemIds) {
-    if (ctx.learning === undefined) return classicMode.nextQuestion(ctx, recentItemIds);
+  nextQuestion(ctx, askedItemIds) {
+    if (ctx.learning === undefined) return classicMode.nextQuestion(ctx, askedItemIds);
     const pool = playableItems(ctx.items, ctx.nativeLanguage);
     if (pool.length < ctx.rules.laneCount) return null;
-    const candidates = withoutRecent(pool, recentItemIds, ctx.rules.noRepeatWindow);
-    const answer = chooseWord(candidates, ctx.learning, ctx);
+    const candidates = withoutRecent(pool, askedItemIds, ctx.rules.noRepeatWindow);
+    const timesAsked = (id: string): number => askedItemIds.filter((asked) => asked === id).length;
+    const allowed = candidates.filter((item) => timesAsked(item.id) < ctx.rules.maxAsksPerWord);
+    // Only a tiny pool runs out of words; then repeating beats ending the round.
+    const answer = chooseWord(allowed, askedItemIds, ctx.learning, ctx) ?? candidates[randomInt(ctx.rng, candidates.length)];
     return answer === undefined ? null : buildQuestion(ctx, pool, answer);
   },
 };

@@ -7,10 +7,10 @@ import { buildQuestion, withoutRecent } from './buildQuestion';
 export const classicMode: GameMode = {
   id: 'classic',
 
-  nextQuestion(ctx, recentItemIds) {
+  nextQuestion(ctx, askedItemIds) {
     const pool = playableItems(ctx.items, ctx.nativeLanguage);
     if (pool.length < ctx.rules.laneCount) return null;
-    const choices = withoutRecent(pool, recentItemIds, ctx.rules.noRepeatWindow);
+    const choices = withoutRecent(pool, askedItemIds, ctx.rules.noRepeatWindow);
     const answer = choices[randomInt(ctx.rng, choices.length)];
     return answer === undefined ? null : buildQuestion(ctx, pool, answer);
   },

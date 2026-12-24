@@ -40,6 +40,8 @@ export interface WordRecord {
   readonly lapses: number;
   readonly correct: number;
   readonly lastCorrect: boolean;
+  /** First met in the level test, so it was not taught as a new word that day. */
+  readonly fromTest?: true;
 }
 
 export type WordStatus = 'mistake' | 'learning' | 'strong';
@@ -64,10 +66,11 @@ export function reviewWord(
   const firstSeen = previous?.firstSeen ?? now;
   const lapses = previous?.lapses ?? 0;
   const correctCount = previous?.correct ?? 0;
+  const origin = previous?.fromTest ? { fromTest: true as const } : {};
   if (!correct) {
     const stabilityDays = (previous?.stabilityDays ?? 0) * rules.lapseFactor;
     const dueAt = now + rules.relearnDelayMs;
-    return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses: lapses + 1, correct: correctCount, lastCorrect: false };
+    return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses: lapses + 1, correct: correctCount, lastCorrect: false, ...origin };
   }
   let stabilityDays = rules.firstStabilityDays;
   if (previous !== undefined) {
@@ -76,7 +79,7 @@ export function reviewWord(
     stabilityDays = Math.min(rules.maxStabilityDays, Math.max(rules.firstStabilityDays, grown));
   }
   const dueAt = now + stabilityDays * DAY_MS;
-  return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses, correct: correctCount + 1, lastCorrect: true };
+  return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses, correct: correctCount + 1, lastCorrect: true, ...origin };
 }
 
 /** 1 = due right now; 2 = waited twice as long as planned. Orders reviews fairly. */

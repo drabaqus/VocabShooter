@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed (repetition)
+
+- After the level test, rounds repeated the same five words until the next day. Words of the
+  test no longer use up the daily new words.
+- No word is asked more than twice in a round, and a missed word returns after at least five
+  others. When known words run out, the round continues with new ones.
+- Reaching the daily goal opens another portion of new words for players who play on.
+
 ### Added (pronunciation)
 
 - The English word is said aloud after every answer, with the voice of the phone. Tapping a

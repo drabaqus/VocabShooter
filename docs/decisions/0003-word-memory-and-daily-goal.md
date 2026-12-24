@@ -16,6 +16,8 @@ Players also had no reason to come back tomorrow.
   crammed.
 - The `recall` mode (now the default) asks due words first, then up to 15 new words a day,
   then the words closest to being forgotten. `classic` stays registered.
+- Amended: a word is asked at most twice per round, words of the level test do not count as
+  new, and each daily goal reached opens another portion of new words.
 - The daily goal is 20 correct answers. Reaching it extends the streak.
 - The model works on item ids and times only, so it is the same for every language.
 - Records are stored per taught language through `StorageService`, on the device.

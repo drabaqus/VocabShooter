@@ -51,6 +51,27 @@ describe('ProgressService', () => {
     expect(p.newWordsLeft()).toBe(2);
   });
 
+  it('does not count words of the level test as new, also after a restart', async () => {
+    const { create } = setup();
+    const before = create();
+    await before.recordAnswer('a', true, true);
+    await before.recordAnswer('b', false, true);
+    await before.recordAnswer('b', false);
+    expect(before.newWordsLeft()).toBe(2);
+    const after = create();
+    await after.load();
+    expect(after.newWordsLeft()).toBe(2);
+  });
+
+  it('opens another portion of new words when the daily goal is reached', async () => {
+    const { create } = setup();
+    const p = create();
+    await p.recordAnswer('a', true);
+    expect(p.newWordsLeft()).toBe(1);
+    await p.recordAnswer('b', true);
+    expect(p.newWordsLeft()).toBe(2);
+  });
+
   it('gives progress saved before shields the first one, which saves a missed day', async () => {
     const { create, storage, time } = setup();
     await storage.save('d', { day: 98, correct: 2, streak: 7, goalDay: 98 });

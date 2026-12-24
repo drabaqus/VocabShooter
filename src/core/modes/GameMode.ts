@@ -19,8 +19,8 @@ export interface ModeContext {
  */
 export interface GameMode {
   readonly id: string;
-  /** Next question, or null when the pool cannot fill every lane. */
-  nextQuestion(ctx: ModeContext, recentItemIds: readonly string[]): Question | null;
+  /** Next question, or null when the pool cannot fill every lane. Asked ids are those of this round, in order. */
+  nextQuestion(ctx: ModeContext, askedItemIds: readonly string[]): Question | null;
   /** How long the n-th question (0-based) takes to fall to the bottom. */
   fallDurationMs(questionIndex: number, rules: GameRules): number;
   /** Points for a correct answer; streak counts this answer (1 = first in a row). */
