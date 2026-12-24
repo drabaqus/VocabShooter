@@ -1,3 +1,4 @@
+import { POWER_EVENT } from './power';
 import Phaser from 'phaser';
 import { detectDirection } from '../../core/text';
 import type { Question } from '../../core/types';
@@ -43,6 +44,7 @@ export class TargetRow {
   }
 
   setQuestion(question: Question): void {
+    this.scene.events.emit(POWER_EVENT, question.hitsNeeded);
     this.prompts = question.optionPrompts;
     this.slots.forEach(({ root, box, crack, label, meaning }, lane) => {
       this.write(label, question.options[lane] ?? '', FONT.optionSize);

@@ -1,3 +1,4 @@
+import { POWER_EVENT, POWERS, powerFor } from './power';
 import Phaser from 'phaser';
 import type { Bullet } from '../../core/bullets';
 import { detectDirection } from '../../core/text';
@@ -25,9 +26,17 @@ export class Field {
       .setOrigin(0.5);
     // Keep labels above projectiles even at the bottom of the field.
     for (let i = 0; i < LAYOUT.bulletPoolSize; i++) {
-      this.bullets.push(scene.add.image(0, 0, TEXTURES.bullet).setOrigin(0.5, 0.2).setVisible(false).setDepth(-2));
+      this.bullets.push(scene.add.image(0, 0, POWERS[0].bullet).setOrigin(0.5, 0.2).setVisible(false).setDepth(-2));
     }
-    this.cannon = scene.add.image(0, LAYOUT.cannonY, TEXTURES.cannon).setDepth(-2);
+    this.cannon = scene.add.image(0, LAYOUT.cannonY, POWERS[0].cannon).setDepth(-2);
+    scene.events.on(POWER_EVENT, this.setPower, this);
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(POWER_EVENT, this.setPower, this));
+  }
+
+  private setPower(hitsNeeded: number): void {
+    const power = powerFor(hitsNeeded);
+    this.cannon.setTexture(power.cannon);
+    for (const bullet of this.bullets) bullet.setTexture(power.bullet);
   }
 
   setPrompt(text: string): void {

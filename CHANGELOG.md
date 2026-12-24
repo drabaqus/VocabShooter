@@ -7,6 +7,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed (Clay Garden)
 
+- Cannon bands and shot trails mark the question-wide 10, 8 and 5 hit tiers without revealing an answer.
+
 - Restyled the field, menus and round summary with original garden artwork. Golden shots,
   edge cracks and gently breaking tiles keep both words readable during feedback.
 

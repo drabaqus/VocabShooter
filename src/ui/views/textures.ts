@@ -1,3 +1,4 @@
+import { POWERS, paintShot, trim } from './power';
 import cannonUrl from './cannon.webp';
 import gardenUrl from './garden.webp';
 import Phaser from 'phaser';
@@ -12,8 +13,6 @@ export const TEXTURES = {
   target: 'box-target',
   correct: 'box-correct',
   wrong: 'box-wrong',
-  bullet: 'bullet',
-  cannon: 'cannon',
   garden: 'garden',
 } as const;
 
@@ -81,43 +80,31 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number): void {
     });
   }
   const r = LAYOUT.bulletRadius;
-  bake(TEXTURES.bullet, r * 2, r * 5, (ctx) => {
-    const tail = ctx.createLinearGradient(0, r, 0, r * 5);
-    tail.addColorStop(0, '#fffce1');
-    tail.addColorStop(1, '#fffce100');
-    ctx.fillStyle = tail;
-    ctx.beginPath();
-    ctx.moveTo(4, r);
-    ctx.lineTo(r, r * 5);
-    ctx.lineTo(r * 2 - 4, r);
-    ctx.fill();
-    const ball = ctx.createRadialGradient(r * 0.65, r * 0.55, 1, r, r, r);
-    ball.addColorStop(0, '#fffad6');
-    ball.addColorStop(0.47, '#' + COLORS.bullet.toString(16));
-    ball.addColorStop(1, '#ac5406');
-    ctx.fillStyle = ball;
-    ctx.beginPath();
-    ctx.arc(r, r, r, 0, Math.PI * 2);
-    ctx.fill();
-  });
+  for (const power of POWERS) {
+    bake(power.bullet, r * 2, r * 5, (ctx) => paintShot(ctx, power));
+  }
 
   // Refresh the shared textures once after decoding, even if the player starts immediately.
-  const picture = (key: string, url: string, w: number, height: number, fallback: number): void => {
+  const picture = (key: string, url: string, w: number, height: number, fallback: number, decorate?: (ctx: CanvasRenderingContext2D) => void): void => {
     bake(key, w, height, (ctx) => {
       ctx.fillStyle = '#' + fallback.toString(16);
       ctx.beginPath();
-      ctx.roundRect(0, 0, w, height, key === TEXTURES.cannon ? 56 : 0);
+      ctx.roundRect(0, 0, w, height, decorate ? 56 : 0);
       ctx.fill();
+      decorate?.(ctx);
       const image = new Image();
       image.onload = () => {
         if (!scene.textures.exists(key)) return;
         ctx.clearRect(0, 0, w, height);
         ctx.drawImage(image, 0, 0, w, height);
+        decorate?.(ctx);
         (scene.textures.get(key) as Phaser.Textures.CanvasTexture).refresh();
       };
       image.src = url;
     });
   };
   picture(TEXTURES.garden, gardenUrl, VIEW.width, VIEW.height, COLORS.background);
-  picture(TEXTURES.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon);
+  for (const power of POWERS) {
+    picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => trim(ctx, power));
+  }
 }
