@@ -3,6 +3,7 @@
  */
 export const SPEECH_LOCALES: Readonly<Record<string, readonly string[]>> = {
   en: ['en-US', 'en-GB'],
+  es: ['es-ES', 'es-MX', 'es-US'],
 };
 
 export const SPEECH = {

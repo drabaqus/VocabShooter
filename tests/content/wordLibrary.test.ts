@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { BASE_GOAL, GOAL_IDS } from '../../src/config/goals';
 import { bundledPackSources } from '../../src/content/bundled';
 import { loadPacks } from '../../src/content/loadPacks';
+import { taughtLanguages } from '../../src/content/taughtLanguages';
 import { WordLibrary } from '../../src/content/WordLibrary';
 import type { CefrLevel, WordPack } from '../../src/core/types';
 import { item } from '../helpers';
@@ -9,6 +10,9 @@ import { item } from '../helpers';
 const pack = (id: string, level: CefrLevel, topics: string[], ids: string[]): WordPack => ({
   schemaVersion: 1, id, targetLanguage: 'en', level, topics, items: ids.map((i) => item(i, `fa-${i}`)),
 });
+const bundledPacks = loadPacks(bundledPackSources, () => undefined);
+const bundledLibrary = (code: string) => new WordLibrary(bundledPacks.filter((p) => p.targetLanguage === code), 'fa', GOAL_IDS, BASE_GOAL, 3);
+const bundledLanguages = taughtLanguages(bundledPacks, 'fa', GOAL_IDS, BASE_GOAL, 3);
 const ids = (items: readonly { id: string }[]) => items.map((i) => i.id);
 
 describe('WordLibrary', () => {
@@ -41,18 +45,36 @@ describe('WordLibrary', () => {
     expect(ids(plots.plotWords('travel'))).toEqual(['g']);
   });
 
-  it('gives every bundled goal enough words for a round on its plot from the first level on', () => {
-    const bundled = new WordLibrary(loadPacks(bundledPackSources, () => undefined), 'fa', GOAL_IDS, BASE_GOAL, 3);
+  it('gives every goal of English enough words for a round on its plot from the first level on', () => {
+    const bundled = bundledLibrary('en');
     for (const goal of GOAL_IDS) expect(bundled.plotWords(goal, bundled.levels[0]).length).toBeGreaterThanOrEqual(10);
   });
 
-  it('has no two words with the same meaning among the bundled words of a level', () => {
-    const bundled = new WordLibrary(loadPacks(bundledPackSources, () => undefined), 'fa', GOAL_IDS, BASE_GOAL, 3);
+  it.each(bundledLanguages)('has no two words with the same meaning in a bundled level of %s', (code) => {
+    const bundled = bundledLibrary(code);
     for (const level of bundled.levels) {
       for (const goal of GOAL_IDS) {
         const meanings = bundled.words(level, goal).map((i) => i.translations['fa']);
         expect(new Set(meanings).size).toBe(meanings.length);
       }
     }
+  });
+});
+
+describe('taughtLanguages', () => {
+  const taught = (code: string, count: number): WordPack => ({ ...pack(`${code}-a1`, 'A1', [], Array.from({ length: count }, (_, i) => `${code}${i}`)), targetLanguage: code });
+  const languages = (packs: WordPack[], native = 'fa') => taughtLanguages(packs, native, GOAL_IDS, BASE_GOAL, 3);
+
+  it('lists languages that fill at least one level', () => {
+    expect(languages([taught('en', 3), taught('es', 3), taught('fi', 2)])).toEqual(['en', 'es']);
+  });
+
+  it('leaves out languages without translations for the player, and their own language', () => {
+    expect(languages([taught('en', 3), taught('fa', 3)])).toEqual(['en']);
+    expect(languages([taught('en', 3)], 'ar')).toEqual([]);
+  });
+
+  it('offers English for Persian speakers', () => {
+    expect(bundledLanguages).toContain('en');
   });
 });

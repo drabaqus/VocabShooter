@@ -1,7 +1,8 @@
-/** Defaults the player cannot change yet; each is a key into content or a registry. */
+/** Defaults; each is a key into content or a registry. */
 export const DEFAULT_SETTINGS = {
   nativeLanguage: 'fa',
   fallbackLanguage: 'fa',
+  /** Until the player picks another one. */
   targetLanguage: 'en',
   modeId: 'recall',
 } as const;
@@ -9,11 +10,11 @@ export const DEFAULT_SETTINGS = {
 export const STORAGE_NAMESPACE = 'vocab-shooter';
 
 export const STORAGE_KEYS = {
-  lastLevel: 'lastLevel',
   // Renamed when rounds got a fixed length: scores of the old endless game are not comparable.
   bestScore: 'bestRoundScore',
   /** Best scores of the games in the practice tab, by game id. */
   bestGames: { sprint: 'bestSprint', battle: 'bestBattle', defence: 'bestDefence' },
+  targetLanguage: 'targetLanguage',
   daily: 'daily',
   speed: 'speed',
   goal: 'goal',
@@ -27,6 +28,11 @@ export const STORAGE_KEYS = {
 /** Word memory is kept per taught language, since item ids are only unique within one. */
 export function wordMemoryKey(targetLanguage: string): string {
   return `words:${targetLanguage}`;
+}
+
+/** The level is kept per taught language too. English keeps the key it had when it was the only one. */
+export function levelKey(targetLanguage: string): string {
+  return targetLanguage === 'en' ? 'lastLevel' : `lastLevel:${targetLanguage}`;
 }
 
 export const ANALYTICS_EVENTS = {

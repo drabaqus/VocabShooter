@@ -1,6 +1,6 @@
 import { DAILY_MINUTES, DAILY_PLANS, GOALS, type DailyMinutes, type GoalId } from '../config/goals';
 import type { UiText } from '../core/text';
-import type { CefrLevel } from '../core/types';
+import type { CefrLevel, LanguageCode } from '../core/types';
 import type { BackStack } from './BackStack';
 import { button, el } from './dom';
 import type { Menu } from './menu';
@@ -31,6 +31,16 @@ export class Onboarding {
     private readonly onDone: (plan: LearningPlan) => void,
   ) {}
 
+  /** Only for players who can choose between languages. */
+  askLanguage(codes: readonly LanguageCode[], choose: (code: LanguageCode) => void): void {
+    this.ask(null, 'plan.language', codes.map((code) => ({ label: this.text.t(`language.${code}`), choose: () => choose(code) })));
+  }
+
+  /** The only question for a player who starts another language. */
+  askOnlyLevel(onDone: (level: CefrLevel | null) => void): void {
+    this.ask(null, 'plan.level', this.levelChoices((level) => () => onDone(level)));
+  }
+
   start(): void {
     this.ask(1, 'plan.goal', GOALS.map(({ id, icon }) => ({
       label: `${icon} ${this.text.t(`goal.${id}`)}`,
@@ -42,10 +52,14 @@ export class Onboarding {
 
   private askLevel(goal: GoalId): void {
     const choose = (level: CefrLevel | null) => () => this.next(() => this.askLevel(goal), () => this.askTime(goal, level));
-    this.ask(2, 'plan.level', [
+    this.ask(2, 'plan.level', this.levelChoices(choose));
+  }
+
+  private levelChoices(choose: (level: CefrLevel | null) => () => void): readonly Choice[] {
+    return [
       ...this.levels.map((level) => ({ label: level, note: this.text.t(`level.${level}`), choose: choose(level) })),
       { label: this.text.t('plan.unsure'), note: this.text.t('plan.unsureNote'), choose: choose(null) },
-    ]);
+    ];
   }
 
   private askTime(goal: GoalId, level: CefrLevel | null): void {
@@ -61,7 +75,7 @@ export class Onboarding {
     show();
   }
 
-  private ask(step: number, questionKey: string, choices: readonly Choice[]): void {
+  private ask(step: number | null, questionKey: string, choices: readonly Choice[]): void {
     const list = el('div', '', 'choice-list');
     for (const { label, note, choose } of choices) {
       const node = button('', 'step', choose);
@@ -70,7 +84,7 @@ export class Onboarding {
       list.append(node);
     }
     this.menu.showScreen([
-      el('p', this.text.t('plan.step', { step, total: STEP_COUNT }), 'muted small'),
+      ...(step === null ? [] : [el('p', this.text.t('plan.step', { step, total: STEP_COUNT }), 'muted small')]),
       el('h2', this.text.t(questionKey)),
       list,
     ]);
