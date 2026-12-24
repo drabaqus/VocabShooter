@@ -166,3 +166,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Content: `en-a1-core` pack (53 words, Persian translations) and Persian locale.
 - CI (lint, typecheck, test, build on every PR) and GitHub Pages deployment from `main`.
 - ADR 0001: stack and architecture.
+
+### Changed (Clay Garden farm artwork)
+
+- Added a meadow scene, illustrated decorations, plot thumbnails, badge medals and a
+  gentle new-badge reveal that respects reduced motion.
