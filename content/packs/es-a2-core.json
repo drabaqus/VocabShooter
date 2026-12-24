@@ -1,0 +1,2186 @@
+{
+  "schemaVersion": 1,
+  "id": "es-a2-core",
+  "targetLanguage": "es",
+  "level": "A2",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "cuchara",
+      "target": {
+        "text": "cuchara",
+        "pos": "noun",
+        "spoken": "la cuchara"
+      },
+      "translations": {
+        "fa": "قاشق",
+        "en": "spoon"
+      },
+      "distractorHints": [
+        "kitchen-thing"
+      ]
+    },
+    {
+      "id": "tenedor",
+      "target": {
+        "text": "tenedor",
+        "pos": "noun",
+        "spoken": "el tenedor"
+      },
+      "translations": {
+        "fa": "چنگال",
+        "en": "fork"
+      },
+      "distractorHints": [
+        "kitchen-thing"
+      ]
+    },
+    {
+      "id": "cuchillo",
+      "target": {
+        "text": "cuchillo",
+        "pos": "noun",
+        "spoken": "el cuchillo"
+      },
+      "translations": {
+        "fa": "چاقو",
+        "en": "knife"
+      },
+      "distractorHints": [
+        "kitchen-thing"
+      ]
+    },
+    {
+      "id": "servilleta",
+      "target": {
+        "text": "servilleta",
+        "pos": "noun",
+        "spoken": "la servilleta"
+      },
+      "translations": {
+        "fa": "دستمال سفره",
+        "en": "napkin"
+      },
+      "distractorHints": [
+        "kitchen-thing"
+      ]
+    },
+    {
+      "id": "plato",
+      "target": {
+        "text": "plato",
+        "pos": "noun",
+        "spoken": "el plato"
+      },
+      "translations": {
+        "fa": "بشقاب",
+        "en": "plate"
+      },
+      "distractorHints": [
+        "kitchen-thing"
+      ]
+    },
+    {
+      "id": "arroz",
+      "target": {
+        "text": "arroz",
+        "pos": "noun",
+        "spoken": "el arroz"
+      },
+      "translations": {
+        "fa": "برنج",
+        "en": "rice"
+      },
+      "distractorHints": [
+        "ingredient"
+      ]
+    },
+    {
+      "id": "aceite",
+      "target": {
+        "text": "aceite",
+        "pos": "noun",
+        "spoken": "el aceite"
+      },
+      "translations": {
+        "fa": "روغن",
+        "en": "oil"
+      },
+      "distractorHints": [
+        "ingredient"
+      ]
+    },
+    {
+      "id": "sal",
+      "target": {
+        "text": "sal",
+        "pos": "noun",
+        "spoken": "la sal"
+      },
+      "translations": {
+        "fa": "نمک",
+        "en": "salt"
+      },
+      "distractorHints": [
+        "ingredient"
+      ]
+    },
+    {
+      "id": "mantequilla",
+      "target": {
+        "text": "mantequilla",
+        "pos": "noun",
+        "spoken": "la mantequilla"
+      },
+      "translations": {
+        "fa": "کره",
+        "en": "butter"
+      },
+      "distractorHints": [
+        "ingredient"
+      ]
+    },
+    {
+      "id": "harina",
+      "target": {
+        "text": "harina",
+        "pos": "noun",
+        "spoken": "la harina"
+      },
+      "translations": {
+        "fa": "آرد",
+        "en": "flour"
+      },
+      "distractorHints": [
+        "ingredient"
+      ]
+    },
+    {
+      "id": "zanahoria",
+      "target": {
+        "text": "zanahoria",
+        "pos": "noun",
+        "spoken": "la zanahoria"
+      },
+      "translations": {
+        "fa": "هویج",
+        "en": "carrot"
+      },
+      "distractorHints": [
+        "produce"
+      ]
+    },
+    {
+      "id": "cebolla",
+      "target": {
+        "text": "cebolla",
+        "pos": "noun",
+        "spoken": "la cebolla"
+      },
+      "translations": {
+        "fa": "پیاز",
+        "en": "onion"
+      },
+      "distractorHints": [
+        "produce"
+      ]
+    },
+    {
+      "id": "lechuga",
+      "target": {
+        "text": "lechuga",
+        "pos": "noun",
+        "spoken": "la lechuga"
+      },
+      "translations": {
+        "fa": "کاهو",
+        "en": "lettuce"
+      },
+      "distractorHints": [
+        "produce"
+      ]
+    },
+    {
+      "id": "ajo",
+      "target": {
+        "text": "ajo",
+        "pos": "noun",
+        "spoken": "el ajo"
+      },
+      "translations": {
+        "fa": "سیر",
+        "en": "garlic"
+      },
+      "distractorHints": [
+        "produce"
+      ]
+    },
+    {
+      "id": "pera",
+      "target": {
+        "text": "pera",
+        "pos": "noun",
+        "spoken": "la pera"
+      },
+      "translations": {
+        "fa": "گلابی",
+        "en": "pear"
+      },
+      "distractorHints": [
+        "produce"
+      ]
+    },
+    {
+      "id": "talla",
+      "target": {
+        "text": "talla",
+        "pos": "noun",
+        "spoken": "la talla"
+      },
+      "translations": {
+        "fa": "اندازه‌ی لباس",
+        "en": "clothing size"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "descuento",
+      "target": {
+        "text": "descuento",
+        "pos": "noun",
+        "spoken": "el descuento"
+      },
+      "translations": {
+        "fa": "تخفیف",
+        "en": "discount"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "recibo",
+      "target": {
+        "text": "recibo",
+        "pos": "noun",
+        "spoken": "el recibo"
+      },
+      "translations": {
+        "fa": "رسید",
+        "en": "receipt"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "moneda",
+      "target": {
+        "text": "moneda",
+        "pos": "noun",
+        "spoken": "la moneda"
+      },
+      "translations": {
+        "fa": "سکه",
+        "en": "coin"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "precio",
+      "target": {
+        "text": "precio",
+        "pos": "noun",
+        "spoken": "el precio"
+      },
+      "translations": {
+        "fa": "قیمت",
+        "en": "price"
+      },
+      "distractorHints": [
+        "shopping"
+      ]
+    },
+    {
+      "id": "fiebre",
+      "target": {
+        "text": "fiebre",
+        "pos": "noun",
+        "spoken": "la fiebre"
+      },
+      "translations": {
+        "fa": "تب",
+        "en": "fever"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "tos",
+      "target": {
+        "text": "tos",
+        "pos": "noun",
+        "spoken": "la tos"
+      },
+      "translations": {
+        "fa": "سرفه",
+        "en": "cough"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "resfriado",
+      "target": {
+        "text": "resfriado",
+        "pos": "noun",
+        "spoken": "el resfriado"
+      },
+      "translations": {
+        "fa": "سرماخوردگی",
+        "en": "cold"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "dolor",
+      "target": {
+        "text": "dolor",
+        "pos": "noun",
+        "spoken": "el dolor"
+      },
+      "translations": {
+        "fa": "درد",
+        "en": "pain"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "herida",
+      "target": {
+        "text": "herida",
+        "pos": "noun",
+        "spoken": "la herida"
+      },
+      "translations": {
+        "fa": "زخم",
+        "en": "wound"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "bombero",
+      "target": {
+        "text": "bombero",
+        "pos": "noun",
+        "spoken": "el bombero"
+      },
+      "translations": {
+        "fa": "آتش‌نشان",
+        "en": "firefighter"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "abogada",
+      "target": {
+        "text": "abogada",
+        "pos": "noun",
+        "spoken": "la abogada"
+      },
+      "translations": {
+        "fa": "وکیل",
+        "en": "lawyer"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "mecanico",
+      "target": {
+        "text": "mecánico",
+        "pos": "noun",
+        "spoken": "el mecánico"
+      },
+      "translations": {
+        "fa": "مکانیک",
+        "en": "mechanic"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "dentista",
+      "target": {
+        "text": "dentista",
+        "pos": "noun",
+        "spoken": "la dentista"
+      },
+      "translations": {
+        "fa": "دندان‌پزشک",
+        "en": "dentist"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "periodista",
+      "target": {
+        "text": "periodista",
+        "pos": "noun",
+        "spoken": "el periodista"
+      },
+      "translations": {
+        "fa": "روزنامه‌نگار",
+        "en": "journalist"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "barrio",
+      "target": {
+        "text": "barrio",
+        "pos": "noun",
+        "spoken": "el barrio"
+      },
+      "translations": {
+        "fa": "محله",
+        "en": "neighborhood"
+      },
+      "distractorHints": [
+        "city"
+      ]
+    },
+    {
+      "id": "esquina",
+      "target": {
+        "text": "esquina",
+        "pos": "noun",
+        "spoken": "la esquina"
+      },
+      "translations": {
+        "fa": "گوشه‌ی خیابان",
+        "en": "street corner"
+      },
+      "distractorHints": [
+        "city"
+      ]
+    },
+    {
+      "id": "puente",
+      "target": {
+        "text": "puente",
+        "pos": "noun",
+        "spoken": "el puente"
+      },
+      "translations": {
+        "fa": "پل",
+        "en": "bridge"
+      },
+      "distractorHints": [
+        "city"
+      ]
+    },
+    {
+      "id": "acera",
+      "target": {
+        "text": "acera",
+        "pos": "noun",
+        "spoken": "la acera"
+      },
+      "translations": {
+        "fa": "پیاده‌رو",
+        "en": "sidewalk"
+      },
+      "distractorHints": [
+        "city"
+      ]
+    },
+    {
+      "id": "semaforo",
+      "target": {
+        "text": "semáforo",
+        "pos": "noun",
+        "spoken": "el semáforo"
+      },
+      "translations": {
+        "fa": "چراغ راهنمایی",
+        "en": "traffic light"
+      },
+      "distractorHints": [
+        "city"
+      ]
+    },
+    {
+      "id": "equipaje",
+      "target": {
+        "text": "equipaje",
+        "pos": "noun",
+        "spoken": "el equipaje"
+      },
+      "translations": {
+        "fa": "بار سفر",
+        "en": "luggage"
+      },
+      "distractorHints": [
+        "travel"
+      ]
+    },
+    {
+      "id": "vuelo",
+      "target": {
+        "text": "vuelo",
+        "pos": "noun",
+        "spoken": "el vuelo"
+      },
+      "translations": {
+        "fa": "پرواز",
+        "en": "flight"
+      },
+      "distractorHints": [
+        "travel"
+      ]
+    },
+    {
+      "id": "reserva",
+      "target": {
+        "text": "reserva",
+        "pos": "noun",
+        "spoken": "la reserva"
+      },
+      "translations": {
+        "fa": "رزرو",
+        "en": "reservation"
+      },
+      "distractorHints": [
+        "travel"
+      ]
+    },
+    {
+      "id": "retraso",
+      "target": {
+        "text": "retraso",
+        "pos": "noun",
+        "spoken": "el retraso"
+      },
+      "translations": {
+        "fa": "تأخیر",
+        "en": "delay"
+      },
+      "distractorHints": [
+        "travel"
+      ]
+    },
+    {
+      "id": "aduana",
+      "target": {
+        "text": "aduana",
+        "pos": "noun",
+        "spoken": "la aduana"
+      },
+      "translations": {
+        "fa": "گمرک",
+        "en": "customs"
+      },
+      "distractorHints": [
+        "travel"
+      ]
+    },
+    {
+      "id": "bosque",
+      "target": {
+        "text": "bosque",
+        "pos": "noun",
+        "spoken": "el bosque"
+      },
+      "translations": {
+        "fa": "جنگل",
+        "en": "forest"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "isla",
+      "target": {
+        "text": "isla",
+        "pos": "noun",
+        "spoken": "la isla"
+      },
+      "translations": {
+        "fa": "جزیره",
+        "en": "island"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "desierto",
+      "target": {
+        "text": "desierto",
+        "pos": "noun",
+        "spoken": "el desierto"
+      },
+      "translations": {
+        "fa": "بیابان",
+        "en": "desert"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "rio",
+      "target": {
+        "text": "río",
+        "pos": "noun",
+        "spoken": "el río"
+      },
+      "translations": {
+        "fa": "رودخانه",
+        "en": "river"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "montana",
+      "target": {
+        "text": "montaña",
+        "pos": "noun",
+        "spoken": "la montaña"
+      },
+      "translations": {
+        "fa": "کوه",
+        "en": "mountain"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "caballo",
+      "target": {
+        "text": "caballo",
+        "pos": "noun",
+        "spoken": "el caballo"
+      },
+      "translations": {
+        "fa": "اسب",
+        "en": "horse"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "vaca",
+      "target": {
+        "text": "vaca",
+        "pos": "noun",
+        "spoken": "la vaca"
+      },
+      "translations": {
+        "fa": "گاو ماده",
+        "en": "cow"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "elefante",
+      "target": {
+        "text": "elefante",
+        "pos": "noun",
+        "spoken": "el elefante"
+      },
+      "translations": {
+        "fa": "فیل",
+        "en": "elephant"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "oveja",
+      "target": {
+        "text": "oveja",
+        "pos": "noun",
+        "spoken": "la oveja"
+      },
+      "translations": {
+        "fa": "گوسفند",
+        "en": "sheep"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "pajaro",
+      "target": {
+        "text": "pájaro",
+        "pos": "noun",
+        "spoken": "el pájaro"
+      },
+      "translations": {
+        "fa": "پرنده",
+        "en": "bird"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "concierto",
+      "target": {
+        "text": "concierto",
+        "pos": "noun",
+        "spoken": "el concierto"
+      },
+      "translations": {
+        "fa": "کنسرت",
+        "en": "concert"
+      },
+      "distractorHints": [
+        "leisure"
+      ]
+    },
+    {
+      "id": "pelicula",
+      "target": {
+        "text": "película",
+        "pos": "noun",
+        "spoken": "la película"
+      },
+      "translations": {
+        "fa": "فیلم",
+        "en": "movie"
+      },
+      "distractorHints": [
+        "leisure"
+      ]
+    },
+    {
+      "id": "exposicion",
+      "target": {
+        "text": "exposición",
+        "pos": "noun",
+        "spoken": "la exposición"
+      },
+      "translations": {
+        "fa": "نمایشگاه",
+        "en": "exhibition"
+      },
+      "distractorHints": [
+        "leisure"
+      ]
+    },
+    {
+      "id": "excursion",
+      "target": {
+        "text": "excursión",
+        "pos": "noun",
+        "spoken": "la excursión"
+      },
+      "translations": {
+        "fa": "گردش",
+        "en": "outing"
+      },
+      "distractorHints": [
+        "leisure"
+      ]
+    },
+    {
+      "id": "cumpleanos",
+      "target": {
+        "text": "cumpleaños",
+        "pos": "noun",
+        "spoken": "el cumpleaños"
+      },
+      "translations": {
+        "fa": "روز تولد",
+        "en": "birthday"
+      },
+      "distractorHints": [
+        "leisure"
+      ]
+    },
+    {
+      "id": "pantalla",
+      "target": {
+        "text": "pantalla",
+        "pos": "noun",
+        "spoken": "la pantalla"
+      },
+      "translations": {
+        "fa": "صفحه‌نمایش",
+        "en": "screen"
+      },
+      "distractorHints": [
+        "technology"
+      ]
+    },
+    {
+      "id": "teclado",
+      "target": {
+        "text": "teclado",
+        "pos": "noun",
+        "spoken": "el teclado"
+      },
+      "translations": {
+        "fa": "صفحه‌کلید",
+        "en": "keyboard"
+      },
+      "distractorHints": [
+        "technology"
+      ]
+    },
+    {
+      "id": "contrasena",
+      "target": {
+        "text": "contraseña",
+        "pos": "noun",
+        "spoken": "la contraseña"
+      },
+      "translations": {
+        "fa": "رمز عبور",
+        "en": "password"
+      },
+      "distractorHints": [
+        "technology"
+      ]
+    },
+    {
+      "id": "mensaje",
+      "target": {
+        "text": "mensaje",
+        "pos": "noun",
+        "spoken": "el mensaje"
+      },
+      "translations": {
+        "fa": "پیام",
+        "en": "message"
+      },
+      "distractorHints": [
+        "technology"
+      ]
+    },
+    {
+      "id": "impresora",
+      "target": {
+        "text": "impresora",
+        "pos": "noun",
+        "spoken": "la impresora"
+      },
+      "translations": {
+        "fa": "چاپگر",
+        "en": "printer"
+      },
+      "distractorHints": [
+        "technology"
+      ]
+    },
+    {
+      "id": "almohada",
+      "target": {
+        "text": "almohada",
+        "pos": "noun",
+        "spoken": "la almohada"
+      },
+      "translations": {
+        "fa": "بالش",
+        "en": "pillow"
+      },
+      "distractorHints": [
+        "household"
+      ]
+    },
+    {
+      "id": "toalla",
+      "target": {
+        "text": "toalla",
+        "pos": "noun",
+        "spoken": "la toalla"
+      },
+      "translations": {
+        "fa": "حوله",
+        "en": "towel"
+      },
+      "distractorHints": [
+        "household"
+      ]
+    },
+    {
+      "id": "manta",
+      "target": {
+        "text": "manta",
+        "pos": "noun",
+        "spoken": "la manta"
+      },
+      "translations": {
+        "fa": "پتو",
+        "en": "blanket"
+      },
+      "distractorHints": [
+        "household"
+      ]
+    },
+    {
+      "id": "espejo",
+      "target": {
+        "text": "espejo",
+        "pos": "noun",
+        "spoken": "el espejo"
+      },
+      "translations": {
+        "fa": "آینه",
+        "en": "mirror"
+      },
+      "distractorHints": [
+        "household"
+      ]
+    },
+    {
+      "id": "cortina",
+      "target": {
+        "text": "cortina",
+        "pos": "noun",
+        "spoken": "la cortina"
+      },
+      "translations": {
+        "fa": "پرده",
+        "en": "curtain"
+      },
+      "distractorHints": [
+        "household"
+      ]
+    },
+    {
+      "id": "sueldo",
+      "target": {
+        "text": "sueldo",
+        "pos": "noun",
+        "spoken": "el sueldo"
+      },
+      "translations": {
+        "fa": "حقوق",
+        "en": "salary"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "reunion",
+      "target": {
+        "text": "reunión",
+        "pos": "noun",
+        "spoken": "la reunión"
+      },
+      "translations": {
+        "fa": "جلسه",
+        "en": "meeting"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "horario",
+      "target": {
+        "text": "horario",
+        "pos": "noun",
+        "spoken": "el horario"
+      },
+      "translations": {
+        "fa": "برنامه‌ی زمانی",
+        "en": "schedule"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "entrevista",
+      "target": {
+        "text": "entrevista",
+        "pos": "noun",
+        "spoken": "la entrevista"
+      },
+      "translations": {
+        "fa": "مصاحبه",
+        "en": "interview"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "contrato",
+      "target": {
+        "text": "contrato",
+        "pos": "noun",
+        "spoken": "el contrato"
+      },
+      "translations": {
+        "fa": "قرارداد",
+        "en": "contract"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "amor",
+      "target": {
+        "text": "amor",
+        "pos": "noun",
+        "spoken": "el amor"
+      },
+      "translations": {
+        "fa": "عشق",
+        "en": "love"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "alegria",
+      "target": {
+        "text": "alegría",
+        "pos": "noun",
+        "spoken": "la alegría"
+      },
+      "translations": {
+        "fa": "شادی",
+        "en": "joy"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "esperanza",
+      "target": {
+        "text": "esperanza",
+        "pos": "noun",
+        "spoken": "la esperanza"
+      },
+      "translations": {
+        "fa": "امید",
+        "en": "hope"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "verguenza",
+      "target": {
+        "text": "vergüenza",
+        "pos": "noun",
+        "spoken": "la vergüenza"
+      },
+      "translations": {
+        "fa": "خجالت",
+        "en": "embarrassment"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "paciencia",
+      "target": {
+        "text": "paciencia",
+        "pos": "noun",
+        "spoken": "la paciencia"
+      },
+      "translations": {
+        "fa": "صبر",
+        "en": "patience"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "despertarse",
+      "target": {
+        "text": "despertarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بیدار شدن",
+        "en": "to wake up"
+      },
+      "distractorHints": [
+        "routine"
+      ]
+    },
+    {
+      "id": "vestirse",
+      "target": {
+        "text": "vestirse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لباس پوشیدن",
+        "en": "to get dressed"
+      },
+      "distractorHints": [
+        "routine"
+      ]
+    },
+    {
+      "id": "ducharse",
+      "target": {
+        "text": "ducharse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دوش گرفتن",
+        "en": "to shower"
+      },
+      "distractorHints": [
+        "routine"
+      ]
+    },
+    {
+      "id": "afeitarse",
+      "target": {
+        "text": "afeitarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ریش تراشیدن",
+        "en": "to shave"
+      },
+      "distractorHints": [
+        "routine"
+      ]
+    },
+    {
+      "id": "acostarse",
+      "target": {
+        "text": "acostarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به رختخواب رفتن",
+        "en": "to go to bed"
+      },
+      "distractorHints": [
+        "routine"
+      ]
+    },
+    {
+      "id": "cortar",
+      "target": {
+        "text": "cortar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بریدن",
+        "en": "to cut"
+      },
+      "distractorHints": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "mezclar",
+      "target": {
+        "text": "mezclar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مخلوط کردن",
+        "en": "to mix"
+      },
+      "distractorHints": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "freir",
+      "target": {
+        "text": "freír",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سرخ کردن",
+        "en": "to fry"
+      },
+      "distractorHints": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "hervir",
+      "target": {
+        "text": "hervir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جوشاندن",
+        "en": "to boil"
+      },
+      "distractorHints": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "pelar",
+      "target": {
+        "text": "pelar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پوست کندن",
+        "en": "to peel"
+      },
+      "distractorHints": [
+        "kitchen"
+      ]
+    },
+    {
+      "id": "cruzar",
+      "target": {
+        "text": "cruzar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "عبور کردن",
+        "en": "to cross"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "girar",
+      "target": {
+        "text": "girar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پیچیدن",
+        "en": "to turn"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "subir",
+      "target": {
+        "text": "subir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بالا رفتن",
+        "en": "to go up"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "bajar",
+      "target": {
+        "text": "bajar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پایین رفتن",
+        "en": "to go down"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "volver",
+      "target": {
+        "text": "volver",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "برگشتن",
+        "en": "to return"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "invitar",
+      "target": {
+        "text": "invitar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دعوت کردن",
+        "en": "to invite"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "explicar",
+      "target": {
+        "text": "explicar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "توضیح دادن",
+        "en": "to explain"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "recomendar",
+      "target": {
+        "text": "recomendar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "توصیه کردن",
+        "en": "to recommend"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "avisar",
+      "target": {
+        "text": "avisar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خبر دادن",
+        "en": "to notify"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "saludar",
+      "target": {
+        "text": "saludar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سلام کردن",
+        "en": "to greet"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "ahorrar",
+      "target": {
+        "text": "ahorrar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پس‌انداز کردن",
+        "en": "to save money"
+      },
+      "distractorHints": [
+        "shopping-action"
+      ]
+    },
+    {
+      "id": "gastar",
+      "target": {
+        "text": "gastar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خرج کردن",
+        "en": "to spend"
+      },
+      "distractorHints": [
+        "shopping-action"
+      ]
+    },
+    {
+      "id": "elegir",
+      "target": {
+        "text": "elegir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انتخاب کردن",
+        "en": "to choose"
+      },
+      "distractorHints": [
+        "shopping-action"
+      ]
+    },
+    {
+      "id": "probarse",
+      "target": {
+        "text": "probarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پرو کردن",
+        "en": "to try on"
+      },
+      "distractorHints": [
+        "shopping-action"
+      ]
+    },
+    {
+      "id": "alquilar",
+      "target": {
+        "text": "alquilar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اجاره کردن",
+        "en": "to rent"
+      },
+      "distractorHints": [
+        "shopping-action"
+      ]
+    },
+    {
+      "id": "arreglar",
+      "target": {
+        "text": "arreglar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تعمیر کردن",
+        "en": "to fix"
+      },
+      "distractorHints": [
+        "household-action"
+      ]
+    },
+    {
+      "id": "encender",
+      "target": {
+        "text": "encender",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "روشن کردن",
+        "en": "to turn on"
+      },
+      "distractorHints": [
+        "household-action"
+      ]
+    },
+    {
+      "id": "apagar",
+      "target": {
+        "text": "apagar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خاموش کردن",
+        "en": "to turn off"
+      },
+      "distractorHints": [
+        "household-action"
+      ]
+    },
+    {
+      "id": "barrer",
+      "target": {
+        "text": "barrer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جارو کردن",
+        "en": "to sweep"
+      },
+      "distractorHints": [
+        "household-action"
+      ]
+    },
+    {
+      "id": "planchar",
+      "target": {
+        "text": "planchar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اتو کردن",
+        "en": "to iron"
+      },
+      "distractorHints": [
+        "household-action"
+      ]
+    },
+    {
+      "id": "recordar",
+      "target": {
+        "text": "recordar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به یاد آوردن",
+        "en": "to remember"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "olvidar",
+      "target": {
+        "text": "olvidar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فراموش کردن",
+        "en": "to forget"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "decidir",
+      "target": {
+        "text": "decidir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تصمیم گرفتن",
+        "en": "to decide"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "preferir",
+      "target": {
+        "text": "preferir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ترجیح دادن",
+        "en": "to prefer"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "creer",
+      "target": {
+        "text": "creer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "باور کردن",
+        "en": "to believe"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "ayudar",
+      "target": {
+        "text": "ayudar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کمک کردن",
+        "en": "to help"
+      },
+      "distractorHints": [
+        "social"
+      ]
+    },
+    {
+      "id": "compartir",
+      "target": {
+        "text": "compartir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به اشتراک گذاشتن",
+        "en": "to share"
+      },
+      "distractorHints": [
+        "social"
+      ]
+    },
+    {
+      "id": "abrazar",
+      "target": {
+        "text": "abrazar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بغل کردن",
+        "en": "to hug"
+      },
+      "distractorHints": [
+        "social"
+      ]
+    },
+    {
+      "id": "sonreir",
+      "target": {
+        "text": "sonreír",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لبخند زدن",
+        "en": "to smile"
+      },
+      "distractorHints": [
+        "social"
+      ]
+    },
+    {
+      "id": "discutir",
+      "target": {
+        "text": "discutir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بحث کردن",
+        "en": "to argue"
+      },
+      "distractorHints": [
+        "social"
+      ]
+    },
+    {
+      "id": "preocupado",
+      "target": {
+        "text": "preocupado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نگران",
+        "en": "worried"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "sorprendido",
+      "target": {
+        "text": "sorprendido",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "متعجب",
+        "en": "surprised"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "enfadado",
+      "target": {
+        "text": "enfadado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عصبانی",
+        "en": "angry"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "tranquilo",
+      "target": {
+        "text": "tranquilo",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آرام",
+        "en": "calm"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "asustado",
+      "target": {
+        "text": "asustado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ترسیده",
+        "en": "scared"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "amable",
+      "target": {
+        "text": "amable",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مهربان",
+        "en": "kind"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "timido",
+      "target": {
+        "text": "tímido",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خجالتی",
+        "en": "shy"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "divertido",
+      "target": {
+        "text": "divertido",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سرگرم‌کننده",
+        "en": "fun"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "generoso",
+      "target": {
+        "text": "generoso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سخاوتمند",
+        "en": "generous"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "serio",
+      "target": {
+        "text": "serio",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جدی",
+        "en": "serious"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "vacio",
+      "target": {
+        "text": "vacío",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خالی",
+        "en": "empty"
+      },
+      "distractorHints": [
+        "condition"
+      ]
+    },
+    {
+      "id": "lleno",
+      "target": {
+        "text": "lleno",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پر",
+        "en": "full"
+      },
+      "distractorHints": [
+        "condition"
+      ]
+    },
+    {
+      "id": "sucio",
+      "target": {
+        "text": "sucio",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کثیف",
+        "en": "dirty"
+      },
+      "distractorHints": [
+        "condition"
+      ]
+    },
+    {
+      "id": "mojado",
+      "target": {
+        "text": "mojado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خیس",
+        "en": "wet"
+      },
+      "distractorHints": [
+        "condition"
+      ]
+    },
+    {
+      "id": "roto",
+      "target": {
+        "text": "roto",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "شکسته",
+        "en": "broken"
+      },
+      "distractorHints": [
+        "condition"
+      ]
+    },
+    {
+      "id": "estrecho",
+      "target": {
+        "text": "estrecho",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "باریک",
+        "en": "narrow"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "ancho",
+      "target": {
+        "text": "ancho",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پهن",
+        "en": "wide"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "ligero",
+      "target": {
+        "text": "ligero",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سبک",
+        "en": "lightweight"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "redondo",
+      "target": {
+        "text": "redondo",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "گرد",
+        "en": "round"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "suave",
+      "target": {
+        "text": "suave",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نرم",
+        "en": "soft"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "comodo",
+      "target": {
+        "text": "cómodo",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "راحت",
+        "en": "comfortable"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "util",
+      "target": {
+        "text": "útil",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مفید",
+        "en": "useful"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "peligroso",
+      "target": {
+        "text": "peligroso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خطرناک",
+        "en": "dangerous"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "ruidoso",
+      "target": {
+        "text": "ruidoso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پرسروصدا",
+        "en": "noisy"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "posible",
+      "target": {
+        "text": "posible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ممکن",
+        "en": "possible"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "cerca",
+      "target": {
+        "text": "cerca",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "نزدیک",
+        "en": "nearby"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "lejos",
+      "target": {
+        "text": "lejos",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "دور",
+        "en": "far away"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "dentro",
+      "target": {
+        "text": "dentro",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "داخل",
+        "en": "inside"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "fuera",
+      "target": {
+        "text": "fuera",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "بیرون",
+        "en": "outside"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "detras",
+      "target": {
+        "text": "detrás",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "پشت سر",
+        "en": "behind"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "todavia",
+      "target": {
+        "text": "todavía",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "هنوز",
+        "en": "still"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "pronto",
+      "target": {
+        "text": "pronto",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "به‌زودی",
+        "en": "soon"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "antes",
+      "target": {
+        "text": "antes",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "قبل",
+        "en": "before"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "despues",
+      "target": {
+        "text": "después",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "بعد",
+        "en": "after"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "normalmente",
+      "target": {
+        "text": "normalmente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "معمولاً",
+        "en": "usually"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    }
+  ]
+}

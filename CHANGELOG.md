@@ -265,3 +265,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Added Spanish as a learning option with 150 beginner words, Persian and English meanings,
   and spoken definite articles for every noun.
+
+### Added (Spanish A2 vocabulary)
+
+- Added 150 Spanish A2 words with Persian and English meanings and spoken articles for all 75 nouns.
