@@ -29,7 +29,7 @@ export class TargetRow {
     this.row = scene.add.container(0, 0);
     this.maxTextWidth = width - LAYOUT.targetPaddingX * 2;
     for (let lane = 0; lane < lanes.laneCount; lane++) {
-      const box = scene.add.image(0, 0, TEXTURES.target);
+      const box = scene.add.image(0, 0, TEXTURES.target, WHOLE_FRAME);
       const crack = scene.add.image(0, 0, crackTexture(1)).setVisible(false);
       const label = this.addText(COLORS.text);
       const meaning = this.addText(COLORS.promptText);
@@ -46,11 +46,11 @@ export class TargetRow {
     this.prompts = question.optionPrompts;
     this.slots.forEach(({ root, box, crack, label, meaning }, lane) => {
       this.write(label, question.options[lane] ?? '', FONT.optionSize);
-      label.setY(0);
+      label.setY(-3);
       meaning.setVisible(false);
       this.scene.tweens.killTweensOf(root);
-      root.setScale(1).setAlpha(1);
-      box.setTexture(TEXTURES.target).setVisible(true);
+      root.setY(0).setScale(1).setAlpha(1);
+      box.setScale(1).setTexture(TEXTURES.target, WHOLE_FRAME).setVisible(true);
       crack.setVisible(false);
     });
     this.row.setVisible(true);
@@ -84,8 +84,15 @@ export class TargetRow {
       }
       const texture = isCorrect ? TEXTURES.correct : TEXTURES.wrong;
       slot.crack.setVisible(false);
-      slot.box.setTexture(texture, WHOLE_FRAME).setVisible(lane !== chosenLane);
-      if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, texture);
+      slot.box.setTexture(texture, WHOLE_FRAME);
+      this.scene.tweens.killTweensOf(slot.root);
+      slot.root.setScale(Math.min(slot.root.scale, 1 + LAYOUT.targetGrowMax));
+      slot.box.setScale(0.93);
+      this.scene.tweens.add({ targets: slot.box, scale: 1, duration: 230, ease: 'Sine.Out' });
+      this.scene.tweens.add({
+        targets: slot.root, y: isCorrect ? -16 : 8, duration: 170, yoyo: true, ease: 'Sine.InOut',
+      });
+      if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, TEXTURES.target);
       this.write(slot.label, slot.label.text, FONT.resultSize);
       this.write(slot.meaning, this.prompts[lane] ?? '', FONT.resultSize);
       slot.label.setY(-LAYOUT.resultLineOffset);
@@ -94,16 +101,18 @@ export class TargetRow {
   }
 
   private addText(color: string): Phaser.GameObjects.Text {
-    return this.scene.add.text(0, 0, '', { fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color }).setOrigin(0.5);
+    return this.scene.add.text(0, 0, '', { fontStyle: 'bold', padding: { top: 5, bottom: 5 }, fontFamily: FONT.family, fontSize: `${FONT.optionSize}px`, color }).setOrigin(0.5);
   }
 
   /** Long words shrink instead of overflowing their box. */
   private write(label: Phaser.GameObjects.Text, text: string, size: number): void {
+    label.setScale(1);
     label.setRTL(detectDirection(text) === 'rtl');
     label.setText(text);
     label.setFontSize(size);
     if (label.width <= this.maxTextWidth) return;
     // Text width scales with font size, so one step is enough; each resize redraws the text.
     label.setFontSize(Math.max(FONT.optionMinSize, Math.floor((size * this.maxTextWidth) / label.width)));
+    if (label.width > this.maxTextWidth) label.setScale(this.maxTextWidth / label.width);
   }
 }

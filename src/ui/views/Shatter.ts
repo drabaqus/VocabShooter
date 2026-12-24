@@ -23,10 +23,10 @@ export class Shatter {
       const startY = y + (row - (SHATTER.rows - 1) / 2) * height;
       this.scene.tweens.killTweensOf(shard);
       shard.setTexture(texture, shardFrame(i)).setPosition(startX, startY).setScale(scale).setAngle(0).setAlpha(1).setVisible(true);
-      this.scene.tweens.add({ targets: shard, x: startX + side * SHATTER.spreadPx, angle: side * SHATTER.spinDeg + (row === 0 ? -1 : 1) * SHATTER.rowSpinDeg, duration: SHATTER.ms });
+      this.scene.tweens.add({ targets: shard, x: startX + side * SHATTER.spreadPx, scale: 0.28, ease: 'Quad.Out', angle: side * SHATTER.spinDeg + (row === 0 ? -1 : 1) * SHATTER.rowSpinDeg, duration: SHATTER.ms });
       this.scene.tweens.add({
         targets: shard,
-        y: startY + SHATTER.fallPx,
+        y: { value: startY + SHATTER.fallPx, ease: 'Back.In' },
         alpha: 0,
         duration: SHATTER.ms,
         ease: 'Quad.In',

@@ -1,9 +1,9 @@
 :root {
-  --bg: #14182b;
-  --card: #1f2647;
-  --accent: #f2c14e;
-  --text: #ffffff;
-  --muted: #aab3d9;
+  --bg: #f5dea6;
+  --card: #fff1d2;
+  --accent: #305518;
+  --text: #163709;
+  --muted: #515632;
   font-family: Vazirmatn, Tahoma, sans-serif;
 }
 
@@ -32,7 +32,7 @@ html, body {
   overflow-y: auto;
   touch-action: pan-y;
   padding: 72px 24px 24px;
-  background: rgb(20 24 43 / 0.85);
+  background: url("./views/garden.webp") center / cover;
   z-index: 10;
 }
 
@@ -58,7 +58,7 @@ html, body {
   border: 0;
   border-radius: 16px;
   background: var(--accent);
-  color: #14182b;
+  color: #f5dea6;
   font: inherit;
   font-size: 1.3rem;
   font-weight: 700;
@@ -109,7 +109,7 @@ html, body {
   height: 10px;
   margin: 0 0 14px;
   border-radius: 5px;
-  background: #2c3560;
+  background: #dcbf87;
   overflow: hidden;
 }
 .bar .goal { background: var(--accent); }
@@ -123,7 +123,7 @@ html, body {
   justify-content: space-between;
   gap: 8px;
   padding: 6px 8px;
-  border-bottom: 1px solid #2c3560;
+  border-bottom: 1px solid #dcbf87;
 }
 
 .card .small { font-size: 0.9rem; }
@@ -166,7 +166,7 @@ html, body {
   min-height: 56px;
   padding: 8px 12px;
   border: 0;
-  border-bottom: 1px solid #2c3560;
+  border-bottom: 1px solid #dcbf87;
   background: transparent;
   color: var(--text);
   font: inherit;
@@ -177,21 +177,21 @@ html, body {
 .drawer .secondary { border: 0; color: var(--accent); }
 
 .facts { margin: 0 0 16px; }
-.facts div { display: flex; justify-content: space-between; padding: 10px 8px; border-bottom: 1px solid #2c3560; }
+.facts div { display: flex; justify-content: space-between; padding: 10px 8px; border-bottom: 1px solid #dcbf87; }
 .facts dd { margin: 0; font-weight: 700; color: var(--accent); }
 
 .word-group { margin: 0 0 12px; text-align: start; }
 .word-group summary { padding: 8px; font-weight: 700; cursor: pointer; }
-.word-group.mistake summary { color: #ff8a85; }
-.word-group.learning summary { color: #8fb4ff; }
-.word-group.strong summary { color: #5fdc9a; }
+.word-group.mistake summary { color: #96351a; }
+.word-group.learning summary { color: #225776; }
+.word-group.strong summary { color: #346419; }
 .word-group li { display: grid; grid-template-columns: 1fr 1fr 5.5rem; }
 /* Lines both languages up by the page's direction, not by each word's own. */
 .word-group li > * { justify-self: start; }
 .counts { color: var(--muted); white-space: pre; }
 
 .path { margin: 0 0 8px; padding: 0; list-style: none; }
-.path li + li::before { content: ''; display: block; width: 4px; height: 12px; margin: auto; background: #2c3560; }
+.path li + li::before { content: ''; display: block; width: 4px; height: 12px; margin: auto; background: #dcbf87; }
 .step {
   display: grid;
   gap: 4px;
@@ -213,3 +213,72 @@ html, body {
 .step.current { border-color: var(--accent); }
 .step:disabled { opacity: 0.45; cursor: default; }
 .panel h3 { margin: 0 0 8px; }
+
+/* Warm clay surfaces, with a raised rim shared by the drawer and results. */
+.card, .menu-button, .drawer button, .card:has(h1) > p, .card:has(h1) .panel {
+  background: linear-gradient(#fff6e2, #ffe6b7);
+  box-shadow: inset 0 2px 3px #fff, inset 0 -3px 5px #bd782640, 0 4px #c28a44, 0 7px 10px #51260035;
+}
+.menu:has(h1) {
+  padding: 0 7vw 20px;
+  background: #d7dd72 url('./views/home.webp') center top / 100% 100% no-repeat;
+  align-items: start;
+}
+.card:has(h1) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin-top: 54svh;
+  background: none;
+  box-shadow: none;
+}
+.card h1 {
+  position: absolute;
+  top: 11svh;
+  margin: 0;
+  font-size: clamp(2.2rem, min(13vw, 8svh), 4.5rem);
+  line-height: 1.4;
+  color: var(--text);
+  text-shadow: 0 3px #fff4bc;
+}
+.card:has(h1) > p {
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+}
+.card:has(h1) .muted { padding: 6px 26px; color: var(--text); }
+.card:has(h1) .panel { width: 100%; padding: 12px 20px; border-radius: 24px; }
+.panel .bar { margin-bottom: 4px; height: 14px; box-shadow: inset 0 2px 4px #774b1940; border-radius: 12px; }
+.bar .goal { background: linear-gradient(#98c92c, #508208); border-radius: inherit; }
+.card .primary {
+  border-radius: 28px;
+  background: linear-gradient(#83b615, #48770a 85%);
+  box-shadow: inset 0 3px 5px #deff85, 0 5px #335414, 0 9px 10px #45360c40;
+  color: #fffef1;
+  font-size: 1.65rem;
+  padding: 10px 16px;
+  text-shadow: 0 2px #31520b;
+}
+.card .primary:active, .drawer button:active { transform: translateY(2px); }
+button:focus-visible { outline: 3px solid #264613; outline-offset: 5px; }
+.drawer { background: #fff2d6 url('./views/garden.webp') center bottom / cover; }
+.drawer button { margin-bottom: 14px; border-radius: 16px; font-weight: bold; }
+.drawer-layer { background: rgb(38 42 13 / 45%); }
+.card .big { color: #37680c; }
+@media (min-aspect-ratio: 3/4) {
+  .menu:has(h1) { background-size: auto 100%; background-color: #e4ecac; }
+  .card:has(h1) { max-width: max(280px, 48svh); }
+}
+
+/* Onboarding includes a long localized explanation. Keep play within easy reach. */
+.menu:has(h1 + p) {
+  background-size: min(100%, 58svh) 66svh, 100% 100%;
+  background-image: url('./views/home.webp'), linear-gradient(#ffe69e 28%, #bad13e 58%, #8caf23);
+  background-position: center top;
+}
+.card:has(h1 + p) { margin-top: 35svh; }
+.card:has(h1 + p) h1 { top: 6svh; font-size: min(10vw, 6svh); }
+.card h1 + p { font-size: 0.94rem; line-height: 1.55; }
+.card:has(h1 + p) .panel { order: 1; margin-top: 20px; }
+.card:has(h1 + p) .primary { margin-top: 0; }

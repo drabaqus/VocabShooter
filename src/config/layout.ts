@@ -11,29 +11,29 @@ export const LAYOUT = {
   targetHeight: 110,
   targetPaddingX: 8,
   targetCornerRadius: 22,
-  bulletRadius: 9,
+  bulletRadius: 15,
   /** Bullets drawn at once; more than can be in flight with the fire rate in game.ts. */
   bulletPoolSize: 24,
-  cannonWidth: 80,
-  cannonHeight: 60,
+  cannonWidth: 174,
+  cannonHeight: 174,
   recoilPx: 8,
-  recoilMs: 50,
+  recoilMs: 135,
   /** How much an option grows by the time it has taken all the hits it needs. */
   targetGrowMax: 0.25,
-  hitPunchScale: 0.06,
-  hitPunchMs: 70,
-  crackWidth: 4,
+  hitPunchScale: 0.032,
+  hitPunchMs: 125,
+  crackWidth: 3,
   /** Distance of the two result lines (word and meaning) from the option's centre. */
   resultLineOffset: 25,
   /** Options that played no part fade so the player reads the ones that matter. */
-  unrelatedAlpha: 0.25,
+  unrelatedAlpha: 0.88,
 } as const;
 
 /** The broken option's pieces; the negative depth keeps them behind the words. */
 export const SHATTER = {
   columns: 5,
   rows: 2,
-  spreadPx: 70,
+  spreadPx: 126,
   fallPx: 260,
   spinDeg: 80,
   rowSpinDeg: 25,
@@ -56,13 +56,13 @@ export const FONT = {
 } as const;
 
 export const COLORS = {
-  background: 0x14182b,
-  target: 0x2f6fde,
-  targetCorrect: 0x2fbf71,
-  targetWrong: 0xe0475b,
-  cannon: 0xf2c14e,
-  bullet: 0xfff3c4,
-  crack: 0x0d1226,
-  text: '#ffffff',
-  promptText: '#f2c14e',
+  background: 0xffe6a3,
+  target: 0xffebc3,
+  targetCorrect: 0xbfe990,
+  targetWrong: 0xffb899,
+  cannon: 0xea7128,
+  bullet: 0xffbd20,
+  crack: 0x855029,
+  text: '#163709',
+  promptText: '#123507',
 } as const;
