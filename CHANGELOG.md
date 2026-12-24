@@ -9,6 +9,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The English word is said aloud after every answer, with the voice of the phone. Tapping a
   word in "my words" or in the list of missed words says it again.
+- The voice asks for an American accent first, then British, then any other English.
 - Optional pack field `target.spoken` for words with two pronunciations ("to live", "the wind").
 - Without an English voice the game stays silent and the settings explain how to add one.
 
