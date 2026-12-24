@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-migration-study",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "migration",
+    "study"
+  ],
+  "items": [
+    {
+      "id": "certificate",
+      "target": {
+        "text": "certificate",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گواهی‌نامه"
+      },
+      "distractorHints": [
+        "credential"
+      ]
+    },
+    {
+      "id": "requirement",
+      "target": {
+        "text": "requirement",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شرط لازم"
+      },
+      "distractorHints": [
+        "credential"
+      ]
+    },
+    {
+      "id": "application",
+      "target": {
+        "text": "application",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تقاضانامه"
+      },
+      "distractorHints": [
+        "credential"
+      ]
+    },
+    {
+      "id": "accent",
+      "target": {
+        "text": "accent",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "لهجه"
+      },
+      "distractorHints": [
+        "credential"
+      ]
+    },
+    {
+      "id": "pronounce",
+      "target": {
+        "text": "pronounce",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تلفظ کردن"
+      },
+      "distractorHints": [
+        "language-skill"
+      ]
+    },
+    {
+      "id": "communicate",
+      "target": {
+        "text": "communicate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارتباط گرفتن"
+      },
+      "distractorHints": [
+        "language-skill"
+      ]
+    },
+    {
+      "id": "adapt",
+      "target": {
+        "text": "adapt",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سازگار شدن"
+      },
+      "distractorHints": [
+        "language-skill"
+      ]
+    },
+    {
+      "id": "fluent",
+      "target": {
+        "text": "fluent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "روان"
+      },
+      "distractorHints": [
+        "skill-level"
+      ]
+    },
+    {
+      "id": "bilingual",
+      "target": {
+        "text": "bilingual",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دوزبانه"
+      },
+      "distractorHints": [
+        "skill-level"
+      ]
+    },
+    {
+      "id": "advanced",
+      "target": {
+        "text": "advanced",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پیشرفته"
+      },
+      "distractorHints": [
+        "skill-level"
+      ]
+    }
+  ]
+}

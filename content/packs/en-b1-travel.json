@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-travel",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "flight",
+      "target": {
+        "text": "flight",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرواز"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "airline",
+      "target": {
+        "text": "airline",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خط هوایی"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "departure",
+      "target": {
+        "text": "departure",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حرکت"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "arrival",
+      "target": {
+        "text": "arrival",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ورود"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "luggage",
+      "target": {
+        "text": "luggage",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بار سفر"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "terminal",
+      "target": {
+        "text": "terminal",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ترمینال"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "delay",
+      "target": {
+        "text": "delay",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تأخیر"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "accommodation",
+      "target": {
+        "text": "accommodation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اقامتگاه"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "reservation",
+      "target": {
+        "text": "reservation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رزرو"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "hostel",
+      "target": {
+        "text": "hostel",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسافرخانه"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "cabin",
+      "target": {
+        "text": "cabin",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلبه"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "resort",
+      "target": {
+        "text": "resort",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تفرجگاه"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "brochure",
+      "target": {
+        "text": "brochure",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بروشور"
+      },
+      "distractorHints": [
+        "stay-booking"
+      ]
+    },
+    {
+      "id": "destination",
+      "target": {
+        "text": "destination",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مقصد"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "journey",
+      "target": {
+        "text": "journey",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسافرت"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "route",
+      "target": {
+        "text": "route",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسیر"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "platform",
+      "target": {
+        "text": "platform",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سکو"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "harbour",
+      "target": {
+        "text": "harbour",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بندر"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "ferry",
+      "target": {
+        "text": "ferry",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کشتی مسافربری"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "cruise",
+      "target": {
+        "text": "cruise",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سفر دریایی"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "monument",
+      "target": {
+        "text": "monument",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بنای تاریخی"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "temple",
+      "target": {
+        "text": "temple",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معبد"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "scenery",
+      "target": {
+        "text": "scenery",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "منظره"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "adventure",
+      "target": {
+        "text": "adventure",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماجراجویی"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "backpack",
+      "target": {
+        "text": "backpack",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کوله‌پشتی"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "reserve",
+      "target": {
+        "text": "reserve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رزرو کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "depart",
+      "target": {
+        "text": "depart",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "عازم شدن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "land",
+      "target": {
+        "text": "land",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فرود آمدن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "confirm",
+      "target": {
+        "text": "confirm",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قطعی کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "camp",
+      "target": {
+        "text": "camp",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اردو زدن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "hike",
+      "target": {
+        "text": "hike",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کوهپیمایی کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "wander",
+      "target": {
+        "text": "wander",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پرسه زدن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "direct",
+      "target": {
+        "text": "direct",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مستقیم"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "historic",
+      "target": {
+        "text": "historic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تاریخی"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "remote",
+      "target": {
+        "text": "remote",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دورافتاده"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "scenic",
+      "target": {
+        "text": "scenic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خوش‌منظره"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "tropical",
+      "target": {
+        "text": "tropical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "گرمسیری"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "one-way",
+      "target": {
+        "text": "one-way",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "یک‌طرفه"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    }
+  ]
+}

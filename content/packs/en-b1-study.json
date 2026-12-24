@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-study",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "study"
+  ],
+  "items": [
+    {
+      "id": "lecture",
+      "target": {
+        "text": "lecture",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سخنرانی"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "seminar",
+      "target": {
+        "text": "seminar",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سمینار"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "campus",
+      "target": {
+        "text": "campus",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پردیس"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "laboratory",
+      "target": {
+        "text": "laboratory",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آزمایشگاه"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "scholarship",
+      "target": {
+        "text": "scholarship",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بورسیه"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "semester",
+      "target": {
+        "text": "semester",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نیم‌سال"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "faculty",
+      "target": {
+        "text": "faculty",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دانشکده"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "essay",
+      "target": {
+        "text": "essay",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "انشا"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "assignment",
+      "target": {
+        "text": "assignment",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تکلیف درسی"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "research",
+      "target": {
+        "text": "research",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پژوهش"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "experiment",
+      "target": {
+        "text": "experiment",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آزمایش"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "presentation",
+      "target": {
+        "text": "presentation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ارائه"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "chapter",
+      "target": {
+        "text": "chapter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فصل کتاب"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "summary",
+      "target": {
+        "text": "summary",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خلاصه"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "grade",
+      "target": {
+        "text": "grade",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نمره"
+      },
+      "distractorHints": [
+        "academic-work"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "target": {
+        "text": "knowledge",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دانش"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "education",
+      "target": {
+        "text": "education",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تحصیلات"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "subject",
+      "target": {
+        "text": "subject",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "موضوع"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "method",
+      "target": {
+        "text": "method",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روش"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "theory",
+      "target": {
+        "text": "theory",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نظریه"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "data",
+      "target": {
+        "text": "data",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "داده‌ها"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "definition",
+      "target": {
+        "text": "definition",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تعریف"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "literature",
+      "target": {
+        "text": "literature",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ادبیات"
+      },
+      "distractorHints": [
+        "academic-subject"
+      ]
+    },
+    {
+      "id": "economics",
+      "target": {
+        "text": "economics",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اقتصاد"
+      },
+      "distractorHints": [
+        "academic-subject"
+      ]
+    },
+    {
+      "id": "psychology",
+      "target": {
+        "text": "psychology",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روان‌شناسی"
+      },
+      "distractorHints": [
+        "academic-subject"
+      ]
+    },
+    {
+      "id": "engineering",
+      "target": {
+        "text": "engineering",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مهندسی"
+      },
+      "distractorHints": [
+        "academic-subject"
+      ]
+    },
+    {
+      "id": "revise",
+      "target": {
+        "text": "revise",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مرور کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "memorize",
+      "target": {
+        "text": "memorize",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حفظ کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "concentrate",
+      "target": {
+        "text": "concentrate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمرکز کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "analyze",
+      "target": {
+        "text": "analyze",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تحلیل کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "calculate",
+      "target": {
+        "text": "calculate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "محاسبه کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "prove",
+      "target": {
+        "text": "prove",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ثابت کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "measure",
+      "target": {
+        "text": "measure",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اندازه گرفتن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "publish",
+      "target": {
+        "text": "publish",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "منتشر کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "achieve",
+      "target": {
+        "text": "achieve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دست یافتن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "academic",
+      "target": {
+        "text": "academic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دانشگاهی"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "accurate",
+      "target": {
+        "text": "accurate",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دقیق"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "complex",
+      "target": {
+        "text": "complex",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پیچیده"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "practical",
+      "target": {
+        "text": "practical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عملی"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "strict",
+      "target": {
+        "text": "strict",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سخت‌گیر"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    }
+  ]
+}
