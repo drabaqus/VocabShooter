@@ -1,3 +1,4 @@
+import { badgesPage } from './badges';
 import { gardenPage } from './garden';
 import type { MenuPage } from './MenuPage';
 import { pathPage } from './path';
@@ -10,7 +11,7 @@ export type { LevelInfo, MenuPage, PageContext, WordInfo } from './MenuPage';
 
 /** Registry in menu order. */
 export const menuPages: ReadonlyMap<string, MenuPage> = new Map(
-  [profilePage, gardenPage, shopPage, wordsPage, pathPage, settingsPage].map((page) => [page.id, page]),
+  [profilePage, gardenPage, shopPage, badgesPage, wordsPage, pathPage, settingsPage].map((page) => [page.id, page]),
 );
 
 export const GARDEN_PAGE_ID = gardenPage.id;

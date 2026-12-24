@@ -1,4 +1,4 @@
-import { DECORATIONS } from '../config/farm';
+import { BADGES, DECORATIONS } from '../config/farm';
 import { isOrderDone } from '../core/farm';
 import type { UiText } from '../core/text';
 import type { FarmView } from '../services';
@@ -26,6 +26,12 @@ export function farmScene(text: UiText, farm: FarmView): HTMLElement {
   }
   panel.append(coinsLabel(text, farm.coins));
   return panel;
+}
+
+/** Badges earned in the round that just ended. */
+export function earnedBadges(text: UiText, ids: readonly string[]): HTMLElement[] {
+  return BADGES.filter((badge) => ids.includes(badge.id))
+    .map(({ id, icon }) => el('p', text.t('gameOver.badge', { badge: `${icon} ${text.t(`badge.${id}`)}` }), 'new-badge'));
 }
 
 export function ordersPanel(text: UiText, farm: FarmView, reward: number): HTMLElement {

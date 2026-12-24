@@ -35,6 +35,7 @@ src/
   services/   adapters to the outside world (storage, analytics, audio, later API/auth)
   ui/         Phaser scenes and DOM menus; the only place that draws
   config/     game settings (speeds, lane count, scores, timings)
+  wiring/     helpers of main.ts that connect the layers; only main.ts imports them (ADR 0006)
   main.ts     wiring: builds services, loads content, starts ui
 content/
   packs/      word packs (JSON)
@@ -58,9 +59,10 @@ lets us swap Phaser, storage or hosting without touching it.
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
-| Learning goal | add an entry in `src/config/goals.ts` + locale text; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
+| Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
 | Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` + locale text `decoration.<id>` |
+| Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Side-menu page | add a file in `src/ui/pages/` implementing `MenuPage`, register it in `src/ui/pages/index.ts` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |

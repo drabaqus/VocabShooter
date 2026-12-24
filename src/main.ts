@@ -3,7 +3,7 @@ import '@fontsource/vazirmatn/700.css';
 import './ui/styles.css';
 import './ui/farm.css';
 
-import { CEFR_LEVELS, createPlacementMode, createSeededRng, getGameMode, GameSession, placedLevel, type CefrLevel, type WordItem } from './core';
+import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { FARM_RULES } from './config/farm';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
@@ -21,8 +21,8 @@ import {
   type AudioService,
   type StorageService,
 } from './services';
-import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS, rulesForSpeed } from './config/game';
-import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, GOAL_WORD_SHARE, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
+import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
+import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
@@ -33,6 +33,8 @@ import { Menu } from './ui/menu';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
 import { GARDEN_PAGE_ID, LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
 import { SideMenu } from './ui/SideMenu';
+import { createFarmWords } from './wiring/farmWords';
+import { createRound, type RoundKind } from './wiring/rounds';
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
 async function main(): Promise<void> {
@@ -51,7 +53,7 @@ async function main(): Promise<void> {
   const menu = new Menu(host, text, () => sideMenu.open());
   const packs = loadPacks(bundledPackSources, log)
     .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
-  const library = new WordLibrary(packs, text.lang, GOAL_IDS, GAME_RULES.laneCount);
+  const library = new WordLibrary(packs, text.lang, GOAL_IDS, BASE_GOAL, GAME_RULES.laneCount);
   const { levels } = library;
   const firstLevel = levels[0];
   const mode = getGameMode(DEFAULT_SETTINGS.modeId);
@@ -96,52 +98,18 @@ async function main(): Promise<void> {
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
   const backStack = createBrowserBackStack();
-  /** Answers of the running placement test; null during normal play. */
-  let placement: boolean[] | null = null;
-  /** True while a round asks only the thirsty words of the garden. */
-  let isWatering = false;
-  const countWords = (matches: (id: string) => boolean) => library.allWords().filter((item) => matches(item.id)).length;
-  const thirstyCount = () => countWords((id) => progress.plant(id)?.thirsty ?? false);
-  const farm = new FarmService(storage, STORAGE_KEYS.farm, FARM_RULES, {
-    today: () => progress.today(),
-    flowers: () => countWords((id) => progress.plant(id)?.stage === 'flower'),
-    chances: () => {
-      const unseen = library.words(prefs.get('level'), goal()).filter((item) => progress.record(item.id) === undefined).length;
-      return {
-        thirsty: countWords((id) => (progress.plant(id)?.thirsty ?? false) && progress.status(id) !== 'mistake'),
-        mistakes: countWords((id) => progress.status(id) === 'mistake'),
-        newWords: Math.min(unseen, progress.newWordsLeft()),
-      };
-    },
-  });
+  let kind: RoundKind = { type: 'normal' };
+  const placementAnswers: boolean[] = [];
+  const level = () => prefs.get('level');
+  const farm = new FarmService(storage, STORAGE_KEYS.farm, FARM_RULES, createFarmWords(library, progress, level, goal));
   await farm.load();
   const round = new RoundLog(progress, farm);
 
-  const createSession = (): GameSession => {
-    round.start();
-    const rules = rulesForSpeed(prefs.get('speed'));
-    const common = { nativeLanguage: text.lang, rng, learning: progress };
-    if (placement !== null) {
-      placement = [];
-      const pools = levels.map((level) => library.baseWords(level));
-      const testRules = { ...rules, wordsPerRound: pools.length * PLACEMENT.wordsPerLevel };
-      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...common, items: pools.flat(), rules: testRules });
-    }
-    if (isWatering) {
-      const wordsPerRound = Math.min(rules.wordsPerRound, Math.max(1, thirstyCount()));
-      // The mode asks due words first; the other words only serve as wrong options.
-      return new GameSession(mode, { ...common, items: library.allWords(), rules: { ...rules, wordsPerRound } });
-    }
-    const itemIds = new Set(library.goalWords(prefs.get('level'), goal()).map((item) => item.id));
-    const items = library.words(prefs.get('level'), goal());
-    return new GameSession(mode, { ...common, items, rules, focus: { itemIds, share: GOAL_WORD_SHARE } });
-  };
-
-  const showPlacementResult = (answers: readonly boolean[]): void => {
-    const index = placedLevel(answers, PLACEMENT.wordsPerLevel, levels.length, PLACEMENT.passShare);
-    const level = levels[index] ?? firstLevel;
-    prefs.set('level', level);
-    const body = [text.t('placement.done', { level }), text.t(`level.${level}`), text.t('placement.change')];
+  const showPlacementResult = (): void => {
+    const index = placedLevel(placementAnswers, PLACEMENT.wordsPerLevel, levels.length, PLACEMENT.passShare);
+    const placed = levels[index] ?? firstLevel;
+    prefs.set('level', placed);
+    const body = [text.t('placement.done', { level: placed }), text.t(`level.${placed}`), text.t('placement.change')];
     menu.showMessage('placement.result', body, 'menu.play', play);
   };
 
@@ -149,25 +117,26 @@ async function main(): Promise<void> {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
-    createSession,
+    createSession: () => {
+      round.start();
+      placementAnswers.length = 0;
+      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed') });
+    },
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
-      placement?.push(correct);
+      if (kind.type === 'placement') placementAnswers.push(correct);
       round.record(itemId, correct);
     },
     onGameOver: (score, correct, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
-      if (placement !== null) {
-        const answers = placement;
-        return flow.finish(() => showPlacementResult(answers));
-      }
+      if (kind.type === 'placement') return flow.finish(showPlacementResult);
       const isNewBest = score > prefs.get('best');
       if (isNewBest) prefs.set('best', score);
       const played = library.allWords();
       const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
       const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
-      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(prefs.get('level')), missed, bloomed, coins: round.coins };
+      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
       showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
       flow.finish(showHome);
     },
@@ -175,8 +144,7 @@ async function main(): Promise<void> {
 
   const showStart = (): void => {
     showHome = showStart;
-    const level = prefs.get('level');
-    menu.showStart(text.t('menu.path', { goal: goalName(), level }), levelProgress(level), !progress.hasAnswers(), play);
+    menu.showStart(text.t('menu.path', { goal: goalName(), level: level() }), levelProgress(level()), !progress.hasAnswers(), play);
   };
   const showPause = (): void => {
     showHome = showPause;
@@ -186,22 +154,18 @@ async function main(): Promise<void> {
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
 
   function play(): void {
-    startRound(false);
+    startRound({ type: 'normal' });
   }
 
-  function startRound(watering: boolean): void {
-    placement = null;
-    isWatering = watering;
+  function startRound(next: RoundKind): void {
+    kind = next;
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     flow.play();
   }
 
   function showPlacementIntro(): void {
     const count = levels.length * PLACEMENT.wordsPerLevel;
-    menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => {
-      placement = [];
-      flow.play();
-    });
+    menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => startRound({ type: 'placement' }));
   }
 
   const onboarding = new Onboarding(menu, text, backStack, levels, (id) => id === BASE_GOAL || library.hasGoalWords(id), (plan: LearningPlan) => {
@@ -212,9 +176,15 @@ async function main(): Promise<void> {
     backStack.unwind(plan.level === null ? showPlacementIntro : showStart);
   });
 
+  const plotIds = GOAL_IDS.map((id) => ({ id, words: new Set(library.plotWords(id).map((item) => item.id)) }));
+  const plotsOf = (itemId: string) => plotIds.filter(({ words }) => words.has(itemId)).map(({ id }) => id);
+  const playFromMenu = (next: RoundKind): void => {
+    sideMenu.release();
+    startRound(next);
+  };
   const pages: PageContext = {
     text,
-    currentLevel: () => prefs.get('level'),
+    currentLevel: level,
     bestScore: () => prefs.get('best'),
     levels: () => CEFR_LEVELS.map((level) => ({ level, progress: levels.includes(level) ? levelProgress(level) : null })),
     words: () => library.allWords().flatMap((item): WordInfo[] => {
@@ -222,27 +192,25 @@ async function main(): Promise<void> {
       const record = progress.record(item.id);
       const plant = progress.plant(item.id);
       if (status === undefined || record === undefined || plant === undefined) return [];
-      return [{ id: item.id, plant, prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
+      return [{ id: item.id, plant, plots: plotsOf(item.id), prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
     }),
     speed: () => prefs.get('speed'),
     setSpeed: (value) => prefs.set('speed', value),
-    plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(prefs.get('level')).dailyGoal }) }),
+    plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {
       sideMenu.release();
       backStack.replaceTop(showStart);
       onboarding.start();
     },
-    waterGarden: () => {
-      sideMenu.release();
-      startRound(true);
-    },
+    waterGarden: () => playFromMenu({ type: 'watering' }),
+    playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
+    buyPlot: (id) => farm.buyPlot(id),
     farm: () => farm.view(),
     buy: (item) => farm.buy(item),
     openPage: (id) => sideMenu.openPage(id),
     playLevel: (level) => {
       prefs.set('level', level);
-      sideMenu.release();
-      play();
+      playFromMenu({ type: 'normal' });
     },
   };
   const sideMenu = new SideMenu(menu, menuPages, pages, backStack, () => showHome());

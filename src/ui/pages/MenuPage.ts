@@ -19,6 +19,8 @@ export interface WordInfo {
   readonly answer: string;
   readonly status: WordStatus;
   readonly plant: Plant;
+  /** Plots of the farm this word grows in. */
+  readonly plots: readonly string[];
   readonly correct: number;
   readonly wrong: number;
 }
@@ -41,6 +43,9 @@ export interface PageContext {
   farm(): FarmView;
   /** False when the item cannot be bought. */
   buy(item: Decoration): boolean;
+  /** False when the plot cannot be bought. */
+  buyPlot(id: string): boolean;
+  playPlot(id: string): void;
   openPage(id: string): void;
   playLevel(level: CefrLevel): void;
 }

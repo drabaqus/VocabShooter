@@ -7,6 +7,7 @@ import type { MenuPage, PageContext } from './pages';
 export class SideMenu {
   private isOpen = false;
   private isClosing = false;
+  private currentPage: string | null = null;
 
   constructor(
     private readonly menu: Menu,
@@ -43,11 +44,14 @@ export class SideMenu {
     if (page === undefined) return;
     this.enter();
     const { text } = this.ctx;
+    // Drawing the same page again, as after buying something, must not jump to the top.
+    const isRedraw = this.currentPage === id;
+    this.currentPage = id;
     this.menu.showCard([
       el('h2', text.t(page.titleKey)),
       ...page.render(this.ctx),
       button(text.t('nav.back'), 'secondary', () => this.close()),
-    ], false);
+    ], false, isRedraw);
   }
 
   close(): void {
@@ -61,6 +65,7 @@ export class SideMenu {
   release(): void {
     this.isOpen = false;
     this.isClosing = false;
+    this.currentPage = null;
   }
 
   private enter(): void {
