@@ -4,8 +4,10 @@ import { classicMode } from '../../src/core/modes/classic';
 import { createSeededRng } from '../../src/core/rng';
 import { ITEMS, RULES } from '../helpers';
 
-function newSession(items = ITEMS, rules = RULES) {
-  return new GameSession(classicMode, { items, nativeLanguage: 'fa', rules, rng: createSeededRng(9) });
+function newSession(items = ITEMS, rules = RULES, triggerHeld = true) {
+  const session = new GameSession(classicMode, { items, nativeLanguage: 'fa', rules, rng: createSeededRng(9) });
+  session.setTrigger(triggerHeld);
+  return session;
 }
 
 function runFor(session: GameSession, ms: number, step = 20): SessionEvent[] {
@@ -33,7 +35,26 @@ describe('GameSession', () => {
     expect(s.start()).toEqual([]);
   });
 
-  it('fires on its own at the configured rate', () => {
+  it('never fires untouched, and the unanswered word costs a life', () => {
+    const s = newSession(ITEMS, RULES, false);
+    s.start();
+    const events = runFor(s, RULES.baseFallMs + 40);
+    expect(events.some((e) => e.type === 'fired')).toBe(false);
+    expect(events.some((e) => e.type === 'missed')).toBe(true);
+    expect(s.state.lives).toBe(2);
+  });
+
+  it('fires shortly after a touch and stops when it ends', () => {
+    const s = newSession(ITEMS, { ...RULES, firstShotDelayMs: 1000, triggerDelayMs: 60 }, false);
+    s.start();
+    s.setTrigger(true);
+    expect(runFor(s, 40).filter((e) => e.type === 'fired')).toEqual([]);
+    expect(runFor(s, 20).filter((e) => e.type === 'fired')).toHaveLength(1);
+    s.setTrigger(false);
+    expect(runFor(s, 300).filter((e) => e.type === 'fired')).toEqual([]);
+  });
+
+  it('fires at the configured rate while the trigger is held', () => {
     const s = newSession();
     s.start();
     const fired = runFor(s, 300).filter((e) => e.type === 'fired');

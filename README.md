@@ -21,8 +21,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Play
 
-- The cannon fires on its own; it follows your finger smoothly (or 1–3 / hold ←→).
-- Rest between two options and the bullets hit nothing: a safe spot to think.
+- Touch and hold to fire; the cannon follows your finger. Lift it to stop and think.
+- Keyboard: hold Space to fire, aim with 1–3 or ←→.
 - An option is chosen after 10 hits; it grows as it is hit, then turns green or red.
 - Right answer: points, with a bonus for streaks. Wrong answer or a missed word: lose a life.
 - Words you are about to forget come first; new words are limited per day.

@@ -13,7 +13,7 @@ export interface SessionState {
   readonly question: Question | null;
   /** How far the options have fallen: 0 at the top, 1 at the bottom. */
   readonly progress: number;
-  /** Where the cannon is, in lane units (lane i spans i..i+1); it fires from there on its own. */
+  /** Where the cannon is, in lane units (lane i spans i..i+1); it fires from there while the trigger is held. */
   readonly cannonX: number;
   /** Hits taken by each lane's option in the current question. */
   readonly hits: readonly number[];
@@ -30,7 +30,7 @@ export type SessionEvent =
   | { readonly type: 'gameOver'; readonly score: number; readonly answered: number };
 
 /**
- * The whole game loop as plain data: the UI calls tick() every frame and aim() on input,
+ * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
  * then draws state and reacts to the returned events. No timers or rendering here.
  */
 export class GameSession {
@@ -38,6 +38,7 @@ export class GameSession {
   private fallMs = 1;
   private feedbackLeftMs = 0;
   private fireCooldownMs = 0;
+  private triggerHeld = false;
   private nextBulletId = 0;
   /** Where the player points; the cannon glides there. */
   private aimX: number;
@@ -78,6 +79,12 @@ export class GameSession {
     this.aimX = Math.min(this.ctx.rules.laneCount, Math.max(0, x));
   }
 
+  /** Bullets are fired only while the trigger is held. Safe to call every frame. */
+  setTrigger(held: boolean): void {
+    if (held && !this.triggerHeld) this.fireCooldownMs = this.ctx.rules.triggerDelayMs;
+    this.triggerHeld = held;
+  }
+
   tick(dtMs: number): SessionEvent[] {
     const dt = Math.min(Math.max(dtMs, 0), this.ctx.rules.maxTickMs);
     // The cannon also moves between questions, so the player can get into position.
@@ -104,8 +111,8 @@ export class GameSession {
     const progress = Math.min(1, this.s.progress + dt / this.fallMs);
 
     const bullets = [...this.s.bullets];
-    this.fireCooldownMs -= dt;
-    while (this.fireCooldownMs <= 0) {
+    if (this.triggerHeld) this.fireCooldownMs -= dt;
+    while (this.triggerHeld && this.fireCooldownMs <= 0) {
       // A bullet fired part-way through this tick has already flown for the rest of it.
       const flownMs = -this.fireCooldownMs;
       bullets.push({ id: this.nextBulletId++, x: this.s.cannonX, y: rules.cannonPosition + (rules.bulletSpeed * flownMs) / 1000 });

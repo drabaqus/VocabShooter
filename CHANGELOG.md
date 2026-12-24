@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (hold to fire)
+
+- The cannon fires only while the player touches the screen (or holds Space). Options that
+  reach the bottom without an answer still cost a life.
+
 ### Added (word memory and daily goal)
 
 - The game remembers each word and asks it again when it is about to be forgotten (spaced
