@@ -30,7 +30,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Words you are about to forget come first; new words are limited per day.
 - Daily goal: 20 correct answers. Reach it every day to keep the streak.
 - ☰ or the phone's back button pauses the game.
-- Your garden shows every word as a plant. Water the thirsty ones to review them.
+- Your farm shows every word as a plant. Water the thirsty ones to review them, earn coins,
+  fill daily orders and decorate the farm.
 - ☰ opens your profile, word list, learning path (choose a level) and game speed.
 - Words fall a little faster after each question.
 

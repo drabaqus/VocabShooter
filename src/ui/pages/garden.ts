@@ -1,7 +1,10 @@
+import { FARM_RULES } from '../../config/farm';
 import { PLANT_STAGES } from '../../core/learning/garden';
 import { button, el } from '../dom';
+import { farmScene, ordersPanel } from '../farmPanel';
 import { plantArt } from '../plants';
 import type { MenuPage, PageContext, WordInfo } from './MenuPage';
+import { shopPage } from './shop';
 
 /** Tapping a plant turns its label over: word, meaning, word. */
 function plantTile(ctx: PageContext, { id, prompt, answer, plant }: WordInfo): HTMLElement {
@@ -37,11 +40,15 @@ export const gardenPage: MenuPage = {
     const thirsty = words.filter(({ plant }) => plant.thirsty).length;
     const list = el('ul', '', 'garden');
     list.append(...words.map((word) => plantTile(ctx, word)));
+    const farm = ctx.farm();
     return [
+      farmScene(text, farm),
       el('p', text.t('garden.count', { plants: words.length, flowers })),
       ...(thirsty > 0
         ? [el('p', text.t('garden.thirstyCount', { count: thirsty })), button(text.t('garden.water'), 'primary', () => ctx.waterGarden())]
         : [el('p', text.t('garden.allFresh'))]),
+      ordersPanel(text, farm, FARM_RULES.coinsForOrder),
+      button(text.t('shop.title'), 'secondary', () => ctx.openPage(shopPage.id)),
       list,
       el('p', text.t('garden.hint'), 'muted small'),
     ];

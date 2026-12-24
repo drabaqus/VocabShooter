@@ -13,6 +13,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Streak shields: one missed day no longer ends the streak. Players start with one and earn
   one every 5 days, at most two.
 
+### Added (farm)
+
+- The garden is now a farm (ADR 0005). Learning earns coins: new words, reviews on time and
+  up to three daily orders. Coins buy decorations; flowers raise the farm level, which
+  unlocks more of them. Nothing is lost by staying away.
+- A test that word ids are unique across all packs of one taught language.
+
 ### Added (goals and work words)
 
 - Three one-tap questions before the first game: goal, level and daily time. They can be

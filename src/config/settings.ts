@@ -16,6 +16,7 @@ export const STORAGE_KEYS = {
   speed: 'speed',
   goal: 'goal',
   dailyMinutes: 'dailyMinutes',
+  farm: 'farm',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */

@@ -7,3 +7,4 @@ export * from './bullets';
 export * from './modes';
 export * from './powerups';
 export * from './learning';
+export * from './farm';

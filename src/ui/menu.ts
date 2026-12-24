@@ -13,6 +13,8 @@ export interface GameResult {
   readonly missed: readonly MissedWord[];
   /** Words that flowered in this round. */
   readonly bloomed: readonly string[];
+  /** Farm coins earned in this round. */
+  readonly coins: number;
 }
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
@@ -54,12 +56,13 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
-    const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed } = result;
+    const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins } = result;
     this.showCard([
       el('h2', this.text.t('gameOver.title')),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', this.text.t('gameOver.score', { score })),
       el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
+      ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
       ...bloomedWords(this.text, bloomed),
       ...missedWords(this.text, missed),
       dailyPanel(this.text, progress),

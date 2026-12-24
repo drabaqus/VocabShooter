@@ -5,3 +5,5 @@ export { NoopAnalyticsService, type AnalyticsService, type AnalyticsProps } from
 export { NoopAudioService, type AudioService } from './AudioService';
 export { ProgressService, systemClock, type Clock, type ProgressSummary } from './ProgressService';
 export { PreferencesService, oneOf, type Preference } from './PreferencesService';
+export { FarmService, type FarmView } from './FarmService';
+export { RoundLog } from './RoundLog';

@@ -3,13 +3,14 @@ import type { MenuPage } from './MenuPage';
 import { pathPage } from './path';
 import { profilePage } from './profile';
 import { settingsPage } from './settings';
+import { shopPage } from './shop';
 import { wordsPage } from './words';
 
 export type { LevelInfo, MenuPage, PageContext, WordInfo } from './MenuPage';
 
 /** Registry in menu order. */
 export const menuPages: ReadonlyMap<string, MenuPage> = new Map(
-  [profilePage, gardenPage, wordsPage, pathPage, settingsPage].map((page) => [page.id, page]),
+  [profilePage, gardenPage, shopPage, wordsPage, pathPage, settingsPage].map((page) => [page.id, page]),
 );
 
 export const GARDEN_PAGE_ID = gardenPage.id;

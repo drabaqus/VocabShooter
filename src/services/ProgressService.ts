@@ -139,7 +139,7 @@ export class ProgressService implements LearningView {
     return { ...saved, shields: Math.min(this.rules.maxShields, Math.max(0, shields)) };
   }
 
-  private today(): number {
+  today(): number {
     return this.dayOf(this.now());
   }
 
