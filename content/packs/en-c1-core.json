@@ -1056,7 +1056,7 @@
         "pos": "verb"
       },
       "translations": {
-        "fa": "از شدت کاستن"
+        "fa": "کم‌اثر کردن"
       },
       "distractorHints": [
         "effect-verb"
@@ -1538,7 +1538,7 @@
         "pos": "adjective"
       },
       "translations": {
-        "fa": "نیرومند"
+        "fa": "مستحکم"
       },
       "distractorHints": [
         "work-quality"
@@ -1551,7 +1551,7 @@
         "pos": "adjective"
       },
       "translations": {
-        "fa": "قابل اجرا"
+        "fa": "شدنی"
       },
       "distractorHints": [
         "work-quality"

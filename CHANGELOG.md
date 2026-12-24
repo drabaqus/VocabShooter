@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (word meanings)
+
+- Clearer Persian meanings for elegant, mitigate, robust and viable, and one spelling style for
+  stroke, species and primarily.
+
 ### Added (B2 vocabulary)
 
 - Added 150 B2 English words with Persian meanings and 30 same-part-of-speech distractor groups.
