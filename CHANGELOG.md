@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed (word packs)
+
+- Clearer Persian translations for six words, and the spelling of T-shirt, full-time and
+  part-time.
+
+### Changed (garden artwork)
+
+- Replaced garden emoji with clay sprouts, buds and five flower varieties, each with a gently wilted thirsty pose.
+
+### Added (B1 word packs)
+
+- B1 word packs with Persian translations: `en-b1-core` (150 everyday words, topics
+  `["daily-life"]`) and `en-b1-work` (50 work words, topics `["work"]`).
+
 ### Added (base everyday word packs)
 
 - More everyday words with Persian translations for everyone: `en-a1-base` (100 words) and
