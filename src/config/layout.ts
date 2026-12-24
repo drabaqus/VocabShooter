@@ -57,6 +57,15 @@ export const BOSS = {
   defeatMs: 700,
 } as const;
 
+/** The button under a word that is only heard. */
+export const SKIP = {
+  width: 330,
+  height: 62,
+  touchHeight: 92,
+  offsetY: 14,
+  line: 3,
+} as const;
+
 export const BANNER = {
   /** Distance from the options, so it never covers a word that is being read. */
   belowRow: 290,
@@ -100,6 +109,7 @@ export const FONT = {
   captionSize: 38,
   bannerSize: 46,
   meterSize: 40,
+  skipSize: 30,
   optionSize: 44,
   optionMinSize: 22,
   resultSize: 36,

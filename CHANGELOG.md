@@ -9,6 +9,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Added 150 B2 English words with Persian meanings and 30 same-part-of-speech distractor groups.
 
+### Fixed (missing word, listening)
+
+- On some phones the English word at the top, or an English option, could stay invisible when
+  Persian and English questions followed each other.
+- A question asked by ear has a button "I can't listen": it shows the word at once, and no such
+  question comes for half an hour. The settings can turn them off for good.
+
 ### Added (varied rounds)
 
 - Known words are asked in four ways: meaning, the other way round, by ear, or with a missing

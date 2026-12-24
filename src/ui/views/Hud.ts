@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { UiText } from '../../core/text';
 import type { CanvasTheme } from '../../config/theme';
 import { FONT, HUD, LAYOUT, VIEW } from '../../config/layout';
+import { addText } from './addText';
 
 /** Pause button, score and place in the round. Score and round swap sides in right-to-left locales. */
 export class Hud {
@@ -24,8 +25,8 @@ export class Hud {
     pills.fillRoundedRect(left - HUD.padding, top, HUD.pillWidth, HUD.height, HUD.radius);
     pills.fillRoundedRect(right + HUD.padding - HUD.pillWidth, top, HUD.pillWidth, HUD.height, HUD.radius);
     this.addPauseButton(scene, pills.fillStyle(theme.icon, 1), onMenu);
-    this.score = scene.add.text(start, LAYOUT.hudY, '', style).setOrigin(rtl ? 1 : 0, 0.5);
-    this.round = scene.add.text(end, LAYOUT.hudY, '', style).setOrigin(rtl ? 0 : 1, 0.5);
+    this.score = addText(scene, start, LAYOUT.hudY, style).setOrigin(rtl ? 1 : 0, 0.5);
+    this.round = addText(scene, end, LAYOUT.hudY, style).setOrigin(rtl ? 0 : 1, 0.5);
   }
 
   private addPauseButton(scene: Phaser.Scene, graphics: Phaser.GameObjects.Graphics, onMenu: () => void): void {
