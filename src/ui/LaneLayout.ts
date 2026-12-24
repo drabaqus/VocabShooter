@@ -9,15 +9,20 @@ export class LaneLayout {
   }
 
   centerX(lane: number): number {
-    return this.laneWidth * (lane + 0.5);
+    return this.toPixelX(lane + 0.5);
   }
 
-  laneAt(x: number): number {
-    return Math.min(this.laneCount - 1, Math.max(0, Math.floor(x / this.laneWidth)));
+  /** Core lane units (lane i spans i..i+1) to canvas pixels. */
+  toPixelX(x: number): number {
+    return x * this.laneWidth;
   }
 
-  /** Screen y of the falling row's centre for progress 0..1. */
-  fallY(progress: number): number {
-    return LAYOUT.fallTopY + (LAYOUT.fallBottomY - LAYOUT.fallTopY) * progress;
+  toLaneX(pixelX: number): number {
+    return pixelX / this.laneWidth;
+  }
+
+  /** Screen y for a field position (0 = start of the fall, 1 = missed). */
+  fallY(position: number): number {
+    return LAYOUT.fallTopY + (LAYOUT.fallBottomY - LAYOUT.fallTopY) * position;
   }
 }

@@ -28,7 +28,7 @@ describe('GameSession', () => {
     const s = newSession();
     expect(s.start()[0]?.type).toBe('question');
     expect(s.state.phase).toBe('falling');
-    expect(s.state.aimLane).toBe(1);
+    expect(s.state.cannonX).toBe(1.5);
     expect(s.state.hits).toEqual([0, 0, 0]);
     expect(s.start()).toEqual([]);
   });
@@ -38,7 +38,7 @@ describe('GameSession', () => {
     s.start();
     const fired = runFor(s, 300).filter((e) => e.type === 'fired');
     expect(fired).toHaveLength(3);
-    expect(fired.every((e) => e.type === 'fired' && e.lane === 1)).toBe(true);
+    expect(fired.every((e) => e.type === 'fired' && e.x === 1.5)).toBe(true);
   });
 
   it('waits before the first shot of each question', () => {
@@ -62,7 +62,7 @@ describe('GameSession', () => {
     const s = newSession();
     s.start();
     const lane = s.state.question!.correctLane;
-    s.aim(lane);
+    s.aim(lane + 0.5);
     const events = runUntil(s, 'correct');
     expect(events.filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect);
     expect(events.at(-1)).toEqual({ type: 'correct', lane, points: 10 });
@@ -74,7 +74,7 @@ describe('GameSession', () => {
   it('stops firing during feedback, then asks the next question', () => {
     const s = newSession();
     s.start();
-    s.aim(s.state.question!.correctLane);
+    s.aim(s.state.question!.correctLane + 0.5);
     runUntil(s, 'correct');
     const events = runFor(s, RULES.feedbackMs);
     expect(events.filter((e) => e.type === 'fired')).toEqual([]);
@@ -87,7 +87,7 @@ describe('GameSession', () => {
     s.start();
     const correct = s.state.question!.correctLane;
     const wrong = (correct + 1) % RULES.laneCount;
-    s.aim(wrong);
+    s.aim(wrong + 0.5);
     const last = runUntil(s, 'wrong').at(-1);
     expect(last).toEqual({ type: 'wrong', lane: wrong, correctLane: correct });
     expect(s.state.lives).toBe(2);
@@ -97,19 +97,47 @@ describe('GameSession', () => {
   it('keeps hits per lane when the player switches aim', () => {
     const s = newSession(ITEMS, { ...RULES, hitsToSelect: 100 });
     s.start();
-    s.aim(0);
+    s.aim(0.5);
     runUntil(s, 'hit');
-    s.aim(2);
+    s.aim(2.5);
     runFor(s, 400);
     expect(s.state.hits[0]).toBeGreaterThan(0);
     expect(s.state.hits[2]).toBeGreaterThan(0);
   });
 
-  it('ignores invalid aim', () => {
+  it('glides to any position at the configured speed', () => {
+    const s = newSession(ITEMS, { ...RULES, cannonSpeed: 5 });
+    s.start();
+    s.aim(2.2);
+    s.tick(100);
+    expect(s.state.cannonX).toBeCloseTo(2);
+    s.tick(100);
+    expect(s.state.cannonX).toBe(2.2);
+  });
+
+  it('keeps the cannon on the field and ignores a non-number', () => {
     const s = newSession();
     s.start();
-    for (const lane of [-1, 3, 0.5]) s.aim(lane);
-    expect(s.state.aimLane).toBe(1);
+    s.aim(99);
+    s.tick(100);
+    expect(s.state.cannonX).toBe(RULES.laneCount);
+    s.aim(-5);
+    s.tick(100);
+    expect(s.state.cannonX).toBe(0);
+    s.aim(Number.NaN);
+    s.tick(100);
+    expect(s.state.cannonX).toBe(0);
+  });
+
+  it('hits nothing while the cannon rests between two options', () => {
+    const s = newSession();
+    s.start();
+    s.aim(1);
+    const events = runFor(s, RULES.baseFallMs - 40);
+    expect(events.some((e) => e.type === 'fired')).toBe(true);
+    expect(events.some((e) => e.type === 'hit')).toBe(false);
+    // Stray bullets leave the field instead of piling up.
+    expect(s.state.bullets.length).toBeLessThan(4);
   });
 
   it('counts a miss when options reach the bottom unselected', () => {

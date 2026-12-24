@@ -70,4 +70,10 @@ export interface GameRules {
   readonly bulletSpeed: number;
   /** Half the option's height in field units, so bullets hit its bottom edge. */
   readonly targetHalfHeight: number;
+  /** Half the option's width in lane units; bullets fired at the gap beside it hit nothing. */
+  readonly targetHalfWidth: number;
+  /** Where bullets that hit nothing leave the field (above the start of the fall). */
+  readonly bulletExitY: number;
+  /** Top speed of the cannon in lanes per second; it glides to where the player points. */
+  readonly cannonSpeed: number;
 }

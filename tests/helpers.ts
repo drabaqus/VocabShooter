@@ -17,6 +17,9 @@ export const RULES: GameRules = {
   cannonPosition: 1.2,
   bulletSpeed: 10,
   targetHalfHeight: 0.05,
+  targetHalfWidth: 0.4,
+  bulletExitY: -0.2,
+  cannonSpeed: 100,
 };
 
 export function item(id: string, fa: string, pos = 'noun', hints: string[] = []): WordItem {

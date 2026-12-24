@@ -16,6 +16,9 @@ export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle
     backgroundColor: COLORS.background,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 2 },
+    // Sound goes through AudioService, so Phaser's own audio system would only cost start-up time.
+    audio: { noAudio: true },
+    render: { powerPreference: 'high-performance' },
     scene: [],
   });
   game.scene.add(GAME_SCENE_KEY, new GameScene(deps), false);

@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (smooth aiming)
+
+- The cannon glides anywhere across the field and follows the finger instead of jumping
+  between three lanes. Bullets fly from where it really is; bullets aimed at the gap
+  between two options hit nothing, so the gap is a safe place to think.
+- More time to choose: slower fall, longer pause before the first shot, slower fire rate.
+- Faster drawing: option boxes, bullets and cannon are pre-drawn textures instead of
+  vector shapes, and the HUD is only reformatted when a number changes.
+
 ### Added (level selection)
 
 - Choose a CEFR level before playing. The game remembers the selection and lets players

@@ -2,42 +2,32 @@ import Phaser from 'phaser';
 import type { Bullet } from '../../core/bullets';
 import { detectDirection } from '../../core/text';
 import { COLORS, FONT, LAYOUT, VIEW } from '../../config/layout';
-import { FIELD_UNIT_PX } from '../../config/game';
 import type { LaneLayout } from '../LaneLayout';
+import { TEXTURES } from './textures';
 
 /** Static lanes, the prompt word, the cannon and the bullets in flight. */
 export class Field {
   private readonly prompt: Phaser.GameObjects.Text;
-  private readonly cannon: Phaser.GameObjects.Triangle;
-  private readonly bullets: Phaser.GameObjects.Arc[] = [];
-  private aimedLane = -1;
+  private readonly cannon: Phaser.GameObjects.Image;
+  private readonly bullets: Phaser.GameObjects.Image[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
-    const g = scene.add.graphics();
     const top = LAYOUT.fallTopY - LAYOUT.targetHeight;
+    const height = VIEW.height - top;
     for (let lane = 0; lane < lanes.laneCount; lane++) {
-      g.fillStyle(lane % 2 === 0 ? COLORS.lane : COLORS.background, 1);
-      g.fillRect(lane * lanes.laneWidth, top, lanes.laneWidth, VIEW.height);
-      if (lane > 0) {
-        g.fillStyle(COLORS.laneDivider, 1);
-        g.fillRect(lane * lanes.laneWidth, top, LAYOUT.laneDividerWidth, VIEW.height);
-      }
+      const left = lane * lanes.laneWidth;
+      const color = lane % 2 === 0 ? COLORS.lane : COLORS.background;
+      scene.add.rectangle(left, top, lanes.laneWidth, height, color).setOrigin(0);
+      if (lane > 0) scene.add.rectangle(left, top, LAYOUT.laneDividerWidth, height, COLORS.laneDivider).setOrigin(0);
     }
     this.prompt = scene.add
       .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: COLORS.promptText })
       .setOrigin(0.5);
+    // Depth 1 keeps bullets and cannon above the falling options.
     for (let i = 0; i < LAYOUT.bulletPoolSize; i++) {
-      this.bullets.push(scene.add.circle(0, 0, LAYOUT.bulletRadius, COLORS.bullet).setVisible(false));
+      this.bullets.push(scene.add.image(0, 0, TEXTURES.bullet).setVisible(false).setDepth(1));
     }
-    const w = LAYOUT.cannonWidth;
-    const h = LAYOUT.cannonHeight;
-    this.cannon = scene.add.triangle(0, LAYOUT.cannonY, 0, h, w / 2, 0, w, h, COLORS.cannon);
-  }
-
-  /** Bullets drawn above the falling options. */
-  bringBulletsToTop(): void {
-    for (const b of this.bullets) b.setDepth(1);
-    this.cannon.setDepth(1);
+    this.cannon = scene.add.image(0, LAYOUT.cannonY, TEXTURES.cannon).setDepth(1);
   }
 
   setPrompt(text: string): void {
@@ -45,19 +35,14 @@ export class Field {
     this.prompt.setText(text);
   }
 
-  aimAt(lane: number): void {
-    if (lane === this.aimedLane) return;
-    const first = this.aimedLane < 0;
-    this.aimedLane = lane;
-    const x = this.lanes.centerX(lane);
-    if (first) {
-      this.cannon.setX(x);
-      return;
-    }
-    this.scene.tweens.add({ targets: this.cannon, x, duration: LAYOUT.cannonMoveMs, ease: 'Quad.Out' });
+  /** Follows the cannon exactly; core already smooths its movement. */
+  drawCannon(x: number): void {
+    const half = LAYOUT.cannonWidth / 2;
+    this.cannon.setX(Phaser.Math.Clamp(this.lanes.toPixelX(x), half, VIEW.width - half));
   }
 
   recoil(): void {
+    this.scene.tweens.killTweensOf(this.cannon);
     this.cannon.setY(LAYOUT.cannonY + LAYOUT.recoilPx);
     this.scene.tweens.add({ targets: this.cannon, y: LAYOUT.cannonY, duration: LAYOUT.recoilMs });
   }
@@ -65,11 +50,8 @@ export class Field {
   drawBullets(bullets: readonly Bullet[]): void {
     this.bullets.forEach((sprite, i) => {
       const b = bullets[i];
-      if (b === undefined) {
-        sprite.setVisible(false);
-        return;
-      }
-      sprite.setPosition(this.lanes.centerX(b.lane), LAYOUT.fallTopY + b.y * FIELD_UNIT_PX).setVisible(true);
+      sprite.setVisible(b !== undefined);
+      if (b !== undefined) sprite.setPosition(this.lanes.toPixelX(b.x), this.lanes.fallY(b.y));
     });
   }
 }
