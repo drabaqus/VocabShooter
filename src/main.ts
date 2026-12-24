@@ -1,17 +1,21 @@
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/700.css';
 import './ui/styles.css';
+import './ui/farm.css';
 
 import { CEFR_LEVELS, createPlacementMode, createSeededRng, getGameMode, GameSession, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
+import { FARM_RULES } from './config/farm';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
+  FarmService,
   LocalStorageService,
   NoopAnalyticsService,
   NoopAudioService,
   oneOf,
   PreferencesService,
   ProgressService,
+  RoundLog,
   systemClock,
   type AnalyticsService,
   type AudioService,
@@ -91,18 +95,30 @@ async function main(): Promise<void> {
   const levelProgress = (level: CefrLevel) => progress.summary(library.words(level, goal()).map((item) => item.id));
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
-  const missedIds = new Set<string>();
-  const bloomedIds = new Set<string>();
   const backStack = createBrowserBackStack();
   /** Answers of the running placement test; null during normal play. */
   let placement: boolean[] | null = null;
   /** True while a round asks only the thirsty words of the garden. */
   let isWatering = false;
-  const thirstyCount = () => library.allWords().filter((item) => progress.plant(item.id)?.thirsty).length;
+  const countWords = (matches: (id: string) => boolean) => library.allWords().filter((item) => matches(item.id)).length;
+  const thirstyCount = () => countWords((id) => progress.plant(id)?.thirsty ?? false);
+  const farm = new FarmService(storage, STORAGE_KEYS.farm, FARM_RULES, {
+    today: () => progress.today(),
+    flowers: () => countWords((id) => progress.plant(id)?.stage === 'flower'),
+    chances: () => {
+      const unseen = library.words(prefs.get('level'), goal()).filter((item) => progress.record(item.id) === undefined).length;
+      return {
+        thirsty: countWords((id) => (progress.plant(id)?.thirsty ?? false) && progress.status(id) !== 'mistake'),
+        mistakes: countWords((id) => progress.status(id) === 'mistake'),
+        newWords: Math.min(unseen, progress.newWordsLeft()),
+      };
+    },
+  });
+  await farm.load();
+  const round = new RoundLog(progress, farm);
 
   const createSession = (): GameSession => {
-    missedIds.clear();
-    bloomedIds.clear();
+    round.start();
     const rules = rulesForSpeed(prefs.get('speed'));
     const common = { nativeLanguage: text.lang, rng, learning: progress };
     if (placement !== null) {
@@ -136,11 +152,8 @@ async function main(): Promise<void> {
     createSession,
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
-      if (!correct) missedIds.add(itemId);
       placement?.push(correct);
-      const wasFlower = progress.plant(itemId)?.stage === 'flower';
-      void progress.recordAnswer(itemId, correct);
-      if (!wasFlower && progress.plant(itemId)?.stage === 'flower') bloomedIds.add(itemId);
+      round.record(itemId, correct);
     },
     onGameOver: (score, correct, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
@@ -151,10 +164,10 @@ async function main(): Promise<void> {
       const isNewBest = score > prefs.get('best');
       if (isNewBest) prefs.set('best', score);
       const played = library.allWords();
-      const bloomed = played.filter((item) => bloomedIds.has(item.id)).map((item) => item.target.text);
-      const missed = played.filter((item) => missedIds.has(item.id))
+      const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
+      const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
-      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(prefs.get('level')), missed, bloomed };
+      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(prefs.get('level')), missed, bloomed, coins: round.coins };
       showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
       flow.finish(showHome);
     },
@@ -223,6 +236,9 @@ async function main(): Promise<void> {
       sideMenu.release();
       startRound(true);
     },
+    farm: () => farm.view(),
+    buy: (item) => farm.buy(item),
+    openPage: (id) => sideMenu.openPage(id),
     playLevel: (level) => {
       prefs.set('level', level);
       sideMenu.release();

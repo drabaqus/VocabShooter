@@ -37,6 +37,11 @@ describe('bundled content', () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it('uses every word id once per taught language, because word memory is stored by id', () => {
+    const ids = packs.flatMap((p) => p.items.map((i) => `${p.targetLanguage}:${i.id}`));
+    expect(ids.filter((id, i) => ids.indexOf(id) !== i)).toEqual([]);
+  });
+
   it.each(packs.map((p) => [p.id, p] as const))('%s can fill three lanes for every Persian item', (_id, pack) => {
     const pool = playableItems(pack.items, 'fa');
     expect(pool.length).toBe(pack.items.length);

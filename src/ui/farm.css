@@ -1,0 +1,22 @@
+.farm-scene {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: center;
+  gap: 4px 14px;
+  min-height: 96px;
+  margin-bottom: 12px;
+  padding: 24px 12px 10px;
+  border-radius: 12px;
+  background: linear-gradient(#cfe0c0, #dfe3a8 45%, #93b03c 46%, #6f9428);
+}
+.decoration { font-size: 2.2rem; line-height: 1.2; }
+.card .coins { margin: 8px 0; font-size: 1.2rem; font-weight: 700; }
+
+.shop { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.shop .step { height: 100%; justify-items: center; border-color: #dcbf87; }
+.shop .step strong { font-size: 1.05rem; }
+.shop .step.owned { opacity: 1; border-color: var(--accent); }
+
+/* Keeps the raised button clear of the panel below it. */
+.card .primary + .panel { margin-top: 20px; }

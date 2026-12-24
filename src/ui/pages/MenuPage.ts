@@ -3,6 +3,8 @@ import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
 import type { CefrLevel } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
+import type { Decoration } from '../../config/farm';
+import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
 
 export interface LevelInfo {
@@ -36,6 +38,10 @@ export interface PageContext {
   changePlan(): void;
   /** Starts a round of the words that are due for review, from all levels. */
   waterGarden(): void;
+  farm(): FarmView;
+  /** False when the item cannot be bought. */
+  buy(item: Decoration): boolean;
+  openPage(id: string): void;
   playLevel(level: CefrLevel): void;
 }
 
