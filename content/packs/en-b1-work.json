@@ -1,0 +1,661 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-work",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "work"
+  ],
+  "items": [
+    {
+      "id": "career",
+      "target": {
+        "text": "career",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حرفه"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "promotion",
+      "target": {
+        "text": "promotion",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ترفیع"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "resume",
+      "target": {
+        "text": "résumé",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رزومه"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "qualification",
+      "target": {
+        "text": "qualification",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صلاحیت"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "degree",
+      "target": {
+        "text": "degree",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مدرک تحصیلی"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "reference",
+      "target": {
+        "text": "reference",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معرفی‌نامه"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "vacancy",
+      "target": {
+        "text": "vacancy",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرصت شغلی"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "retirement",
+      "target": {
+        "text": "retirement",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بازنشستگی"
+      },
+      "distractorHints": [
+        "career"
+      ]
+    },
+    {
+      "id": "bonus",
+      "target": {
+        "text": "bonus",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پاداش"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "invoice",
+      "target": {
+        "text": "invoice",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فاکتور"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "expense",
+      "target": {
+        "text": "expense",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هزینه"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "profit",
+      "target": {
+        "text": "profit",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سود"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "loss",
+      "target": {
+        "text": "loss",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زیان"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "investment",
+      "target": {
+        "text": "investment",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سرمایه‌گذاری"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "pension",
+      "target": {
+        "text": "pension",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مستمری"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "client",
+      "target": {
+        "text": "client",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مراجعه‌کننده"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "supplier",
+      "target": {
+        "text": "supplier",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تأمین‌کننده"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "supervisor",
+      "target": {
+        "text": "supervisor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سرپرست"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "candidate",
+      "target": {
+        "text": "candidate",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "داوطلب"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "intern",
+      "target": {
+        "text": "intern",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارآموز"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "assistant",
+      "target": {
+        "text": "assistant",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دستیار"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "deadline",
+      "target": {
+        "text": "deadline",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ضرب‌الاجل"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "target",
+      "target": {
+        "text": "target",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هدف کاری"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "strategy",
+      "target": {
+        "text": "strategy",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "راهبرد"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "responsibility",
+      "target": {
+        "text": "responsibility",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسئولیت"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "productivity",
+      "target": {
+        "text": "productivity",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بهره‌وری"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "feedback",
+      "target": {
+        "text": "feedback",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بازخورد"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "priority",
+      "target": {
+        "text": "priority",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اولویت"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "policy",
+      "target": {
+        "text": "policy",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سیاست کاری"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "negotiate",
+      "target": {
+        "text": "negotiate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مذاکره کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "manage",
+      "target": {
+        "text": "manage",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مدیریت کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "organize",
+      "target": {
+        "text": "organize",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سازمان‌دهی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "delegate",
+      "target": {
+        "text": "delegate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "واگذار کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "collaborate",
+      "target": {
+        "text": "collaborate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "همکاری کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "resign",
+      "target": {
+        "text": "resign",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "استعفا دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "retire",
+      "target": {
+        "text": "retire",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بازنشسته شدن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "recruit",
+      "target": {
+        "text": "recruit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جذب کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "promote",
+      "target": {
+        "text": "promote",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارتقا دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "approve",
+      "target": {
+        "text": "approve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تأیید کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "reject",
+      "target": {
+        "text": "reject",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رد درخواست"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "evaluate",
+      "target": {
+        "text": "evaluate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارزیابی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "ambitious",
+      "target": {
+        "text": "ambitious",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بلندپرواز"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "flexible",
+      "target": {
+        "text": "flexible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "انعطاف‌پذیر"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "efficient",
+      "target": {
+        "text": "efficient",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کارآمد"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "experienced",
+      "target": {
+        "text": "experienced",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "باتجربه"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "professional",
+      "target": {
+        "text": "professional",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "حرفه‌ای"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "permanent",
+      "target": {
+        "text": "permanent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دائمی"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "temporary",
+      "target": {
+        "text": "temporary",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "موقتی"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "full-time",
+      "target": {
+        "text": "full time",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تمام‌وقت"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "part-time",
+      "target": {
+        "text": "part time",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پاره‌وقت"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    }
+  ]
+}
