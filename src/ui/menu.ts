@@ -2,6 +2,7 @@ import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
+import { soundButton, type SoundSwitch } from './soundButton';
 import { bloomedWords, dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
 
 export interface GameResult {
@@ -49,11 +50,12 @@ export class Menu {
     ], false);
   }
 
-  showPause(onResume: () => void, onQuit: () => void): void {
+  showPause(sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
     this.showCard([
       el('h2', this.text.t('pause.title')),
       el('p', this.text.t('pause.saved'), 'muted'),
       button(this.text.t('pause.resume'), 'primary', onResume),
+      soundButton(this.text, sound),
       button(this.text.t('pause.quit'), 'secondary', onQuit),
     ], true);
   }

@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (sound)
+
+- Sound effects for shots, hits (rising until the option breaks), right and wrong answers,
+  watering, buying, the end of a round and new badges. They are generated, without audio files.
+- Sound can be switched off on the pause screen and in the settings; the choice is saved.
+
 ### Added (plots and badges)
 
 - The farm has a plot for every learning goal, each with its own level and its own rounds.

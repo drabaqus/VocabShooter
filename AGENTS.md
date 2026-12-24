@@ -65,6 +65,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Side-menu page | add a file in `src/ui/pages/` implementing `MenuPage`, register it in `src/ui/pages/index.ts` |
+| Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |

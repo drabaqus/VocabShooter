@@ -149,6 +149,8 @@
     "pause.resume": "ادامه",
     "pause.quit": "پایان این دور",
     "settings.speedHint": "سرعت تازه از دور بعد شروع می‌شود.",
+    "sound.on": "🔊 صدا روشن است",
+    "sound.off": "🔇 صدا خاموش است",
     "nav.open": "منو",
     "nav.close": "بستن",
     "nav.back": "بازگشت",
