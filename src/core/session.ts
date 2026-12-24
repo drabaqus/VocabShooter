@@ -24,7 +24,7 @@ export interface SessionState {
 export type SessionEvent =
   | { readonly type: 'question'; readonly question: Question; readonly fallMs: number }
   | { readonly type: 'fired'; readonly x: number }
-  | { readonly type: 'hit'; readonly lane: number; readonly hits: number }
+  | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }
   | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
   | { readonly type: 'missed'; readonly correctLane: number }
@@ -127,12 +127,13 @@ export class GameSession {
       exitY: rules.bulletExitY,
     });
     const hits = [...this.s.hits];
+    const hitsNeeded = this.s.question?.hitsNeeded ?? Infinity;
     this.s = { ...this.s, progress, bullets: step.flying, hits };
     for (const lane of step.hitLanes) {
       const count = (hits[lane] ?? 0) + 1;
       hits[lane] = count;
-      events.push({ type: 'hit', lane, hits: count });
-      if (count >= rules.hitsToSelect) return [...events, ...this.answer(lane)];
+      events.push({ type: 'hit', lane, hits: count, hitsNeeded });
+      if (count >= hitsNeeded) return [...events, ...this.answer(lane)];
     }
 
     if (progress >= 1) {

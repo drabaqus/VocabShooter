@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GameSession, type SessionEvent } from '../../src/core/session';
+import type { LearningView } from '../../src/core/learning/memory';
 import { classicMode } from '../../src/core/modes/classic';
 import { createSeededRng } from '../../src/core/rng';
 import { ITEMS, RULES } from '../helpers';
@@ -9,6 +10,8 @@ function newSession(items = ITEMS, rules = RULES, triggerHeld = true) {
   session.setTrigger(triggerHeld);
   return session;
 }
+
+const hitsFor = (n: number) => ({ new: n, mistake: n, learning: n, strong: n });
 
 function runFor(session: GameSession, ms: number, step = 20): SessionEvent[] {
   const events: SessionEvent[] = [];
@@ -75,7 +78,7 @@ describe('GameSession', () => {
     s.tick(20);
     expect(s.state.bullets.length).toBe(1);
     const hit = runUntil(s, 'hit').find((e) => e.type === 'hit');
-    expect(hit).toEqual({ type: 'hit', lane: 1, hits: 1 });
+    expect(hit).toEqual({ type: 'hit', lane: 1, hits: 1, hitsNeeded: RULES.hitsToSelect.new });
     expect(s.state.hits[1]).toBe(1);
   });
 
@@ -85,11 +88,21 @@ describe('GameSession', () => {
     const lane = s.state.question!.correctLane;
     s.aim(lane + 0.5);
     const events = runUntil(s, 'correct');
-    expect(events.filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect);
+    expect(events.filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect.new);
     expect(events.at(-1)).toEqual({ type: 'correct', lane, points: 10 });
     expect(s.state.score).toBe(10);
     expect(s.state.phase).toBe('feedback');
     expect(s.state.bullets).toEqual([]);
+  });
+
+  it('breaks an option of a strong word with fewer hits', () => {
+    const learning: LearningView = { now: () => 0, record: () => undefined, newWordsLeft: () => 0, status: () => 'strong' };
+    const s = new GameSession(classicMode, { items: ITEMS, nativeLanguage: 'fa', rules: RULES, rng: createSeededRng(9), learning });
+    s.setTrigger(true);
+    s.start();
+    // Any option, right or wrong, needs the same number of hits.
+    s.aim(((s.state.question!.correctLane + 1) % RULES.laneCount) + 0.5);
+    expect(runUntil(s, 'wrong').filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect.strong);
   });
 
   it('stops firing during feedback, then asks the next question', () => {
@@ -118,7 +131,7 @@ describe('GameSession', () => {
   });
 
   it('keeps hits per lane when the player switches aim', () => {
-    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 100 });
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: hitsFor(100) });
     s.start();
     s.aim(0.5);
     runUntil(s, 'hit');
@@ -164,7 +177,7 @@ describe('GameSession', () => {
   });
 
   it('counts a miss when options reach the bottom unselected', () => {
-    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 1000 });
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: hitsFor(1000) });
     s.start();
     const events = runFor(s, RULES.baseFallMs + 40);
     expect(events.some((e) => e.type === 'missed')).toBe(true);
@@ -179,7 +192,7 @@ describe('GameSession', () => {
   });
 
   it('ends after a full round, even when every word was missed', () => {
-    const s = newSession(ITEMS, { ...RULES, hitsToSelect: 1000 });
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: hitsFor(1000) });
     s.start();
     const over = runFor(s, 10_000).find((e) => e.type === 'gameOver');
     expect(over).toEqual({ type: 'gameOver', score: 0, correct: 0, answered: RULES.wordsPerRound });

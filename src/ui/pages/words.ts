@@ -1,3 +1,4 @@
+import { GAME_RULES } from '../../config/game';
 import type { WordStatus } from '../../core/learning/memory';
 import { el } from '../dom';
 import type { MenuPage, PageContext, WordInfo } from './MenuPage';
@@ -10,6 +11,7 @@ function group(ctx: PageContext, status: WordStatus, words: readonly WordInfo[])
   details.className = `word-group ${status}`;
   details.open = words.length > 0;
   details.append(el('summary', ctx.text.t(`words.${status}`, { count: words.length })));
+  details.append(el('p', ctx.text.t('words.power', { hits: GAME_RULES.hitsToSelect[status] }), 'muted small'));
   const list = el('ul', '', 'words');
   for (const { prompt, answer, correct, wrong } of words) {
     const row = el('li');

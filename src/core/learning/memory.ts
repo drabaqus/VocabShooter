@@ -91,6 +91,8 @@ export function wordStatus(record: WordRecord, rules: LearningRules): WordStatus
 export interface LearningView {
   now(): number;
   record(itemId: string): WordRecord | undefined;
+  /** Undefined for a word the player has never answered. */
+  status(itemId: string): WordStatus | undefined;
   /** New words that may still be introduced today. */
   newWordsLeft(): number;
 }

@@ -23,5 +23,6 @@ export function buildQuestion(ctx: ModeContext, pool: readonly WordItem[], answe
     options: choices.map((item) => item.translations[ctx.nativeLanguage] ?? ''),
     optionPrompts: choices.map((item) => item.target.text),
     correctLane,
+    hitsNeeded: ctx.rules.hitsToSelect[ctx.learning?.status(answer.id) ?? 'new'],
   };
 }
