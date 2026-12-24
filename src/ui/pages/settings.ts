@@ -1,6 +1,7 @@
 import { GAME_SPEEDS } from '../../config/game';
 import { button, el } from '../dom';
 import { soundButton } from '../soundButton';
+import { voiceTest } from '../voiceTest';
 import type { MenuPage, PageContext } from './MenuPage';
 
 function speedPicker(ctx: PageContext): HTMLElement {
@@ -27,10 +28,6 @@ function planPanel(ctx: PageContext): HTMLElement {
   return panel;
 }
 
-function voiceHint(ctx: PageContext): HTMLElement[] {
-  return ctx.canSpeak() ? [] : [el('p', ctx.text.t('speech.missing'), 'muted small')];
-}
-
 export const settingsPage: MenuPage = {
   id: 'settings',
   icon: '⚙️',
@@ -39,6 +36,6 @@ export const settingsPage: MenuPage = {
   render(ctx) {
     const help = el('section', '', 'panel');
     help.append(el('h3', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
-    return [planPanel(ctx), speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), soundButton(ctx.text, ctx.sound), ...voiceHint(ctx), help];
+    return [planPanel(ctx), speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), soundButton(ctx.text, ctx.sound), ...voiceTest(ctx.text, ctx.voice), help];
   },
 };

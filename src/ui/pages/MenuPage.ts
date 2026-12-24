@@ -8,6 +8,7 @@ import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
 import type { SayWord } from '../listenButton';
 import type { SoundSwitch } from '../soundButton';
+import type { VoiceTest } from '../voiceTest';
 
 export interface LevelInfo {
   readonly level: CefrLevel;
@@ -40,8 +41,7 @@ export interface PageContext {
   setSpeed(speed: GameSpeed): void;
   readonly sound: SoundSwitch;
   readonly say: SayWord;
-  /** False when the device has no voice for the taught language. */
-  canSpeak(): boolean;
+  readonly voice: VoiceTest;
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;

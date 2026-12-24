@@ -116,7 +116,8 @@ async function main(): Promise<void> {
   const levelProgress = (level: CefrLevel) => progress.summary(library.words(level, goal()).map((item) => item.id));
   const spokenOf = ({ target }: WordItem) => target.spoken ?? target.text;
   const spokenById = new Map(library.allWords().map((item) => [item.id, spokenOf(item)]));
-  const say = (spoken: string): void => speech.say(spoken);
+  const say = (spoken: string): void => void speech.say(spoken);
+  const [sampleWord = ''] = spokenById.values();
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
   const backStack = createBrowserBackStack();
@@ -228,7 +229,7 @@ async function main(): Promise<void> {
     speed: () => prefs.get('speed'),
     sound,
     say,
-    canSpeak: () => speech.isAvailable(),
+    voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {

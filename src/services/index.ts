@@ -8,5 +8,5 @@ export { PreferencesService, oneOf, type Preference } from './PreferencesService
 export { FarmService, type FarmView, type PlotView } from './FarmService';
 export { RoundLog } from './RoundLog';
 export { createWebAudio } from './WebAudioService';
-export type { SpeechService } from './SpeechService';
+export type { SpeechService, SpeechStatus } from './SpeechService';
 export { createWebSpeech } from './WebSpeechService';

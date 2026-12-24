@@ -10,4 +10,7 @@ export const SPEECH = {
   rate: 0.9,
   /** Lets the right/wrong sound finish before the word is said. */
   delayMs: 400,
+  afterCancelMs: 80,
+  /** Without a sign of life by then, the player is told how to fix it. */
+  responseMs: 6000,
 } as const;

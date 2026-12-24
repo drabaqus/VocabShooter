@@ -11,7 +11,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   word in "my words" or in the list of missed words says it again.
 - The voice asks for an American accent first, then British, then any other English.
 - Optional pack field `target.spoken` for words with two pronunciations ("to live", "the wind").
-- Without an English voice the game stays silent and the settings explain how to add one.
+- Without an English voice the game stays silent. "Test pronunciation" in the settings says a
+  word and explains what to do when nothing is heard.
+- More reliable speech on Android: no silent first utterance, a stuck or paused engine is
+  reset, and the English voice is chosen explicitly.
 
 ### Added (sound)
 
