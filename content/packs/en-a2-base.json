@@ -713,7 +713,8 @@
       "id": "desert",
       "target": {
         "text": "desert",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a desert"
       },
       "translations": {
         "fa": "بیابان"

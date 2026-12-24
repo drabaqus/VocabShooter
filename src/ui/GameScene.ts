@@ -4,6 +4,7 @@ import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
 import { HIT_PITCH_RISE, type SoundId } from '../config/sounds';
+import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
@@ -15,6 +16,8 @@ export interface GameSceneDeps {
   readonly audio: AudioService;
   readonly laneCount: number;
   createSession(): GameSession;
+  /** Says the word of an answered question aloud. */
+  sayWord(itemId: string): void;
   onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
   onGameOver(score: number, correct: number, answered: number): void;
@@ -92,7 +95,9 @@ export class GameScene extends Phaser.Scene {
 
   private reportAnswer(correct: boolean): void {
     const question = this.session.state.question;
-    if (question !== null) this.deps.onAnswer(question.itemId, correct);
+    if (question === null) return;
+    this.deps.onAnswer(question.itemId, correct);
+    this.time.delayedCall(SPEECH.delayMs, () => this.deps.sayWord(question.itemId));
   }
 
   private playSound(id: SoundId, pitch?: number): void {

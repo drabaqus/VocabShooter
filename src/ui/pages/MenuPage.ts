@@ -6,6 +6,7 @@ import type { GameSpeed } from '../../config/game';
 import type { Decoration } from '../../config/farm';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
+import type { SayWord } from '../listenButton';
 import type { SoundSwitch } from '../soundButton';
 
 export interface LevelInfo {
@@ -18,6 +19,7 @@ export interface WordInfo {
   readonly id: string;
   readonly prompt: string;
   readonly answer: string;
+  readonly spoken: string;
   readonly status: WordStatus;
   readonly plant: Plant;
   /** Plots of the farm this word grows in. */
@@ -37,6 +39,9 @@ export interface PageContext {
   speed(): GameSpeed;
   setSpeed(speed: GameSpeed): void;
   readonly sound: SoundSwitch;
+  readonly say: SayWord;
+  /** False when the device has no voice for the taught language. */
+  canSpeak(): boolean;
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;

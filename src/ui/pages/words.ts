@@ -1,6 +1,7 @@
 import { GAME_RULES } from '../../config/game';
 import type { WordStatus } from '../../core/learning/memory';
 import { el } from '../dom';
+import { listenButton } from '../listenButton';
 import type { MenuPage, PageContext, WordInfo } from './MenuPage';
 
 /** Mistakes come first: they are what the player can act on. */
@@ -13,9 +14,10 @@ function group(ctx: PageContext, status: WordStatus, words: readonly WordInfo[])
   details.append(el('summary', ctx.text.t(`words.${status}`, { count: words.length })));
   details.append(el('p', ctx.text.t('words.power', { hits: GAME_RULES.hitsToSelect[status] }), 'muted small'));
   const list = el('ul', '', 'words');
-  for (const { prompt, answer, correct, wrong } of words) {
+  for (const word of words) {
+    const { answer, correct, wrong } = word;
     const row = el('li');
-    row.append(el('bdi', prompt), el('bdi', answer), el('span', ctx.text.t('words.counts', { correct, wrong }), 'counts'));
+    row.append(listenButton(ctx.text, word, ctx.say), el('bdi', answer), el('span', ctx.text.t('words.counts', { correct, wrong }), 'counts'));
     list.append(row);
   }
   details.append(list);

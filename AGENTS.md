@@ -66,6 +66,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Side-menu page | add a file in `src/ui/pages/` implementing `MenuPage`, register it in `src/ui/pages/index.ts` |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
+| Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
@@ -105,6 +106,8 @@ answer:
 - Packs are validated at load time (schema check). Invalid entries are skipped and logged,
   never crash the game.
 - Distractors are chosen by code from the same pack/level, not stored by hand.
+- Optional `target.spoken` is what the voice says when the text alone could be read in two
+  ways: `"to live"`, `"the wind"`, `"a permit"`. Add it to every such word.
 - Optional fields (audio, image, example sentence) may be added later; code must treat
   unknown and missing optional fields safely.
 

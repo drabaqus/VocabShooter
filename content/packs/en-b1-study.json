@@ -232,7 +232,8 @@
       "id": "subject",
       "target": {
         "text": "subject",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a subject"
       },
       "translations": {
         "fa": "موضوع"

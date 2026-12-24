@@ -9,6 +9,8 @@ export type CefrLevel = (typeof CEFR_LEVELS)[number];
 export interface TargetWord {
   readonly text: string;
   readonly pos?: string;
+  /** What to say aloud when the text alone could be read in two ways, e.g. "to live". */
+  readonly spoken?: string;
 }
 
 /**

@@ -193,7 +193,8 @@
       "id": "house",
       "target": {
         "text": "house",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a house"
       },
       "translations": {
         "fa": "خانه"
@@ -609,7 +610,8 @@
       "id": "read",
       "target": {
         "text": "read",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to read"
       },
       "translations": {
         "fa": "خواندن"

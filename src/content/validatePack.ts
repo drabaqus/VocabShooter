@@ -24,9 +24,10 @@ function readItem(raw: unknown, index: number, issues: string[]): WordItem | nul
     else issues.push(`${where} (${id}): translation "${lang}" is not text, ignored`);
   }
   const pos = target['pos'];
+  const spoken = target['spoken'];
   return {
     id,
-    target: { text: target['text'].trim(), ...(isNonEmptyString(pos) ? { pos } : {}) },
+    target: { text: target['text'].trim(), ...(isNonEmptyString(pos) ? { pos } : {}), ...(isNonEmptyString(spoken) ? { spoken: spoken.trim() } : {}) },
     translations: cleanTranslations,
     ...(isStringArray(distractorHints) ? { distractorHints } : {}),
   };

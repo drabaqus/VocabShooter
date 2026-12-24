@@ -193,7 +193,8 @@
       "id": "live",
       "target": {
         "text": "live",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to live"
       },
       "translations": {
         "fa": "زندگی کردن"

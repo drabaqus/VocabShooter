@@ -123,6 +123,7 @@ html, body {
 .words li {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 8px;
   padding: 6px 8px;
   border-bottom: 1px solid #dcbf87;
@@ -190,6 +191,19 @@ html, body {
 .word-group li { display: grid; grid-template-columns: 1fr 1fr 5.5rem; }
 /* Lines both languages up by the page's direction, not by each word's own. */
 .word-group li > * { justify-self: start; }
+.listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -6px 0;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 .counts { color: var(--muted); white-space: pre; }
 
 .path { margin: 0 0 8px; padding: 0; list-style: none; }

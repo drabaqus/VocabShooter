@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (pronunciation)
+
+- The English word is said aloud after every answer, with the voice of the phone. Tapping a
+  word in "my words" or in the list of missed words says it again.
+- Optional pack field `target.spoken` for words with two pronunciations ("to live", "the wind").
+- Without an English voice the game stays silent and the settings explain how to add one.
+
 ### Added (sound)
 
 - Sound effects for shots, hits (rising until the option breaks), right and wrong answers,

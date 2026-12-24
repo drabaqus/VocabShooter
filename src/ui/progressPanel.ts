@@ -1,10 +1,12 @@
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { bar, el } from './dom';
+import { listenButton, type SayWord } from './listenButton';
 
 export interface MissedWord {
   readonly prompt: string;
   readonly answer: string;
+  readonly spoken: string;
 }
 
 /** Today's reason to play: the streak and the daily goal. */
@@ -43,12 +45,12 @@ export function bloomedWords(text: UiText, prompts: readonly string[]): HTMLElem
 }
 
 /** Words to look at once more right after the game, while the mistake is fresh. */
-export function missedWords(text: UiText, words: readonly MissedWord[]): HTMLElement[] {
+export function missedWords(text: UiText, words: readonly MissedWord[], say: SayWord): HTMLElement[] {
   if (words.length === 0) return [];
   const list = el('ul', '', 'words');
-  for (const { prompt, answer } of words) {
+  for (const word of words) {
     const row = el('li');
-    row.append(el('bdi', prompt), el('bdi', answer));
+    row.append(listenButton(text, word, say), el('bdi', word.answer));
     list.append(row);
   }
   return [el('p', text.t('gameOver.missed'), 'muted'), list];

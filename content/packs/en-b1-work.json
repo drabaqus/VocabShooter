@@ -427,7 +427,8 @@
       "id": "delegate",
       "target": {
         "text": "delegate",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to delegate"
       },
       "translations": {
         "fa": "واگذار کردن"
@@ -518,7 +519,8 @@
       "id": "reject",
       "target": {
         "text": "reject",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to reject"
       },
       "translations": {
         "fa": "نپذیرفتن"
