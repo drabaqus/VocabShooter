@@ -1,10 +1,13 @@
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
+import type { ShareOutcome } from '../services/ShareService';
 import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
 import type { SayWord } from './listenButton';
+import { mascot } from './mascot';
+import { shareButton } from './shareButton';
 import { soundButton, type SoundSwitch } from './soundButton';
-import { bloomedWords, dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
+import { bloomedWords, dailyPanel, missedWords, type MissedWord } from './progressPanel';
 
 export interface GameResult {
   readonly score: number;
@@ -22,66 +25,78 @@ export interface GameResult {
   readonly badges: readonly string[];
 }
 
+export interface HomeInfo {
+  /** Goal and level, ready to show. */
+  readonly path: string;
+  readonly coins: number;
+  readonly isFirstVisit: boolean;
+  /** Words waiting for review, in all levels. */
+  readonly due: number;
+  readonly progress: ProgressSummary;
+}
+
+export interface ScreenOptions {
+  /** Buttons that stay in view below the scrolling part. */
+  readonly actions?: readonly HTMLElement[];
+  readonly hasTabs?: boolean;
+  readonly keepScroll?: boolean;
+}
+
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
 export class Menu {
   private readonly root: HTMLElement;
 
-  constructor(host: HTMLElement, private readonly text: UiText, private readonly onOpenMenu: () => void) {
+  constructor(host: HTMLElement, private readonly text: UiText, private readonly createTabs: () => HTMLElement) {
     this.root = el('div', '', 'menu');
     host.appendChild(this.root);
   }
 
-  showStart(path: string, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
-    this.showCard([
+  showStart({ path, coins, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void): void {
+    const facts = el('div', '', 'home-facts');
+    facts.append(el('span', path), el('span', this.text.t('home.coins', { coins })));
+    const goalDone = progress.correctToday >= progress.dailyGoal;
+    // Regular players know the rules; they stay available in the settings page.
+    const words = isFirstVisit ? 'menu.howToPlay' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
+    this.showScreen([
+      facts,
       el('h1', this.text.t('app.title')),
-      // Regular players know the rules; they stay available in the settings page.
-      ...(isFirstVisit ? [el('p', this.text.t('menu.howToPlay'))] : []),
-      dailyPanel(this.text, progress),
-      el('p', path, 'muted'),
-      button(this.text.t('menu.play'), 'primary', onPlay),
-    ], true);
+      mascot(this.text.t(words, { due })),
+      ...(isFirstVisit ? [] : [dailyPanel(this.text, progress)]),
+    ], { actions: [button(this.text.t('menu.play'), 'primary', onPlay)], hasTabs: true });
   }
 
   /** One message with one way on. */
   showMessage(titleKey: string, body: readonly string[], actionKey: string, onAction: () => void): void {
-    this.showCard([
-      el('h2', this.text.t(titleKey)),
-      ...body.map((line) => el('p', line)),
-      button(this.text.t(actionKey), 'primary', onAction),
-    ], false);
+    this.showScreen([el('h2', this.text.t(titleKey)), ...body.map((line) => el('p', line))],
+      { actions: [button(this.text.t(actionKey), 'primary', onAction)] });
   }
 
   showPause(sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
-    this.showCard([
-      el('h2', this.text.t('pause.title')),
-      el('p', this.text.t('pause.saved'), 'muted'),
-      button(this.text.t('pause.resume'), 'primary', onResume),
-      soundButton(this.text, sound),
-      button(this.text.t('pause.quit'), 'secondary', onQuit),
-    ], true);
+    this.showScreen([el('h2', this.text.t('pause.title')), mascot(this.text.t('pause.saved'))], {
+      actions: [
+        button(this.text.t('pause.resume'), 'primary', onResume),
+        soundButton(this.text, sound),
+        button(this.text.t('pause.quit'), 'secondary', onQuit),
+      ],
+    });
   }
 
-  showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
+  showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
     const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
-    this.showCard([
+    this.showScreen([
       el('h2', this.text.t('gameOver.title')),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
-      el('p', this.text.t('gameOver.score', { score })),
-      el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
+      el('p', `${this.text.t('gameOver.score', { score })} · ${this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore })}`, 'muted'),
       ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
       ...earnedBadges(this.text, badges),
       ...bloomedWords(this.text, bloomed),
-      ...missedWords(this.text, missed, say),
       dailyPanel(this.text, progress),
-      wordsPanel(this.text, progress),
-      button(this.text.t('gameOver.playAgain'), 'primary', onPlay),
-      button(this.text.t('garden.title'), 'secondary', onGarden),
-      button(this.text.t('gameOver.changeLevel'), 'secondary', onChangeLevel),
-    ], true);
+      ...missedWords(this.text, missed, say),
+    ], { actions: [button(this.text.t('gameOver.playAgain'), 'primary', onPlay), shareButton(this.text, onShare)], hasTabs: true });
   }
 
   showError(messageKey: string): void {
-    this.showCard([el('p', this.text.t(messageKey))], false);
+    this.showScreen([el('p', this.text.t(messageKey))]);
   }
 
   hide(): void {
@@ -89,25 +104,24 @@ export class Menu {
     this.root.replaceChildren();
   }
 
-  /** Replaces the current screen with a card; the menu button sits outside it, in the corner. */
-  showCard(children: readonly HTMLElement[], withMenuButton: boolean, keepScroll = false): void {
-    const scrollTop = keepScroll ? this.root.scrollTop : 0;
-    const card = el('div', '', 'card');
+  /** Replaces the current screen: a part that scrolls when it must, buttons that never do, and the tabs. */
+  showScreen(children: readonly HTMLElement[], { actions = [], hasTabs = false, keepScroll = false }: ScreenOptions = {}): void {
+    const scrollTop = keepScroll ? (this.root.querySelector('.scroll')?.scrollTop ?? 0) : 0;
+    const scroll = el('div', '', 'scroll');
+    const card = el('main', '', 'card');
     card.append(...children);
-    this.root.replaceChildren(card);
-    if (withMenuButton) {
-      const open = button('☰', 'menu-button', this.onOpenMenu);
-      open.setAttribute('aria-label', this.text.t('nav.open'));
-      this.root.append(open);
+    scroll.append(card);
+    this.root.replaceChildren(scroll);
+    if (actions.length > 0) {
+      const footer = el('div', '', 'actions');
+      footer.append(...actions);
+      this.root.append(footer);
     }
+    if (hasTabs) this.root.append(this.createTabs());
     this.root.hidden = false;
-    this.root.scrollTop = scrollTop;
-    this.root.querySelector<HTMLElement>('.primary, button')?.focus({ preventScroll: true });
-  }
-
-  /** Lays something over the current screen without replacing it. */
-  showOver(layer: HTMLElement): void {
-    this.root.append(layer);
-    layer.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
+    scroll.scrollTop = scrollTop;
+    // Screen readers start at the new screen; no button is outlined before the player uses a keyboard.
+    card.tabIndex = -1;
+    card.focus({ preventScroll: true });
   }
 }

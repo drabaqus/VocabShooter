@@ -1,0 +1,33 @@
+/* The two themes. The canvas uses the same colours from config/theme.ts; keep them close. */
+:root {
+  color-scheme: light;
+  --bg: #f7f1e6;
+  --card: #fffdf8;
+  --line: #e0d7c6;
+  --accent: #1f7a78;
+  --accent-deep: #145553;
+  --accent-soft: #d9e9e5;
+  --on-accent: #ffffff;
+  --text: #26332f;
+  --muted: #5f6a65;
+  --mistake: #ad3f2d;
+  --learning: #2a5f9e;
+  --strong: #2a7444;
+  --soil: #a9743f40;
+}
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #18213a;
+  --card: #25304f;
+  --line: #3d4b73;
+  --accent: #ffb545;
+  --accent-deep: #b87a1f;
+  --accent-soft: #45433f;
+  --on-accent: #3b2500;
+  --text: #f2f4fb;
+  --muted: #b1bad4;
+  --mistake: #ff9d8a;
+  --learning: #9cc3ff;
+  --strong: #7fd89b;
+  --soil: #a9743f66;
+}

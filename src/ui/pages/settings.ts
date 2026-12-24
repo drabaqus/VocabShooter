@@ -1,20 +1,22 @@
 import { GAME_SPEEDS } from '../../config/game';
+import { THEME_CHOICES } from '../../config/theme';
 import { button, el } from '../dom';
 import { soundButton } from '../soundButton';
 import { voiceTest } from '../voiceTest';
 import type { MenuPage, PageContext } from './MenuPage';
 
-function speedPicker(ctx: PageContext): HTMLElement {
+/** One choice of a few; the texts are `settings.<name>` and `settings.<name>.<option>`. */
+function picker<T extends string>(ctx: PageContext, name: string, options: readonly T[], current: T, choose: (option: T) => void): HTMLElement {
   const group = el('fieldset', '', 'choices');
-  group.append(el('legend', ctx.text.t('settings.speed')));
-  for (const speed of GAME_SPEEDS) {
-    const label = el('label', ctx.text.t(`settings.speed.${speed}`));
+  group.append(el('legend', ctx.text.t(`settings.${name}`)));
+  for (const option of options) {
+    const label = el('label', ctx.text.t(`settings.${name}.${option}`));
     const input = document.createElement('input');
     input.type = 'radio';
-    input.name = 'speed';
-    input.value = speed;
-    input.checked = speed === ctx.speed();
-    input.addEventListener('change', () => ctx.setSpeed(speed));
+    input.name = name;
+    input.value = option;
+    input.checked = option === current;
+    input.addEventListener('change', () => choose(option));
     label.prepend(input);
     group.append(label);
   }
@@ -30,12 +32,19 @@ function planPanel(ctx: PageContext): HTMLElement {
 
 export const settingsPage: MenuPage = {
   id: 'settings',
-  icon: '⚙️',
   titleKey: 'settings.title',
 
   render(ctx) {
-    const help = el('section', '', 'panel');
-    help.append(el('h3', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
-    return [planPanel(ctx), speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), soundButton(ctx.text, ctx.sound), ...voiceTest(ctx.text, ctx.voice), help];
+    const help = el('details', '', 'panel');
+    help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
+    return [
+      picker(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
+      picker(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
+      el('p', ctx.text.t('settings.speedHint'), 'muted small'),
+      soundButton(ctx.text, ctx.sound),
+      ...voiceTest(ctx.text, ctx.voice),
+      planPanel(ctx),
+      help,
+    ];
   },
 };

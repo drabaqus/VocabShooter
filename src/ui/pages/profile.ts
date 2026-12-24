@@ -19,7 +19,6 @@ function facts(ctx: PageContext, strong: number): HTMLElement {
 
 export const profilePage: MenuPage = {
   id: 'profile',
-  icon: '👤',
   titleKey: 'profile.title',
 
   render(ctx) {

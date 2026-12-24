@@ -26,7 +26,6 @@ function shopItem(ctx: PageContext, farm: FarmView, item: Decoration): HTMLEleme
 
 export const shopPage: MenuPage = {
   id: ID,
-  icon: '🧺',
   titleKey: 'shop.title',
 
   render(ctx) {

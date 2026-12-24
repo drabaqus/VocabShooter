@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { COLORS, VIEW } from '../config/layout';
+import { VIEW } from '../config/layout';
 import { GameScene, GAME_SCENE_KEY, type GameSceneDeps } from './GameScene';
 
 export interface GameHandle {
@@ -15,7 +15,8 @@ export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle
     parent,
     width: VIEW.width,
     height: VIEW.height,
-    backgroundColor: COLORS.background,
+    // The page behind shows the theme's background, also around the canvas.
+    transparent: true,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     input: { activePointers: 2 },
     // Sound goes through AudioService, so Phaser's own audio system would only cost start-up time.

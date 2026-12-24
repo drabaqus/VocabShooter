@@ -46,11 +46,13 @@ export const HUD = {
   height: 72,
   radius: 22,
   pillWidth: 262,
+  /** Height of the ground the cannon stands on. */
+  groundHeight: 96,
   menuSize: 76,
   touchSize: 108,
-  iconWidth: 34,
-  iconLine: 5,
-  iconSpacing: 13,
+  iconHeight: 30,
+  iconLine: 9,
+  iconSpacing: 9,
 } as const;
 
 /** Width of an option before it is hit; leaves room to grow and still stay inside its lane. */
@@ -67,18 +69,8 @@ export const FONT = {
   hudSize: 34,
 } as const;
 
+/** Colours that are the same in both themes; the rest are in theme.ts. */
 export const COLORS = {
-  background: 0xe3cb92,
-  /** Multiplies the garden picture: full brightness is tiring, above all in the evening. */
-  gardenTint: 0xd6cdb8,
-  pill: 0xf0dfb8,
-  menuIcon: 0x163709,
-  target: 0xf6e0b4,
-  targetCorrect: 0xbfe990,
-  targetWrong: 0xffb899,
   cannon: 0xea7128,
   bullet: 0xffbd20,
-  crack: 0x855029,
-  text: '#163709',
-  promptText: '#123507',
 } as const;

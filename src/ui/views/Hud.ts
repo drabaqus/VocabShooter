@@ -1,38 +1,38 @@
 import Phaser from 'phaser';
 import type { UiText } from '../../core/text';
-import { COLORS, FONT, HUD, LAYOUT, VIEW } from '../../config/layout';
+import type { CanvasTheme } from '../../config/theme';
+import { FONT, HUD, LAYOUT, VIEW } from '../../config/layout';
 
-/** Menu button, score and place in the round. Score and round swap sides in right-to-left locales. */
+/** Pause button, score and place in the round. Score and round swap sides in right-to-left locales. */
 export class Hud {
   private readonly score: Phaser.GameObjects.Text;
   private readonly round: Phaser.GameObjects.Text;
   private shownScore = -1;
   private shownWord = -1;
 
-  constructor(scene: Phaser.Scene, private readonly text: UiText, onMenu: () => void) {
+  constructor(scene: Phaser.Scene, private readonly text: UiText, theme: CanvasTheme, onMenu: () => void) {
     const rtl = text.dir === 'rtl';
-    const style = { fontStyle: 'bold', fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: COLORS.text, rtl };
-    // The menu button keeps the left corner, the same place as on the other screens.
+    const style = { fontStyle: 'bold', fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: theme.text, rtl };
+    // The pause button keeps the left corner in every language.
     const left = HUD.menuSize + HUD.gap * 2 + HUD.padding;
     const right = VIEW.width - HUD.gap - HUD.padding;
     const start = rtl ? right : left;
     const end = rtl ? left : right;
-    const pills = scene.add.graphics().setDepth(-3).fillStyle(COLORS.pill, 1);
+    const pills = scene.add.graphics().setDepth(-3).fillStyle(theme.pill, 1);
     const top = LAYOUT.hudY - HUD.height / 2;
     pills.fillRoundedRect(HUD.gap, top, HUD.menuSize, HUD.height, HUD.radius);
     pills.fillRoundedRect(left - HUD.padding, top, HUD.pillWidth, HUD.height, HUD.radius);
     pills.fillRoundedRect(right + HUD.padding - HUD.pillWidth, top, HUD.pillWidth, HUD.height, HUD.radius);
-    this.addMenuButton(scene, pills, onMenu);
+    this.addPauseButton(scene, pills.fillStyle(theme.icon, 1), onMenu);
     this.score = scene.add.text(start, LAYOUT.hudY, '', style).setOrigin(rtl ? 1 : 0, 0.5);
     this.round = scene.add.text(end, LAYOUT.hudY, '', style).setOrigin(rtl ? 0 : 1, 0.5);
   }
 
-  private addMenuButton(scene: Phaser.Scene, graphics: Phaser.GameObjects.Graphics, onMenu: () => void): void {
+  private addPauseButton(scene: Phaser.Scene, graphics: Phaser.GameObjects.Graphics, onMenu: () => void): void {
     const x = HUD.gap + HUD.menuSize / 2;
-    graphics.fillStyle(COLORS.menuIcon, 1);
-    for (const line of [-1, 0, 1]) {
-      const y = LAYOUT.hudY + line * HUD.iconSpacing - HUD.iconLine / 2;
-      graphics.fillRoundedRect(x - HUD.iconWidth / 2, y, HUD.iconWidth, HUD.iconLine, HUD.iconLine / 2);
+    for (const side of [-1, 1]) {
+      const left = x + side * HUD.iconSpacing - HUD.iconLine / 2;
+      graphics.fillRoundedRect(left, LAYOUT.hudY - HUD.iconHeight / 2, HUD.iconLine, HUD.iconHeight, HUD.iconLine / 2);
     }
     // The touch area is larger than the picture, for thumbs.
     scene.add.zone(x, LAYOUT.hudY, HUD.touchSize, HUD.touchSize).setInteractive().on('pointerdown', onMenu);

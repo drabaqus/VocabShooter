@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (tabs, day and night)
+
+- Five tabs at the bottom (home, practice, farm, words, me) replace the side menu. The main
+  button of a screen always stays in view; the farm is split into farm, plots and shop.
+- A calmer day theme (cream and teal) and a night theme (navy and amber). By default the app
+  follows the phone; the settings can fix one. The play field uses the same colours.
+- An elephant mascot greets the player and explains the game on the first visit.
+- The result of a round can be sent to friends with the phone's share sheet.
+- The game can be added to the phone's home screen and then opens without the browser bar.
+
 ### Fixed (repetition)
 
 - After the level test, rounds repeated the same five words until the next day. Words of the

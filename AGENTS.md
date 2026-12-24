@@ -64,7 +64,9 @@ lets us swap Phaser, storage or hosting without touching it.
 | Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` + locale text `decoration.<id>` |
 | Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
-| Side-menu page | add a file in `src/ui/pages/` implementing `MenuPage`, register it in `src/ui/pages/index.ts` |
+| Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |
+| Colours, new theme | DOM colours are variables in `src/ui/theme.css`, canvas colours are in `src/config/theme.ts`; never write a colour elsewhere in new code |
+| Mascot picture | replace `src/ui/mascot.svg`; its words are locale texts `mascot.*` |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |

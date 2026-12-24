@@ -26,7 +26,6 @@ function group(ctx: PageContext, status: WordStatus, words: readonly WordInfo[])
 
 export const wordsPage: MenuPage = {
   id: 'words',
-  icon: '📖',
   titleKey: 'words.title',
 
   render(ctx) {

@@ -3,6 +3,7 @@ import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
 import type { CefrLevel } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
+import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
@@ -39,6 +40,8 @@ export interface PageContext {
   words(): readonly WordInfo[];
   speed(): GameSpeed;
   setSpeed(speed: GameSpeed): void;
+  theme(): ThemeChoice;
+  setTheme(theme: ThemeChoice): void;
   readonly sound: SoundSwitch;
   readonly say: SayWord;
   readonly voice: VoiceTest;
@@ -57,10 +60,11 @@ export interface PageContext {
   playLevel(level: CefrLevel): void;
 }
 
-/** One entry of the side menu. New pages are new files registered in ./index.ts. */
+/** One page of a bottom tab. New pages are new files registered in ./index.ts. */
 export interface MenuPage {
   readonly id: string;
-  readonly icon: string;
   readonly titleKey: string;
   render(ctx: PageContext): readonly HTMLElement[];
+  /** The page's main button; it stays in view while the page scrolls. */
+  action?(ctx: PageContext): HTMLElement | null;
 }

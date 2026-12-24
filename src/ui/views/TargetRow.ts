@@ -2,7 +2,8 @@ import { POWER_EVENT } from './power';
 import Phaser from 'phaser';
 import { detectDirection } from '../../core/text';
 import type { Question } from '../../core/types';
-import { COLORS, FONT, LAYOUT, optionWidth } from '../../config/layout';
+import type { CanvasTheme } from '../../config/theme';
+import { FONT, LAYOUT, optionWidth } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
 import { crackStage } from './cracks';
 import { Shatter } from './Shatter';
@@ -25,15 +26,15 @@ export class TargetRow {
   private readonly maxTextWidth: number;
   private prompts: readonly string[] = [];
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
+  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
     const width = optionWidth(lanes.laneCount);
     this.row = scene.add.container(0, 0);
     this.maxTextWidth = width - LAYOUT.targetPaddingX * 2;
     for (let lane = 0; lane < lanes.laneCount; lane++) {
       const box = scene.add.image(0, 0, TEXTURES.target, WHOLE_FRAME);
       const crack = scene.add.image(0, 0, crackTexture(1)).setVisible(false);
-      const label = this.addText(COLORS.text);
-      const meaning = this.addText(COLORS.promptText);
+      const label = this.addText(theme.text);
+      const meaning = this.addText(theme.prompt);
       // Each option in its own container so it scales around its own centre.
       const root = scene.add.container(lanes.centerX(lane), 0, [box, crack, label, meaning]);
       this.slots.push({ root, box, crack, label, meaning });

@@ -69,10 +69,10 @@ export class Onboarding {
       if (note !== undefined) node.append(el('span', note));
       list.append(node);
     }
-    this.menu.showCard([
+    this.menu.showScreen([
       el('p', this.text.t('plan.step', { step, total: STEP_COUNT }), 'muted small'),
       el('h2', this.text.t(questionKey)),
       list,
-    ], false);
+    ]);
   }
 }

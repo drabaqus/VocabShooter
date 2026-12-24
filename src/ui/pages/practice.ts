@@ -22,15 +22,18 @@ function step(ctx: PageContext, { level, progress }: LevelInfo): HTMLElement {
   return item;
 }
 
-/** Levels as a path. All levels with words stay open: a player may already know the first ones. */
-export const pathPage: MenuPage = {
-  id: 'path',
-  icon: '🪜',
-  titleKey: 'path.title',
+/** Free play: reviews and levels. All levels with words stay open: a player may already know the first ones. */
+export const practicePage: MenuPage = {
+  id: 'practice',
+  titleKey: 'practice.title',
 
   render(ctx) {
     const list = el('ol', '', 'path');
     list.append(...ctx.levels().map((info) => step(ctx, info)));
-    return [el('p', ctx.text.t('path.hint'), 'muted small'), list];
+    const thirsty = ctx.words().filter(({ plant }) => plant.thirsty).length;
+    const review = button(ctx.text.t('practice.review'), 'step', () => ctx.waterGarden());
+    review.disabled = thirsty === 0;
+    review.append(el('span', ctx.text.t(thirsty === 0 ? 'garden.allFresh' : 'practice.waiting', { count: thirsty }), 'small'));
+    return [review, el('h3', ctx.text.t('path.title')), el('p', ctx.text.t('path.hint'), 'muted small'), list];
   },
 };

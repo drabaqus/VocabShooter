@@ -2,9 +2,9 @@ import { POWER_EVENT, POWERS, powerFor } from './power';
 import Phaser from 'phaser';
 import type { Bullet } from '../../core/bullets';
 import { detectDirection } from '../../core/text';
-import { COLORS, FONT, LAYOUT, VIEW } from '../../config/layout';
+import { FONT, HUD, LAYOUT, VIEW } from '../../config/layout';
+import type { CanvasTheme } from '../../config/theme';
 import type { LaneLayout } from '../LaneLayout';
-import { TEXTURES } from './textures';
 
 /** The prompt word, the cannon and the bullets in flight. */
 export class Field {
@@ -12,10 +12,12 @@ export class Field {
   private readonly cannon: Phaser.GameObjects.Image;
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
-    scene.add.image(0, 0, TEXTURES.garden).setOrigin(0).setTint(COLORS.gardenTint).setDepth(-4);
+  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
+    // A rounded track, because the canvas may end before the screen does.
+    scene.add.graphics().setDepth(-4).fillStyle(theme.ground, 1)
+      .fillRoundedRect(HUD.gap, VIEW.height - HUD.groundHeight - HUD.gap, VIEW.width - HUD.gap * 2, HUD.groundHeight, HUD.radius * 2);
     this.prompt = scene.add
-      .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: COLORS.promptText })
+      .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.prompt })
       .setOrigin(0.5);
     // Keep labels above projectiles even at the bottom of the field.
     for (let i = 0; i < LAYOUT.bulletPoolSize; i++) {
