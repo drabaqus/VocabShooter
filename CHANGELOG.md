@@ -241,3 +241,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Added a meadow scene, illustrated decorations, plot thumbnails, badge medals and a
   gentle new-badge reveal that respects reduced motion.
+
+### Added (C1 vocabulary)
+
+- Added the first C1 pack with 150 English words, Persian meanings and 30 groups of five words each.
