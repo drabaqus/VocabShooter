@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (calm rounds)
+
+- No more lives. A round is 10 words, mistakes never end it, and missed words come back
+  sooner. The best score starts over, because old scores came from endless games.
+- Options crack as they are hit and break into pieces when chosen; the word stays readable.
+- After an answer the English word of the chosen option is shown next to its meaning, with a
+  longer pause after a mistake.
+- One plain background instead of three striped lanes.
+
 ### Added (side menu and profile)
 
 - Menu button (☰) in the top-left corner with four pages: profile, my words (mistakes,

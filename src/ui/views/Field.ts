@@ -5,21 +5,13 @@ import { COLORS, FONT, LAYOUT, VIEW } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
 import { TEXTURES } from './textures';
 
-/** Static lanes, the prompt word, the cannon and the bullets in flight. */
+/** The prompt word, the cannon and the bullets in flight. */
 export class Field {
   private readonly prompt: Phaser.GameObjects.Text;
   private readonly cannon: Phaser.GameObjects.Image;
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
-    const top = LAYOUT.fallTopY - LAYOUT.targetHeight;
-    const height = VIEW.height - top;
-    for (let lane = 0; lane < lanes.laneCount; lane++) {
-      const left = lane * lanes.laneWidth;
-      const color = lane % 2 === 0 ? COLORS.lane : COLORS.background;
-      scene.add.rectangle(left, top, lanes.laneWidth, height, color).setOrigin(0);
-      if (lane > 0) scene.add.rectangle(left, top, LAYOUT.laneDividerWidth, height, COLORS.laneDivider).setOrigin(0);
-    }
     this.prompt = scene.add
       .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: COLORS.promptText })
       .setOrigin(0.5);

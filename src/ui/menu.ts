@@ -6,6 +6,8 @@ import { dailyPanel, missedWords, wordsPanel, type MissedWord } from './progress
 
 export interface GameResult {
   readonly score: number;
+  readonly correct: number;
+  readonly answered: number;
   readonly bestScore: number;
   readonly isNewBest: boolean;
   readonly progress: ProgressSummary;
@@ -33,10 +35,11 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, onPlay: () => void, onChangeLevel: () => void): void {
-    const { score, bestScore, isNewBest, progress, missed } = result;
+    const { score, correct, answered, bestScore, isNewBest, progress, missed } = result;
     this.showCard([
       el('h2', this.text.t('gameOver.title')),
-      el('p', this.text.t('gameOver.score', { score }), 'big'),
+      el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
+      el('p', this.text.t('gameOver.score', { score })),
       el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
       ...missedWords(this.text, missed),
       dailyPanel(this.text, progress),

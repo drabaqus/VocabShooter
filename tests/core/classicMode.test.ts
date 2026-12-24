@@ -21,6 +21,9 @@ describe('classic mode', () => {
       expect(q!.options).toHaveLength(3);
       expect(q!.options[q!.correctLane]).toBe(item.translations['fa']);
       expect(new Set(q!.options).size).toBe(3);
+      q!.optionPrompts.forEach((prompt, lane) => {
+        expect(ITEMS.find((i) => i.target.text === prompt)!.translations['fa']).toBe(q!.options[lane]);
+      });
     }
   });
 
