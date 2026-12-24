@@ -14,7 +14,7 @@ export const VARIETY: Omit<VarietyRules, 'canListen'> = {
   firstSwapQuestion: 2,
   // s, c and z are never offered against each other: practice/practise, realise/realize.
   letterGroups: ['aeiou', 'bdpqgt', 'mnlrhvw', 'kfjx'],
-  twoSpellings: new Set(['grey', 'practise', 'café', 'résumé']),
-  soundAlike: new Set(['sea', 'see', 'meet', 'meat', 'son', 'sun', 'board', 'bored', 'read', 'red', 'patient', 'patience']),
+  twoSpellings: new Set(['grey', 'practise', 'café', 'résumé', 'emphasize', 'install']),
+  soundAlike: new Set(['sea', 'see', 'meet', 'meat', 'son', 'sun', 'board', 'bored', 'read', 'red', 'patient', 'patience', 'sensor']),
   listenPrompt: '🔊',
 };
