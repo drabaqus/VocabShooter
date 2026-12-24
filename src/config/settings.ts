@@ -12,6 +12,8 @@ export const STORAGE_KEYS = {
   lastLevel: 'lastLevel',
   // Renamed when rounds got a fixed length: scores of the old endless game are not comparable.
   bestScore: 'bestRoundScore',
+  /** Best scores of the games in the practice tab, by game id. */
+  bestGames: { sprint: 'bestSprint', battle: 'bestBattle' },
   daily: 'daily',
   speed: 'speed',
   goal: 'goal',

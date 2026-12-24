@@ -18,6 +18,7 @@ import {
   LocalStorageService,
   NoopAnalyticsService,
   oneOf,
+  score,
   PreferencesService,
   ProgressService,
   RoundLog,
@@ -31,6 +32,7 @@ import {
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
+import { PRACTICE_GAME_IDS, PRACTICE_GAMES } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
@@ -95,7 +97,9 @@ async function main(): Promise<void> {
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
     theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
-    best: { key: STORAGE_KEYS.bestScore, fallback: 0, isValid: (value): value is number => Number.isFinite(value) },
+    best: score(STORAGE_KEYS.bestScore),
+    sprint: score(STORAGE_KEYS.bestGames.sprint),
+    battle: score(STORAGE_KEYS.bestGames.battle),
   });
   await prefs.load();
   theme.set(prefs.get('theme'));
@@ -170,19 +174,22 @@ async function main(): Promise<void> {
       if (isTest) placementAnswers.push(correct);
       round.record(itemId, correct, isTest);
     },
-    onGameOver: (score, correct, answered, boss) => {
-      analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
+    onGameOver: (points, correct, answered, boss) => {
+      analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: mode.id });
       playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
-      const isNewBest = score > prefs.get('best');
-      if (isNewBest) prefs.set('best', score);
+      const record = kind.type === 'game' ? kind.id : 'best';
+      const isNewBest = points > prefs.get(record);
+      if (isNewBest) prefs.set(record, points);
       const played = library.allWords();
       const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
       const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
-      const result = { boss, score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+      const result = { titleKey: kind.type === 'game' ? `game.${kind.id}` : 'gameOver.title', boss, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+      const finished = kind;
+      const again = (): void => startRound(finished.type === 'game' ? finished : { type: 'normal' });
       const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
-      flow.finish(() => menu.showGameOver(result, say, play, () => sharing.share(message)));
+      flow.finish(() => menu.showGameOver(result, say, again, () => sharing.share(message)));
     },
   });
 
@@ -265,6 +272,12 @@ async function main(): Promise<void> {
       playSound('water');
       playFromMenu({ type: 'watering' });
     },
+    games: () => PRACTICE_GAME_IDS.map((id) => {
+      const { icon, minWords } = PRACTICE_GAMES[id];
+      const known = library.allWords().filter((item) => progress.record(item.id) !== undefined).length;
+      return { id, icon, best: prefs.get(id), wordsNeeded: Math.max(0, minWords - known) };
+    }),
+    playGame: (id) => playFromMenu({ type: 'game', id }),
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
     buyPlot: (id) => withBuySound(farm.buyPlot(id)),
     farm: () => farm.view(),

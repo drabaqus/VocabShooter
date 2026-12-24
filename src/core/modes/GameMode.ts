@@ -14,6 +14,8 @@ export interface ModeContext {
   readonly variety?: VarietyRules;
   /** Id of the way the previous question was asked. */
   readonly lastKind?: string;
+  /** Ids of the only words to ask; the others just serve as wrong options. */
+  readonly askOnly?: ReadonlySet<string>;
   /** Words of the player's goal and the share of new words to take from them (0..1). */
   readonly focus?: { readonly itemIds: ReadonlySet<string>; readonly share: number };
 }

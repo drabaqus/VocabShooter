@@ -3,7 +3,7 @@ import type { BossResult, GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
-import { HIT_PITCH_RISE, type SoundId } from '../config/sounds';
+import { COUNTDOWN_SECONDS, HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
@@ -45,6 +45,7 @@ export class GameScene extends Phaser.Scene {
   private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
   private fireKey: Phaser.Input.Keyboard.Key | undefined;
   private steering = false;
+  private lastSecond: number | null = null;
 
   constructor(private readonly deps: GameSceneDeps) {
     super(GAME_SCENE_KEY);
@@ -56,7 +57,7 @@ export class GameScene extends Phaser.Scene {
     const theme = CANVAS_THEMES[themeId];
     createTextures(this, optionWidth(this.deps.laneCount), themeId);
     this.field = new Field(this, this.lanes, theme, () => this.sayPrompt());
-    this.boss = new Boss(this);
+    this.boss = new Boss(this, this.deps.text, theme);
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
@@ -87,7 +88,10 @@ export class GameScene extends Phaser.Scene {
     this.field.drawBullets(state.bullets);
     this.boss.follow(this.targets.place(state.progress, state.centres));
     this.meter.update(state.powerCharge, state.power?.icon ?? null);
-    this.hud.update(state.score, state.questionIndex + 1, this.session.wordsPerRound);
+    const secondsLeft = state.timeLeftMs === null ? null : Math.ceil(state.timeLeftMs / 1000);
+    this.hud.update(state.score, state.questionIndex + 1, this.session.wordsPerRound, secondsLeft);
+    if (secondsLeft !== null && secondsLeft !== this.lastSecond && secondsLeft > 0 && secondsLeft <= COUNTDOWN_SECONDS) this.playSound('tick');
+    this.lastSecond = secondsLeft;
   }
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
@@ -187,6 +191,6 @@ export class GameScene extends Phaser.Scene {
           break;
       }
     }
-    this.banner.show(news);
+    this.banner.show(news, this.lanes.fallY(this.session.state.progress));
   }
 }

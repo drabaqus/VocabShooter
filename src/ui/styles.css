@@ -187,6 +187,9 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .step.current { border-color: var(--accent); }
 .step:disabled { opacity: 0.6; cursor: default; }
 .step + h3 { margin-top: 18px; }
+.game-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.game-cards .step { align-content: start; padding: 10px 8px; }
+.game-icon { font-size: 2.2rem; line-height: 1.3; }
 .choice-list { display: grid; gap: 10px; }
 
 .garden { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; padding: 0; list-style: none; }

@@ -38,8 +38,10 @@ export class GameSession {
     const { laneCount, wordsPerRound } = ctx.rules;
     const { variety } = ctx;
     this.rules = ctx.rules;
-    this.bossIndex = variety !== undefined && wordsPerRound >= variety.minWordsForBoss ? wordsPerRound - variety.bossHealth : null;
-    this.goldenIndex = variety === undefined ? null : randomInt(ctx.rng, this.bossIndex ?? wordsPerRound);
+    const hasBoss = variety !== undefined && wordsPerRound >= variety.minWordsForBoss;
+    this.bossIndex = !hasBoss ? null : variety.bossFromStart ? 0 : wordsPerRound - variety.bossHealth;
+    // Before the boss, unless it is there all the time.
+    this.goldenIndex = variety === undefined ? null : randomInt(ctx.rng, Math.min(variety.goldenWithin, this.bossIndex || wordsPerRound));
     this.s = {
       phase: 'idle',
       score: 0,
@@ -57,6 +59,7 @@ export class GameSession {
       powerCharge: 0,
       isGolden: false,
       bossHealth: null,
+      timeLeftMs: ctx.rules.timeLimitMs ?? null,
     };
     this.aimX = this.s.cannonX;
   }
@@ -115,6 +118,7 @@ export class GameSession {
     const { rules } = this;
     const events: SessionEvent[] = [];
     const progress = Math.min(1, this.s.progress + dt / this.fallMs);
+    const timeLeftMs = this.s.timeLeftMs === null ? null : Math.max(0, this.s.timeLeftMs - dt);
 
     const bullets = [...this.s.bullets];
     if (this.triggerHeld) this.fireCooldownMs -= dt;
@@ -136,7 +140,7 @@ export class GameSession {
     });
     const hits = [...this.s.hits];
     const hitsNeeded = this.s.question?.hitsNeeded ?? Infinity;
-    this.s = { ...this.s, progress, centres, bullets: step.flying, hits };
+    this.s = { ...this.s, progress, centres, bullets: step.flying, hits, timeLeftMs };
     for (const lane of step.hitLanes) {
       const count = (hits[lane] ?? 0) + 1;
       hits[lane] = count;
@@ -147,8 +151,10 @@ export class GameSession {
     if (progress >= 1) {
       events.push({ type: 'missed', correctLane: this.s.question?.correctLane ?? 0 });
       this.countMistake();
+      return events;
     }
-    return events;
+    // The word still falling when the time is up does not count as asked.
+    return timeLeftMs === 0 ? [...events, ...this.finish(this.s.questionIndex)] : events;
   }
 
   private answer(lane: number): SessionEvent[] {
@@ -185,7 +191,8 @@ export class GameSession {
   }
 
   private isRoundDone(): boolean {
-    return this.s.questionIndex + 1 >= this.ctx.rules.wordsPerRound;
+    const { questionIndex, bossHealth, timeLeftMs } = this.s;
+    return questionIndex + 1 >= this.ctx.rules.wordsPerRound || bossHealth === 0 || timeLeftMs === 0;
   }
 
   private countMistake(): void {
@@ -229,10 +236,10 @@ export class GameSession {
     ];
   }
 
-  private finish(): SessionEvent[] {
-    const { score, correct, questionIndex, bossHealth } = this.s;
+  private finish(answered = this.s.questionIndex + 1): SessionEvent[] {
+    const { score, correct, bossHealth } = this.s;
     this.s = { ...this.s, phase: 'over', bullets: [] };
     const boss = bossHealth === null ? null : bossHealth === 0 ? 'defeated' : 'escaped';
-    return [{ type: 'gameOver', score, correct, answered: questionIndex + 1, boss }];
+    return [{ type: 'gameOver', score, correct, answered, boss }];
   }
 }

@@ -3,10 +3,12 @@ import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
 import type { CefrLevel } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
+import type { PracticeGameId } from '../../config/games';
 import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
+import type { GameInfo } from '../gameCards';
 import type { SayWord } from '../listenButton';
 import type { SoundSwitch } from '../soundButton';
 import type { VoiceTest } from '../voiceTest';
@@ -56,6 +58,9 @@ export interface PageContext {
   /** False when the plot cannot be bought. */
   buyPlot(id: string): boolean;
   playPlot(id: string): void;
+  /** Games with their own rules, for words already met. */
+  games(): ReadonlyArray<GameInfo & { readonly id: PracticeGameId }>;
+  playGame(id: PracticeGameId): void;
   openPage(id: string): void;
   playLevel(level: CefrLevel): void;
 }

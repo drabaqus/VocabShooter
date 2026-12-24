@@ -61,6 +61,8 @@ export interface GameRules {
   readonly laneCount: number;
   /** A round is a fixed number of words; mistakes never end it early. */
   readonly wordsPerRound: number;
+  /** Ends the round after options have been falling this long; pauses to read an answer do not count. */
+  readonly timeLimitMs?: number;
   /** Time for an option to fall from top to bottom on the first question. */
   readonly baseFallMs: number;
   /** Fastest allowed fall time, however long the run. */

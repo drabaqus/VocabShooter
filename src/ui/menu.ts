@@ -11,6 +11,7 @@ import { soundButton, type SoundSwitch } from './soundButton';
 import { bloomedWords, dailyPanel, missedWords, type MissedWord } from './progressPanel';
 
 export interface GameResult {
+  readonly titleKey: string;
   readonly score: number;
   readonly correct: number;
   readonly answered: number;
@@ -84,9 +85,9 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { boss, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
+    const { titleKey, boss, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
     this.showScreen([
-      el('h2', this.text.t('gameOver.title')),
+      el('h2', this.text.t(titleKey)),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', `${this.text.t('gameOver.score', { score })} · ${this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore })}`, 'muted'),
       ...(boss === null ? [] : [el('p', this.text.t(`gameOver.boss.${boss}`), 'due')]),

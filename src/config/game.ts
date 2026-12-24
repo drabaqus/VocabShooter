@@ -44,7 +44,8 @@ export type GameSpeed = keyof typeof FALL_TIME_SCALE;
 export const GAME_SPEEDS = ['slow', 'normal', 'fast'] as const satisfies readonly GameSpeed[];
 export const DEFAULT_SPEED: GameSpeed = 'normal';
 
-export function rulesForSpeed(speed: GameSpeed): GameRules {
+export function rulesForSpeed(speed: GameSpeed, changes: Partial<GameRules> = {}): GameRules {
   const scale = FALL_TIME_SCALE[speed];
-  return { ...GAME_RULES, baseFallMs: GAME_RULES.baseFallMs * scale, minFallMs: GAME_RULES.minFallMs * scale };
+  const rules = { ...GAME_RULES, ...changes };
+  return { ...rules, baseFallMs: rules.baseFallMs * scale, minFallMs: rules.minFallMs * scale };
 }

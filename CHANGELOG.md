@@ -18,6 +18,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The last three words of a full round are fought against the monster of forgetting.
 - One golden word per round is worth more points, and options sometimes trade places.
 
+### Added (games in the practice tab)
+
+- "60 seconds": as many known words as possible before the time runs out. The clock stops while
+  an answer is shown, so there is time to read it.
+- "Battle": a boss with eight hearts that is fought with the player's ten hardest words.
+- Each game keeps its own best score, and opens once enough words are known.
+
 ### Changed (tabs, day and night)
 
 - Five tabs at the bottom (home, practice, farm, words, me) replace the side menu. The main

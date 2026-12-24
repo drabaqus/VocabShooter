@@ -1,4 +1,5 @@
 import { button, el } from '../dom';
+import { gameCards } from '../gameCards';
 import { wordsBar } from '../progressPanel';
 import type { LevelInfo, MenuPage, PageContext } from './MenuPage';
 
@@ -22,7 +23,7 @@ function step(ctx: PageContext, { level, progress }: LevelInfo): HTMLElement {
   return item;
 }
 
-/** Free play: reviews and levels. All levels with words stay open: a player may already know the first ones. */
+/** Free play: games, reviews and levels. All levels with words stay open: a player may already know the first ones. */
 export const practicePage: MenuPage = {
   id: 'practice',
   titleKey: 'practice.title',
@@ -34,6 +35,6 @@ export const practicePage: MenuPage = {
     const review = button(ctx.text.t('practice.review'), 'step', () => ctx.waterGarden());
     review.disabled = thirsty === 0;
     review.append(el('span', ctx.text.t(thirsty === 0 ? 'garden.allFresh' : 'practice.waiting', { count: thirsty }), 'small'));
-    return [review, el('h3', ctx.text.t('path.title')), el('p', ctx.text.t('path.hint'), 'muted small'), list];
+    return [el('h3', ctx.text.t('games.title')), gameCards(ctx.text, ctx.games(), (id) => ctx.playGame(id)), review, el('h3', ctx.text.t('path.title')), el('p', ctx.text.t('path.hint'), 'muted small'), list];
   },
 };

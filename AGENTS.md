@@ -57,6 +57,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | New taught language | add a new pack. No code change |
 | New CEFR level / topic | add a pack or entries. No code change |
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
+| Game in the practice tab | add an entry to `PRACTICE_GAMES` in `src/config/games.ts` + a best score key in `src/config/settings.ts` and `main.ts` + locale texts `game.<id>` and `game.<id>.about` (ADR 0009) |
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + locale text `power.<id>` (ADR 0008) |
 | Way to ask a word | implement `QuestionKind` in `src/core/questions/`, register it; the UI only reads the fields of `Question` (ADR 0008) |
 | Boss, golden word, swapping options, how often | edit `src/config/variety.ts`; the boss picture is `src/ui/views/boss.svg` |

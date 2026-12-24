@@ -6,8 +6,12 @@ export interface VarietyRules {
   readonly powerUpIds: readonly string[];
   /** Points of the one golden question of a round are multiplied by this. */
   readonly goldenFactor: number;
-  /** The last questions of a round are fought against a boss that takes this many right answers. */
+  /** The golden question is one of the first ones, up to this many. */
+  readonly goldenWithin: number;
+  /** Right answers that defeat the boss, which also ends the round. */
   readonly bossHealth: number;
+  /** Whether it is there for the whole round instead of the last questions, as many as its health. */
+  readonly bossFromStart: boolean;
   readonly bossPoints: number;
   /** Shorter rounds have no boss. */
   readonly minWordsForBoss: number;
