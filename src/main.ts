@@ -2,7 +2,7 @@ import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/700.css';
 import './ui/styles.css';
 
-import { CEFR_LEVELS, createSeededRng, getGameMode, GameSession, playableItems, type CefrLevel } from './core';
+import { CEFR_LEVELS, createSeededRng, getGameMode, GameSession, playableItems, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { createUiText, loadLocales, loadPacks } from './content';
 import {
@@ -15,12 +15,14 @@ import {
   type AudioService,
   type StorageService,
 } from './services';
-import { GAME_RULES } from './config/game';
+import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS, rulesForSpeed } from './config/game';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
 import { createGame } from './ui/createGame';
 import { Menu } from './ui/menu';
+import { LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
+import { SideMenu } from './ui/SideMenu';
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
 async function main(): Promise<void> {
@@ -36,10 +38,13 @@ async function main(): Promise<void> {
   document.documentElement.dir = text.dir;
   document.title = text.t('app.title');
 
-  const menu = new Menu(host, text);
+  const menu = new Menu(host, text, () => sideMenu.open());
   const packs = loadPacks(bundledPackSources, log)
     .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
-  const levels = CEFR_LEVELS.filter((level) => packs.some((pack) => pack.level === level));
+  const itemsFor = (level: CefrLevel) =>
+    playableItems(packs.filter((pack) => pack.level === level).flatMap((pack) => pack.items), text.lang);
+  // A level is only offered when it has enough words to fill the lanes.
+  const levels = CEFR_LEVELS.filter((level) => itemsFor(level).length >= GAME_RULES.laneCount);
   const firstLevel = levels[0];
   const mode = getGameMode(DEFAULT_SETTINGS.modeId);
   if (mode === undefined || firstLevel === undefined) {
@@ -60,8 +65,8 @@ async function main(): Promise<void> {
   const rng = createSeededRng(seed);
   const saved = await storage.load<unknown>(STORAGE_KEYS.lastLevel);
   let selected = levels.find((level) => level === saved) ?? firstLevel;
-  const itemsFor = (level: CefrLevel) => packs.filter((pack) => pack.level === level).flatMap((pack) => pack.items);
-  let items = itemsFor(selected);
+  const savedSpeed = await storage.load<unknown>(STORAGE_KEYS.speed);
+  let speed = GAME_SPEEDS.find((value) => value === savedSpeed) ?? DEFAULT_SPEED;
   let best = (await storage.load<number>(STORAGE_KEYS.bestScore)) ?? 0;
 
   const progress = new ProgressService(storage, systemClock, LEARNING_RULES, {
@@ -69,7 +74,8 @@ async function main(): Promise<void> {
     daily: STORAGE_KEYS.daily,
   });
   await progress.load();
-  const levelProgress = () => progress.summary(playableItems(items, text.lang).map((item) => item.id));
+  const levelProgress = (level: CefrLevel) => progress.summary(itemsFor(level).map((item) => item.id));
+  const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const missedIds = new Set<string>();
 
   const game = createGame(host, {
@@ -79,7 +85,8 @@ async function main(): Promise<void> {
     hitsToSelect: GAME_RULES.hitsToSelect,
     createSession: () => {
       missedIds.clear();
-      return new GameSession(mode, { items, nativeLanguage: locale.lang, rules: GAME_RULES, rng, learning: progress });
+      const rules = rulesForSpeed(speed);
+      return new GameSession(mode, { items: itemsFor(selected), nativeLanguage: text.lang, rules, rng, learning: progress });
     },
     onAnswer: (itemId, correct) => {
       if (!correct) missedIds.add(itemId);
@@ -92,29 +99,43 @@ async function main(): Promise<void> {
         best = score;
         void storage.save(STORAGE_KEYS.bestScore, best);
       }
-      const missed = items
+      const missed = itemsFor(selected)
         .filter((item) => missedIds.has(item.id))
-        .map((item) => ({ prompt: item.target.text, answer: item.translations[locale.lang] ?? '' }));
-      menu.showGameOver(score, best, isNewBest, levelProgress(), missed, play, changeLevel);
+        .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
+      const result = { score, bestScore: best, isNewBest, progress: levelProgress(selected), missed };
+      showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(LEVEL_PAGE_ID));
+      showHome();
     },
   });
 
-  const changeLevel = levels.length > 1 ? showStart : undefined;
+  const showStart = (): void => menu.showStart(selected, levelProgress(selected), !progress.hasAnswers(), play);
+  let showHome = showStart;
 
-  function showStart(): void {
-    menu.showStart(best, levelProgress(), levels, selected, (level) => {
+  const pages: PageContext = {
+    text,
+    currentLevel: () => selected,
+    bestScore: () => best,
+    levels: () => CEFR_LEVELS.map((level) => ({ level, progress: levels.includes(level) ? levelProgress(level) : null })),
+    words: () => levels.flatMap(itemsFor).flatMap((item): WordInfo[] => {
+      const status = progress.status(item.id);
+      const record = progress.record(item.id);
+      if (status === undefined || record === undefined) return [];
+      return [{ prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
+    }),
+    speed: () => speed,
+    setSpeed: (value) => {
+      speed = value;
+      void storage.save(STORAGE_KEYS.speed, value);
+    },
+    playLevel: (level) => {
       selected = level;
-      items = itemsFor(level);
       void storage.save(STORAGE_KEYS.lastLevel, level);
-      showStart(); // Word counts belong to the chosen level.
-    }, play);
-  }
+      sideMenu.close(play);
+    },
+  };
+  const sideMenu = new SideMenu(menu, menuPages, pages, () => showHome());
 
   function play(): void {
-    if (playableItems(items, text.lang).length < GAME_RULES.laneCount) {
-      menu.showError('error.noContent', changeLevel);
-      return;
-    }
     menu.hide();
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     game.play();

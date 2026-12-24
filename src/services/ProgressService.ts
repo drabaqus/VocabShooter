@@ -1,5 +1,5 @@
 import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, type DailyProgress } from '../core/learning/daily';
-import { isDue, isStrong, reviewWord, type LearningRules, type LearningView, type WordRecord } from '../core/learning/memory';
+import { isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
 import type { StorageService } from './StorageService';
 
 export interface Clock {
@@ -13,14 +13,27 @@ export interface ProgressSummary {
   readonly dailyGoal: number;
   readonly strong: number;
   readonly learning: number;
+  readonly mistakes: number;
   readonly due: number;
   readonly total: number;
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const hasNumbers = (v: unknown, keys: readonly string[]): boolean => isRecord(v) && keys.every((k) => Number.isFinite(v[k]));
-const isWordRecord = (v: unknown): v is WordRecord =>
+
+type SavedRecord = Omit<WordRecord, 'correct' | 'lastCorrect'> & Partial<Pick<WordRecord, 'correct' | 'lastCorrect'>>;
+const isSavedRecord = (v: unknown): v is SavedRecord =>
   hasNumbers(v, ['firstSeen', 'lastSeen', 'dueAt', 'stabilityDays', 'lapses']);
+
+/** Records saved before answers were counted get the least their other numbers prove. */
+function upgrade(saved: SavedRecord, rules: LearningRules): WordRecord {
+  return {
+    ...saved,
+    correct: Number.isFinite(saved.correct) ? (saved.correct ?? 0) : Number(saved.stabilityDays > 0),
+    lastCorrect: typeof saved.lastCorrect === 'boolean' ? saved.lastCorrect : saved.dueAt - saved.lastSeen > rules.relearnDelayMs,
+  };
+}
+
 const isDaily = (v: unknown): v is DailyProgress => hasNumbers(v, ['day', 'correct', 'streak', 'goalDay']);
 
 /**
@@ -43,7 +56,8 @@ export class ProgressService implements LearningView {
     const words = await this.storage.load<unknown>(this.keys.words);
     const daily = await this.storage.load<unknown>(this.keys.daily);
     this.words = new Map(
-      Object.entries(isRecord(words) ? words : {}).filter((entry): entry is [string, WordRecord] => isWordRecord(entry[1])),
+      Object.entries(isRecord(words) ? words : {}).flatMap(([id, saved]) =>
+        isSavedRecord(saved) ? [[id, upgrade(saved, this.rules)] as const] : []),
     );
     this.daily = isDaily(daily) ? daily : NO_PROGRESS;
   }
@@ -60,13 +74,14 @@ export class ProgressService implements LearningView {
 
   summary(itemIds: readonly string[]): ProgressSummary {
     const records = itemIds.map((id) => this.words.get(id)).filter((r) => r !== undefined);
-    const strong = records.filter((r) => isStrong(r, this.rules)).length;
+    const count = (status: WordStatus) => records.filter((r) => wordStatus(r, this.rules) === status).length;
     return {
       streak: currentStreak(this.daily, this.today()),
       correctToday: correctToday(this.daily, this.today()),
       dailyGoal: this.rules.dailyGoal,
-      strong,
-      learning: records.length - strong,
+      strong: count('strong'),
+      learning: count('learning'),
+      mistakes: count('mistake'),
       due: records.filter((r) => isDue(r, this.now())).length,
       total: itemIds.length,
     };
@@ -78,6 +93,16 @@ export class ProgressService implements LearningView {
 
   record(itemId: string): WordRecord | undefined {
     return this.words.get(itemId);
+  }
+
+  hasAnswers(): boolean {
+    return this.words.size > 0;
+  }
+
+  /** Undefined for a word the player has never answered. */
+  status(itemId: string): WordStatus | undefined {
+    const record = this.words.get(itemId);
+    return record && wordStatus(record, this.rules);
   }
 
   newWordsLeft(): number {

@@ -7,7 +7,7 @@ import { ITEMS, RULES } from '../helpers';
 
 const NOW = 100 * DAY_MS;
 const seen = (daysAgo: number, dueInDays: number): WordRecord => ({
-  firstSeen: 0, lastSeen: NOW - daysAgo * DAY_MS, dueAt: NOW + dueInDays * DAY_MS, stabilityDays: 1, lapses: 0,
+  firstSeen: 0, lastSeen: NOW - daysAgo * DAY_MS, dueAt: NOW + dueInDays * DAY_MS, stabilityDays: 1, lapses: 0, correct: 1, lastCorrect: true,
 });
 
 function ask(records: Record<string, WordRecord>, newWordsLeft: number, recent: string[] = [], seed = 1) {

@@ -27,6 +27,7 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Right answer: points, with a bonus for streaks. Wrong answer or a missed word: lose a life.
 - Words you are about to forget come first; new words are limited per day.
 - Daily goal: 20 correct answers. Reach it every day to keep the streak.
+- ☰ opens your profile, word list, learning path (choose a level) and game speed.
 - Words fall a little faster after each question.
 
 ## Add content

@@ -1,4 +1,4 @@
-/** Defaults until there is a settings screen; each is a key into content or a registry. */
+/** Defaults the player cannot change yet; each is a key into content or a registry. */
 export const DEFAULT_SETTINGS = {
   nativeLanguage: 'fa',
   fallbackLanguage: 'fa',
@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   lastLevel: 'lastLevel',
   bestScore: 'bestScore',
   daily: 'daily',
+  speed: 'speed',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */

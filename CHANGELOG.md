@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (side menu and profile)
+
+- Menu button (☰) in the top-left corner with four pages: profile, my words (mistakes,
+  learning, strong, with right and wrong counts), learning path, and settings (game speed).
+- The learning path replaces the level radio buttons. Tapping a level plays it.
+- The start screen only shows the streak, the daily goal, the level and the play button.
+- The phone's back button closes the menu instead of leaving the game.
+
 ### Changed (hold to fire)
 
 - The cannon fires only while the player touches the screen (or holds Space). Options that

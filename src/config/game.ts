@@ -31,3 +31,15 @@ export const GAME_RULES: GameRules = {
   bulletExitY: -LAYOUT.targetHeight / FIELD_UNIT_PX,
   cannonSpeed: 14,
 };
+
+/** How long options take to fall, compared with normal. Order is the order in the settings. */
+const FALL_TIME_SCALE = { slow: 1.4, normal: 1, fast: 0.7 } as const;
+
+export type GameSpeed = keyof typeof FALL_TIME_SCALE;
+export const GAME_SPEEDS = ['slow', 'normal', 'fast'] as const satisfies readonly GameSpeed[];
+export const DEFAULT_SPEED: GameSpeed = 'normal';
+
+export function rulesForSpeed(speed: GameSpeed): GameRules {
+  const scale = FALL_TIME_SCALE[speed];
+  return { ...GAME_RULES, baseFallMs: GAME_RULES.baseFallMs * scale, minFallMs: GAME_RULES.minFallMs * scale };
+}

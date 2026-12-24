@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_MS, isDue, isStrong, overdueRatio, recallChance, reviewWord } from '../../../src/core/learning/memory';
+import { DAY_MS, isDue, overdueRatio, recallChance, reviewWord, wordStatus } from '../../../src/core/learning/memory';
 import { LEARNING as R } from '../../learningRules';
 
 describe('word memory', () => {
@@ -20,8 +20,8 @@ describe('word memory', () => {
       record = reviewWord(record, true, record.dueAt, R);
     }
     expect(intervals.map((d) => Math.round(d * 100) / 100)).toEqual([1, 2.5, 6.25, 15.63]);
-    expect(isStrong(first, R)).toBe(false);
-    expect(isStrong(record, R)).toBe(true);
+    expect(wordStatus(first, R)).toBe('learning');
+    expect(wordStatus(record, R)).toBe('strong');
   });
 
   it('gains almost nothing from cramming', () => {
@@ -37,6 +37,15 @@ describe('word memory', () => {
     expect(lapsed.dueAt).toBe(DAY_MS + R.relearnDelayMs);
     expect(lapsed.lapses).toBe(1);
     expect(reviewWord(lapsed, true, lapsed.dueAt, R).stabilityDays).toBeCloseTo(4, 1);
+  });
+
+  it('counts answers and calls a word a mistake until it is right again', () => {
+    const wrong = reviewWord({ ...first, stabilityDays: 100 }, false, 1000, R);
+    expect(wrong).toMatchObject({ correct: 1, lapses: 1 });
+    expect(wordStatus(wrong, R)).toBe('mistake');
+    const right = reviewWord(wrong, true, 2000, R);
+    expect(right).toMatchObject({ correct: 2, lapses: 1 });
+    expect(wordStatus(right, R)).toBe('strong');
   });
 
   it('handles a word that was wrong the first time and a clock set back', () => {
