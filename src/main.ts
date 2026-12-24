@@ -82,7 +82,6 @@ async function main(): Promise<void> {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
-    hitsToSelect: GAME_RULES.hitsToSelect,
     wordsPerRound: GAME_RULES.wordsPerRound,
     createSession: () => {
       missedIds.clear();

@@ -1,3 +1,5 @@
+import type { WordStatus } from './learning/memory';
+
 /** Language codes are BCP 47 tags such as "en", "fa", "fi". */
 export type LanguageCode = string;
 
@@ -37,6 +39,11 @@ export interface Question {
   /** The prompt-side word of each option, so a wrong choice can teach what it really was. */
   readonly optionPrompts: readonly string[];
   readonly correctLane: number;
+  /**
+   * Hits any option needs before it is the player's answer. The same for every option:
+   * a difference would give the right one away.
+   */
+  readonly hitsNeeded: number;
 }
 
 /** Tunable numbers; values live in src/config, core only reads them. */
@@ -67,8 +74,8 @@ export interface GameRules {
   readonly firstShotDelayMs: number;
   /** Pause between pressing the trigger and the first shot, so the cannon reaches the finger first. */
   readonly triggerDelayMs: number;
-  /** Hits an option needs before it counts as the player's answer. */
-  readonly hitsToSelect: number;
+  /** Hits needed by how well the asked word is known: learning a word makes the cannon stronger. */
+  readonly hitsToSelect: Readonly<Record<WordStatus | 'new', number>>;
   /**
    * Field units: 0 is where options start falling, 1 is where they are missed.
    * The cannon sits below 1; bullets travel upward at bulletSpeed units per second.

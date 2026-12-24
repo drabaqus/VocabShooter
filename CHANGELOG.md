@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (word power)
+
+- The better a word is known, the fewer hits its question needs: 10 for new and missed words,
+  8 while learning, 5 when strong. All three options need the same number, so it never gives
+  the answer away. The word list shows the number for each group.
+
 ### Changed (calm rounds)
 
 - No more lives. A round is 10 words, mistakes never end it, and missed words come back

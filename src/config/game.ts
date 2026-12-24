@@ -23,7 +23,7 @@ export const GAME_RULES: GameRules = {
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,
   triggerDelayMs: 120,
-  hitsToSelect: 10,
+  hitsToSelect: { new: 10, mistake: 10, learning: 8, strong: 5 },
   // Core works in field units; derive them from the layout so the picture and the rules agree.
   cannonPosition: (LAYOUT.cannonY - LAYOUT.fallTopY) / FIELD_UNIT_PX,
   bulletSpeed: 3.2,

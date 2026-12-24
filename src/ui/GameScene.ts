@@ -14,7 +14,6 @@ export interface GameSceneDeps {
   readonly text: UiText;
   readonly audio: AudioService;
   readonly laneCount: number;
-  readonly hitsToSelect: number;
   readonly wordsPerRound: number;
   createSession(): GameSession;
   onAnswer(itemId: string, correct: boolean): void;
@@ -108,7 +107,7 @@ export class GameScene extends Phaser.Scene {
           this.field.recoil();
           break;
         case 'hit':
-          this.targets.showHit(e.lane, e.hits / this.deps.hitsToSelect);
+          this.targets.showHit(e.lane, e.hits / e.hitsNeeded);
           break;
         case 'correct':
           this.reportAnswer(true);

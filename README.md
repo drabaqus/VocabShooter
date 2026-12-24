@@ -23,7 +23,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 - Touch and hold to fire; the cannon follows your finger. Lift it to stop and think.
 - Keyboard: hold Space to fire, aim with 1–3 or ←→.
-- An option cracks as it is hit and breaks after 10 hits; that is your answer. Until then you can switch.
+- An option cracks as it is hit and breaks when it has taken enough; that is your answer. Until then you can switch.
+- Learning makes the cannon stronger: a new or missed word takes 10 hits, a word you are learning 8, a strong word 5.
 - After an answer you see the English word of the option you chose, so mistakes teach too.
 - Right answer: points, with a bonus for streaks. A round is 10 words and mistakes never end it; missed words come back.
 - Words you are about to forget come first; new words are limited per day.

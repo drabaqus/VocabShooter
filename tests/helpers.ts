@@ -15,7 +15,7 @@ export const RULES: GameRules = {
   fireIntervalMs: 100,
   firstShotDelayMs: 0,
   triggerDelayMs: 0,
-  hitsToSelect: 3,
+  hitsToSelect: { new: 3, mistake: 3, learning: 2, strong: 1 },
   cannonPosition: 1.2,
   bulletSpeed: 10,
   targetHalfHeight: 0.05,
