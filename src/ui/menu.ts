@@ -1,4 +1,4 @@
-import type { BossResult } from '../core/session';
+import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import type { ShareOutcome } from '../services/ShareService';
@@ -26,6 +26,7 @@ export interface GameResult {
   /** Ids of badges earned in this round. */
   readonly badges: readonly string[];
   readonly boss: BossResult;
+  readonly plants: PlantsResult;
 }
 
 export interface HomeInfo {
@@ -85,12 +86,13 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { titleKey, boss, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
+    const { titleKey, boss, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
     this.showScreen([
       el('h2', this.text.t(titleKey)),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', `${this.text.t('gameOver.score', { score })} · ${this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore })}`, 'muted'),
       ...(boss === null ? [] : [el('p', this.text.t(`gameOver.boss.${boss}`), 'due')]),
+      ...(plants === null ? [] : [el('p', this.text.t(plants.saved === plants.total ? 'gameOver.plants.all' : 'gameOver.plants', plants), 'due')]),
       ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
       ...earnedBadges(this.text, badges),
       ...bloomedWords(this.text, bloomed),

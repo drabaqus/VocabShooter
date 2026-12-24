@@ -10,6 +10,7 @@ export const VARIETY: Omit<VarietyRules, 'canListen'> = {
   bossFromStart: false,
   bossPoints: 50,
   minWordsForBoss: 8,
+  plants: 0,
   swapShare: 0.35,
   swapStarts: [0.18, 0.42],
   swapLength: 0.12,

@@ -101,6 +101,7 @@ async function main(): Promise<void> {
     best: score(STORAGE_KEYS.bestScore),
     sprint: score(STORAGE_KEYS.bestGames.sprint),
     battle: score(STORAGE_KEYS.bestGames.battle),
+    defence: score(STORAGE_KEYS.bestGames.defence),
   });
   await prefs.load();
   theme.set(prefs.get('theme'));
@@ -180,7 +181,7 @@ async function main(): Promise<void> {
       if (isTest) placementAnswers.push(correct);
       round.record(itemId, correct, isTest);
     },
-    onGameOver: (points, correct, answered, boss) => {
+    onGameOver: ({ score: points, correct, answered, boss, plants }) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: mode.id });
       playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
@@ -191,7 +192,7 @@ async function main(): Promise<void> {
       const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
       const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
-      const result = { titleKey: kind.type === 'game' ? `game.${kind.id}` : 'gameOver.title', boss, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+      const result = { titleKey: kind.type === 'game' ? `game.${kind.id}` : 'gameOver.title', boss, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
       const finished = kind;
       const again = (): void => startRound(finished.type === 'game' ? finished : { type: 'normal' });
       const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });

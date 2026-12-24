@@ -40,6 +40,12 @@ export const PRACTICE_GAMES = {
     rules: { wordsPerRound: 12, baseFallMs: GAME_RULES.minFallMs + 2500 },
     variety: { bossFromStart: true, minWordsForBoss: 0, bossHealth: 8, bossPoints: 150, swapShare: 0.5 },
   },
+  defence: {
+    icon: '🐦‍⬛',
+    minWords: 10,
+    rules: { baseFallMs: GAME_RULES.minFallMs + 3000 },
+    variety: { minWordsForBoss: Infinity, plants: 5, swapShare: 0.6 },
+  },
 } as const satisfies Record<string, PracticeGame>;
 
 export type PracticeGameId = keyof typeof PRACTICE_GAMES;

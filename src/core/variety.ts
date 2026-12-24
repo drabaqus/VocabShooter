@@ -15,6 +15,8 @@ export interface VarietyRules {
   readonly bossPoints: number;
   /** Shorter rounds have no boss. */
   readonly minWordsForBoss: number;
+  /** Plants to defend: every mistake costs one, but never ends the round. 0 in other games. */
+  readonly plants: number;
   /** Share of the questions whose options trade places while falling (0..1). */
   readonly swapShare: number;
   /** When they do so, as positions in the fall (0..1), in order and not overlapping. */

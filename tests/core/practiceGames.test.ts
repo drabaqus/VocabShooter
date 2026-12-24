@@ -57,6 +57,19 @@ describe('a boss for the whole round', () => {
   });
 });
 
+describe('plants to defend', () => {
+  const rules = { wordsPerRound: 6, baseFallMs: 3000, minFallMs: 3000 };
+
+  it('are all saved without a mistake', () => {
+    expect(play(rules, { plants: 3 }, () => true).over).toMatchObject({ plants: { saved: 3, total: 3 } });
+  });
+
+  it('go one by one, and losing all does not end the round', () => {
+    expect(play(rules, { plants: 3 }, (i) => i !== 1).over).toMatchObject({ plants: { saved: 2, total: 3 } });
+    expect(play(rules, { plants: 3 }, () => false).over).toMatchObject({ plants: { saved: 0, total: 3 }, answered: 6 });
+  });
+});
+
 describe('hardest words', () => {
   const records: Record<string, WordRecord> = {
     apple: record({ stabilityDays: 40 }),

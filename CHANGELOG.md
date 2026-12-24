@@ -30,6 +30,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - "60 seconds": as many known words as possible before the time runs out. The clock stops while
   an answer is shown, so there is time to read it.
 - "Battle": a boss with eight hearts that is fought with the player's ten hardest words.
+- "Defend the farm": crows carry the options towards five plants. A right answer drives them
+  off; a mistake costs a plant, but never ends the round.
 - Each game keeps its own best score, and opens once enough words are known.
 
 ### Changed (tabs, day and night)

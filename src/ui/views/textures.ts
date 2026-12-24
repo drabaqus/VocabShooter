@@ -1,8 +1,10 @@
 import { POWERS, paintShot, trim } from './power';
 import bossUrl from './boss.svg';
+import plantsUrl from '../plants.svg';
+import crowUrl from './crow.svg';
 import cannonUrl from './cannon.webp';
 import Phaser from 'phaser';
-import { BOSS, COLORS, LAYOUT, SHATTER } from '../../config/layout';
+import { BOSS, COLORS, CROWS, LAYOUT, SHATTER } from '../../config/layout';
 import { CANVAS_THEMES, type ThemeId } from '../../config/theme';
 import { CRACK_STAGES, crackLines } from './cracks';
 
@@ -16,10 +18,14 @@ export const TEXTURES = {
   wrong: 'box-wrong',
   golden: 'box-golden',
   boss: 'boss',
+  crow: 'crow',
+  plants: 'plants',
 } as const;
 
 export type BoxTexture = typeof TEXTURES.target | typeof TEXTURES.correct | typeof TEXTURES.wrong | typeof TEXTURES.golden;
 
+/** A flower of the garden; every plant in a row gets another one. */
+export const plantFrame = (index: number): string => `plant-${index % (CROWS.sheetColumns - CROWS.firstFlower)}`;
 export const crackTexture = (stage: number): string => `crack-${stage}`;
 /** The uncut picture; once a texture has shard frames, Phaser would otherwise pick the first shard. */
 export const WHOLE_FRAME = '__BASE';
@@ -113,6 +119,11 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     });
   };
   picture(TEXTURES.boss, bossUrl, BOSS.width, BOSS.height, COLORS.boss, () => undefined);
+  picture(TEXTURES.crow, crowUrl, CROWS.width, CROWS.height, COLORS.crow, () => undefined);
+  picture(TEXTURES.plants, plantsUrl, CROWS.plantSize * CROWS.sheetColumns, CROWS.plantSize * CROWS.sheetRows, COLORS.plant, () => undefined);
+  for (let i = 0; i < CROWS.sheetColumns - CROWS.firstFlower; i++) {
+    scene.textures.get(TEXTURES.plants).add(plantFrame(i), 0, (CROWS.firstFlower + i) * CROWS.plantSize, 0, CROWS.plantSize, CROWS.plantSize);
+  }
   for (const power of POWERS) {
     picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => trim(ctx, power));
   }

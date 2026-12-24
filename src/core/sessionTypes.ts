@@ -31,9 +31,14 @@ export interface SessionState {
   readonly isGolden: boolean;
   /** Right answers the boss still takes; null while there is none. */
   readonly bossHealth: number | null;
+  /** Null when there is nothing to defend. */
+  readonly plantsLeft: number | null;
   /** Null when the round has no time limit. */
   readonly timeLeftMs: number | null;
 }
+
+/** Null when there was nothing to defend. */
+export type PlantsResult = { readonly saved: number; readonly total: number } | null;
 
 /** Null when the round had no boss. */
 export type BossResult = 'defeated' | 'escaped' | null;
@@ -43,10 +48,12 @@ export type SessionEvent =
   /** Comes right after its question. */
   | { readonly type: 'power'; readonly power: PowerUp }
   | { readonly type: 'boss'; readonly health: number }
+  /** A mistake cost a plant; comes right after it. */
+  | { readonly type: 'raid'; readonly plantsLeft: number }
   | { readonly type: 'bossHit'; readonly health: number }
   | { readonly type: 'fired'; readonly x: number }
   | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }
   | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
   | { readonly type: 'missed'; readonly correctLane: number }
-  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number; readonly boss: BossResult };
+  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number; readonly boss: BossResult; readonly plants: PlantsResult };

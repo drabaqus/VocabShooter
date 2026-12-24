@@ -189,6 +189,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .step + h3 { margin-top: 18px; }
 .game-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
 .game-cards .step { align-content: start; padding: 10px 8px; }
+.game-cards .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .game-icon { font-size: 2.2rem; line-height: 1.3; }
 .choice-list { display: grid; gap: 10px; }
 
