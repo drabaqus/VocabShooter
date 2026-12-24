@@ -1,0 +1,51 @@
+import { rulesForSpeed, type GameSpeed } from '../config/game';
+import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
+import type { WordLibrary } from '../content';
+import { createPlacementMode, GameSession, type CefrLevel, type GameMode, type Rng } from '../core';
+import type { ProgressService } from '../services';
+
+export type RoundKind =
+  | { readonly type: 'normal' }
+  /** Only words that are due, from everywhere. */
+  | { readonly type: 'watering' }
+  /** Words of one plot, up to the player's level. */
+  | { readonly type: 'plot'; readonly plot: string }
+  | { readonly type: 'placement' };
+
+export interface RoundDeps {
+  readonly library: WordLibrary;
+  readonly progress: ProgressService;
+  readonly mode: GameMode;
+  readonly rng: Rng;
+  readonly nativeLanguage: string;
+  level(): CefrLevel;
+  goal(): GoalId;
+  speed(): GameSpeed;
+}
+
+/** Chooses the words and rules of a round. */
+export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
+  const { library, progress, mode, rng, nativeLanguage } = deps;
+  const rules = rulesForSpeed(deps.speed());
+  const common = { nativeLanguage, rng, learning: progress, rules };
+  switch (kind.type) {
+    case 'placement': {
+      const pools = library.levels.map((level) => library.baseWords(level));
+      const wordsPerRound = pools.length * PLACEMENT.wordsPerLevel;
+      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...common, items: pools.flat(), rules: { ...rules, wordsPerRound } });
+    }
+    case 'watering': {
+      const items = library.allWords();
+      const thirsty = items.filter((item) => progress.plant(item.id)?.thirsty).length;
+      const wordsPerRound = Math.min(rules.wordsPerRound, Math.max(1, thirsty));
+      // The mode asks due words first; the other words only serve as wrong options.
+      return new GameSession(mode, { ...common, items, rules: { ...rules, wordsPerRound } });
+    }
+    case 'plot':
+      return new GameSession(mode, { ...common, items: library.plotWords(kind.plot, deps.level()) });
+    case 'normal': {
+      const itemIds = new Set(library.goalWords(deps.level(), deps.goal()).map((item) => item.id));
+      return new GameSession(mode, { ...common, items: library.words(deps.level(), deps.goal()), focus: { itemIds, share: GOAL_WORD_SHARE } });
+    }
+  }
+}

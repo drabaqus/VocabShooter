@@ -1,5 +1,15 @@
-import { applyAnswer, buy, farmLevel, NEW_FARM, newOrders, ORDER_IDS, type AnswerEvent, type FarmRules, type FarmState, type Order, type OrderChances } from '../core/farm';
+import { applyAnswer, badgeStats, buy, buyPlot, catchUp, farmLevel, isPlotOpen, NEW_FARM, newOrders, nextPlotPrice, plotLevel, type AnswerEvent, type BadgeStats, type FarmFacts, type FarmRules, type FarmState, type Order, type OrderChances } from '../core/farm';
+import { readFarm } from './readFarm';
 import type { StorageService } from './StorageService';
+
+export interface PlotView {
+  readonly id: string;
+  readonly isOpen: boolean;
+  readonly level: number;
+  readonly mostFlowers: number;
+  /** Flowers needed for the next level; null at the highest one. */
+  readonly nextLevelAt: number | null;
+}
 
 export interface FarmView {
   readonly coins: number;
@@ -9,30 +19,19 @@ export interface FarmView {
   readonly nextLevelAt: number | null;
   readonly owned: readonly string[];
   readonly orders: readonly Order[];
+  readonly plots: readonly PlotView[];
+  /** What the next plot costs. */
+  readonly plotPrice: number;
+  /** Ids of earned badges. */
+  readonly badges: readonly string[];
+  readonly stats: BadgeStats;
 }
 
 /** What the farm needs to know about the player's words. */
 export interface FarmWords {
   today(): number;
-  flowers(): number;
+  facts(): FarmFacts;
   chances(): OrderChances;
-}
-
-const isCount = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v >= 0;
-const isOrder = (v: Partial<Order> | null): v is Order =>
-  typeof v === 'object' && v !== null && ORDER_IDS.some((id) => id === v.id) && isCount(v.target) && isCount(v.done);
-
-/** Keeps the parts of a saved farm that are intact. */
-function readFarm(saved: unknown): FarmState {
-  if (typeof saved !== 'object' || saved === null) return NEW_FARM;
-  const { coins, owned, mostFlowers, ordersDay, orders } = saved as Partial<Record<keyof FarmState, unknown>>;
-  return {
-    coins: isCount(coins) ? coins : 0,
-    owned: Array.isArray(owned) ? owned.filter((id): id is string => typeof id === 'string') : [],
-    mostFlowers: isCount(mostFlowers) ? mostFlowers : 0,
-    ordersDay: isCount(ordersDay) && Array.isArray(orders) ? ordersDay : 0,
-    orders: Array.isArray(orders) ? orders.filter(isOrder) : [],
-  };
 }
 
 /** Keeps and saves the farm. All rules live in core/farm. */
@@ -51,34 +50,60 @@ export class FarmService {
   }
 
   view(): FarmView {
-    this.refresh();
-    const { coins, owned, orders, mostFlowers } = this.state;
-    const level = farmLevel(mostFlowers, this.rules);
-    return { coins, owned, orders, mostFlowers, level, nextLevelAt: this.rules.levelFlowers[level] ?? null };
+    const facts = this.refresh();
+    const { state, rules } = this;
+    const level = farmLevel(state.mostFlowers, rules);
+    return {
+      coins: state.coins,
+      owned: state.owned,
+      orders: state.orders,
+      badges: state.badges,
+      mostFlowers: state.mostFlowers,
+      level,
+      nextLevelAt: rules.levelFlowers[level] ?? null,
+      plotPrice: nextPlotPrice(state, rules),
+      stats: badgeStats(state, facts, rules),
+      plots: rules.plotIds.map((id) => ({
+        id,
+        isOpen: isPlotOpen(state, id, facts),
+        level: plotLevel(state, id, rules),
+        mostFlowers: state.plotFlowers[id] ?? 0,
+        nextLevelAt: rules.plotLevelFlowers[plotLevel(state, id, rules)] ?? null,
+      })),
+    };
   }
 
-  /** Returns the coins this answer earned, finished orders included. */
-  recordAnswer(event: AnswerEvent): number {
-    this.refresh();
-    const before = this.state.coins;
-    this.save(applyAnswer(this.state, event, this.words.flowers(), this.rules));
-    return this.state.coins - before;
+  /** Returns what this answer earned: coins, finished orders included, and new badges. */
+  recordAnswer(event: AnswerEvent): { readonly coins: number; readonly badges: readonly string[] } {
+    const { coins, badges } = this.state;
+    this.save(applyAnswer(this.state, event, this.words.facts(), this.rules));
+    return { coins: this.state.coins - coins, badges: this.state.badges.filter((id) => !badges.includes(id)) };
   }
 
   buy(item: { readonly id: string; readonly price: number; readonly level: number }): boolean {
-    const after = buy(this.state, item, this.rules);
-    if (after !== null) this.save(after);
-    return after !== null;
+    return this.trySave(buy(this.state, item, this.rules));
   }
 
-  /** New orders on a new day; also counts flowers grown before the farm existed. */
-  private refresh(): void {
+  buyPlot(id: string): boolean {
+    return this.trySave(buyPlot(this.state, id, this.words.facts(), this.rules));
+  }
+
+  /** New orders on a new day; also counts what grew before this part of the farm existed. */
+  private refresh(): FarmFacts {
+    const facts = this.words.facts();
     const today = this.words.today();
-    const mostFlowers = Math.max(this.state.mostFlowers, this.words.flowers());
     if (this.state.ordersDay !== today) {
       const orders = newOrders(this.words.chances(), this.rules.orderSizes, this.rules.ordersPerDay);
-      this.save({ ...this.state, mostFlowers, ordersDay: today, orders });
-    } else if (mostFlowers !== this.state.mostFlowers) this.save({ ...this.state, mostFlowers });
+      this.save({ ...this.state, ordersDay: today, orders });
+    }
+    const next = catchUp(this.state, facts, this.rules);
+    if (next !== this.state) this.save(next);
+    return facts;
+  }
+
+  private trySave(state: FarmState | null): boolean {
+    if (state !== null) this.save(state);
+    return state !== null;
   }
 
   private save(state: FarmState): void {

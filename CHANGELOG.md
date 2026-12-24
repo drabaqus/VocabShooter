@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (plots and badges)
+
+- The farm has a plot for every learning goal, each with its own level and its own rounds.
+  The base plot and the player's goal are open; coins open the others (ADR 0006).
+- 18 badges, from the first sprout to 500 words. New ones appear in the round summary.
+- Four more farm levels and decorations.
+- Buying something no longer scrolls the page back to the top.
+
 ### Fixed (word packs)
 
 - Clearer Persian translations for six words, and the spelling of T-shirt, full-time and

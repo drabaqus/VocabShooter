@@ -10,6 +10,7 @@ export class WordLibrary {
     private readonly packs: readonly WordPack[],
     private readonly native: LanguageCode,
     private readonly goalIds: readonly string[],
+    private readonly baseGoalId: string,
     minWords: number,
   ) {
     this.levels = CEFR_LEVELS.filter((level) => this.baseWords(level).length >= minWords);
@@ -26,6 +27,13 @@ export class WordLibrary {
 
   words(level: CefrLevel, goalId: string): readonly WordItem[] {
     return [...this.baseWords(level), ...this.goalWords(level, goalId)];
+  }
+
+  /** Words that grow in the plot of a goal; base words grow in the base goal's plot. */
+  plotWords(goalId: string, upTo?: CefrLevel): readonly WordItem[] {
+    const levels = upTo === undefined ? this.levels : this.levels.slice(0, this.levels.indexOf(upTo) + 1);
+    const isBase = goalId === this.baseGoalId;
+    return levels.flatMap((level) => (isBase ? this.baseWords(level) : this.goalWords(level, goalId)));
   }
 
   hasGoalWords(goalId: string): boolean {

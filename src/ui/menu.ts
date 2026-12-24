@@ -1,6 +1,7 @@
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { button, el } from './dom';
+import { earnedBadges } from './farmPanel';
 import { bloomedWords, dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
 
 export interface GameResult {
@@ -15,6 +16,8 @@ export interface GameResult {
   readonly bloomed: readonly string[];
   /** Farm coins earned in this round. */
   readonly coins: number;
+  /** Ids of badges earned in this round. */
+  readonly badges: readonly string[];
 }
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
@@ -56,13 +59,14 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
-    const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins } = result;
+    const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
     this.showCard([
       el('h2', this.text.t('gameOver.title')),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', this.text.t('gameOver.score', { score })),
       el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
       ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
+      ...earnedBadges(this.text, badges),
       ...bloomedWords(this.text, bloomed),
       ...missedWords(this.text, missed),
       dailyPanel(this.text, progress),
@@ -83,7 +87,8 @@ export class Menu {
   }
 
   /** Replaces the current screen with a card; the menu button sits outside it, in the corner. */
-  showCard(children: readonly HTMLElement[], withMenuButton: boolean): void {
+  showCard(children: readonly HTMLElement[], withMenuButton: boolean, keepScroll = false): void {
+    const scrollTop = keepScroll ? this.root.scrollTop : 0;
     const card = el('div', '', 'card');
     card.append(...children);
     this.root.replaceChildren(card);
@@ -93,7 +98,7 @@ export class Menu {
       this.root.append(open);
     }
     this.root.hidden = false;
-    this.root.scrollTop = 0;
+    this.root.scrollTop = scrollTop;
     this.root.querySelector<HTMLElement>('.primary, button')?.focus({ preventScroll: true });
   }
 
