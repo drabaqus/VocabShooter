@@ -260,3 +260,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (C2 vocabulary)
 
 - Added the first C2 pack with 150 English words, short Persian meanings and 30 groups of five words each.
+
+### Added (Spanish A1 vocabulary)
+
+- Added Spanish as a learning option with 150 beginner words, Persian and English meanings,
+  and spoken definite articles for every noun.
