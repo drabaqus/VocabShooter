@@ -491,7 +491,7 @@
     {
       "id": "t-shirt",
       "target": {
-        "text": "t shirt",
+        "text": "T-shirt",
         "pos": "noun"
       },
       "translations": {
@@ -872,7 +872,7 @@
         "pos": "noun"
       },
       "translations": {
-        "fa": "ماه شب"
+        "fa": "ماه آسمان"
       },
       "distractorHints": [
         "nature"

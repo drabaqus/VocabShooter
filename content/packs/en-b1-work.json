@@ -14,7 +14,7 @@
         "pos": "noun"
       },
       "translations": {
-        "fa": "حرفه"
+        "fa": "مسیر شغلی"
       },
       "distractorHints": [
         "career"
@@ -521,7 +521,7 @@
         "pos": "verb"
       },
       "translations": {
-        "fa": "رد درخواست"
+        "fa": "نپذیرفتن"
       },
       "distractorHints": [
         "work-action"
@@ -634,7 +634,7 @@
     {
       "id": "full-time",
       "target": {
-        "text": "full time",
+        "text": "full-time",
         "pos": "adjective"
       },
       "translations": {
@@ -647,7 +647,7 @@
     {
       "id": "part-time",
       "target": {
-        "text": "part time",
+        "text": "part-time",
         "pos": "adjective"
       },
       "translations": {

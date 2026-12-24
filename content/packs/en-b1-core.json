@@ -417,7 +417,7 @@
         "pos": "noun"
       },
       "translations": {
-        "fa": "علائم"
+        "fa": "علامت بیماری"
       },
       "distractorHints": [
         "health"
@@ -1145,7 +1145,7 @@
         "pos": "verb"
       },
       "translations": {
-        "fa": "تعجب کردن"
+        "fa": "از خود پرسیدن"
       },
       "distractorHints": [
         "thinking-verb"
@@ -1873,7 +1873,7 @@
         "pos": "adjective"
       },
       "translations": {
-        "fa": "راحت و مناسب"
+        "fa": "مناسب"
       },
       "distractorHints": [
         "general-adj"
