@@ -94,3 +94,32 @@ html, body {
 .levels label:has(:checked) { border-color: var(--accent); color: var(--accent); background: var(--bg); }
 .levels label:focus-within { outline: 2px solid white; outline-offset: 2px; }
 .card button + button { background: transparent; color: var(--accent); }
+
+.progress {
+  margin: 0 0 16px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+.progress p { margin: 0 0 6px; line-height: 1.6; }
+.progress .streak { color: var(--accent); font-size: 1.2rem; font-weight: 700; }
+.progress .due { margin: 0; font-weight: 700; }
+.bar {
+  display: flex;
+  height: 10px;
+  margin: 0 0 14px;
+  border-radius: 5px;
+  background: #2c3560;
+  overflow: hidden;
+}
+.bar .goal { background: var(--accent); }
+.bar .strong { background: #2fbf71; }
+.bar .learning { background: #2f6fde; }
+
+.missed { margin: 0 0 16px; padding: 0; list-style: none; }
+.missed li {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 8px;
+  border-bottom: 1px solid #2c3560;
+}

@@ -57,6 +57,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | New CEFR level / topic | add a pack or entries. No code change |
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it |
+| Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
@@ -91,6 +92,8 @@ answer:
 
 - Every pack has `schemaVersion`. When the format changes, bump it and write a migration in
   `src/content/migrations/`; never break old packs.
+- Item ids are stable and unique across all packs of one target language: the player's word
+  memory is stored by id. Never rename an id or reuse it for another word.
 - Packs are validated at load time (schema check). Invalid entries are skipped and logged,
   never crash the game.
 - Distractors are chosen by code from the same pack/level, not stored by hand.

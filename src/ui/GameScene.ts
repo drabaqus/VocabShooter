@@ -16,6 +16,7 @@ export interface GameSceneDeps {
   readonly laneCount: number;
   readonly hitsToSelect: number;
   createSession(): GameSession;
+  onAnswer(itemId: string, correct: boolean): void;
   onGameOver(score: number, answered: number): void;
 }
 
@@ -81,6 +82,11 @@ export class GameScene extends Phaser.Scene {
     this.steering = direction !== 0;
   }
 
+  private reportAnswer(correct: boolean): void {
+    const question = this.session.state.question;
+    if (question !== null) this.deps.onAnswer(question.itemId, correct);
+  }
+
   private handle(events: readonly SessionEvent[]): void {
     for (const e of events) {
       switch (e.type) {
@@ -96,15 +102,18 @@ export class GameScene extends Phaser.Scene {
           this.targets.showHit(e.lane, e.hits / this.deps.hitsToSelect);
           break;
         case 'correct':
+          this.reportAnswer(true);
           this.deps.audio.play(SOUNDS.correct);
           this.targets.mark(e.lane, TEXTURES.correct);
           break;
         case 'wrong':
+          this.reportAnswer(false);
           this.deps.audio.play(SOUNDS.wrong);
           this.targets.mark(e.lane, TEXTURES.wrong);
           this.targets.mark(e.correctLane, TEXTURES.correct);
           break;
         case 'missed':
+          this.reportAnswer(false);
           this.deps.audio.play(SOUNDS.wrong);
           this.targets.mark(e.correctLane, TEXTURES.correct);
           break;

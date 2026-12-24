@@ -25,6 +25,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Rest between two options and the bullets hit nothing: a safe spot to think.
 - An option is chosen after 10 hits; it grows as it is hit, then turns green or red.
 - Right answer: points, with a bonus for streaks. Wrong answer or a missed word: lose a life.
+- Words you are about to forget come first; new words are limited per day.
+- Daily goal: 20 correct answers. Reach it every day to keep the streak.
 - Words fall a little faster after each question.
 
 ## Add content

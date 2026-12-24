@@ -1,0 +1,102 @@
+import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, type DailyProgress } from '../core/learning/daily';
+import { isDue, isStrong, reviewWord, type LearningRules, type LearningView, type WordRecord } from '../core/learning/memory';
+import type { StorageService } from './StorageService';
+
+export interface Clock {
+  now(): number;
+  timezoneOffsetMinutes(): number;
+}
+
+export interface ProgressSummary {
+  readonly streak: number;
+  readonly correctToday: number;
+  readonly dailyGoal: number;
+  readonly strong: number;
+  readonly learning: number;
+  readonly due: number;
+  readonly total: number;
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const hasNumbers = (v: unknown, keys: readonly string[]): boolean => isRecord(v) && keys.every((k) => Number.isFinite(v[k]));
+const isWordRecord = (v: unknown): v is WordRecord =>
+  hasNumbers(v, ['firstSeen', 'lastSeen', 'dueAt', 'stabilityDays', 'lapses']);
+const isDaily = (v: unknown): v is DailyProgress => hasNumbers(v, ['day', 'correct', 'streak', 'goalDay']);
+
+/**
+ * Keeps the player's word memory and daily progress, and saves them through StorageService.
+ * All rules live in core/learning; syncing to a server later only needs another StorageService.
+ */
+export class ProgressService implements LearningView {
+  private words = new Map<string, WordRecord>();
+  private daily: DailyProgress = NO_PROGRESS;
+
+  constructor(
+    private readonly storage: StorageService,
+    private readonly clock: Clock,
+    private readonly rules: LearningRules,
+    private readonly keys: { readonly words: string; readonly daily: string },
+  ) {}
+
+  /** Damaged entries are dropped, so bad saved data can never stop the game. */
+  async load(): Promise<void> {
+    const words = await this.storage.load<unknown>(this.keys.words);
+    const daily = await this.storage.load<unknown>(this.keys.daily);
+    this.words = new Map(
+      Object.entries(isRecord(words) ? words : {}).filter((entry): entry is [string, WordRecord] => isWordRecord(entry[1])),
+    );
+    this.daily = isDaily(daily) ? daily : NO_PROGRESS;
+  }
+
+  /** Saved after every answer, so closing the tab mid-game loses nothing. */
+  async recordAnswer(itemId: string, correct: boolean): Promise<void> {
+    this.words.set(itemId, reviewWord(this.words.get(itemId), correct, this.now(), this.rules));
+    if (correct) this.daily = addCorrectAnswer(this.daily, this.today(), this.rules.dailyGoal);
+    await Promise.all([
+      this.storage.save(this.keys.words, Object.fromEntries(this.words)),
+      this.storage.save(this.keys.daily, this.daily),
+    ]);
+  }
+
+  summary(itemIds: readonly string[]): ProgressSummary {
+    const records = itemIds.map((id) => this.words.get(id)).filter((r) => r !== undefined);
+    const strong = records.filter((r) => isStrong(r, this.rules)).length;
+    return {
+      streak: currentStreak(this.daily, this.today()),
+      correctToday: correctToday(this.daily, this.today()),
+      dailyGoal: this.rules.dailyGoal,
+      strong,
+      learning: records.length - strong,
+      due: records.filter((r) => isDue(r, this.now())).length,
+      total: itemIds.length,
+    };
+  }
+
+  now(): number {
+    return this.clock.now();
+  }
+
+  record(itemId: string): WordRecord | undefined {
+    return this.words.get(itemId);
+  }
+
+  newWordsLeft(): number {
+    const today = this.today();
+    let introduced = 0;
+    for (const record of this.words.values()) if (this.dayOf(record.firstSeen) === today) introduced += 1;
+    return Math.max(0, this.rules.newWordsPerDay - introduced);
+  }
+
+  private today(): number {
+    return this.dayOf(this.now());
+  }
+
+  private dayOf(epochMs: number): number {
+    return dayNumber(epochMs, this.clock.timezoneOffsetMinutes());
+  }
+}
+
+export const systemClock: Clock = {
+  now: () => Date.now(),
+  timezoneOffsetMinutes: () => new Date().getTimezoneOffset(),
+};

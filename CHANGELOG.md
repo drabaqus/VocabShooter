@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (word memory and daily goal)
+
+- The game remembers each word and asks it again when it is about to be forgotten (spaced
+  repetition); new words are limited per day. New default mode `recall` (ADR 0003).
+- Progress panel on the start and game-over screens: daily goal, streak, strong and learning
+  words, words due for review.
+- The game-over screen lists the words that were missed, with their translation.
+
 ### Changed (smooth aiming)
 
 - The cannon glides anywhere across the field and follows the finger instead of jumping

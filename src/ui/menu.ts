@@ -1,5 +1,8 @@
 import type { CefrLevel } from '../core/types';
 import type { UiText } from '../core/text';
+import type { ProgressSummary } from '../services/ProgressService';
+import { el } from './dom';
+import { missedWords, progressPanel, type MissedWord } from './progressPanel';
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
 export class Menu {
@@ -13,15 +16,17 @@ export class Menu {
 
   showStart(
     bestScore: number,
+    progress: ProgressSummary,
     levels: readonly CefrLevel[],
     selected: CefrLevel,
     onSelect: (level: CefrLevel) => void,
     onPlay: () => void,
   ): void {
     this.render([
-      this.el('h1', this.text.t('app.title')),
-      this.el('p', this.text.t('menu.howToPlay')),
-      ...(bestScore > 0 ? [this.el('p', this.text.t('menu.bestScore', { score: bestScore }), 'muted')] : []),
+      el('h1', this.text.t('app.title')),
+      el('p', this.text.t('menu.howToPlay')),
+      progressPanel(this.text, progress),
+      ...(bestScore > 0 ? [el('p', this.text.t('menu.bestScore', { score: bestScore }), 'muted')] : []),
       ...(levels.length > 1 ? [this.levelPicker(levels, selected, onSelect)] : []),
       this.button(this.text.t('menu.play'), onPlay),
     ]);
@@ -32,10 +37,10 @@ export class Menu {
     selected: CefrLevel,
     onSelect: (level: CefrLevel) => void,
   ): HTMLElement {
-    const group = this.el('fieldset', '', 'levels');
-    group.append(this.el('legend', this.text.t('menu.level')));
+    const group = el('fieldset', '', 'levels');
+    group.append(el('legend', this.text.t('menu.level')));
     for (const level of levels) {
-      const label = this.el('label', level);
+      const label = el('label', level);
       const input = document.createElement('input');
       input.type = 'radio';
       input.name = 'level';
@@ -52,13 +57,17 @@ export class Menu {
     score: number,
     bestScore: number,
     isNewBest: boolean,
+    progress: ProgressSummary,
+    missed: readonly MissedWord[],
     onPlay: () => void,
     onChangeLevel?: () => void,
   ): void {
     this.render([
-      this.el('h2', this.text.t('gameOver.title')),
-      this.el('p', this.text.t('gameOver.score', { score }), 'big'),
-      this.el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
+      el('h2', this.text.t('gameOver.title')),
+      el('p', this.text.t('gameOver.score', { score }), 'big'),
+      el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
+      ...missedWords(this.text, missed),
+      progressPanel(this.text, progress),
       this.button(this.text.t('gameOver.playAgain'), onPlay),
       ...this.changeLevelButton(onChangeLevel),
     ]);
@@ -69,7 +78,7 @@ export class Menu {
   }
 
   showError(messageKey: string, onChangeLevel?: () => void): void {
-    this.render([this.el('p', this.text.t(messageKey)), ...this.changeLevelButton(onChangeLevel)]);
+    this.render([el('p', this.text.t(messageKey)), ...this.changeLevelButton(onChangeLevel)]);
   }
 
   hide(): void {
@@ -78,22 +87,15 @@ export class Menu {
   }
 
   private render(children: HTMLElement[]): void {
-    const card = this.el('div', '', 'card');
+    const card = el('div', '', 'card');
     card.replaceChildren(...children);
     this.root.replaceChildren(card);
     this.root.hidden = false;
     this.root.querySelector<HTMLElement>('input:checked, button')?.focus();
   }
 
-  private el(tag: string, content: string, className?: string): HTMLElement {
-    const node = document.createElement(tag);
-    node.textContent = content;
-    if (className !== undefined) node.className = className;
-    return node;
-  }
-
   private button(label: string, onClick: () => void): HTMLElement {
-    const node = this.el('button', label);
+    const node = el('button', label);
     node.addEventListener('click', onClick, { once: true });
     return node;
   }
