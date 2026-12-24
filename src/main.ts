@@ -27,6 +27,7 @@ import {
   type AudioService,
   type ShareService,
   type SpeechService,
+  type SpeechStatus,
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
@@ -126,6 +127,9 @@ async function main(): Promise<void> {
   const spokenOf = ({ target }: WordItem) => target.spoken ?? target.text;
   const spokenById = new Map(library.allWords().map((item) => [item.id, spokenOf(item)]));
   const say = (spoken: string): void => void speech.say(spoken);
+  // 'stopped' only means that the next word came in between.
+  const isHeard = (status: SpeechStatus): boolean => status === 'started' || status === 'stopped';
+  const canListen = (): boolean => sound.isOn() && (speech.status() === 'ready' || isHeard(speech.status()));
   const [sampleWord = ''] = spokenById.values();
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
@@ -153,11 +157,12 @@ async function main(): Promise<void> {
     createSession: () => {
       round.start();
       placementAnswers.length = 0;
-      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed') });
+      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed'), canListen });
     },
-    sayWord: (itemId) => {
+    sayWord: async (itemId) => {
       const spoken = spokenById.get(itemId);
-      if (sound.isOn() && spoken !== undefined) say(spoken);
+      if (!sound.isOn() || spoken === undefined) return false;
+      return isHeard(await speech.say(spoken));
     },
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
@@ -165,7 +170,7 @@ async function main(): Promise<void> {
       if (isTest) placementAnswers.push(correct);
       round.record(itemId, correct, isTest);
     },
-    onGameOver: (score, correct, answered) => {
+    onGameOver: (score, correct, answered, boss) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
       playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
@@ -175,7 +180,7 @@ async function main(): Promise<void> {
       const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
       const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
-      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+      const result = { boss, score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
       const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
       flow.finish(() => menu.showGameOver(result, say, play, () => sharing.share(message)));
     },

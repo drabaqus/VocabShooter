@@ -1,0 +1,20 @@
+import type { VarietyRules } from '../core/variety';
+
+/** What makes rounds differ from each other. `canListen` depends on the device, so main.ts adds it. */
+export const VARIETY: Omit<VarietyRules, 'canListen'> = {
+  streakForPower: 3,
+  powerUpIds: ['triple', 'freeze', 'bomb'],
+  goldenFactor: 3,
+  bossHealth: 3,
+  bossPoints: 50,
+  minWordsForBoss: 8,
+  swapShare: 0.35,
+  swapStarts: [0.18, 0.42],
+  swapLength: 0.12,
+  firstSwapQuestion: 2,
+  // s, c and z are never offered against each other: practice/practise, realise/realize.
+  letterGroups: ['aeiou', 'bdpqgt', 'mnlrhvw', 'kfjx'],
+  twoSpellings: new Set(['grey', 'practise', 'café', 'résumé']),
+  soundAlike: new Set(['sea', 'see', 'meet', 'meat', 'son', 'sun', 'board', 'bored', 'read', 'red', 'patient', 'patience']),
+  listenPrompt: '🔊',
+};

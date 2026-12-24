@@ -1,7 +1,7 @@
 import type { GameMode } from './GameMode';
 import type { WordItem } from '../types';
 import { randomInt } from '../rng';
-import { buildQuestion } from './buildQuestion';
+import { buildQuestion } from '../questions';
 import { classicMode } from './classic';
 
 /**

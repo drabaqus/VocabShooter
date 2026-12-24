@@ -36,7 +36,7 @@ export const settingsPage: MenuPage = {
 
   render(ctx) {
     const help = el('details', '', 'panel');
-    help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
+    help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')), el('p', ctx.text.t('menu.howToPlay.more')));
     return [
       picker(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
       picker(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),

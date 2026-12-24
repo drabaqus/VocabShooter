@@ -3,7 +3,8 @@ import type { WordItem } from '../types';
 import { playableItems } from '../distractors';
 import { isDue, overdueRatio, type LearningView } from '../learning/memory';
 import { randomInt } from '../rng';
-import { buildQuestion, withoutRecent } from './buildQuestion';
+import { buildQuestion } from '../questions';
+import { withoutRecent } from './withoutRecent';
 import { classicMode } from './classic';
 
 /** A random new word; the player's goal decides how often it comes from the goal's own words. */

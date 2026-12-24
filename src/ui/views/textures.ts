@@ -1,7 +1,8 @@
 import { POWERS, paintShot, trim } from './power';
+import bossUrl from './boss.svg';
 import cannonUrl from './cannon.webp';
 import Phaser from 'phaser';
-import { COLORS, LAYOUT, SHATTER } from '../../config/layout';
+import { BOSS, COLORS, LAYOUT, SHATTER } from '../../config/layout';
 import { CANVAS_THEMES, type ThemeId } from '../../config/theme';
 import { CRACK_STAGES, crackLines } from './cracks';
 
@@ -13,9 +14,11 @@ export const TEXTURES = {
   target: 'box-target',
   correct: 'box-correct',
   wrong: 'box-wrong',
+  golden: 'box-golden',
+  boss: 'boss',
 } as const;
 
-export type BoxTexture = typeof TEXTURES.target | typeof TEXTURES.correct | typeof TEXTURES.wrong;
+export type BoxTexture = typeof TEXTURES.target | typeof TEXTURES.correct | typeof TEXTURES.wrong | typeof TEXTURES.golden;
 
 export const crackTexture = (stage: number): string => `crack-${stage}`;
 /** The uncut picture; once a texture has shard frames, Phaser would otherwise pick the first shard. */
@@ -50,6 +53,7 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     [TEXTURES.target, theme.target],
     [TEXTURES.correct, theme.correct],
     [TEXTURES.wrong, theme.wrong],
+    [TEXTURES.golden, theme.golden],
   ] as const;
   for (const [key, [light, color, edge]] of boxes) {
     bake(key, boxWidth, h, (ctx) => {
@@ -69,6 +73,7 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     });
   }
   addShardFrames(scene, TEXTURES.target, boxWidth, h);
+  addShardFrames(scene, TEXTURES.golden, boxWidth, h);
   for (let stage = 1; stage <= CRACK_STAGES; stage++) {
     bake(crackTexture(stage), boxWidth, h, (ctx) => {
       ctx.strokeStyle = theme.crack;
@@ -107,6 +112,7 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
       image.src = url;
     });
   };
+  picture(TEXTURES.boss, bossUrl, BOSS.width, BOSS.height, COLORS.boss, () => undefined);
   for (const power of POWERS) {
     picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => trim(ctx, power));
   }

@@ -38,6 +38,19 @@ export const SOUNDS = {
     { wave: 'sine', from: 294, start: 0, length: 0.2, volume: 0.3 },
     { wave: 'sine', from: 233, start: 0.15, length: 0.35, volume: 0.3 },
   ] },
+  power: { minGapMs: 200, notes: [
+    { wave: 'triangle', from: 523, to: 1047, start: 0, length: 0.22, volume: 0.22 },
+    { wave: 'sine', from: 1568, start: 0.18, length: 0.3, volume: 0.12 },
+  ] },
+  boss: { minGapMs: 500, notes: [
+    { wave: 'triangle', from: 131, to: 98, start: 0, length: 0.45, volume: 0.35 },
+    { wave: 'triangle', from: 156, to: 117, start: 0.3, length: 0.5, volume: 0.3 },
+  ] },
+  bossDown: { minGapMs: 500, notes: [
+    { wave: 'triangle', from: 392, to: 98, start: 0, length: 0.4, volume: 0.3 },
+    { wave: 'triangle', from: 784, start: 0.4, length: 0.16, volume: 0.25 },
+    { wave: 'triangle', from: 1047, start: 0.52, length: 0.5, volume: 0.28 },
+  ] },
   water: { minGapMs: 300, notes: [
     { wave: 'sine', from: 500, to: 950, start: 0, length: 0.09, volume: 0.25 },
     { wave: 'sine', from: 650, to: 1200, start: 0.11, length: 0.09, volume: 0.25 },

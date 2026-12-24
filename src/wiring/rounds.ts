@@ -1,6 +1,7 @@
 import { rulesForSpeed, type GameSpeed } from '../config/game';
 import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
 import type { WordLibrary } from '../content';
+import { VARIETY } from '../config/variety';
 import { createPlacementMode, GameSession, type CefrLevel, type GameMode, type Rng } from '../core';
 import type { ProgressService } from '../services';
 
@@ -21,18 +22,22 @@ export interface RoundDeps {
   level(): CefrLevel;
   goal(): GoalId;
   speed(): GameSpeed;
+  /** Whether words can be heard right now. */
+  canListen(): boolean;
 }
 
 /** Chooses the words and rules of a round. */
 export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
   const { library, progress, mode, rng, nativeLanguage } = deps;
   const rules = rulesForSpeed(deps.speed());
-  const common = { nativeLanguage, rng, learning: progress, rules };
+  const plain = { nativeLanguage, rng, learning: progress, rules };
+  const common = { ...plain, variety: { ...VARIETY, canListen: () => deps.canListen() } };
   switch (kind.type) {
+    // The level test stays plain, so it only measures words.
     case 'placement': {
       const pools = library.levels.map((level) => library.baseWords(level));
       const wordsPerRound = pools.length * PLACEMENT.wordsPerLevel;
-      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...common, items: pools.flat(), rules: { ...rules, wordsPerRound } });
+      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...plain, items: pools.flat(), rules: { ...rules, wordsPerRound } });
     }
     case 'watering': {
       const items = library.allWords();
