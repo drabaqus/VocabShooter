@@ -5,13 +5,6 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
-### Added (farm)
-
-- The garden is now a farm (ADR 0005). Learning earns coins: new words, reviews on time and
-  up to three daily orders. Coins buy decorations; flowers raise the farm level, which
-  unlocks more of them. Nothing is lost by staying away.
-- A test that word ids are unique across all packs of one taught language.
-
 ### Added (garden and streak shields)
 
 - "My garden" page: every word is a plant that grows with the word memory and looks thirsty
@@ -19,6 +12,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The round summary names words that flowered.
 - Streak shields: one missed day no longer ends the streak. Players start with one and earn
   one every 5 days, at most two.
+
+### Added (farm)
+
+- The garden is now a farm (ADR 0005). Learning earns coins: new words, reviews on time and
+  up to three daily orders. Coins buy decorations; flowers raise the farm level, which
+  unlocks more of them. Nothing is lost by staying away.
+- A test that word ids are unique across all packs of one taught language.
 
 ### Added (goals and work words)
 
