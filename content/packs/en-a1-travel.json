@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-travel",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "train",
+      "target": {
+        "text": "train",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قطار"
+      },
+      "distractorHints": [
+        "transport"
+      ]
+    },
+    {
+      "id": "plane",
+      "target": {
+        "text": "plane",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هواپیما"
+      },
+      "distractorHints": [
+        "transport"
+      ]
+    },
+    {
+      "id": "taxi",
+      "target": {
+        "text": "taxi",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تاکسی"
+      },
+      "distractorHints": [
+        "transport"
+      ]
+    },
+    {
+      "id": "bike",
+      "target": {
+        "text": "bike",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوچرخه"
+      },
+      "distractorHints": [
+        "transport"
+      ]
+    },
+    {
+      "id": "boat",
+      "target": {
+        "text": "boat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قایق"
+      },
+      "distractorHints": [
+        "transport"
+      ]
+    },
+    {
+      "id": "beach",
+      "target": {
+        "text": "beach",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ساحل"
+      },
+      "distractorHints": [
+        "nature-place"
+      ]
+    },
+    {
+      "id": "sea",
+      "target": {
+        "text": "sea",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دریا"
+      },
+      "distractorHints": [
+        "nature-place"
+      ]
+    },
+    {
+      "id": "river",
+      "target": {
+        "text": "river",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رودخانه"
+      },
+      "distractorHints": [
+        "nature-place"
+      ]
+    },
+    {
+      "id": "mountain",
+      "target": {
+        "text": "mountain",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کوه"
+      },
+      "distractorHints": [
+        "nature-place"
+      ]
+    },
+    {
+      "id": "lake",
+      "target": {
+        "text": "lake",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دریاچه"
+      },
+      "distractorHints": [
+        "nature-place"
+      ]
+    },
+    {
+      "id": "hotel",
+      "target": {
+        "text": "hotel",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هتل"
+      },
+      "distractorHints": [
+        "visit-place"
+      ]
+    },
+    {
+      "id": "museum",
+      "target": {
+        "text": "museum",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "موزه"
+      },
+      "distractorHints": [
+        "visit-place"
+      ]
+    },
+    {
+      "id": "park",
+      "target": {
+        "text": "park",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پارک"
+      },
+      "distractorHints": [
+        "visit-place"
+      ]
+    },
+    {
+      "id": "room",
+      "target": {
+        "text": "room",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اتاق"
+      },
+      "distractorHints": [
+        "visit-place"
+      ]
+    },
+    {
+      "id": "toilet",
+      "target": {
+        "text": "toilet",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دستشویی"
+      },
+      "distractorHints": [
+        "visit-place"
+      ]
+    },
+    {
+      "id": "trip",
+      "target": {
+        "text": "trip",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سفر"
+      },
+      "distractorHints": [
+        "trip-word"
+      ]
+    },
+    {
+      "id": "tourist",
+      "target": {
+        "text": "tourist",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گردشگر"
+      },
+      "distractorHints": [
+        "trip-word"
+      ]
+    },
+    {
+      "id": "camera",
+      "target": {
+        "text": "camera",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوربین"
+      },
+      "distractorHints": [
+        "trip-word"
+      ]
+    },
+    {
+      "id": "wait",
+      "target": {
+        "text": "wait",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "منتظر ماندن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "find",
+      "target": {
+        "text": "find",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پیدا کردن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "see",
+      "target": {
+        "text": "see",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دیدن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "look",
+      "target": {
+        "text": "look",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نگاه کردن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "enjoy",
+      "target": {
+        "text": "enjoy",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لذت بردن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "ride",
+      "target": {
+        "text": "ride",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سوار شدن"
+      },
+      "distractorHints": [
+        "trip-action"
+      ]
+    },
+    {
+      "id": "hot",
+      "target": {
+        "text": "hot",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "گرم"
+      },
+      "distractorHints": [
+        "trip-describe"
+      ]
+    },
+    {
+      "id": "cold",
+      "target": {
+        "text": "cold",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سرد"
+      },
+      "distractorHints": [
+        "trip-describe"
+      ]
+    },
+    {
+      "id": "sunny",
+      "target": {
+        "text": "sunny",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آفتابی"
+      },
+      "distractorHints": [
+        "trip-describe"
+      ]
+    },
+    {
+      "id": "beautiful",
+      "target": {
+        "text": "beautiful",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "زیبا"
+      },
+      "distractorHints": [
+        "trip-describe"
+      ]
+    }
+  ]
+}

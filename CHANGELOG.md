@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (goal word packs)
+
+- Word packs with Persian translations for the goals "migration", "travel" and "study", for
+  A1 and A2. Words that suit two goals are in shared packs that list both topics
+  (`en-a1-migration-travel`, `en-a1-migration-study`, `en-a2-migration-travel`,
+  `en-a2-migration-study`). Each goal now has 41–46 words per level.
+
 ### Added (garden and streak shields)
 
 - "My garden" page: every word is a plant that grows with the word memory and looks thirsty

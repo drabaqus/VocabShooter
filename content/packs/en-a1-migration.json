@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-migration",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "migration"
+  ],
+  "items": [
+    {
+      "id": "family",
+      "target": {
+        "text": "family",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خانواده"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "child",
+      "target": {
+        "text": "child",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کودک"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "husband",
+      "target": {
+        "text": "husband",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شوهر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "wife",
+      "target": {
+        "text": "wife",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "همسر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "son",
+      "target": {
+        "text": "son",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پسر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "daughter",
+      "target": {
+        "text": "daughter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دختر"
+      },
+      "distractorHints": [
+        "family"
+      ]
+    },
+    {
+      "id": "post-office",
+      "target": {
+        "text": "post office",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اداره‌ی پست"
+      },
+      "distractorHints": [
+        "town-service"
+      ]
+    },
+    {
+      "id": "supermarket",
+      "target": {
+        "text": "supermarket",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سوپرمارکت"
+      },
+      "distractorHints": [
+        "town-service"
+      ]
+    },
+    {
+      "id": "police-station",
+      "target": {
+        "text": "police station",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلانتری"
+      },
+      "distractorHints": [
+        "town-service"
+      ]
+    },
+    {
+      "id": "name",
+      "target": {
+        "text": "name",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نام"
+      },
+      "distractorHints": [
+        "personal-info"
+      ]
+    },
+    {
+      "id": "surname",
+      "target": {
+        "text": "surname",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نام خانوادگی"
+      },
+      "distractorHints": [
+        "personal-info"
+      ]
+    },
+    {
+      "id": "age",
+      "target": {
+        "text": "age",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سن"
+      },
+      "distractorHints": [
+        "personal-info"
+      ]
+    },
+    {
+      "id": "birthday",
+      "target": {
+        "text": "birthday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تولد"
+      },
+      "distractorHints": [
+        "personal-info"
+      ]
+    },
+    {
+      "id": "phone-number",
+      "target": {
+        "text": "phone number",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شماره تلفن"
+      },
+      "distractorHints": [
+        "personal-info"
+      ]
+    },
+    {
+      "id": "live",
+      "target": {
+        "text": "live",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "زندگی کردن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "work",
+      "target": {
+        "text": "work",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کار کردن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "meet",
+      "target": {
+        "text": "meet",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ملاقات کردن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "need",
+      "target": {
+        "text": "need",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نیاز داشتن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "new",
+      "target": {
+        "text": "new",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جدید"
+      },
+      "distractorHints": [
+        "life-state"
+      ]
+    },
+    {
+      "id": "married",
+      "target": {
+        "text": "married",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "متأهل"
+      },
+      "distractorHints": [
+        "life-state"
+      ]
+    },
+    {
+      "id": "different",
+      "target": {
+        "text": "different",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "متفاوت"
+      },
+      "distractorHints": [
+        "life-state"
+      ]
+    }
+  ]
+}

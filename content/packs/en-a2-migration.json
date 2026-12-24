@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-migration",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "migration"
+  ],
+  "items": [
+    {
+      "id": "rent",
+      "target": {
+        "text": "rent",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اجاره"
+      },
+      "distractorHints": [
+        "new-home"
+      ]
+    },
+    {
+      "id": "neighbour",
+      "target": {
+        "text": "neighbour",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "همسایه"
+      },
+      "distractorHints": [
+        "new-home"
+      ]
+    },
+    {
+      "id": "area",
+      "target": {
+        "text": "area",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "منطقه"
+      },
+      "distractorHints": [
+        "new-home"
+      ]
+    },
+    {
+      "id": "electricity",
+      "target": {
+        "text": "electricity",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برق"
+      },
+      "distractorHints": [
+        "new-home"
+      ]
+    },
+    {
+      "id": "information",
+      "target": {
+        "text": "information",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اطلاعات"
+      },
+      "distractorHints": [
+        "official"
+      ]
+    },
+    {
+      "id": "police",
+      "target": {
+        "text": "police",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پلیس"
+      },
+      "distractorHints": [
+        "official"
+      ]
+    },
+    {
+      "id": "rule",
+      "target": {
+        "text": "rule",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قانون"
+      },
+      "distractorHints": [
+        "official"
+      ]
+    },
+    {
+      "id": "date-of-birth",
+      "target": {
+        "text": "date of birth",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تاریخ تولد"
+      },
+      "distractorHints": [
+        "official"
+      ]
+    },
+    {
+      "id": "adult",
+      "target": {
+        "text": "adult",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بزرگسال"
+      },
+      "distractorHints": [
+        "life-stage"
+      ]
+    },
+    {
+      "id": "teenager",
+      "target": {
+        "text": "teenager",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نوجوان"
+      },
+      "distractorHints": [
+        "life-stage"
+      ]
+    },
+    {
+      "id": "parents",
+      "target": {
+        "text": "parents",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "والدین"
+      },
+      "distractorHints": [
+        "life-stage"
+      ]
+    },
+    {
+      "id": "fill-in",
+      "target": {
+        "text": "fill in",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پر کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "sign",
+      "target": {
+        "text": "sign",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "امضا کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "invite",
+      "target": {
+        "text": "invite",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دعوت کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "borrow",
+      "target": {
+        "text": "borrow",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قرض گرفتن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "safe",
+      "target": {
+        "text": "safe",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "امن"
+      },
+      "distractorHints": [
+        "settle-feeling"
+      ]
+    },
+    {
+      "id": "lonely",
+      "target": {
+        "text": "lonely",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تنها"
+      },
+      "distractorHints": [
+        "settle-feeling"
+      ]
+    },
+    {
+      "id": "friendly",
+      "target": {
+        "text": "friendly",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "صمیمی"
+      },
+      "distractorHints": [
+        "settle-feeling"
+      ]
+    }
+  ]
+}
