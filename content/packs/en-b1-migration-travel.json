@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-migration-travel",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "migration",
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "visa",
+      "target": {
+        "text": "visa",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ویزا"
+      },
+      "distractorHints": [
+        "border-doc"
+      ]
+    },
+    {
+      "id": "border",
+      "target": {
+        "text": "border",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مرز"
+      },
+      "distractorHints": [
+        "border-doc"
+      ]
+    },
+    {
+      "id": "customs",
+      "target": {
+        "text": "customs",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گمرک"
+      },
+      "distractorHints": [
+        "border-doc"
+      ]
+    },
+    {
+      "id": "embassy",
+      "target": {
+        "text": "embassy",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سفارت"
+      },
+      "distractorHints": [
+        "border-doc"
+      ]
+    },
+    {
+      "id": "currency",
+      "target": {
+        "text": "currency",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "واحد پول"
+      },
+      "distractorHints": [
+        "border-doc"
+      ]
+    },
+    {
+      "id": "exchange",
+      "target": {
+        "text": "exchange",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تبدیل کردن"
+      },
+      "distractorHints": [
+        "cross-action"
+      ]
+    },
+    {
+      "id": "declare",
+      "target": {
+        "text": "declare",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اعلام کردن"
+      },
+      "distractorHints": [
+        "cross-action"
+      ]
+    },
+    {
+      "id": "register",
+      "target": {
+        "text": "register",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ثبت‌نام کردن"
+      },
+      "distractorHints": [
+        "cross-action"
+      ]
+    },
+    {
+      "id": "explore",
+      "target": {
+        "text": "explore",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کاوش کردن"
+      },
+      "distractorHints": [
+        "cross-action"
+      ]
+    },
+    {
+      "id": "valid",
+      "target": {
+        "text": "valid",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "معتبر"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    },
+    {
+      "id": "expired",
+      "target": {
+        "text": "expired",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "منقضی‌شده"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    },
+    {
+      "id": "official",
+      "target": {
+        "text": "official",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "رسمی"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    }
+  ]
+}

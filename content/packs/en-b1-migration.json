@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b1-migration",
+  "targetLanguage": "en",
+  "level": "B1",
+  "topics": [
+    "migration"
+  ],
+  "items": [
+    {
+      "id": "permit",
+      "target": {
+        "text": "permit",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مجوز"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "residence",
+      "target": {
+        "text": "residence",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اقامت"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "immigrant",
+      "target": {
+        "text": "immigrant",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مهاجر"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "refugee",
+      "target": {
+        "text": "refugee",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پناهنده"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "identity",
+      "target": {
+        "text": "identity",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هویت"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "authority",
+      "target": {
+        "text": "authority",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مقام مسئول"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "landlord",
+      "target": {
+        "text": "landlord",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صاحب‌خانه"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "tenant",
+      "target": {
+        "text": "tenant",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مستأجر"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "deposit",
+      "target": {
+        "text": "deposit",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ودیعه"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "insurance",
+      "target": {
+        "text": "insurance",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بیمه"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "account",
+      "target": {
+        "text": "account",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حساب بانکی"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "neighbourhood",
+      "target": {
+        "text": "neighbourhood",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "محله"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "community",
+      "target": {
+        "text": "community",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اجتماع"
+      },
+      "distractorHints": [
+        "housing-finance"
+      ]
+    },
+    {
+      "id": "background",
+      "target": {
+        "text": "background",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیشینه"
+      },
+      "distractorHints": [
+        "life-abroad"
+      ]
+    },
+    {
+      "id": "custom",
+      "target": {
+        "text": "custom",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رسم"
+      },
+      "distractorHints": [
+        "life-abroad"
+      ]
+    },
+    {
+      "id": "generation",
+      "target": {
+        "text": "generation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نسل"
+      },
+      "distractorHints": [
+        "life-abroad"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "target": {
+        "text": "healthcare",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خدمات درمانی"
+      },
+      "distractorHints": [
+        "life-abroad"
+      ]
+    },
+    {
+      "id": "settle",
+      "target": {
+        "text": "settle",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ساکن شدن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "integrate",
+      "target": {
+        "text": "integrate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ادغام شدن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "renew",
+      "target": {
+        "text": "renew",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمدید کردن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "belong",
+      "target": {
+        "text": "belong",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تعلق داشتن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "miss",
+      "target": {
+        "text": "miss",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دلتنگ شدن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "transfer",
+      "target": {
+        "text": "transfer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انتقال دادن"
+      },
+      "distractorHints": [
+        "settle-verb"
+      ]
+    },
+    {
+      "id": "homesick",
+      "target": {
+        "text": "homesick",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دلتنگ خانه"
+      },
+      "distractorHints": [
+        "settle-adj"
+      ]
+    },
+    {
+      "id": "independent",
+      "target": {
+        "text": "independent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مستقل"
+      },
+      "distractorHints": [
+        "settle-adj"
+      ]
+    },
+    {
+      "id": "legal",
+      "target": {
+        "text": "legal",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قانونی"
+      },
+      "distractorHints": [
+        "settle-adj"
+      ]
+    },
+    {
+      "id": "native",
+      "target": {
+        "text": "native",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بومی"
+      },
+      "distractorHints": [
+        "settle-adj"
+      ]
+    },
+    {
+      "id": "cultural",
+      "target": {
+        "text": "cultural",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فرهنگی"
+      },
+      "distractorHints": [
+        "settle-adj"
+      ]
+    }
+  ]
+}

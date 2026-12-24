@@ -2,6 +2,7 @@ import { GOALS } from '../config/goals';
 import { PLANT_STAGES } from '../core/learning/garden';
 import type { PlotView } from '../services';
 import { bar, button, el } from './dom';
+import { farmArt } from './farmPanel';
 import type { PageContext, WordInfo } from './pages/MenuPage';
 import { plantArt } from './plants';
 
@@ -44,14 +45,15 @@ function plotContent(ctx: PageContext, plot: PlotView, words: readonly WordInfo[
 
 export function plotPanel(ctx: PageContext, plot: PlotView, words: readonly WordInfo[], buy: () => void): HTMLElement {
   const { text } = ctx;
-  const icon = GOALS.find((goal) => goal.id === plot.id)?.icon ?? '';
-  const name = `${icon} ${text.t(`goal.${plot.id}`)}`;
+  const icon = GOALS.find((goal) => goal.id === plot.id)?.icon ?? '🌱';
+  const name = el('strong', text.t(`goal.${plot.id}`));
+  name.prepend(farmArt('plot', plot.id, icon));
   if (!plot.isOpen) {
     const locked = el('section', '', 'plot locked');
     const { coins, plotPrice: price } = ctx.farm();
     const open = button(text.t('plot.buy', { price }), 'step', buy);
     open.disabled = coins < price;
-    locked.append(el('strong', name), open);
+    locked.append(name, open);
     return locked;
   }
   const details = document.createElement('details');
@@ -60,7 +62,7 @@ export function plotPanel(ctx: PageContext, plot: PlotView, words: readonly Word
   const flowers = words.filter(({ plant }) => plant.stage === 'flower').length;
   const thirsty = words.filter(({ plant }) => plant.thirsty).length;
   summary.append(
-    el('strong', name),
+    name,
     el('span', text.t('plot.level', { level: plot.level }), 'plot-level'),
     el('span', text.t('garden.count', { plants: words.length, flowers }), 'small'),
     ...(thirsty > 0 ? [el('span', text.t('plot.thirsty', { count: thirsty }), 'small')] : []),
