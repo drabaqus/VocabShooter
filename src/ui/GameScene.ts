@@ -16,6 +16,7 @@ export interface GameSceneDeps {
   readonly laneCount: number;
   readonly wordsPerRound: number;
   createSession(): GameSession;
+  onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
   onGameOver(score: number, correct: number, answered: number): void;
 }
@@ -42,7 +43,7 @@ export class GameScene extends Phaser.Scene {
     createTextures(this, optionWidth(this.deps.laneCount));
     this.field = new Field(this, this.lanes);
     this.targets = new TargetRow(this, this.lanes);
-    this.hud = new Hud(this, this.deps.text, this.deps.wordsPerRound);
+    this.hud = new Hud(this, this.deps.text, this.deps.wordsPerRound, () => this.deps.onMenu());
     this.session = this.deps.createSession();
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.

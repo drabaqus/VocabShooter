@@ -1,23 +1,21 @@
+import type { BackStack } from './BackStack';
 import { button, el } from './dom';
 import type { Menu } from './menu';
 import type { MenuPage, PageContext } from './pages';
 
-/**
- * The side menu and its pages. Opening it adds one browser history entry, so the phone's
- * back button returns to the game screen instead of leaving the site.
- */
+/** The side menu and its pages. The phone's back button closes it. */
 export class SideMenu {
   private isOpen = false;
-  private afterClose: (() => void) | null = null;
+  private isClosing = false;
 
   constructor(
     private readonly menu: Menu,
     private readonly pages: ReadonlyMap<string, MenuPage>,
     private readonly ctx: PageContext,
+    private readonly backStack: BackStack,
     /** Draws the screen the menu was opened from. */
     private readonly showHome: () => void,
   ) {
-    window.addEventListener('popstate', () => this.onClosed());
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && this.isOpen) this.close();
     });
@@ -52,25 +50,25 @@ export class SideMenu {
     ], false);
   }
 
-  /** Closes the menu, then runs the given action instead of returning to the previous screen. */
-  close(then?: () => void): void {
-    if (!this.isOpen || this.afterClose !== null) return;
-    this.afterClose = then ?? this.showHome;
-    history.back();
+  close(): void {
+    // Going back is asynchronous; a second tap must not go back twice.
+    if (!this.isOpen || this.isClosing) return;
+    this.isClosing = true;
+    this.backStack.back();
+  }
+
+  /** Forgets the menu without going back, for when a new game takes over its history entry. */
+  release(): void {
+    this.isOpen = false;
+    this.isClosing = false;
   }
 
   private enter(): void {
     if (this.isOpen) return;
     this.isOpen = true;
-    history.pushState(null, '');
-  }
-
-  private onClosed(): void {
-    // Also fires for the browser's forward button, which must not disturb a running game.
-    if (!this.isOpen) return;
-    this.isOpen = false;
-    const next = this.afterClose ?? this.showHome;
-    this.afterClose = null;
-    next();
+    this.backStack.push(() => {
+      this.release();
+      this.showHome();
+    });
   }
 }

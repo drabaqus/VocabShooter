@@ -1,6 +1,8 @@
 :root {
-  --bg: #f5dea6;
-  --card: #fff1d2;
+  --bg: #e3cb92;
+  /* Softens the bright artwork; keep close to COLORS.gardenTint in layout.ts. */
+  --shade: linear-gradient(rgb(62 48 14 / 18%), rgb(62 48 14 / 18%));
+  --card: #f3e2bd;
   --accent: #305518;
   --text: #163709;
   --muted: #515632;
@@ -32,7 +34,7 @@ html, body {
   overflow-y: auto;
   touch-action: pan-y;
   padding: 72px 24px 24px;
-  background: url("./views/garden.webp") center / cover;
+  background: var(--shade), url("./views/garden.webp") center / cover;
   z-index: 10;
 }
 
@@ -216,12 +218,12 @@ html, body {
 
 /* Warm clay surfaces, with a raised rim shared by the drawer and results. */
 .card, .menu-button, .drawer button, .card:has(h1) > p, .card:has(h1) .panel {
-  background: linear-gradient(#fff6e2, #ffe6b7);
+  background: linear-gradient(#f7ead0, #efd6a6);
   box-shadow: inset 0 2px 3px #fff, inset 0 -3px 5px #bd782640, 0 4px #c28a44, 0 7px 10px #51260035;
 }
 .menu:has(h1) {
   padding: 0 7vw 20px;
-  background: #d7dd72 url('./views/home.webp') center top / 100% 100% no-repeat;
+  background: var(--shade), url('./views/home.webp') center top / 100% 100% no-repeat, #d7dd72;
   align-items: start;
 }
 .card:has(h1) {
@@ -262,19 +264,19 @@ html, body {
 }
 .card .primary:active, .drawer button:active { transform: translateY(2px); }
 button:focus-visible { outline: 3px solid #264613; outline-offset: 5px; }
-.drawer { background: #fff2d6 url('./views/garden.webp') center bottom / cover; }
+.drawer { background: var(--shade), url('./views/garden.webp') center bottom / cover, #fff2d6; }
 .drawer button { margin-bottom: 14px; border-radius: 16px; font-weight: bold; }
 .drawer-layer { background: rgb(38 42 13 / 45%); }
 .card .big { color: #37680c; }
 @media (min-aspect-ratio: 3/4) {
-  .menu:has(h1) { background-size: auto 100%; background-color: #e4ecac; }
+  .menu:has(h1) { background-size: auto, auto 100%, auto; background-color: #e4ecac; }
   .card:has(h1) { max-width: max(280px, 48svh); }
 }
 
 /* Onboarding includes a long localized explanation. Keep play within easy reach. */
 .menu:has(h1 + p) {
-  background-size: min(100%, 58svh) 66svh, 100% 100%;
-  background-image: url('./views/home.webp'), linear-gradient(#ffe69e 28%, #bad13e 58%, #8caf23);
+  background-size: auto, min(100%, 58svh) 66svh, 100% 100%;
+  background-image: var(--shade), url('./views/home.webp'), linear-gradient(#ffe69e 28%, #bad13e 58%, #8caf23);
   background-position: center top;
 }
 .card:has(h1 + p) { margin-top: 35svh; }

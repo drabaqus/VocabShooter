@@ -5,6 +5,16 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (pause)
+
+- The menu button now also works during a game: it pauses, with resume, end round and the
+  side menu. The phone's back button pauses too, then goes to the start screen. Switching to
+  another app pauses the game.
+
+### Changed (softer garden)
+
+- Softer, less bright colours. The dashed lane lines are gone again.
+
 ### Changed (Clay Garden)
 
 - Cannon bands and shot trails mark the question-wide 10, 8 and 5 hit tiers without revealing an answer.

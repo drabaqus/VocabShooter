@@ -19,6 +19,7 @@ import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS, rulesForSpeed } from './config/
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
+import { createBrowserBackStack } from './ui/BackStack';
 import { createGame } from './ui/createGame';
 import { Menu } from './ui/menu';
 import { LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
@@ -77,6 +78,8 @@ async function main(): Promise<void> {
   const levelProgress = (level: CefrLevel) => progress.summary(itemsFor(level).map((item) => item.id));
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const missedIds = new Set<string>();
+  const backStack = createBrowserBackStack();
+  let isPlaying = false;
 
   const game = createGame(host, {
     text,
@@ -88,6 +91,7 @@ async function main(): Promise<void> {
       const rules = rulesForSpeed(speed);
       return new GameSession(mode, { items: itemsFor(selected), nativeLanguage: text.lang, rules, rng, learning: progress });
     },
+    onMenu: leaveGame,
     onAnswer: (itemId, correct) => {
       if (!correct) missedIds.add(itemId);
       void progress.recordAnswer(itemId, correct);
@@ -104,11 +108,20 @@ async function main(): Promise<void> {
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
       const result = { score, correct, answered, bestScore: best, isNewBest, progress: levelProgress(selected), missed };
       showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(LEVEL_PAGE_ID));
-      showHome();
+      isPlaying = false;
+      // Drops the game's history entry, so back leads from the result to the start screen.
+      backStack.back(showHome);
     },
   });
 
-  const showStart = (): void => menu.showStart(selected, levelProgress(selected), !progress.hasAnswers(), play);
+  const showStart = (): void => {
+    showHome = showStart;
+    menu.showStart(selected, levelProgress(selected), !progress.hasAnswers(), play);
+  };
+  const showPause = (): void => {
+    showHome = showPause;
+    menu.showPause(resume, () => backStack.back());
+  };
   let showHome = showStart;
 
   const pages: PageContext = {
@@ -130,16 +143,45 @@ async function main(): Promise<void> {
     playLevel: (level) => {
       selected = level;
       void storage.save(STORAGE_KEYS.lastLevel, level);
-      sideMenu.close(play);
+      sideMenu.release();
+      play();
     },
   };
-  const sideMenu = new SideMenu(menu, menuPages, pages, () => showHome());
+  const sideMenu = new SideMenu(menu, menuPages, pages, backStack, () => showHome());
+
+  // The phone's back button leads from the game to the pause screen, then to the start screen.
+  function enterGame(): void {
+    menu.hide();
+    isPlaying = true;
+    backStack.assign(showStart, () => {
+      isPlaying = false;
+      game.pause();
+      showPause();
+    });
+  }
+
+  function leaveGame(): void {
+    if (!isPlaying) return;
+    isPlaying = false;
+    game.pause();
+    backStack.back();
+  }
+
+  function resume(): void {
+    enterGame();
+    game.resume();
+  }
 
   function play(): void {
-    menu.hide();
+    enterGame();
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     game.play();
   }
+
+  // A call or another app must not cost the player a word.
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) leaveGame();
+  });
 
   showStart();
 }

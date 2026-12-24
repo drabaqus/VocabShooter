@@ -27,6 +27,6 @@ export const settingsPage: MenuPage = {
   render(ctx) {
     const help = el('section', '', 'panel');
     help.append(el('h3', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
-    return [speedPicker(ctx), help];
+    return [speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), help];
   },
 };

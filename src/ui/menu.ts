@@ -34,6 +34,15 @@ export class Menu {
     ], true);
   }
 
+  showPause(onResume: () => void, onQuit: () => void): void {
+    this.showCard([
+      el('h2', this.text.t('pause.title')),
+      el('p', this.text.t('pause.saved'), 'muted'),
+      button(this.text.t('pause.resume'), 'primary', onResume),
+      button(this.text.t('pause.quit'), 'secondary', onQuit),
+    ], true);
+  }
+
   showGameOver(result: GameResult, onPlay: () => void, onChangeLevel: () => void): void {
     const { score, correct, answered, bestScore, isNewBest, progress, missed } = result;
     this.showCard([

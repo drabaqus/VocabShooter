@@ -4,7 +4,6 @@ export const VIEW = { width: 720, height: 1280 } as const;
 export const LAYOUT = {
   promptY: 150,
   hudY: 48,
-  hudMarginX: 32,
   fallTopY: 330,
   fallBottomY: 1040,
   cannonY: 1170,
@@ -41,6 +40,19 @@ export const SHATTER = {
   depth: -1,
 } as const;
 
+export const HUD = {
+  gap: 16,
+  padding: 18,
+  height: 72,
+  radius: 22,
+  pillWidth: 262,
+  menuSize: 76,
+  touchSize: 108,
+  iconWidth: 34,
+  iconLine: 5,
+  iconSpacing: 13,
+} as const;
+
 /** Width of an option before it is hit; leaves room to grow and still stay inside its lane. */
 export function optionWidth(laneCount: number): number {
   return (VIEW.width / laneCount - LAYOUT.targetPaddingX * 2) / (1 + LAYOUT.targetGrowMax);
@@ -56,8 +68,12 @@ export const FONT = {
 } as const;
 
 export const COLORS = {
-  background: 0xffe6a3,
-  target: 0xffebc3,
+  background: 0xe3cb92,
+  /** Multiplies the garden picture: full brightness is tiring, above all in the evening. */
+  gardenTint: 0xd6cdb8,
+  pill: 0xf0dfb8,
+  menuIcon: 0x163709,
+  target: 0xf6e0b4,
   targetCorrect: 0xbfe990,
   targetWrong: 0xffb899,
   cannon: 0xea7128,
