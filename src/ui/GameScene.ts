@@ -2,12 +2,13 @@ import Phaser from 'phaser';
 import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
-import { COLORS } from '../config/layout';
+import { optionWidth } from '../config/layout';
 import { SOUNDS } from '../config/settings';
 import { LaneLayout } from './LaneLayout';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
 import { TargetRow } from './views/TargetRow';
+import { createTextures, TEXTURES } from './views/textures';
 
 export interface GameSceneDeps {
   readonly text: UiText;
@@ -27,6 +28,8 @@ export class GameScene extends Phaser.Scene {
   private field!: Field;
   private targets!: TargetRow;
   private hud!: Hud;
+  private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
+  private steering = false;
 
   constructor(private readonly deps: GameSceneDeps) {
     super(GAME_SCENE_KEY);
@@ -34,39 +37,48 @@ export class GameScene extends Phaser.Scene {
 
   create(): void {
     this.lanes = new LaneLayout(this.deps.laneCount);
+    createTextures(this, optionWidth(this.deps.laneCount));
     this.field = new Field(this, this.lanes);
     this.targets = new TargetRow(this, this.lanes);
-    this.field.bringBulletsToTop();
     this.hud = new Hud(this, this.deps.text);
     this.session = this.deps.createSession();
 
-    // The player only aims: touch or drag over a lane; the cannon fires on its own.
+    // The player only aims: the cannon follows the finger and fires on its own.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
-      if (p.isDown) this.session.aim(this.lanes.laneAt(p.x));
+      if (p.isDown) this.session.aim(this.lanes.toLaneX(p.x));
     };
     this.input.on('pointerdown', aimAtPointer);
     this.input.on('pointermove', aimAtPointer);
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.aimByKey(e.key));
 
+    this.arrows = this.input.keyboard?.createCursorKeys();
+    this.steering = false;
+
     this.handle(this.session.start());
   }
 
   update(_time: number, delta: number): void {
+    this.steerByArrows();
     this.handle(this.session.tick(delta));
     const state = this.session.state;
-    this.field.aimAt(state.aimLane);
+    this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     this.targets.setProgress(state.progress);
     this.hud.update(state.score, state.lives);
   }
 
-  /** Digit keys pick a lane; arrow keys step left and right. */
+  /** Digit keys send the cannon to the middle of a lane. */
   private aimByKey(key: string): void {
-    const current = this.session.state.aimLane;
-    const digit = Number.parseInt(key, 10) - 1;
-    if (digit >= 0 && digit < this.lanes.laneCount) this.session.aim(digit);
-    else if (key === 'ArrowLeft') this.session.aim(Math.max(0, current - 1));
-    else if (key === 'ArrowRight') this.session.aim(Math.min(this.lanes.laneCount - 1, current + 1));
+    const digit = Number.parseInt(key, 10);
+    if (digit >= 1 && digit <= this.lanes.laneCount) this.session.aim(digit - 0.5);
+  }
+
+  /** Holding an arrow key slides the cannon until the key is released. */
+  private steerByArrows(): void {
+    const direction = Number(this.arrows?.right.isDown ?? false) - Number(this.arrows?.left.isDown ?? false);
+    if (direction !== 0) this.session.aim(direction > 0 ? this.lanes.laneCount : 0);
+    else if (this.steering) this.session.aim(this.session.state.cannonX);
+    this.steering = direction !== 0;
   }
 
   private handle(events: readonly SessionEvent[]): void {
@@ -85,16 +97,16 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'correct':
           this.deps.audio.play(SOUNDS.correct);
-          this.targets.mark(e.lane, COLORS.targetCorrect);
+          this.targets.mark(e.lane, TEXTURES.correct);
           break;
         case 'wrong':
           this.deps.audio.play(SOUNDS.wrong);
-          this.targets.mark(e.lane, COLORS.targetWrong);
-          this.targets.mark(e.correctLane, COLORS.targetCorrect);
+          this.targets.mark(e.lane, TEXTURES.wrong);
+          this.targets.mark(e.correctLane, TEXTURES.correct);
           break;
         case 'missed':
           this.deps.audio.play(SOUNDS.wrong);
-          this.targets.mark(e.correctLane, COLORS.targetCorrect);
+          this.targets.mark(e.correctLane, TEXTURES.correct);
           break;
         case 'gameOver':
           this.scene.pause();

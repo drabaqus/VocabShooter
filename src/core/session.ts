@@ -13,8 +13,8 @@ export interface SessionState {
   readonly question: Question | null;
   /** How far the options have fallen: 0 at the top, 1 at the bottom. */
   readonly progress: number;
-  /** Lane the cannon points at; it fires there on its own. */
-  readonly aimLane: number;
+  /** Where the cannon is, in lane units (lane i spans i..i+1); it fires from there on its own. */
+  readonly cannonX: number;
   /** Hits taken by each lane's option in the current question. */
   readonly hits: readonly number[];
   readonly bullets: readonly Bullet[];
@@ -22,7 +22,7 @@ export interface SessionState {
 
 export type SessionEvent =
   | { readonly type: 'question'; readonly question: Question; readonly fallMs: number }
-  | { readonly type: 'fired'; readonly lane: number }
+  | { readonly type: 'fired'; readonly x: number }
   | { readonly type: 'hit'; readonly lane: number; readonly hits: number }
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }
   | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
@@ -39,6 +39,8 @@ export class GameSession {
   private feedbackLeftMs = 0;
   private fireCooldownMs = 0;
   private nextBulletId = 0;
+  /** Where the player points; the cannon glides there. */
+  private aimX: number;
   private readonly recent: string[] = [];
 
   constructor(
@@ -54,10 +56,11 @@ export class GameSession {
       questionIndex: -1,
       question: null,
       progress: 0,
-      aimLane: Math.floor(laneCount / 2),
+      cannonX: laneCount / 2,
       hits: new Array<number>(laneCount).fill(0),
       bullets: [],
     };
+    this.aimX = this.s.cannonX;
   }
 
   get state(): SessionState {
@@ -69,20 +72,30 @@ export class GameSession {
     return this.nextQuestion();
   }
 
-  aim(lane: number): void {
-    if (this.s.phase === 'over') return;
-    if (!Number.isInteger(lane) || lane < 0 || lane >= this.ctx.rules.laneCount) return;
-    this.s = { ...this.s, aimLane: lane };
+  /** Point the cannon anywhere across the field, in lane units; clamped to the field. */
+  aim(x: number): void {
+    if (!Number.isFinite(x)) return;
+    this.aimX = Math.min(this.ctx.rules.laneCount, Math.max(0, x));
   }
 
   tick(dtMs: number): SessionEvent[] {
     const dt = Math.min(Math.max(dtMs, 0), this.ctx.rules.maxTickMs);
+    // The cannon also moves between questions, so the player can get into position.
+    if (this.s.phase !== 'over') this.glide(dt);
     if (this.s.phase === 'falling') return this.fall(dt);
     if (this.s.phase === 'feedback') {
       this.feedbackLeftMs -= dt;
       if (this.feedbackLeftMs <= 0) return this.s.lives > 0 ? this.nextQuestion() : this.finish();
     }
     return [];
+  }
+
+  private glide(dt: number): void {
+    const reach = (this.ctx.rules.cannonSpeed * dt) / 1000;
+    const offset = this.aimX - this.s.cannonX;
+    if (offset === 0) return;
+    const cannonX = Math.abs(offset) <= reach ? this.aimX : this.s.cannonX + Math.sign(offset) * reach;
+    this.s = { ...this.s, cannonX };
   }
 
   private fall(dt: number): SessionEvent[] {
@@ -95,18 +108,23 @@ export class GameSession {
     while (this.fireCooldownMs <= 0) {
       // A bullet fired part-way through this tick has already flown for the rest of it.
       const flownMs = -this.fireCooldownMs;
-      bullets.push({ id: this.nextBulletId++, lane: this.s.aimLane, y: rules.cannonPosition + (rules.bulletSpeed * flownMs) / 1000 });
-      events.push({ type: 'fired', lane: this.s.aimLane });
+      bullets.push({ id: this.nextBulletId++, x: this.s.cannonX, y: rules.cannonPosition + (rules.bulletSpeed * flownMs) / 1000 });
+      events.push({ type: 'fired', x: this.s.cannonX });
       this.fireCooldownMs += rules.fireIntervalMs;
     }
 
-    const step = advanceBullets(bullets, (rules.bulletSpeed * dt) / 1000, progress + rules.targetHalfHeight);
+    const step = advanceBullets(bullets, (rules.bulletSpeed * dt) / 1000, {
+      hitLine: progress + rules.targetHalfHeight,
+      targetHalfWidth: rules.targetHalfWidth,
+      exitY: rules.bulletExitY,
+    });
     const hits = [...this.s.hits];
     this.s = { ...this.s, progress, bullets: step.flying, hits };
-    for (const bullet of step.hits) {
-      hits[bullet.lane] = (hits[bullet.lane] ?? 0) + 1;
-      events.push({ type: 'hit', lane: bullet.lane, hits: hits[bullet.lane] ?? 0 });
-      if ((hits[bullet.lane] ?? 0) >= rules.hitsToSelect) return [...events, ...this.answer(bullet.lane)];
+    for (const lane of step.hitLanes) {
+      const count = (hits[lane] ?? 0) + 1;
+      hits[lane] = count;
+      events.push({ type: 'hit', lane, hits: count });
+      if (count >= rules.hitsToSelect) return [...events, ...this.answer(lane)];
     }
 
     if (progress >= 1) {

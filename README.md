@@ -21,7 +21,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Play
 
-- The cannon fires on its own; tap or drag over a lane (or press 1–3 / arrow keys) to aim.
+- The cannon fires on its own; it follows your finger smoothly (or 1–3 / hold ←→).
+- Rest between two options and the bullets hit nothing: a safe spot to think.
 - An option is chosen after 10 hits; it grows as it is hit, then turns green or red.
 - Right answer: points, with a bonus for streaks. Wrong answer or a missed word: lose a life.
 - Words fall a little faster after each question.

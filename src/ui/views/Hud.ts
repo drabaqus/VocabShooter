@@ -6,6 +6,8 @@ import { COLORS, FONT, LAYOUT, VIEW } from '../../config/layout';
 export class Hud {
   private readonly score: Phaser.GameObjects.Text;
   private readonly lives: Phaser.GameObjects.Text;
+  private shownScore = -1;
+  private shownLives = -1;
 
   constructor(scene: Phaser.Scene, private readonly text: UiText) {
     const rtl = text.dir === 'rtl';
@@ -17,7 +19,10 @@ export class Hud {
   }
 
   update(score: number, lives: number): void {
-    this.score.setText(this.text.t('hud.score', { score }));
-    this.lives.setText(this.text.t('hud.lives', { lives }));
+    // Called every frame; formatting is only worth doing when a number changed.
+    if (score !== this.shownScore) this.score.setText(this.text.t('hud.score', { score }));
+    if (lives !== this.shownLives) this.lives.setText(this.text.t('hud.lives', { lives }));
+    this.shownScore = score;
+    this.shownLives = lives;
   }
 }

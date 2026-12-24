@@ -16,7 +16,6 @@ export const LAYOUT = {
   bulletPoolSize: 24,
   cannonWidth: 80,
   cannonHeight: 60,
-  cannonMoveMs: 90,
   recoilPx: 8,
   recoilMs: 50,
   /** How much an option grows by the time it has taken all the hits it needs. */
@@ -26,6 +25,11 @@ export const LAYOUT = {
   hitOutlineWidth: 6,
   laneDividerWidth: 2,
 } as const;
+
+/** Width of an option before it is hit; leaves room to grow and still stay inside its lane. */
+export function optionWidth(laneCount: number): number {
+  return (VIEW.width / laneCount - LAYOUT.targetPaddingX * 2) / (1 + LAYOUT.targetGrowMax);
+}
 
 export const FONT = {
   family: 'Vazirmatn, Tahoma, sans-serif',
