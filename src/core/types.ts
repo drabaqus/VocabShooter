@@ -60,6 +60,8 @@ export interface GameRules {
   readonly fireIntervalMs: number;
   /** Quiet moment at the start of each question so the player can aim before options take hits. */
   readonly firstShotDelayMs: number;
+  /** Pause between pressing the trigger and the first shot, so the cannon reaches the finger first. */
+  readonly triggerDelayMs: number;
   /** Hits an option needs before it counts as the player's answer. */
   readonly hitsToSelect: number;
   /**

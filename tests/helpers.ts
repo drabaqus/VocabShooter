@@ -13,6 +13,7 @@ export const RULES: GameRules = {
   noRepeatWindow: 2,
   fireIntervalMs: 100,
   firstShotDelayMs: 0,
+  triggerDelayMs: 0,
   hitsToSelect: 3,
   cannonPosition: 1.2,
   bulletSpeed: 10,

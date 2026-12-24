@@ -30,6 +30,7 @@ export class GameScene extends Phaser.Scene {
   private targets!: TargetRow;
   private hud!: Hud;
   private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
+  private fireKey: Phaser.Input.Keyboard.Key | undefined;
   private steering = false;
 
   constructor(private readonly deps: GameSceneDeps) {
@@ -44,7 +45,7 @@ export class GameScene extends Phaser.Scene {
     this.hud = new Hud(this, this.deps.text);
     this.session = this.deps.createSession();
 
-    // The player only aims: the cannon follows the finger and fires on its own.
+    // The cannon follows the finger; update() keeps it firing while the finger is down.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
       if (p.isDown) this.session.aim(this.lanes.toLaneX(p.x));
     };
@@ -53,6 +54,7 @@ export class GameScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.aimByKey(e.key));
 
     this.arrows = this.input.keyboard?.createCursorKeys();
+    this.fireKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
     this.steering = false;
 
     this.handle(this.session.start());
@@ -60,12 +62,18 @@ export class GameScene extends Phaser.Scene {
 
   update(_time: number, delta: number): void {
     this.steerByArrows();
+    this.session.setTrigger(this.isFiring());
     this.handle(this.session.tick(delta));
     const state = this.session.state;
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     this.targets.setProgress(state.progress);
     this.hud.update(state.score, state.lives);
+  }
+
+  /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
+  private isFiring(): boolean {
+    return (this.fireKey?.isDown ?? false) || this.input.manager.pointers.some((p) => p.isDown);
   }
 
   /** Digit keys send the cannon to the middle of a lane. */
