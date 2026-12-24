@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-base",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "four",
+      "target": {
+        "text": "four",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "چهار"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "five",
+      "target": {
+        "text": "five",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "پنج"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "six",
+      "target": {
+        "text": "six",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "شش"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "seven",
+      "target": {
+        "text": "seven",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "هفت"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "eight",
+      "target": {
+        "text": "eight",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "هشت"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "nine",
+      "target": {
+        "text": "nine",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "نه"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "ten",
+      "target": {
+        "text": "ten",
+        "pos": "number"
+      },
+      "translations": {
+        "fa": "ده"
+      },
+      "distractorHints": [
+        "number"
+      ]
+    },
+    {
+      "id": "monday",
+      "target": {
+        "text": "Monday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوشنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "tuesday",
+      "target": {
+        "text": "Tuesday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سه‌شنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "wednesday",
+      "target": {
+        "text": "Wednesday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چهارشنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "thursday",
+      "target": {
+        "text": "Thursday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پنج‌شنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "friday",
+      "target": {
+        "text": "Friday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جمعه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "saturday",
+      "target": {
+        "text": "Saturday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "sunday",
+      "target": {
+        "text": "Sunday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "یک‌شنبه"
+      },
+      "distractorHints": [
+        "weekday"
+      ]
+    },
+    {
+      "id": "morning",
+      "target": {
+        "text": "morning",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صبح"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "afternoon",
+      "target": {
+        "text": "afternoon",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بعدازظهر"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "evening",
+      "target": {
+        "text": "evening",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عصر"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "minute",
+      "target": {
+        "text": "minute",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دقیقه"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "month",
+      "target": {
+        "text": "month",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماه"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "year",
+      "target": {
+        "text": "year",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سال"
+      },
+      "distractorHints": [
+        "time-unit"
+      ]
+    },
+    {
+      "id": "man",
+      "target": {
+        "text": "man",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مرد"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "woman",
+      "target": {
+        "text": "woman",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زن"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "boy",
+      "target": {
+        "text": "boy",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پسربچه"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "girl",
+      "target": {
+        "text": "girl",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دختربچه"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "baby",
+      "target": {
+        "text": "baby",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نوزاد"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "people",
+      "target": {
+        "text": "people",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مردم"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "face",
+      "target": {
+        "text": "face",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صورت"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "mouth",
+      "target": {
+        "text": "mouth",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دهان"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "nose",
+      "target": {
+        "text": "nose",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بینی"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "ear",
+      "target": {
+        "text": "ear",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گوش"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "hair",
+      "target": {
+        "text": "hair",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مو"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "leg",
+      "target": {
+        "text": "leg",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ساق پا"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "arm",
+      "target": {
+        "text": "arm",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بازو"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "dress",
+      "target": {
+        "text": "dress",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیراهن زنانه"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "skirt",
+      "target": {
+        "text": "skirt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دامن"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "trousers",
+      "target": {
+        "text": "trousers",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شلوار"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "sock",
+      "target": {
+        "text": "sock",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جوراب"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "t-shirt",
+      "target": {
+        "text": "t shirt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تی‌شرت"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "door",
+      "target": {
+        "text": "door",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "در"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "wall",
+      "target": {
+        "text": "wall",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دیوار"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "floor",
+      "target": {
+        "text": "floor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کف اتاق"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "bed",
+      "target": {
+        "text": "bed",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تخت‌خواب"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "sofa",
+      "target": {
+        "text": "sofa",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مبل"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "lamp",
+      "target": {
+        "text": "lamp",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چراغ"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "butter",
+      "target": {
+        "text": "butter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کره"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "sugar",
+      "target": {
+        "text": "sugar",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شکر"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "salt",
+      "target": {
+        "text": "salt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نمک"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "cake",
+      "target": {
+        "text": "cake",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کیک"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "chicken",
+      "target": {
+        "text": "chicken",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مرغ"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "potato",
+      "target": {
+        "text": "potato",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سیب‌زمینی"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "tomato",
+      "target": {
+        "text": "tomato",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گوجه‌فرنگی"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "salad",
+      "target": {
+        "text": "salad",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سالاد"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "coffee",
+      "target": {
+        "text": "coffee",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قهوه"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "juice",
+      "target": {
+        "text": "juice",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آب‌میوه"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "soda",
+      "target": {
+        "text": "soda",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نوشابه"
+      },
+      "distractorHints": [
+        "drink"
+      ]
+    },
+    {
+      "id": "cup",
+      "target": {
+        "text": "cup",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فنجان"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "glass",
+      "target": {
+        "text": "glass",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "لیوان"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "plate",
+      "target": {
+        "text": "plate",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بشقاب"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "bowl",
+      "target": {
+        "text": "bowl",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کاسه"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "spoon",
+      "target": {
+        "text": "spoon",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قاشق"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "fork",
+      "target": {
+        "text": "fork",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چنگال"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "knife",
+      "target": {
+        "text": "knife",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چاقو"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "flower",
+      "target": {
+        "text": "flower",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گل"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "grass",
+      "target": {
+        "text": "grass",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چمن"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "sky",
+      "target": {
+        "text": "sky",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آسمان"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "star",
+      "target": {
+        "text": "star",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ستاره"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "moon",
+      "target": {
+        "text": "moon",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماه شب"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "cow",
+      "target": {
+        "text": "cow",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گاو"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "sheep",
+      "target": {
+        "text": "sheep",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گوسفند"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "duck",
+      "target": {
+        "text": "duck",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اردک"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "rabbit",
+      "target": {
+        "text": "rabbit",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خرگوش"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "bear",
+      "target": {
+        "text": "bear",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خرس"
+      },
+      "distractorHints": [
+        "animal"
+      ]
+    },
+    {
+      "id": "town",
+      "target": {
+        "text": "town",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شهرک"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "zoo",
+      "target": {
+        "text": "zoo",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "باغ‌وحش"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "cinema",
+      "target": {
+        "text": "cinema",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سینما"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "cafe",
+      "target": {
+        "text": "café",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کافه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "yellow",
+      "target": {
+        "text": "yellow",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "زرد"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "brown",
+      "target": {
+        "text": "brown",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قهوه‌ای"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "pink",
+      "target": {
+        "text": "pink",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "صورتی"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "grey",
+      "target": {
+        "text": "grey",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خاکستری"
+      },
+      "distractorHints": [
+        "color"
+      ]
+    },
+    {
+      "id": "good",
+      "target": {
+        "text": "good",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خوب"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "bad",
+      "target": {
+        "text": "bad",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بد"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "nice",
+      "target": {
+        "text": "nice",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خوشایند"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "young",
+      "target": {
+        "text": "young",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جوان"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "old",
+      "target": {
+        "text": "old",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پیر"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "clean",
+      "target": {
+        "text": "clean",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تمیز"
+      },
+      "distractorHints": [
+        "state"
+      ]
+    },
+    {
+      "id": "dirty",
+      "target": {
+        "text": "dirty",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کثیف"
+      },
+      "distractorHints": [
+        "state"
+      ]
+    },
+    {
+      "id": "full",
+      "target": {
+        "text": "full",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پر"
+      },
+      "distractorHints": [
+        "state"
+      ]
+    },
+    {
+      "id": "empty",
+      "target": {
+        "text": "empty",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خالی"
+      },
+      "distractorHints": [
+        "state"
+      ]
+    },
+    {
+      "id": "want",
+      "target": {
+        "text": "want",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خواستن"
+      },
+      "distractorHints": [
+        "feeling-verb"
+      ]
+    },
+    {
+      "id": "like",
+      "target": {
+        "text": "like",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دوست داشتن"
+      },
+      "distractorHints": [
+        "feeling-verb"
+      ]
+    },
+    {
+      "id": "love",
+      "target": {
+        "text": "love",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "عاشق بودن"
+      },
+      "distractorHints": [
+        "feeling-verb"
+      ]
+    },
+    {
+      "id": "hate",
+      "target": {
+        "text": "hate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "متنفر بودن"
+      },
+      "distractorHints": [
+        "feeling-verb"
+      ]
+    },
+    {
+      "id": "wash",
+      "target": {
+        "text": "wash",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شستن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "cook",
+      "target": {
+        "text": "cook",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "آشپزی کردن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "watch",
+      "target": {
+        "text": "watch",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تماشا کردن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "play",
+      "target": {
+        "text": "play",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بازی کردن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "sit",
+      "target": {
+        "text": "sit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نشستن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "stand",
+      "target": {
+        "text": "stand",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ایستادن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    },
+    {
+      "id": "jump",
+      "target": {
+        "text": "jump",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پریدن"
+      },
+      "distractorHints": [
+        "movement"
+      ]
+    }
+  ]
+}

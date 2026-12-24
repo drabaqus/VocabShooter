@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (base everyday word packs)
+
+- More everyday words with Persian translations for everyone: `en-a1-base` (100 words) and
+  `en-a2-base` (100 words), both with topics `["daily-life"]`.
+
 ### Added (goal word packs)
 
 - Word packs with Persian translations for the goals "migration", "travel" and "study", for
