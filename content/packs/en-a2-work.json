@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-work",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "work"
+  ],
+  "items": [
+    {
+      "id": "meeting",
+      "target": {
+        "text": "meeting",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جلسه"
+      },
+      "distractorHints": [
+        "work-event"
+      ]
+    },
+    {
+      "id": "interview",
+      "target": {
+        "text": "interview",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مصاحبه"
+      },
+      "distractorHints": [
+        "work-event"
+      ]
+    },
+    {
+      "id": "training",
+      "target": {
+        "text": "training",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آموزش"
+      },
+      "distractorHints": [
+        "work-event"
+      ]
+    },
+    {
+      "id": "appointment",
+      "target": {
+        "text": "appointment",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قرار ملاقات"
+      },
+      "distractorHints": [
+        "work-event"
+      ]
+    },
+    {
+      "id": "holiday",
+      "target": {
+        "text": "holiday",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تعطیلات"
+      },
+      "distractorHints": [
+        "work-event"
+      ]
+    },
+    {
+      "id": "colleague",
+      "target": {
+        "text": "colleague",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "همکار"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "manager",
+      "target": {
+        "text": "manager",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مدیر"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "employee",
+      "target": {
+        "text": "employee",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارمند"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "engineer",
+      "target": {
+        "text": "engineer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مهندس"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "lawyer",
+      "target": {
+        "text": "lawyer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "وکیل"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "accountant",
+      "target": {
+        "text": "accountant",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حسابدار"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "electrician",
+      "target": {
+        "text": "electrician",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برق‌کار"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "secretary",
+      "target": {
+        "text": "secretary",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "منشی"
+      },
+      "distractorHints": [
+        "job"
+      ]
+    },
+    {
+      "id": "salary",
+      "target": {
+        "text": "salary",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حقوق"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "contract",
+      "target": {
+        "text": "contract",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قرارداد"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "bill",
+      "target": {
+        "text": "bill",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صورت‌حساب"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "tax",
+      "target": {
+        "text": "tax",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مالیات"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "budget",
+      "target": {
+        "text": "budget",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بودجه"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "price",
+      "target": {
+        "text": "price",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قیمت"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "discount",
+      "target": {
+        "text": "discount",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تخفیف"
+      },
+      "distractorHints": [
+        "work-money"
+      ]
+    },
+    {
+      "id": "company",
+      "target": {
+        "text": "company",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شرکت"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "department",
+      "target": {
+        "text": "department",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بخش"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "warehouse",
+      "target": {
+        "text": "warehouse",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "انبار"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "report",
+      "target": {
+        "text": "report",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گزارش"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "document",
+      "target": {
+        "text": "document",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سند"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "schedule",
+      "target": {
+        "text": "schedule",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برنامه‌ی کاری"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "signature",
+      "target": {
+        "text": "signature",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "امضا"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "form",
+      "target": {
+        "text": "form",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرم"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "message",
+      "target": {
+        "text": "message",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیام"
+      },
+      "distractorHints": [
+        "work-document"
+      ]
+    },
+    {
+      "id": "mistake",
+      "target": {
+        "text": "mistake",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اشتباه"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "problem",
+      "target": {
+        "text": "problem",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مشکل"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "goal",
+      "target": {
+        "text": "goal",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هدف"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "skill",
+      "target": {
+        "text": "skill",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مهارت"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "experience",
+      "target": {
+        "text": "experience",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تجربه"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "apply",
+      "target": {
+        "text": "apply",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "درخواست دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "hire",
+      "target": {
+        "text": "hire",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "استخدام کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "explain",
+      "target": {
+        "text": "explain",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "توضیح دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "check",
+      "target": {
+        "text": "check",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بررسی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "order",
+      "target": {
+        "text": "order",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سفارش دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "deliver",
+      "target": {
+        "text": "deliver",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تحویل دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "print",
+      "target": {
+        "text": "print",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "چاپ کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "decide",
+      "target": {
+        "text": "decide",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تصمیم گرفتن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "plan",
+      "target": {
+        "text": "plan",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "برنامه‌ریزی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "responsible",
+      "target": {
+        "text": "responsible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مسئول"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "careful",
+      "target": {
+        "text": "careful",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "محتاط"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "polite",
+      "target": {
+        "text": "polite",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مؤدب"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "ready",
+      "target": {
+        "text": "ready",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آماده"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    }
+  ]
+}

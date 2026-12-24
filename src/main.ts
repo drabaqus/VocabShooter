@@ -2,13 +2,15 @@ import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/700.css';
 import './ui/styles.css';
 
-import { CEFR_LEVELS, createSeededRng, getGameMode, GameSession, playableItems, type CefrLevel, type WordItem } from './core';
+import { CEFR_LEVELS, createPlacementMode, createSeededRng, getGameMode, GameSession, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
-import { createUiText, loadLocales, loadPacks } from './content';
+import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
   LocalStorageService,
   NoopAnalyticsService,
   NoopAudioService,
+  oneOf,
+  PreferencesService,
   ProgressService,
   systemClock,
   type AnalyticsService,
@@ -16,12 +18,16 @@ import {
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS, rulesForSpeed } from './config/game';
+import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, GOAL_WORD_SHARE, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
+import { createBrowserBackStack } from './ui/BackStack';
 import { createGame } from './ui/createGame';
+import { GameFlow } from './ui/GameFlow';
 import { Menu } from './ui/menu';
-import { LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
+import { Onboarding, type LearningPlan } from './ui/Onboarding';
+import { GARDEN_PAGE_ID, LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
 import { SideMenu } from './ui/SideMenu';
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
@@ -41,10 +47,8 @@ async function main(): Promise<void> {
   const menu = new Menu(host, text, () => sideMenu.open());
   const packs = loadPacks(bundledPackSources, log)
     .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
-  const itemsFor = (level: CefrLevel) =>
-    playableItems(packs.filter((pack) => pack.level === level).flatMap((pack) => pack.items), text.lang);
-  // A level is only offered when it has enough words to fill the lanes.
-  const levels = CEFR_LEVELS.filter((level) => itemsFor(level).length >= GAME_RULES.laneCount);
+  const library = new WordLibrary(packs, text.lang, GOAL_IDS, GAME_RULES.laneCount);
+  const { levels } = library;
   const firstLevel = levels[0];
   const mode = getGameMode(DEFAULT_SETTINGS.modeId);
   if (mode === undefined || firstLevel === undefined) {
@@ -63,85 +67,172 @@ async function main(): Promise<void> {
 
   const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
   const rng = createSeededRng(seed);
-  const saved = await storage.load<unknown>(STORAGE_KEYS.lastLevel);
-  let selected = levels.find((level) => level === saved) ?? firstLevel;
-  const savedSpeed = await storage.load<unknown>(STORAGE_KEYS.speed);
-  let speed = GAME_SPEEDS.find((value) => value === savedSpeed) ?? DEFAULT_SPEED;
-  let best = (await storage.load<number>(STORAGE_KEYS.bestScore)) ?? 0;
+  const prefs = new PreferencesService(storage, {
+    level: oneOf(STORAGE_KEYS.lastLevel, levels, firstLevel),
+    speed: oneOf(STORAGE_KEYS.speed, GAME_SPEEDS, DEFAULT_SPEED),
+    goal: oneOf<GoalId | null>(STORAGE_KEYS.goal, GOAL_IDS, null),
+    minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
+    best: { key: STORAGE_KEYS.bestScore, fallback: 0, isValid: (value): value is number => Number.isFinite(value) },
+  });
+  await prefs.load();
 
   const progress = new ProgressService(storage, systemClock, LEARNING_RULES, {
     words: wordMemoryKey(DEFAULT_SETTINGS.targetLanguage),
     daily: STORAGE_KEYS.daily,
   });
   await progress.load();
-  const levelProgress = (level: CefrLevel) => progress.summary(itemsFor(level).map((item) => item.id));
+  const applyDailyPlan = (): void => {
+    const minutes = prefs.get('minutes');
+    if (minutes !== null) progress.setDailyPlan(DAILY_PLANS[minutes]);
+  };
+  applyDailyPlan();
+
+  const goal = (): GoalId => prefs.get('goal') ?? BASE_GOAL;
+  const levelProgress = (level: CefrLevel) => progress.summary(library.words(level, goal()).map((item) => item.id));
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
+  const goalName = () => text.t(`goal.${goal()}`);
   const missedIds = new Set<string>();
+  const bloomedIds = new Set<string>();
+  const backStack = createBrowserBackStack();
+  /** Answers of the running placement test; null during normal play. */
+  let placement: boolean[] | null = null;
+  /** True while a round asks only the thirsty words of the garden. */
+  let isWatering = false;
+  const thirstyCount = () => library.allWords().filter((item) => progress.plant(item.id)?.thirsty).length;
+
+  const createSession = (): GameSession => {
+    missedIds.clear();
+    bloomedIds.clear();
+    const rules = rulesForSpeed(prefs.get('speed'));
+    const common = { nativeLanguage: text.lang, rng, learning: progress };
+    if (placement !== null) {
+      placement = [];
+      const pools = levels.map((level) => library.baseWords(level));
+      const testRules = { ...rules, wordsPerRound: pools.length * PLACEMENT.wordsPerLevel };
+      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...common, items: pools.flat(), rules: testRules });
+    }
+    if (isWatering) {
+      const wordsPerRound = Math.min(rules.wordsPerRound, Math.max(1, thirstyCount()));
+      // The mode asks due words first; the other words only serve as wrong options.
+      return new GameSession(mode, { ...common, items: library.allWords(), rules: { ...rules, wordsPerRound } });
+    }
+    const itemIds = new Set(library.goalWords(prefs.get('level'), goal()).map((item) => item.id));
+    const items = library.words(prefs.get('level'), goal());
+    return new GameSession(mode, { ...common, items, rules, focus: { itemIds, share: GOAL_WORD_SHARE } });
+  };
+
+  const showPlacementResult = (answers: readonly boolean[]): void => {
+    const index = placedLevel(answers, PLACEMENT.wordsPerLevel, levels.length, PLACEMENT.passShare);
+    const level = levels[index] ?? firstLevel;
+    prefs.set('level', level);
+    const body = [text.t('placement.done', { level }), text.t(`level.${level}`), text.t('placement.change')];
+    menu.showMessage('placement.result', body, 'menu.play', play);
+  };
 
   const game = createGame(host, {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
-    wordsPerRound: GAME_RULES.wordsPerRound,
-    createSession: () => {
-      missedIds.clear();
-      const rules = rulesForSpeed(speed);
-      return new GameSession(mode, { items: itemsFor(selected), nativeLanguage: text.lang, rules, rng, learning: progress });
-    },
+    createSession,
+    onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
       if (!correct) missedIds.add(itemId);
+      placement?.push(correct);
+      const wasFlower = progress.plant(itemId)?.stage === 'flower';
       void progress.recordAnswer(itemId, correct);
+      if (!wasFlower && progress.plant(itemId)?.stage === 'flower') bloomedIds.add(itemId);
     },
     onGameOver: (score, correct, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
-      const isNewBest = score > best;
-      if (isNewBest) {
-        best = score;
-        void storage.save(STORAGE_KEYS.bestScore, best);
+      if (placement !== null) {
+        const answers = placement;
+        return flow.finish(() => showPlacementResult(answers));
       }
-      const missed = itemsFor(selected)
-        .filter((item) => missedIds.has(item.id))
+      const isNewBest = score > prefs.get('best');
+      if (isNewBest) prefs.set('best', score);
+      const played = library.allWords();
+      const bloomed = played.filter((item) => bloomedIds.has(item.id)).map((item) => item.target.text);
+      const missed = played.filter((item) => missedIds.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
-      const result = { score, correct, answered, bestScore: best, isNewBest, progress: levelProgress(selected), missed };
-      showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(LEVEL_PAGE_ID));
-      showHome();
+      const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(prefs.get('level')), missed, bloomed };
+      showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
+      flow.finish(showHome);
     },
   });
 
-  const showStart = (): void => menu.showStart(selected, levelProgress(selected), !progress.hasAnswers(), play);
+  const showStart = (): void => {
+    showHome = showStart;
+    const level = prefs.get('level');
+    menu.showStart(text.t('menu.path', { goal: goalName(), level }), levelProgress(level), !progress.hasAnswers(), play);
+  };
+  const showPause = (): void => {
+    showHome = showPause;
+    menu.showPause(() => flow.resume(), () => backStack.back());
+  };
   let showHome = showStart;
+  const flow = new GameFlow(game, menu, backStack, showStart, showPause);
+
+  function play(): void {
+    startRound(false);
+  }
+
+  function startRound(watering: boolean): void {
+    placement = null;
+    isWatering = watering;
+    analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
+    flow.play();
+  }
+
+  function showPlacementIntro(): void {
+    const count = levels.length * PLACEMENT.wordsPerLevel;
+    menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => {
+      placement = [];
+      flow.play();
+    });
+  }
+
+  const onboarding = new Onboarding(menu, text, backStack, levels, (id) => id === BASE_GOAL || library.hasGoalWords(id), (plan: LearningPlan) => {
+    prefs.set('goal', plan.goal);
+    prefs.set('minutes', plan.minutes);
+    if (plan.level !== null) prefs.set('level', plan.level);
+    applyDailyPlan();
+    backStack.unwind(plan.level === null ? showPlacementIntro : showStart);
+  });
 
   const pages: PageContext = {
     text,
-    currentLevel: () => selected,
-    bestScore: () => best,
+    currentLevel: () => prefs.get('level'),
+    bestScore: () => prefs.get('best'),
     levels: () => CEFR_LEVELS.map((level) => ({ level, progress: levels.includes(level) ? levelProgress(level) : null })),
-    words: () => levels.flatMap(itemsFor).flatMap((item): WordInfo[] => {
+    words: () => library.allWords().flatMap((item): WordInfo[] => {
       const status = progress.status(item.id);
       const record = progress.record(item.id);
-      if (status === undefined || record === undefined) return [];
-      return [{ prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
+      const plant = progress.plant(item.id);
+      if (status === undefined || record === undefined || plant === undefined) return [];
+      return [{ id: item.id, plant, prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
     }),
-    speed: () => speed,
-    setSpeed: (value) => {
-      speed = value;
-      void storage.save(STORAGE_KEYS.speed, value);
+    speed: () => prefs.get('speed'),
+    setSpeed: (value) => prefs.set('speed', value),
+    plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(prefs.get('level')).dailyGoal }) }),
+    changePlan: () => {
+      sideMenu.release();
+      backStack.replaceTop(showStart);
+      onboarding.start();
+    },
+    waterGarden: () => {
+      sideMenu.release();
+      startRound(true);
     },
     playLevel: (level) => {
-      selected = level;
-      void storage.save(STORAGE_KEYS.lastLevel, level);
-      sideMenu.close(play);
+      prefs.set('level', level);
+      sideMenu.release();
+      play();
     },
   };
-  const sideMenu = new SideMenu(menu, menuPages, pages, () => showHome());
+  const sideMenu = new SideMenu(menu, menuPages, pages, backStack, () => showHome());
 
-  function play(): void {
-    menu.hide();
-    analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
-    game.play();
-  }
-
-  showStart();
+  if (prefs.get('goal') === null) onboarding.start();
+  else showStart();
 }
 
 void main();

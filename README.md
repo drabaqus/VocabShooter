@@ -29,12 +29,15 @@ npm run lint && npm run typecheck && npm test && npm run build
 - Right answer: points, with a bonus for streaks. A round is 10 words and mistakes never end it; missed words come back.
 - Words you are about to forget come first; new words are limited per day.
 - Daily goal: 20 correct answers. Reach it every day to keep the streak.
+- ☰ or the phone's back button pauses the game.
+- Your garden shows every word as a plant. Water the thirsty ones to review them.
 - ☰ opens your profile, word list, learning path (choose a level) and game speed.
 - Words fall a little faster after each question.
 
 ## Add content
 
-- **New word pack:** drop a JSON file in `content/packs/` (format in AGENTS.md §5).
+- **New word pack:** drop a JSON file in `content/packs/` (format in AGENTS.md §5). Name a goal
+  such as `work` in `topics` to show it only to players with that goal.
 - **New UI language:** drop `content/locales/<lang>.json` (copy `fa.json`) and add that
   language to the packs' `translations`.
 

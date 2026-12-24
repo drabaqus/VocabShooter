@@ -3,6 +3,7 @@ import { classicMode } from './classic';
 import { recallMode } from './recall';
 
 export type { GameMode, ModeContext } from './GameMode';
+export { createPlacementMode, placedLevel } from './placement';
 
 /** Registry of id → mode. Add a mode by adding a file and one entry here. */
 export const gameModes: ReadonlyMap<string, GameMode> = new Map(

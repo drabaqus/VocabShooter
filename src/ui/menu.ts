@@ -1,8 +1,7 @@
-import type { CefrLevel } from '../core/types';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { button, el } from './dom';
-import { dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
+import { bloomedWords, dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
 
 export interface GameResult {
   readonly score: number;
@@ -12,6 +11,8 @@ export interface GameResult {
   readonly isNewBest: boolean;
   readonly progress: ProgressSummary;
   readonly missed: readonly MissedWord[];
+  /** Words that flowered in this round. */
+  readonly bloomed: readonly string[];
 }
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
@@ -23,28 +24,48 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart(level: CefrLevel, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
+  showStart(path: string, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
     this.showCard([
       el('h1', this.text.t('app.title')),
       // Regular players know the rules; they stay available in the settings page.
       ...(isFirstVisit ? [el('p', this.text.t('menu.howToPlay'))] : []),
       dailyPanel(this.text, progress),
-      el('p', this.text.t('menu.level', { level }), 'muted'),
+      el('p', path, 'muted'),
       button(this.text.t('menu.play'), 'primary', onPlay),
     ], true);
   }
 
-  showGameOver(result: GameResult, onPlay: () => void, onChangeLevel: () => void): void {
-    const { score, correct, answered, bestScore, isNewBest, progress, missed } = result;
+  /** One message with one way on. */
+  showMessage(titleKey: string, body: readonly string[], actionKey: string, onAction: () => void): void {
+    this.showCard([
+      el('h2', this.text.t(titleKey)),
+      ...body.map((line) => el('p', line)),
+      button(this.text.t(actionKey), 'primary', onAction),
+    ], false);
+  }
+
+  showPause(onResume: () => void, onQuit: () => void): void {
+    this.showCard([
+      el('h2', this.text.t('pause.title')),
+      el('p', this.text.t('pause.saved'), 'muted'),
+      button(this.text.t('pause.resume'), 'primary', onResume),
+      button(this.text.t('pause.quit'), 'secondary', onQuit),
+    ], true);
+  }
+
+  showGameOver(result: GameResult, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
+    const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed } = result;
     this.showCard([
       el('h2', this.text.t('gameOver.title')),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', this.text.t('gameOver.score', { score })),
       el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
+      ...bloomedWords(this.text, bloomed),
       ...missedWords(this.text, missed),
       dailyPanel(this.text, progress),
       wordsPanel(this.text, progress),
       button(this.text.t('gameOver.playAgain'), 'primary', onPlay),
+      button(this.text.t('garden.title'), 'secondary', onGarden),
       button(this.text.t('gameOver.changeLevel'), 'secondary', onChangeLevel),
     ], true);
   }

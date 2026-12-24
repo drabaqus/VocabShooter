@@ -17,9 +17,16 @@ export interface LearningRules {
   readonly relearnDelayMs: number;
   /** From this stability on, a word counts as strong. */
   readonly strongStabilityDays: number;
+  /** From this stability on, a word has outgrown its first days. */
+  readonly budStabilityDays: number;
   readonly newWordsPerDay: number;
   /** Correct answers that complete a day. */
   readonly dailyGoal: number;
+  /** Streak shields a new player starts with. */
+  readonly firstShields: number;
+  /** Days of streak that earn one more shield. */
+  readonly daysPerShield: number;
+  readonly maxShields: number;
 }
 
 /** What we remember about one player's memory of one word. Times are epoch ms. */

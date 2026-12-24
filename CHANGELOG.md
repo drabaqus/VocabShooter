@@ -5,6 +5,32 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (garden and streak shields)
+
+- "My garden" page: every word is a plant that grows with the word memory and looks thirsty
+  when a review is due. "Water" starts a round of due words from all levels (ADR 0004).
+- The round summary names words that flowered.
+- Streak shields: one missed day no longer ends the streak. Players start with one and earn
+  one every 5 days, at most two.
+
+### Added (goals and work words)
+
+- Three one-tap questions before the first game: goal, level and daily time. They can be
+  changed in the settings. The daily time sets the daily goal and the new words per day.
+- A short placement test for players who do not know their level.
+- Work packs: `en-a1-work` (32 words) and `en-a2-work` (47 words). With the goal "work",
+  about 60 % of new words come from them.
+
+### Added (pause)
+
+- The menu button now also works during a game: it pauses, with resume, end round and the
+  side menu. The phone's back button pauses too, then goes to the start screen. Switching to
+  another app pauses the game.
+
+### Changed (softer garden)
+
+- Softer, less bright colours. The dashed lane lines are gone again.
+
 ### Changed (Clay Garden)
 
 - Cannon bands and shot trails mark the question-wide 10, 8 and 5 hit tiers without revealing an answer.

@@ -5,6 +5,8 @@ import { GameScene, GAME_SCENE_KEY, type GameSceneDeps } from './GameScene';
 export interface GameHandle {
   /** Starts a fresh run (also restarts after game over). */
   play(): void;
+  pause(): void;
+  resume(): void;
 }
 
 export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle {
@@ -28,5 +30,7 @@ export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle
       // SceneManager.start restarts a running or paused scene.
       game.scene.start(GAME_SCENE_KEY);
     },
+    pause: () => void game.scene.pause(GAME_SCENE_KEY),
+    resume: () => void game.scene.resume(GAME_SCENE_KEY),
   };
 }

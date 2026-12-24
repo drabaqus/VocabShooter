@@ -22,7 +22,7 @@ describe('ProgressService', () => {
     const after = create();
     await after.load();
     expect(after.summary(['a', 'b', 'c', 'x'])).toEqual({
-      streak: 1, correctToday: 2, dailyGoal: 2, strong: 0, learning: 2, mistakes: 1, due: 0, total: 4,
+      streak: 1, shields: 1, shieldsInUse: 0, correctToday: 2, dailyGoal: 2, strong: 0, learning: 2, mistakes: 1, due: 0, total: 4,
     });
     time.now += DAY_MS;
     expect(after.summary(['a', 'b', 'c'])).toMatchObject({ streak: 1, correctToday: 0, due: 3 });
@@ -49,6 +49,16 @@ describe('ProgressService', () => {
     expect(p.newWordsLeft()).toBe(0);
     time.now += DAY_MS;
     expect(p.newWordsLeft()).toBe(2);
+  });
+
+  it('gives progress saved before shields the first one, which saves a missed day', async () => {
+    const { create, storage, time } = setup();
+    await storage.save('d', { day: 98, correct: 2, streak: 7, goalDay: 98 });
+    const p = create();
+    await p.load();
+    expect(p.summary([])).toMatchObject({ streak: 7, shields: 0, shieldsInUse: 1 });
+    time.now += DAY_MS;
+    expect(p.summary([])).toMatchObject({ streak: 0, shields: 1, shieldsInUse: 0 });
   });
 
   it('drops damaged saved data', async () => {

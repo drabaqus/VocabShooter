@@ -13,14 +13,7 @@ export class Field {
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout) {
-    scene.add.image(0, 0, TEXTURES.garden).setOrigin(0).setDepth(-4);
-    const guides = scene.add.graphics().setDepth(-3).lineStyle(3, 0x866323, 0.26);
-    for (let lane = 1; lane < lanes.laneCount; lane++) {
-      const x = lanes.toPixelX(lane);
-      for (let y = 240; y < LAYOUT.fallBottomY; y += 28) guides.lineBetween(x, y, x, y + 14);
-    }
-    guides.fillStyle(0xfff0cc, 0.96);
-    for (const x of [16, VIEW.width - 286]) guides.fillRoundedRect(x, 12, 270, 72, 22);
+    scene.add.image(0, 0, TEXTURES.garden).setOrigin(0).setTint(COLORS.gardenTint).setDepth(-4);
     this.prompt = scene.add
       .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: COLORS.promptText })
       .setOrigin(0.5);

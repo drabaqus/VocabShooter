@@ -46,6 +46,18 @@ describe('recall mode', () => {
     for (let seed = 0; seed < 10; seed++) expect(ask({ apple: seen(1, 5) }, 1, [], seed)).not.toBe('apple');
   });
 
+  it('takes the agreed share of new words from the goal', () => {
+    const itemIds = new Set(['run', 'eat']);
+    const learning: LearningView = { now: () => NOW, record: () => undefined, status: () => undefined, newWordsLeft: () => 5 };
+    const share = (value: number) => {
+      const ctx = { items: ITEMS, nativeLanguage: 'fa', rules: RULES, rng: createSeededRng(3), learning, focus: { itemIds, share: value } };
+      return Array.from({ length: 400 }, () => itemIds.has(recallMode.nextQuestion(ctx, [])!.itemId)).filter(Boolean).length / 400;
+    };
+    expect(share(1)).toBe(1);
+    expect(share(0)).toBe(0);
+    expect(share(0.6)).toBeCloseTo(0.6, 1);
+  });
+
   it('practises known words once the daily limit of new words is used up', () => {
     expect(ask({ apple: seen(1, 5) }, 0)).toBe('apple');
   });

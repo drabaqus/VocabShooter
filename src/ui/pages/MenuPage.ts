@@ -1,3 +1,4 @@
+import type { Plant } from '../../core/learning/garden';
 import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
 import type { CefrLevel } from '../../core/types';
@@ -11,9 +12,11 @@ export interface LevelInfo {
 }
 
 export interface WordInfo {
+  readonly id: string;
   readonly prompt: string;
   readonly answer: string;
   readonly status: WordStatus;
+  readonly plant: Plant;
   readonly correct: number;
   readonly wrong: number;
 }
@@ -28,6 +31,11 @@ export interface PageContext {
   words(): readonly WordInfo[];
   speed(): GameSpeed;
   setSpeed(speed: GameSpeed): void;
+  /** The goal and daily time, ready to show. */
+  plan(): { readonly goal: string; readonly time: string };
+  changePlan(): void;
+  /** Starts a round of the words that are due for review, from all levels. */
+  waterGarden(): void;
   playLevel(level: CefrLevel): void;
 }
 

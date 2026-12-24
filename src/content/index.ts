@@ -3,3 +3,4 @@ export * from './validatePack';
 export * from './locale';
 export * from './migrations';
 export * from './loadLocales';
+export * from './WordLibrary';

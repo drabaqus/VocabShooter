@@ -9,6 +9,10 @@ export const LEARNING: LearningRules = {
   maxStabilityDays: 365,
   relearnDelayMs: 60_000,
   strongStabilityDays: 6,
+  budStabilityDays: 2,
   newWordsPerDay: 2,
   dailyGoal: 2,
+  firstShields: 1,
+  daysPerShield: 5,
+  maxShields: 2,
 };
