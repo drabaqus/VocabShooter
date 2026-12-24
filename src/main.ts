@@ -1,5 +1,6 @@
 import '@fontsource/vazirmatn/400.css';
 import '@fontsource/vazirmatn/700.css';
+import './ui/theme.css';
 import './ui/styles.css';
 import './ui/farm.css';
 
@@ -7,6 +8,7 @@ import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel,
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
+import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
 import { SPEECH_LOCALES } from './config/speech';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
@@ -20,8 +22,10 @@ import {
   ProgressService,
   RoundLog,
   systemClock,
+  WebShareService,
   type AnalyticsService,
   type AudioService,
+  type ShareService,
   type SpeechService,
   type StorageService,
 } from './services';
@@ -35,8 +39,9 @@ import { createGame } from './ui/createGame';
 import { GameFlow } from './ui/GameFlow';
 import { Menu } from './ui/menu';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
-import { GARDEN_PAGE_ID, LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
-import { SideMenu } from './ui/SideMenu';
+import { menuPages, type PageContext, type WordInfo } from './ui/pages';
+import { TabNav } from './ui/TabNav';
+import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
 import { createRound, type RoundKind } from './wiring/rounds';
@@ -55,7 +60,8 @@ async function main(): Promise<void> {
   document.documentElement.dir = text.dir;
   document.title = text.t('app.title');
 
-  const menu = new Menu(host, text, () => sideMenu.open());
+  const theme = new ThemeSwitch();
+  const menu = new Menu(host, text, (): HTMLElement => nav.bar());
   const packs = loadPacks(bundledPackSources, log)
     .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
   const library = new WordLibrary(packs, text.lang, GOAL_IDS, BASE_GOAL, GAME_RULES.laneCount);
@@ -70,6 +76,7 @@ async function main(): Promise<void> {
   const storage: StorageService = new LocalStorageService(STORAGE_NAMESPACE);
   const analytics: AnalyticsService = new NoopAnalyticsService();
   const audio: AudioService = createWebAudio();
+  const sharing: ShareService = new WebShareService(navigator, location.origin + location.pathname);
   const { targetLanguage } = DEFAULT_SETTINGS;
   const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
@@ -85,10 +92,12 @@ async function main(): Promise<void> {
     speed: oneOf(STORAGE_KEYS.speed, GAME_SPEEDS, DEFAULT_SPEED),
     goal: oneOf<GoalId | null>(STORAGE_KEYS.goal, GOAL_IDS, null),
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
+    theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: { key: STORAGE_KEYS.bestScore, fallback: 0, isValid: (value): value is number => Number.isFinite(value) },
   });
   await prefs.load();
+  theme.set(prefs.get('theme'));
   const playSound = (id: SoundId): void => audio.play(id);
   // Unmuting starts the audio, which browsers refuse before the first tap.
   if (!prefs.get('sound')) audio.setMuted(true);
@@ -140,6 +149,7 @@ async function main(): Promise<void> {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
+    theme: () => theme.current(),
     createSession: () => {
       round.start();
       placementAnswers.length = 0;
@@ -166,20 +176,23 @@ async function main(): Promise<void> {
       const missed = played.filter((item) => round.missed.has(item.id))
         .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
       const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
-      showHome = () => menu.showGameOver(result, say, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
-      flow.finish(showHome);
+      const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
+      flow.finish(() => menu.showGameOver(result, say, play, () => sharing.share(message)));
     },
   });
 
   const showStart = (): void => {
-    showHome = showStart;
-    menu.showStart(text.t('menu.path', { goal: goalName(), level: level() }), levelProgress(level()), !progress.hasAnswers(), play);
+    menu.showStart({
+      path: text.t('menu.path', { goal: goalName(), level: level() }),
+      coins: farm.view().coins,
+      isFirstVisit: !progress.hasAnswers(),
+      due: progress.summary(library.allWords().map((item) => item.id)).due,
+      progress: levelProgress(level()),
+    }, play);
   };
   const showPause = (): void => {
-    showHome = showPause;
     menu.showPause(sound, () => flow.resume(), () => backStack.back());
   };
-  let showHome = showStart;
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
 
   function play(): void {
@@ -208,7 +221,7 @@ async function main(): Promise<void> {
   const plotIds = GOAL_IDS.map((id) => ({ id, words: new Set(library.plotWords(id).map((item) => item.id)) }));
   const plotsOf = (itemId: string) => plotIds.filter(({ words }) => words.has(itemId)).map(({ id }) => id);
   const playFromMenu = (next: RoundKind): void => {
-    sideMenu.release();
+    nav.release();
     startRound(next);
   };
   const withBuySound = (isBought: boolean): boolean => {
@@ -232,9 +245,14 @@ async function main(): Promise<void> {
     say,
     voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
+    theme: () => prefs.get('theme'),
+    setTheme: (value) => {
+      prefs.set('theme', value);
+      theme.set(value);
+    },
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {
-      sideMenu.release();
+      nav.release();
       backStack.replaceTop(showStart);
       onboarding.start();
     },
@@ -246,13 +264,13 @@ async function main(): Promise<void> {
     buyPlot: (id) => withBuySound(farm.buyPlot(id)),
     farm: () => farm.view(),
     buy: (item) => withBuySound(farm.buy(item)),
-    openPage: (id) => sideMenu.openPage(id),
+    openPage: (id) => nav.openPage(id),
     playLevel: (level) => {
       prefs.set('level', level);
       playFromMenu({ type: 'normal' });
     },
   };
-  const sideMenu = new SideMenu(menu, menuPages, pages, backStack, () => showHome());
+  const nav = new TabNav(menu, menuPages, pages, backStack, showStart);
 
   if (prefs.get('goal') === null) onboarding.start();
   else showStart();

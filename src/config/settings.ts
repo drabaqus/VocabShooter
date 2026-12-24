@@ -18,6 +18,7 @@ export const STORAGE_KEYS = {
   dailyMinutes: 'dailyMinutes',
   farm: 'farm',
   sound: 'sound',
+  theme: 'theme',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */

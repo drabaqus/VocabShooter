@@ -5,7 +5,6 @@ import type { MenuPage } from './MenuPage';
 
 export const badgesPage: MenuPage = {
   id: 'badges',
-  icon: '🏅',
   titleKey: 'badges.title',
 
   render({ text, farm }) {

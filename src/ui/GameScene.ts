@@ -4,6 +4,7 @@ import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
 import { HIT_PITCH_RISE, type SoundId } from '../config/sounds';
+import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
 import { Field } from './views/Field';
@@ -15,6 +16,8 @@ export interface GameSceneDeps {
   readonly text: UiText;
   readonly audio: AudioService;
   readonly laneCount: number;
+  /** Asked at the start of every round. */
+  theme(): ThemeId;
   createSession(): GameSession;
   /** Says the word of an answered question aloud. */
   sayWord(itemId: string): void;
@@ -42,10 +45,12 @@ export class GameScene extends Phaser.Scene {
 
   create(): void {
     this.lanes = new LaneLayout(this.deps.laneCount);
-    createTextures(this, optionWidth(this.deps.laneCount));
-    this.field = new Field(this, this.lanes);
-    this.targets = new TargetRow(this, this.lanes);
-    this.hud = new Hud(this, this.deps.text, () => this.deps.onMenu());
+    const themeId = this.deps.theme();
+    const theme = CANVAS_THEMES[themeId];
+    createTextures(this, optionWidth(this.deps.laneCount), themeId);
+    this.field = new Field(this, this.lanes, theme);
+    this.targets = new TargetRow(this, this.lanes, theme);
+    this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.

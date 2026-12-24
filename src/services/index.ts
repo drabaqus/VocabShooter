@@ -10,3 +10,4 @@ export { RoundLog } from './RoundLog';
 export { createWebAudio } from './WebAudioService';
 export type { SpeechService, SpeechStatus } from './SpeechService';
 export { createWebSpeech } from './WebSpeechService';
+export { WebShareService, type ShareOutcome, type ShareService } from './ShareService';

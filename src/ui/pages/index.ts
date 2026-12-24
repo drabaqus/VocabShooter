@@ -1,7 +1,8 @@
 import { badgesPage } from './badges';
 import { gardenPage } from './garden';
 import type { MenuPage } from './MenuPage';
-import { pathPage } from './path';
+import { plotsPage } from './plots';
+import { practicePage } from './practice';
 import { profilePage } from './profile';
 import { settingsPage } from './settings';
 import { shopPage } from './shop';
@@ -9,10 +10,25 @@ import { wordsPage } from './words';
 
 export type { LevelInfo, MenuPage, PageContext, WordInfo } from './MenuPage';
 
-/** Registry in menu order. */
-export const menuPages: ReadonlyMap<string, MenuPage> = new Map(
-  [profilePage, gardenPage, shopPage, badgesPage, wordsPage, pathPage, settingsPage].map((page) => [page.id, page]),
-);
+export interface Tab {
+  /** Its label is the locale text `tab.<id>`. */
+  readonly id: string;
+  readonly icon: string;
+  /** Several pages get a switch at the top; none means the home screen. */
+  readonly pages: readonly MenuPage[];
+}
 
-export const GARDEN_PAGE_ID = gardenPage.id;
-export const LEVEL_PAGE_ID = pathPage.id;
+export const HOME_TAB_ID = 'home';
+
+/** Registry of the bottom tabs, in order. */
+export const tabs: readonly Tab[] = [
+  { id: HOME_TAB_ID, icon: '🏠', pages: [] },
+  { id: 'practice', icon: '🎯', pages: [practicePage] },
+  { id: 'farm', icon: '🌾', pages: [gardenPage, plotsPage, shopPage] },
+  { id: 'words', icon: '📖', pages: [wordsPage] },
+  { id: 'me', icon: '👤', pages: [profilePage, badgesPage, settingsPage] },
+];
+
+export const menuPages: ReadonlyMap<string, MenuPage> = new Map(tabs.flatMap((tab) => tab.pages).map((page) => [page.id, page]));
+
+export const tabOf = (pageId: string): Tab | undefined => tabs.find((tab) => tab.pages.some((page) => page.id === pageId));
