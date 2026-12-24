@@ -1,5 +1,6 @@
 import type { GameRules, LanguageCode, Question, WordItem } from '../types';
 import type { LearningView } from '../learning/memory';
+import type { VarietyRules } from '../variety';
 import type { Rng } from '../rng';
 
 export interface ModeContext {
@@ -9,6 +10,10 @@ export interface ModeContext {
   readonly rng: Rng;
   /** The player's word memory; modes that do not use it work without. */
   readonly learning?: LearningView;
+  /** What makes a round less monotonous; without it every question is the plain one. */
+  readonly variety?: VarietyRules;
+  /** Id of the way the previous question was asked. */
+  readonly lastKind?: string;
   /** Words of the player's goal and the share of new words to take from them (0..1). */
   readonly focus?: { readonly itemIds: ReadonlySet<string>; readonly share: number };
 }

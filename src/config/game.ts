@@ -21,6 +21,8 @@ export const GAME_RULES: GameRules = {
   noRepeatWindow: 5,
   maxAsksPerWord: 2,
   fireIntervalMs: 160,
+  bulletsPerShot: 1,
+  bulletSpread: 0.14,
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,
   triggerDelayMs: 120,

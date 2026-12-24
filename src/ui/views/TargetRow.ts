@@ -7,7 +7,7 @@ import { FONT, LAYOUT, optionWidth } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
 import { crackStage } from './cracks';
 import { Shatter } from './Shatter';
-import { crackTexture, TEXTURES, WHOLE_FRAME } from './textures';
+import { crackTexture, TEXTURES, WHOLE_FRAME, type BoxTexture } from './textures';
 
 interface Slot {
   readonly root: Phaser.GameObjects.Container;
@@ -24,6 +24,8 @@ export class TargetRow {
   private readonly row: Phaser.GameObjects.Container;
   private readonly shatter: Shatter;
   private readonly maxTextWidth: number;
+  /** The look of an unbroken option. */
+  private face: BoxTexture = TEXTURES.target;
   private prompts: readonly string[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
@@ -44,23 +46,35 @@ export class TargetRow {
     this.row.setVisible(false);
   }
 
-  setQuestion(question: Question): void {
+  setQuestion(question: Question, isGolden: boolean): void {
     this.scene.events.emit(POWER_EVENT, question.hitsNeeded);
     this.prompts = question.optionPrompts;
+    this.face = isGolden ? TEXTURES.golden : TEXTURES.target;
     this.slots.forEach(({ root, box, crack, label, meaning }, lane) => {
       this.write(label, question.options[lane] ?? '', FONT.optionSize);
       label.setY(-3);
       meaning.setVisible(false);
       this.scene.tweens.killTweensOf(root);
-      root.setY(0).setScale(1).setAlpha(1);
-      box.setScale(1).setTexture(TEXTURES.target, WHOLE_FRAME).setVisible(true);
+      root.setY(0).setScale(1).setAlpha(1).setVisible(true);
+      box.setScale(1).setTexture(this.face, WHOLE_FRAME).setVisible(true);
       crack.setVisible(false);
     });
     this.row.setVisible(true);
   }
 
-  setProgress(progress: number): void {
+  /** Where the row is, and each option in it. Returns the row's y. */
+  place(progress: number, centres: readonly number[]): number {
+    this.slots.forEach(({ root }, lane) => root.setX(this.lanes.toPixelX(centres[lane] ?? lane + 0.5)));
     this.row.setY(this.lanes.fallY(progress));
+    return this.row.y;
+  }
+
+  /** A power-up took this wrong option away. */
+  remove(lane: number): void {
+    const slot = this.slots[lane];
+    if (slot === undefined) return;
+    slot.root.setVisible(false);
+    this.shatter.play(slot.root.x, this.row.y, 1, this.face);
   }
 
   /** share is hits so far divided by hits needed (0..1). */
@@ -95,9 +109,12 @@ export class TargetRow {
       this.scene.tweens.add({
         targets: slot.root, y: isCorrect ? -16 : 8, duration: 170, yoyo: true, ease: 'Sine.InOut',
       });
-      if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, TEXTURES.target);
+      if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, this.face);
+      const prompt = this.prompts[lane] ?? '';
+      // A letter has no meaning of its own to show.
+      if (prompt === '') return;
       this.write(slot.label, slot.label.text, FONT.resultSize);
-      this.write(slot.meaning, this.prompts[lane] ?? '', FONT.resultSize);
+      this.write(slot.meaning, prompt, FONT.resultSize);
       slot.label.setY(-LAYOUT.resultLineOffset);
       slot.meaning.setY(LAYOUT.resultLineOffset).setVisible(true);
     });

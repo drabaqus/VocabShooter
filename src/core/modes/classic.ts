@@ -1,7 +1,8 @@
 import type { GameMode } from './GameMode';
 import { playableItems } from '../distractors';
 import { randomInt } from '../rng';
-import { buildQuestion, withoutRecent } from './buildQuestion';
+import { buildQuestion } from '../questions';
+import { withoutRecent } from './withoutRecent';
 
 /** Prompt in the taught language, answers in the player's native language. */
 export const classicMode: GameMode = {

@@ -1,0 +1,50 @@
+import type { Bullet } from './bullets';
+import type { PowerUp } from './powerups';
+import type { Question } from './types';
+
+export type Phase = 'idle' | 'falling' | 'feedback' | 'over';
+
+export interface SessionState {
+  readonly phase: Phase;
+  readonly score: number;
+  /** Questions answered right so far. */
+  readonly correct: number;
+  readonly streak: number;
+  readonly questionIndex: number;
+  readonly question: Question | null;
+  /** How far the options have fallen: 0 at the top, 1 at the bottom. */
+  readonly progress: number;
+  /** Where the cannon is, in lane units (lane i spans i..i+1); it fires from there while the trigger is held. */
+  readonly cannonX: number;
+  /** Hits taken by each lane's option in the current question. */
+  readonly hits: readonly number[];
+  readonly bullets: readonly Bullet[];
+  /** Where each option's centre is now, in lane units; options are named by their starting lane. */
+  readonly centres: readonly number[];
+  /** Options taken away by a power-up. */
+  readonly removed: readonly number[];
+  /** The power-up at work in this question. */
+  readonly power: PowerUp | null;
+  /** Right answers in a row that count towards the next power-up. */
+  readonly powerCharge: number;
+  /** Whether this question is worth more. */
+  readonly isGolden: boolean;
+  /** Right answers the boss still takes; null while there is none. */
+  readonly bossHealth: number | null;
+}
+
+/** Null when the round had no boss. */
+export type BossResult = 'defeated' | 'escaped' | null;
+
+export type SessionEvent =
+  | { readonly type: 'question'; readonly question: Question; readonly fallMs: number }
+  /** Comes right after its question. */
+  | { readonly type: 'power'; readonly power: PowerUp }
+  | { readonly type: 'boss'; readonly health: number }
+  | { readonly type: 'bossHit'; readonly health: number }
+  | { readonly type: 'fired'; readonly x: number }
+  | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
+  | { readonly type: 'correct'; readonly lane: number; readonly points: number }
+  | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
+  | { readonly type: 'missed'; readonly correctLane: number }
+  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number; readonly boss: BossResult };

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import type { GameSession, SessionEvent } from '../core/session';
+import type { BossResult, GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
@@ -7,8 +7,11 @@ import { HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
+import { Banner } from './views/Banner';
+import { Boss } from './views/Boss';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
+import { PowerMeter } from './views/PowerMeter';
 import { TargetRow } from './views/TargetRow';
 import { createTextures } from './views/textures';
 
@@ -19,11 +22,12 @@ export interface GameSceneDeps {
   /** Asked at the start of every round. */
   theme(): ThemeId;
   createSession(): GameSession;
-  /** Says the word of an answered question aloud. */
-  sayWord(itemId: string): void;
+  /** Says a word aloud. */
+  /** Resolves to false when nothing could be heard. */
+  sayWord(itemId: string): Promise<boolean>;
   onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
-  onGameOver(score: number, correct: number, answered: number): void;
+  onGameOver(score: number, correct: number, answered: number, boss: BossResult): void;
 }
 
 export const GAME_SCENE_KEY = 'game';
@@ -35,6 +39,9 @@ export class GameScene extends Phaser.Scene {
   private field!: Field;
   private targets!: TargetRow;
   private hud!: Hud;
+  private boss!: Boss;
+  private banner!: Banner;
+  private meter!: PowerMeter;
   private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
   private fireKey: Phaser.Input.Keyboard.Key | undefined;
   private steering = false;
@@ -48,10 +55,13 @@ export class GameScene extends Phaser.Scene {
     const themeId = this.deps.theme();
     const theme = CANVAS_THEMES[themeId];
     createTextures(this, optionWidth(this.deps.laneCount), themeId);
-    this.field = new Field(this, this.lanes, theme);
+    this.field = new Field(this, this.lanes, theme, () => this.sayPrompt());
+    this.boss = new Boss(this);
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
+    this.meter = new PowerMeter(this, theme, this.session.streakForPower);
+    this.banner = new Banner(this, this.deps.text, theme);
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
@@ -75,7 +85,8 @@ export class GameScene extends Phaser.Scene {
     const state = this.session.state;
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
-    this.targets.setProgress(state.progress);
+    this.boss.follow(this.targets.place(state.progress, state.centres));
+    this.meter.update(state.powerCharge, state.power?.icon ?? null);
     this.hud.update(state.score, state.questionIndex + 1, this.session.wordsPerRound);
   }
 
@@ -98,11 +109,21 @@ export class GameScene extends Phaser.Scene {
     this.steering = direction !== 0;
   }
 
+  /** Says the word of a question that is asked by ear; shows it when the device stays silent. */
+  private sayPrompt(): void {
+    const { question, phase } = this.session.state;
+    if (!question?.isSpoken || phase !== 'falling') return;
+    void this.deps.sayWord(question.itemId).then((isHeard) => {
+      if (!isHeard && this.session.state.question === question) this.field.revealPrompt(question.solution ?? '');
+    });
+  }
+
   private reportAnswer(correct: boolean): void {
     const question = this.session.state.question;
     if (question === null) return;
     this.deps.onAnswer(question.itemId, correct);
-    this.time.delayedCall(SPEECH.delayMs, () => this.deps.sayWord(question.itemId));
+    if (question.solution !== undefined) this.field.revealPrompt(question.solution);
+    this.time.delayedCall(SPEECH.delayMs, () => void this.deps.sayWord(question.itemId));
   }
 
   private playSound(id: SoundId, pitch?: number): void {
@@ -110,11 +131,31 @@ export class GameScene extends Phaser.Scene {
   }
 
   private handle(events: readonly SessionEvent[]): void {
+    const news: string[] = [];
     for (const e of events) {
       switch (e.type) {
         case 'question':
-          this.field.setPrompt(e.question.prompt);
-          this.targets.setQuestion(e.question);
+          this.field.setPrompt(e.question.prompt, e.question.caption);
+          this.targets.setQuestion(e.question, this.session.state.isGolden);
+          this.targets.place(0, this.session.state.centres);
+          if (this.session.state.isGolden) news.push('news.golden');
+          this.sayPrompt();
+          break;
+        case 'power':
+          this.playSound('power');
+          news.push(`power.${e.power.id}`);
+          for (const lane of this.session.state.removed) this.targets.remove(lane);
+          break;
+        case 'boss':
+          this.playSound('boss');
+          this.boss.appear(e.health);
+          news.push('news.boss');
+          break;
+        case 'bossHit':
+          this.boss.takeHit(e.health);
+          if (e.health > 0) break;
+          this.playSound('bossDown');
+          news.push('news.bossDefeated');
           break;
         case 'fired':
           this.playSound('shoot');
@@ -142,9 +183,10 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'gameOver':
           this.scene.pause();
-          this.deps.onGameOver(e.score, e.correct, e.answered);
+          this.deps.onGameOver(e.score, e.correct, e.answered, e.boss);
           break;
       }
     }
+    this.banner.show(news);
   }
 }

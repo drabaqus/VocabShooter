@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { advanceBullets, laneHitAt } from '../../src/core/bullets';
+import { advanceBullets, optionHitAt } from '../../src/core/bullets';
 
-const field = { hitLine: 0.4, targetHalfWidth: 0.4, exitY: -0.2 };
+const field = { centres: [0.5, 1.5, 2.5], hitLine: 0.4, targetHalfWidth: 0.4, exitY: -0.2 };
 
-describe('laneHitAt', () => {
+describe('optionHitAt', () => {
   it.each([
     [0.5, 0],
     [1.2, 1],
@@ -12,7 +12,12 @@ describe('laneHitAt', () => {
     [0.05, null],
     [3, null],
   ])('x %f → %s', (x, lane) => {
-    expect(laneHitAt(x, 0.4)).toBe(lane);
+    expect(optionHitAt(x, field.centres, 0.4)).toBe(lane);
+  });
+
+  it('takes the nearest option while two pass each other, and none that is gone', () => {
+    expect(optionHitAt(1.1, [0.9, 1.2, 2.5], 0.4)).toBe(1);
+    expect(optionHitAt(0.5, [null, 1.5, 2.5], 0.4)).toBeNull();
   });
 });
 

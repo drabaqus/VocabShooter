@@ -57,7 +57,10 @@ lets us swap Phaser, storage or hosting without touching it.
 | New taught language | add a new pack. No code change |
 | New CEFR level / topic | add a pack or entries. No code change |
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
-| Power-up | implement `PowerUp` in `src/core/powerups/`, register it |
+| Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + locale text `power.<id>` (ADR 0008) |
+| Way to ask a word | implement `QuestionKind` in `src/core/questions/`, register it; the UI only reads the fields of `Question` (ADR 0008) |
+| Boss, golden word, swapping options, how often | edit `src/config/variety.ts`; the boss picture is `src/ui/views/boss.svg` |
+| Word that sounds like or is spelled like two | add it to `soundAlike` or `twoSpellings` in `src/config/variety.ts` |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
 | Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |

@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (varied rounds)
+
+- Known words are asked in four ways: meaning, the other way round, by ear, or with a missing
+  letter. New words are still introduced the plain way.
+- Three right answers in a row give a power-up for the next word: triple shot, slow fall, or
+  one wrong option less.
+- The last three words of a full round are fought against the monster of forgetting.
+- One golden word per round is worth more points, and options sometimes trade places.
+
 ### Changed (tabs, day and night)
 
 - Five tabs at the bottom (home, practice, farm, words, me) replace the side menu. The main

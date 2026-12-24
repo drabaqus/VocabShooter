@@ -1,34 +1,13 @@
 import type { GameMode, ModeContext } from './modes/GameMode';
-import type { Question } from './types';
-import { advanceBullets, type Bullet } from './bullets';
+import type { GameRules } from './types';
+import { advanceBullets } from './bullets';
+import { newVolley } from './volley';
+import { planSwaps, positionsAt, type Swap } from './swaps';
+import { pickPower, removedOptions, type PowerUp } from './powerups';
+import { randomInt } from './rng';
+import type { SessionEvent, SessionState } from './sessionTypes';
 
-export type Phase = 'idle' | 'falling' | 'feedback' | 'over';
-
-export interface SessionState {
-  readonly phase: Phase;
-  readonly score: number;
-  /** Questions answered right so far. */
-  readonly correct: number;
-  readonly streak: number;
-  readonly questionIndex: number;
-  readonly question: Question | null;
-  /** How far the options have fallen: 0 at the top, 1 at the bottom. */
-  readonly progress: number;
-  /** Where the cannon is, in lane units (lane i spans i..i+1); it fires from there while the trigger is held. */
-  readonly cannonX: number;
-  /** Hits taken by each lane's option in the current question. */
-  readonly hits: readonly number[];
-  readonly bullets: readonly Bullet[];
-}
-
-export type SessionEvent =
-  | { readonly type: 'question'; readonly question: Question; readonly fallMs: number }
-  | { readonly type: 'fired'; readonly x: number }
-  | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
-  | { readonly type: 'correct'; readonly lane: number; readonly points: number }
-  | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
-  | { readonly type: 'missed'; readonly correctLane: number }
-  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number };
+export type { BossResult, Phase, SessionEvent, SessionState } from './sessionTypes';
 
 /**
  * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
@@ -44,12 +23,23 @@ export class GameSession {
   /** Where the player points; the cannon glides there. */
   private aimX: number;
   private readonly asked: string[] = [];
+  /** The rules of the current question; a power-up may have changed them. */
+  private rules: GameRules;
+  private swaps: readonly Swap[] = [];
+  private waitingPower: PowerUp | null = null;
+  private readonly goldenIndex: number | null;
+  /** Index of the boss's first question. */
+  private readonly bossIndex: number | null;
 
   constructor(
     private readonly mode: GameMode,
     private readonly ctx: ModeContext,
   ) {
-    const { laneCount } = ctx.rules;
+    const { laneCount, wordsPerRound } = ctx.rules;
+    const { variety } = ctx;
+    this.rules = ctx.rules;
+    this.bossIndex = variety !== undefined && wordsPerRound >= variety.minWordsForBoss ? wordsPerRound - variety.bossHealth : null;
+    this.goldenIndex = variety === undefined ? null : randomInt(ctx.rng, this.bossIndex ?? wordsPerRound);
     this.s = {
       phase: 'idle',
       score: 0,
@@ -61,6 +51,12 @@ export class GameSession {
       cannonX: laneCount / 2,
       hits: new Array<number>(laneCount).fill(0),
       bullets: [],
+      centres: positionsAt(0, laneCount, []),
+      removed: [],
+      power: null,
+      powerCharge: 0,
+      isGolden: false,
+      bossHealth: null,
     };
     this.aimX = this.s.cannonX;
   }
@@ -71,6 +67,11 @@ export class GameSession {
 
   get wordsPerRound(): number {
     return this.ctx.rules.wordsPerRound;
+  }
+
+  /** 0 when this round has no power-ups. */
+  get streakForPower(): number {
+    return this.ctx.variety?.streakForPower ?? 0;
   }
 
   start(): SessionEvent[] {
@@ -111,7 +112,7 @@ export class GameSession {
   }
 
   private fall(dt: number): SessionEvent[] {
-    const rules = this.ctx.rules;
+    const { rules } = this;
     const events: SessionEvent[] = [];
     const progress = Math.min(1, this.s.progress + dt / this.fallMs);
 
@@ -120,19 +121,22 @@ export class GameSession {
     while (this.triggerHeld && this.fireCooldownMs <= 0) {
       // A bullet fired part-way through this tick has already flown for the rest of it.
       const flownMs = -this.fireCooldownMs;
-      bullets.push({ id: this.nextBulletId++, x: this.s.cannonX, y: rules.cannonPosition + (rules.bulletSpeed * flownMs) / 1000 });
+      bullets.push(...newVolley(this.nextBulletId, this.s.cannonX, flownMs, rules));
+      this.nextBulletId += rules.bulletsPerShot;
       events.push({ type: 'fired', x: this.s.cannonX });
       this.fireCooldownMs += rules.fireIntervalMs;
     }
 
+    const centres = positionsAt(progress, rules.laneCount, this.swaps);
     const step = advanceBullets(bullets, (rules.bulletSpeed * dt) / 1000, {
       hitLine: progress + rules.targetHalfHeight,
+      centres: centres.map((centre, option) => (this.s.removed.includes(option) ? null : centre)),
       targetHalfWidth: rules.targetHalfWidth,
       exitY: rules.bulletExitY,
     });
     const hits = [...this.s.hits];
     const hitsNeeded = this.s.question?.hitsNeeded ?? Infinity;
-    this.s = { ...this.s, progress, bullets: step.flying, hits };
+    this.s = { ...this.s, progress, centres, bullets: step.flying, hits };
     for (const lane of step.hitLanes) {
       const count = (hits[lane] ?? 0) + 1;
       hits[lane] = count;
@@ -148,17 +152,36 @@ export class GameSession {
   }
 
   private answer(lane: number): SessionEvent[] {
-    const q = this.s.question;
-    if (q === null) return [];
-    if (lane === q.correctLane) {
-      const streak = this.s.streak + 1;
-      const points = this.mode.pointsForCorrect(streak, this.ctx.rules);
-      this.s = { ...this.s, score: this.s.score + points, correct: this.s.correct + 1, streak };
-      this.enterFeedback(this.ctx.rules.feedbackMs);
-      return [{ type: 'correct', lane, points }];
+    const { question, isGolden } = this.s;
+    if (question === null) return [];
+    if (lane !== question.correctLane) {
+      this.countMistake();
+      return [{ type: 'wrong', lane, correctLane: question.correctLane }];
     }
-    this.countMistake();
-    return [{ type: 'wrong', lane, correctLane: q.correctLane }];
+    const streak = this.s.streak + 1;
+    const points = this.mode.pointsForCorrect(streak, this.rules) * (isGolden ? (this.ctx.variety?.goldenFactor ?? 1) : 1);
+    this.s = { ...this.s, score: this.s.score + points, correct: this.s.correct + 1, streak };
+    this.chargePower();
+    this.enterFeedback(this.rules.feedbackMs);
+    return [{ type: 'correct', lane, points }, ...this.hitBoss()];
+  }
+
+  /** Every few right answers in a row earn a power-up for the next question. */
+  private chargePower(): void {
+    const { variety, rng } = this.ctx;
+    if (variety === undefined) return;
+    const powerCharge = this.s.powerCharge + 1;
+    const isFull = powerCharge >= variety.streakForPower;
+    if (isFull) this.waitingPower = pickPower(variety.powerUpIds, this.s.power?.id, rng);
+    this.s = { ...this.s, powerCharge: isFull ? 0 : powerCharge };
+  }
+
+  private hitBoss(): SessionEvent[] {
+    if (this.s.bossHealth === null) return [];
+    const health = this.s.bossHealth - 1;
+    this.s = { ...this.s, bossHealth: health };
+    if (health === 0) this.s = { ...this.s, score: this.s.score + (this.ctx.variety?.bossPoints ?? 0) };
+    return [{ type: 'bossHit', health }];
   }
 
   private isRoundDone(): boolean {
@@ -166,30 +189,50 @@ export class GameSession {
   }
 
   private countMistake(): void {
-    this.s = { ...this.s, streak: 0 };
-    this.enterFeedback(this.ctx.rules.mistakeFeedbackMs);
+    this.s = { ...this.s, streak: 0, powerCharge: 0 };
+    this.enterFeedback(this.rules.mistakeFeedbackMs);
   }
 
   private enterFeedback(durationMs: number): void {
-    this.s = { ...this.s, phase: 'feedback', bullets: [] };
+    // Options that were passing each other finish first, so the result can be read.
+    const centres = positionsAt(this.s.progress, this.rules.laneCount, this.swaps, true);
+    this.s = { ...this.s, phase: 'feedback', bullets: [], centres };
     this.feedbackLeftMs = durationMs;
   }
 
   private nextQuestion(): SessionEvent[] {
-    const question = this.mode.nextQuestion(this.ctx, this.asked);
+    const { variety, rng } = this.ctx;
+    const power = this.waitingPower;
+    this.waitingPower = null;
+    this.rules = power?.modifyRules(this.ctx.rules) ?? this.ctx.rules;
+    const { rules } = this;
+    const question = this.mode.nextQuestion({ ...this.ctx, rules, ...(this.s.question && { lastKind: this.s.question.kind }) }, this.asked);
     if (question === null) return this.finish();
     this.asked.push(question.itemId);
 
     const questionIndex = this.s.questionIndex + 1;
-    this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, this.ctx.rules));
-    this.fireCooldownMs = this.ctx.rules.firstShotDelayMs;
-    const hits = new Array<number>(this.ctx.rules.laneCount).fill(0);
-    this.s = { ...this.s, phase: 'falling', question, questionIndex, progress: 0, hits, bullets: [] };
-    return [{ type: 'question', question, fallMs: this.fallMs }];
+    this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, rules));
+    this.fireCooldownMs = rules.firstShotDelayMs;
+    this.swaps = variety === undefined || questionIndex < variety.firstSwapQuestion ? [] : planSwaps(rules.laneCount, variety, rng);
+    const bossHealth = questionIndex === this.bossIndex ? (variety?.bossHealth ?? null) : this.s.bossHealth;
+    this.s = {
+      ...this.s, phase: 'falling', question, questionIndex, progress: 0, bullets: [], power, bossHealth,
+      hits: new Array<number>(rules.laneCount).fill(0),
+      centres: positionsAt(0, rules.laneCount, []),
+      removed: removedOptions(power, question.correctLane, rules.laneCount, rng),
+      isGolden: questionIndex === this.goldenIndex,
+    };
+    return [
+      { type: 'question', question, fallMs: this.fallMs },
+      ...(power === null ? [] : [{ type: 'power', power } as const]),
+      ...(questionIndex === this.bossIndex && bossHealth !== null ? [{ type: 'boss', health: bossHealth } as const] : []),
+    ];
   }
 
   private finish(): SessionEvent[] {
+    const { score, correct, questionIndex, bossHealth } = this.s;
     this.s = { ...this.s, phase: 'over', bullets: [] };
-    return [{ type: 'gameOver', score: this.s.score, correct: this.s.correct, answered: this.s.questionIndex + 1 }];
+    const boss = bossHealth === null ? null : bossHealth === 0 ? 'defeated' : 'escaped';
+    return [{ type: 'gameOver', score, correct, answered: questionIndex + 1, boss }];
   }
 }

@@ -36,9 +36,17 @@ export interface WordPack {
 /** One prompt with its lane options; exactly one option is correct. */
 export interface Question {
   readonly itemId: string;
+  /** Id of the way it is asked, see core/questions. */
+  readonly kind: string;
   readonly prompt: string;
+  /** A second, smaller line under the prompt. */
+  readonly caption?: string;
+  /** Replaces the prompt once answered, when the prompt hid the word. */
+  readonly solution?: string;
+  /** Said aloud when the question starts. */
+  readonly isSpoken?: boolean;
   readonly options: readonly string[];
-  /** The prompt-side word of each option, so a wrong choice can teach what it really was. */
+  /** The prompt-side word of each option, so a wrong choice can teach what it really was; may be empty. */
   readonly optionPrompts: readonly string[];
   readonly correctLane: number;
   /**
@@ -74,6 +82,10 @@ export interface GameRules {
   readonly maxAsksPerWord: number;
   /** The cannon fires on its own; the player only aims. */
   readonly fireIntervalMs: number;
+  /** Bullets per shot, next to each other. */
+  readonly bulletsPerShot: number;
+  /** Distance between them in lane units. */
+  readonly bulletSpread: number;
   /** Quiet moment at the start of each question so the player can aim before options take hits. */
   readonly firstShotDelayMs: number;
   /** Pause between pressing the trigger and the first shot, so the cannon reaches the finger first. */

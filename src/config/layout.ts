@@ -2,9 +2,10 @@
 export const VIEW = { width: 720, height: 1280 } as const;
 
 export const LAYOUT = {
-  promptY: 150,
+  promptY: 130,
+  captionY: 198,
   hudY: 48,
-  fallTopY: 330,
+  fallTopY: 360,
   fallBottomY: 1040,
   cannonY: 1170,
   targetHeight: 110,
@@ -40,6 +41,33 @@ export const SHATTER = {
   depth: -1,
 } as const;
 
+export const BOSS = {
+  width: 180,
+  height: 150,
+  /** Its centre above the centre of the options; they hide its feet. */
+  aboveRow: 96,
+  heartsX: 96,
+  depth: -1,
+  appearMs: 450,
+  flashMs: 110,
+  shakePx: 34,
+  shakeMs: 600,
+  defeatMs: 700,
+} as const;
+
+export const BANNER = {
+  y: 660,
+  lineHeight: 72,
+  maxWidth: 680,
+  startScale: 0.6,
+  popMs: 260,
+  stayMs: 1500,
+  fadeMs: 350,
+} as const;
+
+/** On the cannon's track, in front of the cannon. */
+export const METER = { y: 1236, depth: 0 } as const;
+
 export const HUD = {
   gap: 16,
   padding: 18,
@@ -63,6 +91,9 @@ export function optionWidth(laneCount: number): number {
 export const FONT = {
   family: 'Vazirmatn, Tahoma, sans-serif',
   promptSize: 72,
+  captionSize: 38,
+  bannerSize: 46,
+  meterSize: 40,
   optionSize: 44,
   optionMinSize: 22,
   resultSize: 36,
@@ -73,4 +104,5 @@ export const FONT = {
 export const COLORS = {
   cannon: 0xea7128,
   bullet: 0xffbd20,
+  boss: 0x8d79c9,
 } as const;

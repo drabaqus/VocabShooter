@@ -6,5 +6,7 @@ export * from './session';
 export * from './bullets';
 export * from './modes';
 export * from './powerups';
+export * from './questions';
+export * from './variety';
 export * from './learning';
 export * from './farm';

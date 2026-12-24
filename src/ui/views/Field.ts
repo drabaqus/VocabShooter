@@ -9,16 +9,21 @@ import type { LaneLayout } from '../LaneLayout';
 /** The prompt word, the cannon and the bullets in flight. */
 export class Field {
   private readonly prompt: Phaser.GameObjects.Text;
+  private readonly caption: Phaser.GameObjects.Text;
   private readonly cannon: Phaser.GameObjects.Image;
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
+  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme, onPromptTap: () => void) {
     // A rounded track, because the canvas may end before the screen does.
     scene.add.graphics().setDepth(-4).fillStyle(theme.ground, 1)
       .fillRoundedRect(HUD.gap, VIEW.height - HUD.groundHeight - HUD.gap, VIEW.width - HUD.gap * 2, HUD.groundHeight, HUD.radius * 2);
     this.prompt = scene.add
       .text(VIEW.width / 2, LAYOUT.promptY, '', { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.prompt })
       .setOrigin(0.5);
+    this.caption = scene.add
+      .text(VIEW.width / 2, LAYOUT.captionY, '', { fontFamily: FONT.family, fontSize: `${FONT.captionSize}px`, color: theme.text })
+      .setOrigin(0.5);
+    scene.add.zone(VIEW.width / 2, LAYOUT.promptY, VIEW.width - HUD.touchSize * 2, HUD.touchSize).setInteractive().on('pointerdown', onPromptTap);
     // Keep labels above projectiles even at the bottom of the field.
     for (let i = 0; i < LAYOUT.bulletPoolSize; i++) {
       this.bullets.push(scene.add.image(0, 0, POWERS[0].bullet).setOrigin(0.5, 0.2).setVisible(false).setDepth(-2));
@@ -34,10 +39,20 @@ export class Field {
     for (const bullet of this.bullets) bullet.setTexture(power.bullet);
   }
 
-  setPrompt(text: string): void {
-    this.prompt.setRTL(detectDirection(text) === 'rtl');
-    this.prompt.setText(text);
-    this.prompt.setScale(Math.min(1, (VIEW.width - 64) / this.prompt.width));
+  setPrompt(text: string, caption = ''): void {
+    this.write(this.prompt, text);
+    this.write(this.caption, caption);
+  }
+
+  /** Shows the word that the prompt was hiding. */
+  revealPrompt(text: string): void {
+    this.write(this.prompt, text);
+  }
+
+  private write(label: Phaser.GameObjects.Text, text: string): void {
+    label.setRTL(detectDirection(text) === 'rtl');
+    label.setText(text);
+    label.setScale(Math.min(1, (VIEW.width - 64) / Math.max(1, label.width)));
   }
 
   /** Follows the cannon exactly; core already smooths its movement. */

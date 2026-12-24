@@ -16,6 +16,8 @@ export interface CanvasTheme {
   readonly target: readonly [string, string, string];
   readonly correct: readonly [string, string, string];
   readonly wrong: readonly [string, string, string];
+  /** The options of a golden question. */
+  readonly golden: readonly [string, string, string];
   readonly crack: string;
   readonly crackGlow: string;
 }
@@ -31,6 +33,7 @@ export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
     target: ['#ffffff', '#fffdf8', '#cdbfa5'],
     correct: ['#eafaf0', '#bfe8cf', '#3f9468'],
     wrong: ['#fff1ec', '#f9cdbf', '#bb5a43'],
+    golden: ['#fff7d6', '#ffe08a', '#c98f1e'],
     crack: '#7d6f58',
     crackGlow: '#ffffff',
   },
@@ -44,6 +47,7 @@ export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
     target: ['#51629a', '#3a4875', '#232d4d'],
     correct: ['#58a87c', '#2f7a54', '#1a4a32'],
     wrong: ['#cc7564', '#994435', '#5f251b'],
+    golden: ['#d9a83f', '#94691a', '#523808'],
     crack: '#c9d2ee',
     crackGlow: '#18213a',
   },

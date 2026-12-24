@@ -1,4 +1,5 @@
 import type { GameRules, WordItem } from '../src/core/types';
+import type { VarietyRules } from '../src/core/variety';
 
 export const RULES: GameRules = {
   laneCount: 3,
@@ -14,6 +15,8 @@ export const RULES: GameRules = {
   noRepeatWindow: 2,
   maxAsksPerWord: 2,
   fireIntervalMs: 100,
+  bulletsPerShot: 1,
+  bulletSpread: 0.1,
   firstShotDelayMs: 0,
   triggerDelayMs: 0,
   hitsToSelect: { new: 3, mistake: 3, learning: 2, strong: 1 },
@@ -38,3 +41,22 @@ export const ITEMS: WordItem[] = [
   item('run', 'دویدن', 'verb'),
   item('eat', 'خوردن', 'verb'),
 ];
+
+/** Every twist switched off or predictable; tests turn on what they check. */
+export const PLAIN_VARIETY: VarietyRules = {
+  streakForPower: 99,
+  powerUpIds: ['triple'],
+  goldenFactor: 1,
+  bossHealth: 2,
+  bossPoints: 50,
+  minWordsForBoss: 99,
+  swapShare: 0,
+  swapStarts: [0.2],
+  swapLength: 0.2,
+  firstSwapQuestion: 0,
+  letterGroups: ['aeiou', 'bdpqgt', 'mnlr'],
+  twoSpellings: new Set(),
+  soundAlike: new Set(),
+  listenPrompt: 'LISTEN',
+  canListen: () => true,
+};
