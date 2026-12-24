@@ -5,3 +5,26 @@ export function el(tag: string, content = '', className?: string): HTMLElement {
   if (className !== undefined) node.className = className;
   return node;
 }
+
+export function button(label: string, className: string, onClick: () => void): HTMLButtonElement {
+  const node = document.createElement('button');
+  node.type = 'button';
+  node.textContent = label;
+  node.className = className;
+  node.addEventListener('click', onClick);
+  return node;
+}
+
+export type BarPart = readonly [className: string, value: number];
+
+export function bar(parts: readonly BarPart[], total: number): HTMLElement {
+  const track = el('div', '', 'bar');
+  // The same numbers are written next to every bar.
+  track.setAttribute('aria-hidden', 'true');
+  for (const [className, value] of parts) {
+    const fill = el('span', '', className);
+    fill.style.width = `${total > 0 ? Math.min(100, (value / total) * 100) : 0}%`;
+    track.append(fill);
+  }
+  return track;
+}

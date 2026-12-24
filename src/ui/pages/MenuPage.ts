@@ -1,0 +1,40 @@
+import type { WordStatus } from '../../core/learning/memory';
+import type { UiText } from '../../core/text';
+import type { CefrLevel } from '../../core/types';
+import type { GameSpeed } from '../../config/game';
+import type { ProgressSummary } from '../../services/ProgressService';
+
+export interface LevelInfo {
+  readonly level: CefrLevel;
+  /** Null when no word pack exists for the level yet. */
+  readonly progress: ProgressSummary | null;
+}
+
+export interface WordInfo {
+  readonly prompt: string;
+  readonly answer: string;
+  readonly status: WordStatus;
+  readonly correct: number;
+  readonly wrong: number;
+}
+
+/** What pages may read and do; main.ts provides it, so pages know nothing about storage. */
+export interface PageContext {
+  readonly text: UiText;
+  currentLevel(): CefrLevel;
+  bestScore(): number;
+  levels(): readonly LevelInfo[];
+  /** Every word the player has answered, in all levels. */
+  words(): readonly WordInfo[];
+  speed(): GameSpeed;
+  setSpeed(speed: GameSpeed): void;
+  playLevel(level: CefrLevel): void;
+}
+
+/** One entry of the side menu. New pages are new files registered in ./index.ts. */
+export interface MenuPage {
+  readonly id: string;
+  readonly icon: string;
+  readonly titleKey: string;
+  render(ctx: PageContext): readonly HTMLElement[];
+}

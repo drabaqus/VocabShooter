@@ -29,8 +29,13 @@ export interface WordRecord {
   readonly dueAt: number;
   /** Days until the chance of recall falls to targetRecall. */
   readonly stabilityDays: number;
+  /** Wrong or missed answers. */
   readonly lapses: number;
+  readonly correct: number;
+  readonly lastCorrect: boolean;
 }
+
+export type WordStatus = 'mistake' | 'learning' | 'strong';
 
 /** Forgetting curve: chance of recall falls exponentially, slower for stable words. */
 export function recallChance(record: WordRecord, now: number, rules: LearningRules): number {
@@ -51,9 +56,11 @@ export function reviewWord(
 ): WordRecord {
   const firstSeen = previous?.firstSeen ?? now;
   const lapses = previous?.lapses ?? 0;
+  const correctCount = previous?.correct ?? 0;
   if (!correct) {
     const stabilityDays = (previous?.stabilityDays ?? 0) * rules.lapseFactor;
-    return { firstSeen, lastSeen: now, dueAt: now + rules.relearnDelayMs, stabilityDays, lapses: lapses + 1 };
+    const dueAt = now + rules.relearnDelayMs;
+    return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses: lapses + 1, correct: correctCount, lastCorrect: false };
   }
   let stabilityDays = rules.firstStabilityDays;
   if (previous !== undefined) {
@@ -61,7 +68,8 @@ export function reviewWord(
     const grown = previous.stabilityDays * (1 + rules.growth * Math.min(forgotten, rules.maxOverdueBoost));
     stabilityDays = Math.min(rules.maxStabilityDays, Math.max(rules.firstStabilityDays, grown));
   }
-  return { firstSeen, lastSeen: now, dueAt: now + stabilityDays * DAY_MS, stabilityDays, lapses };
+  const dueAt = now + stabilityDays * DAY_MS;
+  return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses, correct: correctCount + 1, lastCorrect: true };
 }
 
 /** 1 = due right now; 2 = waited twice as long as planned. Orders reviews fairly. */
@@ -73,8 +81,10 @@ export function isDue(record: WordRecord, now: number): boolean {
   return record.dueAt <= now;
 }
 
-export function isStrong(record: WordRecord, rules: LearningRules): boolean {
-  return record.stabilityDays >= rules.strongStabilityDays;
+/** A word last answered wrong is a mistake until it is answered right, however strong it was. */
+export function wordStatus(record: WordRecord, rules: LearningRules): WordStatus {
+  if (!record.lastCorrect) return 'mistake';
+  return record.stabilityDays >= rules.strongStabilityDays ? 'strong' : 'learning';
 }
 
 /** What a game mode may ask about the player's memory. */

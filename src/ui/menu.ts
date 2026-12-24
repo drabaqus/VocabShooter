@@ -1,84 +1,53 @@
 import type { CefrLevel } from '../core/types';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
-import { el } from './dom';
-import { missedWords, progressPanel, type MissedWord } from './progressPanel';
+import { button, el } from './dom';
+import { dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
+
+export interface GameResult {
+  readonly score: number;
+  readonly bestScore: number;
+  readonly isNewBest: boolean;
+  readonly progress: ProgressSummary;
+  readonly missed: readonly MissedWord[];
+}
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
 export class Menu {
   private readonly root: HTMLElement;
 
-  constructor(host: HTMLElement, private readonly text: UiText) {
-    this.root = document.createElement('div');
-    this.root.className = 'menu';
+  constructor(host: HTMLElement, private readonly text: UiText, private readonly onOpenMenu: () => void) {
+    this.root = el('div', '', 'menu');
     host.appendChild(this.root);
   }
 
-  showStart(
-    bestScore: number,
-    progress: ProgressSummary,
-    levels: readonly CefrLevel[],
-    selected: CefrLevel,
-    onSelect: (level: CefrLevel) => void,
-    onPlay: () => void,
-  ): void {
-    this.render([
+  showStart(level: CefrLevel, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
+    this.showCard([
       el('h1', this.text.t('app.title')),
-      el('p', this.text.t('menu.howToPlay')),
-      progressPanel(this.text, progress),
-      ...(bestScore > 0 ? [el('p', this.text.t('menu.bestScore', { score: bestScore }), 'muted')] : []),
-      ...(levels.length > 1 ? [this.levelPicker(levels, selected, onSelect)] : []),
-      this.button(this.text.t('menu.play'), onPlay),
-    ]);
+      // Regular players know the rules; they stay available in the settings page.
+      ...(isFirstVisit ? [el('p', this.text.t('menu.howToPlay'))] : []),
+      dailyPanel(this.text, progress),
+      el('p', this.text.t('menu.level', { level }), 'muted'),
+      button(this.text.t('menu.play'), 'primary', onPlay),
+    ], true);
   }
 
-  private levelPicker(
-    levels: readonly CefrLevel[],
-    selected: CefrLevel,
-    onSelect: (level: CefrLevel) => void,
-  ): HTMLElement {
-    const group = el('fieldset', '', 'levels');
-    group.append(el('legend', this.text.t('menu.level')));
-    for (const level of levels) {
-      const label = el('label', level);
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = 'level';
-      input.value = level;
-      input.checked = level === selected;
-      input.addEventListener('change', () => onSelect(level));
-      label.prepend(input);
-      group.append(label);
-    }
-    return group;
-  }
-
-  showGameOver(
-    score: number,
-    bestScore: number,
-    isNewBest: boolean,
-    progress: ProgressSummary,
-    missed: readonly MissedWord[],
-    onPlay: () => void,
-    onChangeLevel?: () => void,
-  ): void {
-    this.render([
+  showGameOver(result: GameResult, onPlay: () => void, onChangeLevel: () => void): void {
+    const { score, bestScore, isNewBest, progress, missed } = result;
+    this.showCard([
       el('h2', this.text.t('gameOver.title')),
       el('p', this.text.t('gameOver.score', { score }), 'big'),
       el('p', this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore }), 'muted'),
       ...missedWords(this.text, missed),
-      progressPanel(this.text, progress),
-      this.button(this.text.t('gameOver.playAgain'), onPlay),
-      ...this.changeLevelButton(onChangeLevel),
-    ]);
+      dailyPanel(this.text, progress),
+      wordsPanel(this.text, progress),
+      button(this.text.t('gameOver.playAgain'), 'primary', onPlay),
+      button(this.text.t('gameOver.changeLevel'), 'secondary', onChangeLevel),
+    ], true);
   }
 
-  private changeLevelButton(onChangeLevel?: () => void): HTMLElement[] {
-    return onChangeLevel ? [this.button(this.text.t('gameOver.changeLevel'), onChangeLevel)] : [];
-  }
-
-  showError(messageKey: string, onChangeLevel?: () => void): void {
-    this.render([el('p', this.text.t(messageKey)), ...this.changeLevelButton(onChangeLevel)]);
+  showError(messageKey: string): void {
+    this.showCard([el('p', this.text.t(messageKey))], false);
   }
 
   hide(): void {
@@ -86,17 +55,24 @@ export class Menu {
     this.root.replaceChildren();
   }
 
-  private render(children: HTMLElement[]): void {
+  /** Replaces the current screen with a card; the menu button sits outside it, in the corner. */
+  showCard(children: readonly HTMLElement[], withMenuButton: boolean): void {
     const card = el('div', '', 'card');
-    card.replaceChildren(...children);
+    card.append(...children);
     this.root.replaceChildren(card);
+    if (withMenuButton) {
+      const open = button('☰', 'menu-button', this.onOpenMenu);
+      open.setAttribute('aria-label', this.text.t('nav.open'));
+      this.root.append(open);
+    }
     this.root.hidden = false;
-    this.root.querySelector<HTMLElement>('input:checked, button')?.focus();
+    this.root.scrollTop = 0;
+    this.root.querySelector<HTMLElement>('.primary, button')?.focus({ preventScroll: true });
   }
 
-  private button(label: string, onClick: () => void): HTMLElement {
-    const node = el('button', label);
-    node.addEventListener('click', onClick, { once: true });
-    return node;
+  /** Lays something over the current screen without replacing it. */
+  showOver(layer: HTMLElement): void {
+    this.root.append(layer);
+    layer.querySelector<HTMLElement>('button')?.focus({ preventScroll: true });
   }
 }

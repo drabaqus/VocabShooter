@@ -22,10 +22,22 @@ describe('ProgressService', () => {
     const after = create();
     await after.load();
     expect(after.summary(['a', 'b', 'c', 'x'])).toEqual({
-      streak: 1, correctToday: 2, dailyGoal: 2, strong: 0, learning: 3, due: 0, total: 4,
+      streak: 1, correctToday: 2, dailyGoal: 2, strong: 0, learning: 2, mistakes: 1, due: 0, total: 4,
     });
     time.now += DAY_MS;
     expect(after.summary(['a', 'b', 'c'])).toMatchObject({ streak: 1, correctToday: 0, due: 3 });
+  });
+
+  it('reads records saved before answers were counted', async () => {
+    const { create, storage } = setup();
+    const old = { firstSeen: 0, lastSeen: 0, stabilityDays: 8, lapses: 2 };
+    await storage.save('w', { a: { ...old, dueAt: 8 * DAY_MS }, b: { ...old, stabilityDays: 0, dueAt: LEARNING.relearnDelayMs } });
+    const p = create();
+    expect(p.hasAnswers()).toBe(false);
+    await p.load();
+    expect(p.hasAnswers()).toBe(true);
+    expect(p.record('a')).toMatchObject({ correct: 1, lapses: 2 });
+    expect([p.status('a'), p.status('b'), p.status('x')]).toEqual(['strong', 'mistake', undefined]);
   });
 
   it('limits new words per day', async () => {
