@@ -1,78 +1,111 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { pickLocale, WebSpeechService } from '../../src/services/WebSpeechService';
+import { SPEECH } from '../../src/config/speech';
+import { WebSpeechService } from '../../src/services/WebSpeechService';
 
-const EN = ['en-GB', 'en-US'];
+class FakeUtterance {
+  lang = '';
+  voice: { lang: string } | null = null;
+  rate = 1;
+  volume = 1;
+  onstart: (() => void) | null = null;
+  onend: (() => void) | null = null;
+  onerror: ((e: { error: string }) => void) | null = null;
+  constructor(readonly text: string) {}
+}
 
-describe('pickLocale', () => {
-  it('prefers the first accent the device has', () => {
-    expect(pickLocale(['fi-FI', 'en-US', 'en-GB'], 'en', EN)).toBe('en-GB');
-    expect(pickLocale(['fi_FI', 'en_US'], 'en', EN)).toBe('en-US');
+function device(tags: readonly string[], isApple = false) {
+  const spoken: FakeUtterance[] = [];
+  const synth = {
+    speaking: false, pending: false, paused: false,
+    getVoices: () => tags.map((lang) => ({ lang })),
+    speak: (u: FakeUtterance) => spoken.push(u),
+    cancel: vi.fn(() => { synth.speaking = false; synth.pending = false; }),
+    resume: vi.fn(),
+  };
+  const speech = new WebSpeechService(synth as unknown as SpeechSynthesis, { language: 'en', preferred: ['en-US', 'en-GB'], isApple });
+  return { synth, spoken, speech };
+}
+
+describe('WebSpeechService', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance);
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
-  it('takes any accent of the language, but never another language', () => {
-    expect(pickLocale(['fi-FI', 'en_AU'], 'en', EN)).toBe('en-AU');
-    expect(pickLocale(['fi-FI', 'fa-IR'], 'en', EN)).toBeNull();
+  it('says the word with an English voice and reports the start', async () => {
+    const { speech, spoken } = device(['fi_FI', 'en_US']);
+    const result = speech.say('apple');
+    expect(spoken[0]).toMatchObject({ text: 'apple', lang: 'en-US', voice: { lang: 'en_US' } });
+    spoken[0]!.onstart?.();
+    expect(await result).toBe('started');
+    expect(speech.status()).toBe('started');
+  });
+
+  it('stays silent without an English voice', async () => {
+    const { speech, spoken } = device(['fi-FI']);
+    expect(await speech.say('apple')).toBe('noVoice');
+    expect(spoken).toHaveLength(0);
   });
 
   it('asks for the best accent while the voice list is still empty', () => {
-    expect(pickLocale([], 'en', EN)).toBe('en-GB');
-    expect(pickLocale([], 'es', [])).toBe('es');
-  });
-});
-
-describe('WebSpeechService', () => {
-  class FakeUtterance {
-    lang = '';
-    rate = 1;
-    volume = 1;
-    onerror: ((e: { error: string }) => void) | null = null;
-    constructor(readonly text: string) {}
-  }
-  const device = (tags: readonly string[]) => {
-    const spoken: FakeUtterance[] = [];
-    const synth = { speaking: false, pending: false, getVoices: () => tags.map((lang) => ({ lang })), speak: (u: FakeUtterance) => spoken.push(u), cancel: vi.fn() };
-    return { synth, spoken, speech: new WebSpeechService(synth as unknown as SpeechSynthesis, 'en', EN) };
-  };
-  beforeEach(() => void vi.stubGlobal('SpeechSynthesisUtterance', FakeUtterance));
-  afterEach(() => void vi.unstubAllGlobals());
-
-  it('says the word in English, not in the language of the phone', () => {
-    const { speech, spoken } = device(['fi-FI', 'en-US']);
-    speech.say('apple');
-    expect(spoken.map(({ text, lang }) => [text, lang])).toEqual([['apple', 'en-US']]);
-  });
-
-  it('stays silent without an English voice', () => {
-    const { speech, spoken } = device(['fi-FI']);
-    speech.say('apple');
-    expect(spoken).toHaveLength(0);
-    expect(speech.isAvailable()).toBe(false);
-  });
-
-  it('cancels only a word that is still being said', () => {
-    const { speech, synth } = device(['en-GB']);
-    speech.say('apple');
-    expect(synth.cancel).not.toHaveBeenCalled();
-    synth.speaking = true;
-    speech.say('bread');
-    expect(synth.cancel).toHaveBeenCalledTimes(1);
-  });
-
-  it('notices when the voice turns out to be missing', () => {
     const { speech, spoken } = device([]);
-    expect(speech.isAvailable()).toBe(true);
-    speech.say('apple');
-    spoken[0]!.onerror?.({ error: 'interrupted' });
-    expect(speech.isAvailable()).toBe(true);
-    spoken[0]!.onerror?.({ error: 'language-unavailable' });
-    expect(speech.isAvailable()).toBe(false);
+    void speech.say('apple');
+    expect(spoken[0]).toMatchObject({ lang: 'en-US', voice: null });
   });
 
-  it('never throws when the browser cannot speak', () => {
-    const speech = new WebSpeechService(undefined, 'en', EN);
+  it('clears a stuck engine first and says the word a moment later', () => {
+    const { speech, synth, spoken } = device(['en-US']);
+    synth.pending = true;
+    void speech.say('apple');
+    expect(synth.cancel).toHaveBeenCalledTimes(1);
+    expect(spoken).toHaveLength(0);
+    vi.advanceTimersByTime(SPEECH.afterCancelMs);
+    expect(spoken).toHaveLength(1);
+  });
+
+  it('wakes a paused engine', () => {
+    const { speech, synth } = device(['en-US']);
+    synth.paused = true;
+    void speech.say('apple');
+    expect(synth.resume).toHaveBeenCalled();
+  });
+
+  it('only the newest of two quick words is said', async () => {
+    const { speech, synth, spoken } = device(['en-US']);
+    synth.speaking = true;
+    const first = speech.say('apple');
+    void speech.say('bread');
+    vi.advanceTimersByTime(SPEECH.afterCancelMs);
+    expect(await first).toBe('stopped');
+    expect(spoken.map(({ text }) => text)).toEqual(['bread']);
+  });
+
+  it('tells when the device never starts or has no voice after all', async () => {
+    const { speech, spoken } = device([]);
+    const silent = speech.say('apple');
+    vi.advanceTimersByTime(SPEECH.responseMs);
+    expect(await silent).toBe('noResponse');
+    const missing = speech.say('apple');
+    spoken[1]!.onerror?.({ error: 'language-unavailable' });
+    expect(await missing).toBe('noVoice');
+  });
+
+  it('starts with a silent utterance on Apple devices only', () => {
+    for (const isApple of [true, false]) {
+      const { speech, spoken } = device(['en-US'], isApple);
+      speech.unlock();
+      expect(spoken).toHaveLength(isApple ? 1 : 0);
+    }
+  });
+
+  it('never throws when the browser cannot speak', async () => {
+    const speech = new WebSpeechService(undefined, { language: 'en', preferred: [], isApple: true });
     speech.unlock();
-    speech.say('apple');
+    expect(await speech.say('apple')).toBe('unsupported');
     speech.stop();
-    expect(speech.isAvailable()).toBe(false);
   });
 });

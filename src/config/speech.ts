@@ -1,9 +1,8 @@
 /**
- * Accents to try per taught language, best first. English starts with British because
- * the word packs use British spelling.
+ * Accents to try per taught language, best first. English starts with American: the owner's choice.
  */
 export const SPEECH_LOCALES: Readonly<Record<string, readonly string[]>> = {
-  en: ['en-GB', 'en-US'],
+  en: ['en-US', 'en-GB'],
 };
 
 export const SPEECH = {
@@ -11,4 +10,7 @@ export const SPEECH = {
   rate: 0.9,
   /** Lets the right/wrong sound finish before the word is said. */
   delayMs: 400,
+  afterCancelMs: 80,
+  /** Without a sign of life by then, the player is told how to fix it. */
+  responseMs: 6000,
 } as const;
