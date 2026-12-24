@@ -6,6 +6,7 @@ import type { GameSpeed } from '../../config/game';
 import type { Decoration } from '../../config/farm';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
+import type { SoundSwitch } from '../soundButton';
 
 export interface LevelInfo {
   readonly level: CefrLevel;
@@ -35,6 +36,7 @@ export interface PageContext {
   words(): readonly WordInfo[];
   speed(): GameSpeed;
   setSpeed(speed: GameSpeed): void;
+  readonly sound: SoundSwitch;
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;

@@ -7,3 +7,4 @@ export { ProgressService, systemClock, type Clock, type ProgressSummary } from '
 export { PreferencesService, oneOf, type Preference } from './PreferencesService';
 export { FarmService, type FarmView, type PlotView } from './FarmService';
 export { RoundLog } from './RoundLog';
+export { createWebAudio } from './WebAudioService';

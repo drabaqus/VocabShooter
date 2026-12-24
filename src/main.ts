@@ -6,12 +6,13 @@ import './ui/farm.css';
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { FARM_RULES } from './config/farm';
+import type { SoundId } from './config/sounds';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
+  createWebAudio,
   FarmService,
   LocalStorageService,
   NoopAnalyticsService,
-  NoopAudioService,
   oneOf,
   PreferencesService,
   ProgressService,
@@ -33,6 +34,7 @@ import { Menu } from './ui/menu';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
 import { GARDEN_PAGE_ID, LEVEL_PAGE_ID, menuPages, type PageContext, type WordInfo } from './ui/pages';
 import { SideMenu } from './ui/SideMenu';
+import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
 import { createRound, type RoundKind } from './wiring/rounds';
 
@@ -64,7 +66,7 @@ async function main(): Promise<void> {
 
   const storage: StorageService = new LocalStorageService(STORAGE_NAMESPACE);
   const analytics: AnalyticsService = new NoopAnalyticsService();
-  const audio: AudioService = new NoopAudioService();
+  const audio: AudioService = createWebAudio();
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
   await Promise.all([
     document.fonts.load(`400 ${FONT.optionSize}px Vazirmatn`, 'سیب apple'),
@@ -78,9 +80,20 @@ async function main(): Promise<void> {
     speed: oneOf(STORAGE_KEYS.speed, GAME_SPEEDS, DEFAULT_SPEED),
     goal: oneOf<GoalId | null>(STORAGE_KEYS.goal, GOAL_IDS, null),
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
+    sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: { key: STORAGE_KEYS.bestScore, fallback: 0, isValid: (value): value is number => Number.isFinite(value) },
   });
   await prefs.load();
+  const playSound = (id: SoundId): void => audio.play(id);
+  // Unmuting starts the audio, which browsers refuse before the first tap.
+  if (!prefs.get('sound')) audio.setMuted(true);
+  const sound: SoundSwitch = {
+    isOn: () => prefs.get('sound'),
+    set: (on) => {
+      prefs.set('sound', on);
+      audio.setMuted(!on);
+    },
+  };
 
   const progress = new ProgressService(storage, systemClock, LEARNING_RULES, {
     words: wordMemoryKey(DEFAULT_SETTINGS.targetLanguage),
@@ -129,6 +142,7 @@ async function main(): Promise<void> {
     },
     onGameOver: (score, correct, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, correct, answered, mode: mode.id });
+      playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
       const isNewBest = score > prefs.get('best');
       if (isNewBest) prefs.set('best', score);
@@ -148,7 +162,7 @@ async function main(): Promise<void> {
   };
   const showPause = (): void => {
     showHome = showPause;
-    menu.showPause(() => flow.resume(), () => backStack.back());
+    menu.showPause(sound, () => flow.resume(), () => backStack.back());
   };
   let showHome = showStart;
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
@@ -182,6 +196,10 @@ async function main(): Promise<void> {
     sideMenu.release();
     startRound(next);
   };
+  const withBuySound = (isBought: boolean): boolean => {
+    if (isBought) playSound('buy');
+    return isBought;
+  };
   const pages: PageContext = {
     text,
     currentLevel: level,
@@ -195,6 +213,7 @@ async function main(): Promise<void> {
       return [{ id: item.id, plant, plots: plotsOf(item.id), prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
     }),
     speed: () => prefs.get('speed'),
+    sound,
     setSpeed: (value) => prefs.set('speed', value),
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {
@@ -202,11 +221,14 @@ async function main(): Promise<void> {
       backStack.replaceTop(showStart);
       onboarding.start();
     },
-    waterGarden: () => playFromMenu({ type: 'watering' }),
+    waterGarden: () => {
+      playSound('water');
+      playFromMenu({ type: 'watering' });
+    },
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
-    buyPlot: (id) => farm.buyPlot(id),
+    buyPlot: (id) => withBuySound(farm.buyPlot(id)),
     farm: () => farm.view(),
-    buy: (item) => farm.buy(item),
+    buy: (item) => withBuySound(farm.buy(item)),
     openPage: (id) => sideMenu.openPage(id),
     playLevel: (level) => {
       prefs.set('level', level);

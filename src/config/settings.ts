@@ -17,6 +17,7 @@ export const STORAGE_KEYS = {
   goal: 'goal',
   dailyMinutes: 'dailyMinutes',
   farm: 'farm',
+  sound: 'sound',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */
@@ -27,10 +28,4 @@ export function wordMemoryKey(targetLanguage: string): string {
 export const ANALYTICS_EVENTS = {
   gameStart: 'game_start',
   gameOver: 'game_over',
-} as const;
-
-export const SOUNDS = {
-  shoot: 'shoot',
-  correct: 'correct',
-  wrong: 'wrong',
 } as const;

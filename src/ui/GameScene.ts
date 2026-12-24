@@ -3,7 +3,7 @@ import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
-import { SOUNDS } from '../config/settings';
+import { HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { LaneLayout } from './LaneLayout';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
@@ -95,6 +95,10 @@ export class GameScene extends Phaser.Scene {
     if (question !== null) this.deps.onAnswer(question.itemId, correct);
   }
 
+  private playSound(id: SoundId, pitch?: number): void {
+    this.deps.audio.play(id, pitch);
+  }
+
   private handle(events: readonly SessionEvent[]): void {
     for (const e of events) {
       switch (e.type) {
@@ -103,25 +107,27 @@ export class GameScene extends Phaser.Scene {
           this.targets.setQuestion(e.question);
           break;
         case 'fired':
-          this.deps.audio.play(SOUNDS.shoot);
+          this.playSound('shoot');
           this.field.recoil();
           break;
         case 'hit':
+          // The rising pitch tells how close the option is to breaking.
+          this.playSound('hit', 1 + (e.hits / e.hitsNeeded) * HIT_PITCH_RISE);
           this.targets.showHit(e.lane, e.hits / e.hitsNeeded);
           break;
         case 'correct':
           this.reportAnswer(true);
-          this.deps.audio.play(SOUNDS.correct);
+          this.playSound('correct');
           this.targets.showResult(e.lane, e.lane);
           break;
         case 'wrong':
           this.reportAnswer(false);
-          this.deps.audio.play(SOUNDS.wrong);
+          this.playSound('wrong');
           this.targets.showResult(e.correctLane, e.lane);
           break;
         case 'missed':
           this.reportAnswer(false);
-          this.deps.audio.play(SOUNDS.wrong);
+          this.playSound('wrong');
           this.targets.showResult(e.correctLane, null);
           break;
         case 'gameOver':

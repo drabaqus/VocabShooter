@@ -1,0 +1,68 @@
+/** One tone or puff of noise. Times are seconds, frequencies Hz, volume 0..1. */
+export interface Note {
+  readonly wave: 'sine' | 'triangle' | 'noise';
+  readonly from: number;
+  /** Frequency at the end; the same as `from` when missing. */
+  readonly to?: number;
+  readonly start: number;
+  readonly length: number;
+  readonly volume: number;
+}
+
+export interface Sound {
+  readonly notes: readonly Note[];
+  /** Repeats closer together than this are dropped, so quick events never pile up. */
+  readonly minGapMs: number;
+}
+
+export const SOUND_VOLUME = 0.8;
+
+/**
+ * All sound effects. Shots and hits come several times a second and stay very quiet.
+ * A wrong answer sounds soft and low, never like an alarm: mistakes are part of learning.
+ */
+export const SOUNDS = {
+  shoot: { minGapMs: 80, notes: [
+    { wave: 'noise', from: 900, to: 300, start: 0, length: 0.06, volume: 0.1 },
+    { wave: 'sine', from: 210, to: 90, start: 0, length: 0.07, volume: 0.12 },
+  ] },
+  hit: { minGapMs: 60, notes: [
+    { wave: 'triangle', from: 420, to: 330, start: 0, length: 0.06, volume: 0.16 },
+  ] },
+  correct: { minGapMs: 200, notes: [
+    { wave: 'noise', from: 2400, to: 700, start: 0, length: 0.18, volume: 0.22 },
+    { wave: 'triangle', from: 659, start: 0.05, length: 0.18, volume: 0.28 },
+    { wave: 'triangle', from: 988, start: 0.15, length: 0.35, volume: 0.28 },
+  ] },
+  wrong: { minGapMs: 200, notes: [
+    { wave: 'sine', from: 294, start: 0, length: 0.2, volume: 0.3 },
+    { wave: 'sine', from: 233, start: 0.15, length: 0.35, volume: 0.3 },
+  ] },
+  water: { minGapMs: 300, notes: [
+    { wave: 'sine', from: 500, to: 950, start: 0, length: 0.09, volume: 0.25 },
+    { wave: 'sine', from: 650, to: 1200, start: 0.11, length: 0.09, volume: 0.25 },
+    { wave: 'sine', from: 450, to: 880, start: 0.24, length: 0.12, volume: 0.25 },
+    { wave: 'noise', from: 3000, to: 1500, start: 0, length: 0.4, volume: 0.08 },
+  ] },
+  buy: { minGapMs: 100, notes: [
+    { wave: 'triangle', from: 988, start: 0, length: 0.08, volume: 0.25 },
+    { wave: 'triangle', from: 1319, start: 0.08, length: 0.35, volume: 0.25 },
+  ] },
+  roundOver: { minGapMs: 500, notes: [
+    { wave: 'triangle', from: 523, start: 0, length: 0.2, volume: 0.22 },
+    { wave: 'triangle', from: 659, start: 0.12, length: 0.2, volume: 0.22 },
+    { wave: 'triangle', from: 784, start: 0.24, length: 0.45, volume: 0.22 },
+  ] },
+  badge: { minGapMs: 500, notes: [
+    { wave: 'triangle', from: 523, start: 0, length: 0.16, volume: 0.25 },
+    { wave: 'triangle', from: 659, start: 0.1, length: 0.16, volume: 0.25 },
+    { wave: 'triangle', from: 784, start: 0.2, length: 0.16, volume: 0.25 },
+    { wave: 'triangle', from: 1047, start: 0.32, length: 0.7, volume: 0.28 },
+    { wave: 'sine', from: 2093, start: 0.36, length: 0.6, volume: 0.08 },
+  ] },
+} as const satisfies Record<string, Sound>;
+
+export type SoundId = keyof typeof SOUNDS;
+
+/** Hits climb by this share of the pitch until the option breaks. */
+export const HIT_PITCH_RISE = 0.8;
