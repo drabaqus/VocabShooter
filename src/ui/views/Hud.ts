@@ -11,7 +11,7 @@ export class Hud {
 
   constructor(scene: Phaser.Scene, private readonly text: UiText, private readonly wordsPerRound: number) {
     const rtl = text.dir === 'rtl';
-    const style = { fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: COLORS.text, rtl };
+    const style = { fontStyle: 'bold', fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: COLORS.text, rtl };
     const start = rtl ? VIEW.width - LAYOUT.hudMarginX : LAYOUT.hudMarginX;
     const end = rtl ? LAYOUT.hudMarginX : VIEW.width - LAYOUT.hudMarginX;
     this.score = scene.add.text(start, LAYOUT.hudY, '', style).setOrigin(rtl ? 1 : 0, 0.5);
