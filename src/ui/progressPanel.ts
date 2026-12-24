@@ -16,6 +16,8 @@ export function dailyPanel(text: UiText, p: ProgressSummary): HTMLElement {
     el('p', goalDone ? text.t('progress.goalDone') : text.t('progress.goal', { done: p.correctToday, goal: p.dailyGoal })),
     bar([['goal', p.correctToday]], p.dailyGoal),
   );
+  if (p.shieldsInUse > 0) panel.append(el('p', text.t('progress.shieldUsed'), 'due'));
+  else if (p.shields > 0) panel.append(el('p', text.t('progress.shields', { count: p.shields }), 'small'));
   return panel;
 }
 
@@ -30,6 +32,14 @@ export function wordsPanel(text: UiText, p: ProgressSummary): HTMLElement {
   panel.append(el('p', text.t('progress.words', { strong, learning, mistakes, total })), wordsBar(p));
   if (due > 0) panel.append(el('p', text.t('progress.due', { due }), 'due'));
   return panel;
+}
+
+/** Words that became strong in this round. */
+export function bloomedWords(text: UiText, prompts: readonly string[]): HTMLElement[] {
+  if (prompts.length === 0) return [];
+  const line = el('p', text.t('gameOver.bloomed'), 'due');
+  for (const prompt of prompts) line.append(' ', el('bdi', prompt, 'bloom'));
+  return [line];
 }
 
 /** Words to look at once more right after the game, while the mistake is fresh. */

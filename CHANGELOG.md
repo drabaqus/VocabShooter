@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (garden and streak shields)
+
+- "My garden" page: every word is a plant that grows with the word memory and looks thirsty
+  when a review is due. "Water" starts a round of due words from all levels (ADR 0004).
+- The round summary names words that flowered.
+- Streak shields: one missed day no longer ends the streak. Players start with one and earn
+  one every 5 days, at most two.
+
 ### Added (goals and work words)
 
 - Three one-tap questions before the first game: goal, level and daily time. They can be

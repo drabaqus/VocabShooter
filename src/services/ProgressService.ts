@@ -1,4 +1,5 @@
-import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, type DailyProgress } from '../core/learning/daily';
+import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, shieldsInUse, type DailyProgress } from '../core/learning/daily';
+import { plantOf, type Plant } from '../core/learning/garden';
 import { DAY_MS, isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
 import type { StorageService } from './StorageService';
 
@@ -9,6 +10,9 @@ export interface Clock {
 
 export interface ProgressSummary {
   readonly streak: number;
+  /** Shields still free, after those protecting the streak right now. */
+  readonly shields: number;
+  readonly shieldsInUse: number;
   readonly correctToday: number;
   readonly dailyGoal: number;
   readonly strong: number;
@@ -34,7 +38,8 @@ function upgrade(saved: SavedRecord, rules: LearningRules): WordRecord {
   };
 }
 
-const isDaily = (v: unknown): v is DailyProgress => hasNumbers(v, ['day', 'correct', 'streak', 'goalDay']);
+type SavedDaily = Omit<DailyProgress, 'shields'> & { readonly shields?: number | undefined };
+const isDaily = (v: unknown): v is SavedDaily => hasNumbers(v, ['day', 'correct', 'streak', 'goalDay']);
 
 /**
  * Keeps the player's word memory and daily progress, and saves them through StorageService.
@@ -42,14 +47,16 @@ const isDaily = (v: unknown): v is DailyProgress => hasNumbers(v, ['day', 'corre
  */
 export class ProgressService implements LearningView {
   private words = new Map<string, WordRecord>();
-  private daily: DailyProgress = NO_PROGRESS;
+  private daily: DailyProgress;
 
   constructor(
     private readonly storage: StorageService,
     private readonly clock: Clock,
     private rules: LearningRules,
     private readonly keys: { readonly words: string; readonly daily: string },
-  ) {}
+  ) {
+    this.daily = this.withShields({ ...NO_PROGRESS, shields: undefined });
+  }
 
   /** Damaged entries are dropped, so bad saved data can never stop the game. */
   async load(): Promise<void> {
@@ -59,24 +66,33 @@ export class ProgressService implements LearningView {
       Object.entries(isRecord(words) ? words : {}).flatMap(([id, saved]) =>
         isSavedRecord(saved) ? [[id, upgrade(saved, this.rules)] as const] : []),
     );
-    this.daily = isDaily(daily) ? daily : NO_PROGRESS;
+    this.daily = this.withShields(isDaily(daily) ? daily : { ...NO_PROGRESS, shields: undefined });
   }
 
   /** Saved after every answer, so closing the tab mid-game loses nothing. */
   async recordAnswer(itemId: string, correct: boolean): Promise<void> {
     this.words.set(itemId, reviewWord(this.words.get(itemId), correct, this.now(), this.rules));
-    if (correct) this.daily = addCorrectAnswer(this.daily, this.today(), this.rules.dailyGoal);
+    if (correct) this.daily = addCorrectAnswer(this.daily, this.today(), this.rules);
     await Promise.all([
       this.storage.save(this.keys.words, Object.fromEntries(this.words)),
       this.storage.save(this.keys.daily, this.daily),
     ]);
   }
 
+  /** How the word looks in the garden; undefined for a word never answered. */
+  plant(itemId: string): Plant | undefined {
+    const record = this.words.get(itemId);
+    return record && plantOf(record, this.now(), this.rules);
+  }
+
   summary(itemIds: readonly string[]): ProgressSummary {
     const records = itemIds.map((id) => this.words.get(id)).filter((r) => r !== undefined);
     const count = (status: WordStatus) => records.filter((r) => wordStatus(r, this.rules) === status).length;
+    const inUse = shieldsInUse(this.daily, this.today());
     return {
       streak: currentStreak(this.daily, this.today()),
+      shields: this.daily.shields - inUse,
+      shieldsInUse: inUse,
       correctToday: correctToday(this.daily, this.today()),
       dailyGoal: this.rules.dailyGoal,
       strong: count('strong'),
@@ -115,6 +131,12 @@ export class ProgressService implements LearningView {
     let introduced = 0;
     for (const record of this.words.values()) if (this.dayOf(record.firstSeen) === today) introduced += 1;
     return Math.max(0, this.rules.newWordsPerDay - introduced);
+  }
+
+  /** Progress saved before shields existed gets the first one too. */
+  private withShields(saved: SavedDaily): DailyProgress {
+    const shields = hasNumbers(saved, ['shields']) ? (saved.shields ?? 0) : this.rules.firstShields;
+    return { ...saved, shields: Math.min(this.rules.maxShields, Math.max(0, shields)) };
   }
 
   private today(): number {
