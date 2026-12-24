@@ -9,13 +9,16 @@ import {
   LocalStorageService,
   NoopAnalyticsService,
   NoopAudioService,
+  ProgressService,
+  systemClock,
   type AnalyticsService,
   type AudioService,
   type StorageService,
 } from './services';
 import { GAME_RULES } from './config/game';
+import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
-import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE } from './config/settings';
+import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
 import { createGame } from './ui/createGame';
 import { Menu } from './ui/menu';
 
@@ -61,12 +64,27 @@ async function main(): Promise<void> {
   let items = itemsFor(selected);
   let best = (await storage.load<number>(STORAGE_KEYS.bestScore)) ?? 0;
 
+  const progress = new ProgressService(storage, systemClock, LEARNING_RULES, {
+    words: wordMemoryKey(DEFAULT_SETTINGS.targetLanguage),
+    daily: STORAGE_KEYS.daily,
+  });
+  await progress.load();
+  const levelProgress = () => progress.summary(playableItems(items, text.lang).map((item) => item.id));
+  const missedIds = new Set<string>();
+
   const game = createGame(host, {
     text,
     audio,
     laneCount: GAME_RULES.laneCount,
     hitsToSelect: GAME_RULES.hitsToSelect,
-    createSession: () => new GameSession(mode, { items, nativeLanguage: locale.lang, rules: GAME_RULES, rng }),
+    createSession: () => {
+      missedIds.clear();
+      return new GameSession(mode, { items, nativeLanguage: locale.lang, rules: GAME_RULES, rng, learning: progress });
+    },
+    onAnswer: (itemId, correct) => {
+      if (!correct) missedIds.add(itemId);
+      void progress.recordAnswer(itemId, correct);
+    },
     onGameOver: (score, answered) => {
       analytics.track(ANALYTICS_EVENTS.gameOver, { score, answered, mode: mode.id });
       const isNewBest = score > best;
@@ -74,17 +92,21 @@ async function main(): Promise<void> {
         best = score;
         void storage.save(STORAGE_KEYS.bestScore, best);
       }
-      menu.showGameOver(score, best, isNewBest, play, changeLevel);
+      const missed = items
+        .filter((item) => missedIds.has(item.id))
+        .map((item) => ({ prompt: item.target.text, answer: item.translations[locale.lang] ?? '' }));
+      menu.showGameOver(score, best, isNewBest, levelProgress(), missed, play, changeLevel);
     },
   });
 
   const changeLevel = levels.length > 1 ? showStart : undefined;
 
   function showStart(): void {
-    menu.showStart(best, levels, selected, (level) => {
+    menu.showStart(best, levelProgress(), levels, selected, (level) => {
       selected = level;
       items = itemsFor(level);
       void storage.save(STORAGE_KEYS.lastLevel, level);
+      showStart(); // Word counts belong to the chosen level.
     }, play);
   }
 

@@ -1,4 +1,5 @@
 import type { GameRules, LanguageCode, Question, WordItem } from '../types';
+import type { LearningView } from '../learning/memory';
 import type { Rng } from '../rng';
 
 export interface ModeContext {
@@ -6,6 +7,8 @@ export interface ModeContext {
   readonly nativeLanguage: LanguageCode;
   readonly rules: GameRules;
   readonly rng: Rng;
+  /** The player's word memory; modes that do not use it work without. */
+  readonly learning?: LearningView;
 }
 
 /**

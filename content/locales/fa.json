@@ -16,6 +16,13 @@
     "gameOver.score": "امتیاز تو: {score}",
     "gameOver.newBest": "رکورد تازه! {score}",
     "gameOver.playAgain": "دوباره بازی کن",
+    "gameOver.missed": "این واژه‌ها را یک بار دیگر ببین:",
+    "progress.streak": "🔥 {days} روز پیاپی",
+    "progress.noStreak": "امروز روز اول توست!",
+    "progress.goal": "هدف امروز: {done} از {goal} جواب درست",
+    "progress.goalDone": "✅ هدف امروز کامل شد. فردا هم بیا!",
+    "progress.words": "{strong} واژه‌ی محکم، {learning} در حال یادگیری، از {total}",
+    "progress.due": "{due} واژه نزدیک فراموشی است؛ الان مرورشان کن",
     "error.noContent": "واژه‌ای برای بازی پیدا نشد."
   }
 }

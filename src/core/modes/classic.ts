@@ -1,6 +1,7 @@
 import type { GameMode } from './GameMode';
-import { pickDistractors, playableItems } from '../distractors';
+import { playableItems } from '../distractors';
 import { randomInt } from '../rng';
+import { buildQuestion, withoutRecent } from './buildQuestion';
 
 /** Prompt in the taught language, answers in the player's native language. */
 export const classicMode: GameMode = {
@@ -8,24 +9,10 @@ export const classicMode: GameMode = {
 
   nextQuestion(ctx, recentItemIds) {
     const pool = playableItems(ctx.items, ctx.nativeLanguage);
-    const laneCount = ctx.rules.laneCount;
-    if (pool.length < laneCount) return null;
-
-    // Shrink the window when the pool is small so a question can always be made.
-    const window = Math.min(ctx.rules.noRepeatWindow, pool.length - 1);
-    const recent = new Set(recentItemIds.slice(-window));
-    const fresh = pool.filter((item) => !recent.has(item.id));
-    const choices = fresh.length > 0 ? fresh : pool;
+    if (pool.length < ctx.rules.laneCount) return null;
+    const choices = withoutRecent(pool, recentItemIds, ctx.rules.noRepeatWindow);
     const answer = choices[randomInt(ctx.rng, choices.length)];
-    if (answer === undefined) return null;
-
-    const distractors = pickDistractors(answer, pool, ctx.nativeLanguage, laneCount - 1, ctx.rng);
-    if (distractors.length < laneCount - 1) return null;
-
-    const correctLane = randomInt(ctx.rng, laneCount);
-    const options = [...distractors];
-    options.splice(correctLane, 0, answer.translations[ctx.nativeLanguage] ?? '');
-    return { itemId: answer.id, prompt: answer.target.text, options, correctLane };
+    return answer === undefined ? null : buildQuestion(ctx, pool, answer);
   },
 
   fallDurationMs(questionIndex, rules) {
