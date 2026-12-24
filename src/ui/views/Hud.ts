@@ -8,7 +8,7 @@ export class Hud {
   private readonly score: Phaser.GameObjects.Text;
   private readonly round: Phaser.GameObjects.Text;
   private shownScore = -1;
-  private shownWord = -1;
+  private shownPlace = -1;
 
   constructor(scene: Phaser.Scene, private readonly text: UiText, theme: CanvasTheme, onMenu: () => void) {
     const rtl = text.dir === 'rtl';
@@ -38,11 +38,13 @@ export class Hud {
     scene.add.zone(x, LAYOUT.hudY, HUD.touchSize, HUD.touchSize).setInteractive().on('pointerdown', onMenu);
   }
 
-  update(score: number, word: number, total: number): void {
+  /** With a time limit, the seconds left are shown instead of the place in the round. */
+  update(score: number, word: number, total: number, secondsLeft: number | null): void {
     // Called every frame; formatting is only worth doing when a number changed.
     if (score !== this.shownScore) this.score.setText(this.text.t('hud.score', { score }));
-    if (word !== this.shownWord) this.round.setText(this.text.t('hud.word', { word, total }));
+    const place = secondsLeft ?? word;
+    if (place !== this.shownPlace) this.round.setText(secondsLeft === null ? this.text.t('hud.word', { word, total }) : this.text.t('hud.time', { seconds: secondsLeft }));
     this.shownScore = score;
-    this.shownWord = word;
+    this.shownPlace = place;
   }
 }

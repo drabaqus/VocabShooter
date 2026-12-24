@@ -4,7 +4,7 @@ import { playableItems } from '../distractors';
 import { isDue, overdueRatio, type LearningView } from '../learning/memory';
 import { randomInt } from '../rng';
 import { buildQuestion } from '../questions';
-import { withoutRecent } from './withoutRecent';
+import { askable, withoutRecent } from './candidates';
 import { classicMode } from './classic';
 
 /** A random new word; the player's goal decides how often it comes from the goal's own words. */
@@ -55,7 +55,7 @@ export const recallMode: GameMode = {
     if (ctx.learning === undefined) return classicMode.nextQuestion(ctx, askedItemIds);
     const pool = playableItems(ctx.items, ctx.nativeLanguage);
     if (pool.length < ctx.rules.laneCount) return null;
-    const candidates = withoutRecent(pool, askedItemIds, ctx.rules.noRepeatWindow);
+    const candidates = withoutRecent(askable(ctx, pool), askedItemIds, ctx.rules.noRepeatWindow);
     const timesAsked = (id: string): number => askedItemIds.filter((asked) => asked === id).length;
     const allowed = candidates.filter((item) => timesAsked(item.id) < ctx.rules.maxAsksPerWord);
     // Only a tiny pool runs out of words; then repeating beats ending the round.

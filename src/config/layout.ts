@@ -47,6 +47,8 @@ export const BOSS = {
   /** Its centre above the centre of the options; they hide its feet. */
   aboveRow: 96,
   heartsX: 96,
+  /** More health than this is written as a number. */
+  maxHearts: 3,
   depth: -1,
   appearMs: 450,
   flashMs: 110,

@@ -11,6 +11,11 @@ export function oneOf<T>(key: string, options: readonly T[], fallback: T): Prefe
   return { key, fallback, isValid: (value): value is T => options.some((option) => option === value) };
 }
 
+/** A best score; 0 until there is one. */
+export function score(key: string): Preference<number> {
+  return { key, fallback: 0, isValid: (value): value is number => Number.isFinite(value) };
+}
+
 type Definitions = Readonly<Record<string, Preference<unknown>>>;
 type Values<D extends Definitions> = { -readonly [K in keyof D]: D[K]['fallback'] };
 

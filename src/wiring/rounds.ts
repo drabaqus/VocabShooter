@@ -1,8 +1,9 @@
 import { rulesForSpeed, type GameSpeed } from '../config/game';
 import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
 import type { WordLibrary } from '../content';
+import { PRACTICE_GAMES, type PracticeGame, type PracticeGameId } from '../config/games';
 import { VARIETY } from '../config/variety';
-import { createPlacementMode, GameSession, type CefrLevel, type GameMode, type Rng } from '../core';
+import { createPlacementMode, GameSession, hardestWords, type CefrLevel, type GameMode, type Rng } from '../core';
 import type { ProgressService } from '../services';
 
 export type RoundKind =
@@ -11,6 +12,7 @@ export type RoundKind =
   | { readonly type: 'watering' }
   /** Words of one plot, up to the player's level. */
   | { readonly type: 'plot'; readonly plot: string }
+  | { readonly type: 'game'; readonly id: PracticeGameId }
   | { readonly type: 'placement' };
 
 export interface RoundDeps {
@@ -45,6 +47,12 @@ export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
       const wordsPerRound = Math.min(rules.wordsPerRound, Math.max(1, thirsty));
       // The mode asks due words first; the other words only serve as wrong options.
       return new GameSession(mode, { ...common, items, rules: { ...rules, wordsPerRound } });
+    }
+    case 'game': {
+      const game: PracticeGame = PRACTICE_GAMES[kind.id];
+      const items = library.allWords();
+      const askOnly = new Set(hardestWords(items.map((item) => item.id), progress, game.hardestWords ?? items.length));
+      return new GameSession(mode, { ...common, items, askOnly, rules: rulesForSpeed(deps.speed(), game.rules), variety: { ...common.variety, ...game.variety } });
     }
     case 'plot':
       return new GameSession(mode, { ...common, items: library.plotWords(kind.plot, deps.level()) });

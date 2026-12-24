@@ -31,6 +31,8 @@ export interface SessionState {
   readonly isGolden: boolean;
   /** Right answers the boss still takes; null while there is none. */
   readonly bossHealth: number | null;
+  /** Null when the round has no time limit. */
+  readonly timeLeftMs: number | null;
 }
 
 /** Null when the round had no boss. */
