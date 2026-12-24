@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-migration-travel",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "migration",
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "foreign",
+      "target": {
+        "text": "foreign",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خارجی"
+      },
+      "distractorHints": [
+        "abroad-describe"
+      ]
+    },
+    {
+      "id": "international",
+      "target": {
+        "text": "international",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بین‌المللی"
+      },
+      "distractorHints": [
+        "abroad-describe"
+      ]
+    },
+    {
+      "id": "local",
+      "target": {
+        "text": "local",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "محلی"
+      },
+      "distractorHints": [
+        "abroad-describe"
+      ]
+    },
+    {
+      "id": "abroad",
+      "target": {
+        "text": "abroad",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "خارج از کشور"
+      },
+      "distractorHints": [
+        "where-adverb"
+      ]
+    },
+    {
+      "id": "everywhere",
+      "target": {
+        "text": "everywhere",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "همه‌جا"
+      },
+      "distractorHints": [
+        "where-adverb"
+      ]
+    },
+    {
+      "id": "somewhere",
+      "target": {
+        "text": "somewhere",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "جایی"
+      },
+      "distractorHints": [
+        "where-adverb"
+      ]
+    },
+    {
+      "id": "north",
+      "target": {
+        "text": "north",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شمال"
+      },
+      "distractorHints": [
+        "compass"
+      ]
+    },
+    {
+      "id": "south",
+      "target": {
+        "text": "south",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جنوب"
+      },
+      "distractorHints": [
+        "compass"
+      ]
+    },
+    {
+      "id": "east",
+      "target": {
+        "text": "east",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شرق"
+      },
+      "distractorHints": [
+        "compass"
+      ]
+    },
+    {
+      "id": "west",
+      "target": {
+        "text": "west",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "غرب"
+      },
+      "distractorHints": [
+        "compass"
+      ]
+    },
+    {
+      "id": "culture",
+      "target": {
+        "text": "culture",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرهنگ"
+      },
+      "distractorHints": [
+        "country-word"
+      ]
+    },
+    {
+      "id": "capital",
+      "target": {
+        "text": "capital",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پایتخت"
+      },
+      "distractorHints": [
+        "country-word"
+      ]
+    },
+    {
+      "id": "nationality",
+      "target": {
+        "text": "nationality",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ملیت"
+      },
+      "distractorHints": [
+        "country-word"
+      ]
+    },
+    {
+      "id": "arrive",
+      "target": {
+        "text": "arrive",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رسیدن"
+      },
+      "distractorHints": [
+        "arrive-return"
+      ]
+    },
+    {
+      "id": "return",
+      "target": {
+        "text": "return",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "برگشتن"
+      },
+      "distractorHints": [
+        "arrive-return"
+      ]
+    },
+    {
+      "id": "carry",
+      "target": {
+        "text": "carry",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حمل کردن"
+      },
+      "distractorHints": [
+        "arrive-return"
+      ]
+    },
+    {
+      "id": "bring",
+      "target": {
+        "text": "bring",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "آوردن"
+      },
+      "distractorHints": [
+        "arrive-return"
+      ]
+    }
+  ]
+}

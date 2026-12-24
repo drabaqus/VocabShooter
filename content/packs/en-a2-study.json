@@ -1,0 +1,401 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-study",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "study"
+  ],
+  "items": [
+    {
+      "id": "classmate",
+      "target": {
+        "text": "classmate",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هم‌کلاسی"
+      },
+      "distractorHints": [
+        "study-person"
+      ]
+    },
+    {
+      "id": "professor",
+      "target": {
+        "text": "professor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "استاد"
+      },
+      "distractorHints": [
+        "study-person"
+      ]
+    },
+    {
+      "id": "pupil",
+      "target": {
+        "text": "pupil",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دانش‌آموز"
+      },
+      "distractorHints": [
+        "study-person"
+      ]
+    },
+    {
+      "id": "beginner",
+      "target": {
+        "text": "beginner",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مبتدی"
+      },
+      "distractorHints": [
+        "study-person"
+      ]
+    },
+    {
+      "id": "result",
+      "target": {
+        "text": "result",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نتیجه"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "project",
+      "target": {
+        "text": "project",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پروژه"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "note",
+      "target": {
+        "text": "note",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "یادداشت"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "article",
+      "target": {
+        "text": "article",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مقاله"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "competition",
+      "target": {
+        "text": "competition",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسابقه"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "prize",
+      "target": {
+        "text": "prize",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جایزه"
+      },
+      "distractorHints": [
+        "study-work"
+      ]
+    },
+    {
+      "id": "geography",
+      "target": {
+        "text": "geography",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جغرافیا"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "biology",
+      "target": {
+        "text": "biology",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زیست‌شناسی"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "chemistry",
+      "target": {
+        "text": "chemistry",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شیمی"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "physics",
+      "target": {
+        "text": "physics",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فیزیک"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "laptop",
+      "target": {
+        "text": "laptop",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "لپ‌تاپ"
+      },
+      "distractorHints": [
+        "study-tech"
+      ]
+    },
+    {
+      "id": "website",
+      "target": {
+        "text": "website",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "وب‌سایت"
+      },
+      "distractorHints": [
+        "study-tech"
+      ]
+    },
+    {
+      "id": "screen",
+      "target": {
+        "text": "screen",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صفحه‌نمایش"
+      },
+      "distractorHints": [
+        "study-tech"
+      ]
+    },
+    {
+      "id": "calculator",
+      "target": {
+        "text": "calculator",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماشین‌حساب"
+      },
+      "distractorHints": [
+        "study-tech"
+      ]
+    },
+    {
+      "id": "file",
+      "target": {
+        "text": "file",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فایل"
+      },
+      "distractorHints": [
+        "study-tech"
+      ]
+    },
+    {
+      "id": "guess",
+      "target": {
+        "text": "guess",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حدس زدن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "search",
+      "target": {
+        "text": "search",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جست‌وجو کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "discuss",
+      "target": {
+        "text": "discuss",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بحث کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "copy",
+      "target": {
+        "text": "copy",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کپی کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "compare",
+      "target": {
+        "text": "compare",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مقایسه کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "forget",
+      "target": {
+        "text": "forget",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فراموش کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "clever",
+      "target": {
+        "text": "clever",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "باهوش"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "boring",
+      "target": {
+        "text": "boring",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کسل‌کننده"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "excellent",
+      "target": {
+        "text": "excellent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عالی"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "simple",
+      "target": {
+        "text": "simple",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ساده"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "online",
+      "target": {
+        "text": "online",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آنلاین"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    }
+  ]
+}

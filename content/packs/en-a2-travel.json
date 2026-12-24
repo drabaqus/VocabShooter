@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-travel",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "passenger",
+      "target": {
+        "text": "passenger",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسافر"
+      },
+      "distractorHints": [
+        "travel-person"
+      ]
+    },
+    {
+      "id": "guide",
+      "target": {
+        "text": "guide",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "راهنما"
+      },
+      "distractorHints": [
+        "travel-person"
+      ]
+    },
+    {
+      "id": "pilot",
+      "target": {
+        "text": "pilot",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خلبان"
+      },
+      "distractorHints": [
+        "travel-person"
+      ]
+    },
+    {
+      "id": "suitcase",
+      "target": {
+        "text": "suitcase",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چمدان"
+      },
+      "distractorHints": [
+        "travel-thing"
+      ]
+    },
+    {
+      "id": "souvenir",
+      "target": {
+        "text": "souvenir",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سوغاتی"
+      },
+      "distractorHints": [
+        "travel-thing"
+      ]
+    },
+    {
+      "id": "umbrella",
+      "target": {
+        "text": "umbrella",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چتر"
+      },
+      "distractorHints": [
+        "travel-thing"
+      ]
+    },
+    {
+      "id": "tent",
+      "target": {
+        "text": "tent",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چادر"
+      },
+      "distractorHints": [
+        "travel-thing"
+      ]
+    },
+    {
+      "id": "towel",
+      "target": {
+        "text": "towel",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حوله"
+      },
+      "distractorHints": [
+        "travel-thing"
+      ]
+    },
+    {
+      "id": "island",
+      "target": {
+        "text": "island",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جزیره"
+      },
+      "distractorHints": [
+        "trip-place"
+      ]
+    },
+    {
+      "id": "forest",
+      "target": {
+        "text": "forest",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جنگل"
+      },
+      "distractorHints": [
+        "trip-place"
+      ]
+    },
+    {
+      "id": "village",
+      "target": {
+        "text": "village",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روستا"
+      },
+      "distractorHints": [
+        "trip-place"
+      ]
+    },
+    {
+      "id": "bridge",
+      "target": {
+        "text": "bridge",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پل"
+      },
+      "distractorHints": [
+        "trip-place"
+      ]
+    },
+    {
+      "id": "castle",
+      "target": {
+        "text": "castle",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قلعه"
+      },
+      "distractorHints": [
+        "trip-place"
+      ]
+    },
+    {
+      "id": "reception",
+      "target": {
+        "text": "reception",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پذیرش"
+      },
+      "distractorHints": [
+        "trip-plan"
+      ]
+    },
+    {
+      "id": "tour",
+      "target": {
+        "text": "tour",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تور"
+      },
+      "distractorHints": [
+        "trip-plan"
+      ]
+    },
+    {
+      "id": "timetable",
+      "target": {
+        "text": "timetable",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جدول زمانی"
+      },
+      "distractorHints": [
+        "trip-plan"
+      ]
+    },
+    {
+      "id": "sightseeing",
+      "target": {
+        "text": "sightseeing",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گشت‌وگذار"
+      },
+      "distractorHints": [
+        "trip-plan"
+      ]
+    },
+    {
+      "id": "relax",
+      "target": {
+        "text": "relax",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "استراحت کردن"
+      },
+      "distractorHints": [
+        "holiday-action"
+      ]
+    },
+    {
+      "id": "climb",
+      "target": {
+        "text": "climb",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بالا رفتن"
+      },
+      "distractorHints": [
+        "holiday-action"
+      ]
+    },
+    {
+      "id": "lose",
+      "target": {
+        "text": "lose",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "گم کردن"
+      },
+      "distractorHints": [
+        "holiday-action"
+      ]
+    },
+    {
+      "id": "pack",
+      "target": {
+        "text": "pack",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "چمدان بستن"
+      },
+      "distractorHints": [
+        "holiday-action"
+      ]
+    },
+    {
+      "id": "quiet",
+      "target": {
+        "text": "quiet",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آرام"
+      },
+      "distractorHints": [
+        "place-describe"
+      ]
+    },
+    {
+      "id": "noisy",
+      "target": {
+        "text": "noisy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پرسروصدا"
+      },
+      "distractorHints": [
+        "place-describe"
+      ]
+    },
+    {
+      "id": "comfortable",
+      "target": {
+        "text": "comfortable",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "راحت"
+      },
+      "distractorHints": [
+        "place-describe"
+      ]
+    },
+    {
+      "id": "delicious",
+      "target": {
+        "text": "delicious",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خوشمزه"
+      },
+      "distractorHints": [
+        "place-describe"
+      ]
+    },
+    {
+      "id": "wonderful",
+      "target": {
+        "text": "wonderful",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فوق‌العاده"
+      },
+      "distractorHints": [
+        "place-describe"
+      ]
+    }
+  ]
+}

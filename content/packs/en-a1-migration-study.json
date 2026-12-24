@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-migration-study",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "migration",
+    "study"
+  ],
+  "items": [
+    {
+      "id": "language",
+      "target": {
+        "text": "language",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زبان"
+      },
+      "distractorHints": [
+        "language-word"
+      ]
+    },
+    {
+      "id": "word",
+      "target": {
+        "text": "word",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلمه"
+      },
+      "distractorHints": [
+        "language-word"
+      ]
+    },
+    {
+      "id": "sentence",
+      "target": {
+        "text": "sentence",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جمله"
+      },
+      "distractorHints": [
+        "language-word"
+      ]
+    },
+    {
+      "id": "question",
+      "target": {
+        "text": "question",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سؤال"
+      },
+      "distractorHints": [
+        "language-word"
+      ]
+    },
+    {
+      "id": "speak",
+      "target": {
+        "text": "speak",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "صحبت کردن"
+      },
+      "distractorHints": [
+        "language-action"
+      ]
+    },
+    {
+      "id": "listen",
+      "target": {
+        "text": "listen",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "گوش دادن"
+      },
+      "distractorHints": [
+        "language-action"
+      ]
+    },
+    {
+      "id": "say",
+      "target": {
+        "text": "say",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "گفتن"
+      },
+      "distractorHints": [
+        "language-action"
+      ]
+    },
+    {
+      "id": "repeat",
+      "target": {
+        "text": "repeat",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تکرار کردن"
+      },
+      "distractorHints": [
+        "language-action"
+      ]
+    },
+    {
+      "id": "spell",
+      "target": {
+        "text": "spell",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "هجی کردن"
+      },
+      "distractorHints": [
+        "language-action"
+      ]
+    }
+  ]
+}

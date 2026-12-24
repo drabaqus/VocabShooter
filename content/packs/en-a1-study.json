@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-study",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "study"
+  ],
+  "items": [
+    {
+      "id": "pencil",
+      "target": {
+        "text": "pencil",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مداد"
+      },
+      "distractorHints": [
+        "class-thing"
+      ]
+    },
+    {
+      "id": "notebook",
+      "target": {
+        "text": "notebook",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دفتر"
+      },
+      "distractorHints": [
+        "class-thing"
+      ]
+    },
+    {
+      "id": "dictionary",
+      "target": {
+        "text": "dictionary",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرهنگ لغت"
+      },
+      "distractorHints": [
+        "class-thing"
+      ]
+    },
+    {
+      "id": "page",
+      "target": {
+        "text": "page",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "صفحه"
+      },
+      "distractorHints": [
+        "class-thing"
+      ]
+    },
+    {
+      "id": "board",
+      "target": {
+        "text": "board",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تخته"
+      },
+      "distractorHints": [
+        "class-thing"
+      ]
+    },
+    {
+      "id": "class",
+      "target": {
+        "text": "class",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلاس"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "lesson",
+      "target": {
+        "text": "lesson",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "درس"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "homework",
+      "target": {
+        "text": "homework",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تکلیف"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "exam",
+      "target": {
+        "text": "exam",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "امتحان"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "student",
+      "target": {
+        "text": "student",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دانشجو"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "university",
+      "target": {
+        "text": "university",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دانشگاه"
+      },
+      "distractorHints": [
+        "school-word"
+      ]
+    },
+    {
+      "id": "maths",
+      "target": {
+        "text": "maths",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ریاضی"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "science",
+      "target": {
+        "text": "science",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "علوم"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "history",
+      "target": {
+        "text": "history",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تاریخ"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "art",
+      "target": {
+        "text": "art",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هنر"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "music",
+      "target": {
+        "text": "music",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "موسیقی"
+      },
+      "distractorHints": [
+        "school-subject"
+      ]
+    },
+    {
+      "id": "example",
+      "target": {
+        "text": "example",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مثال"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "idea",
+      "target": {
+        "text": "idea",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ایده"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "number",
+      "target": {
+        "text": "number",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عدد"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "list",
+      "target": {
+        "text": "list",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فهرست"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "story",
+      "target": {
+        "text": "story",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "داستان"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "text",
+      "target": {
+        "text": "text",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "متن"
+      },
+      "distractorHints": [
+        "study-idea"
+      ]
+    },
+    {
+      "id": "study",
+      "target": {
+        "text": "study",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "درس خواندن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "count",
+      "target": {
+        "text": "count",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شمردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "draw",
+      "target": {
+        "text": "draw",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نقاشی کشیدن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "think",
+      "target": {
+        "text": "think",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فکر کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "know",
+      "target": {
+        "text": "know",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دانستن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "choose",
+      "target": {
+        "text": "choose",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انتخاب کردن"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "correct",
+      "target": {
+        "text": "correct",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "درست"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "wrong",
+      "target": {
+        "text": "wrong",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "غلط"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "important",
+      "target": {
+        "text": "important",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مهم"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    },
+    {
+      "id": "interesting",
+      "target": {
+        "text": "interesting",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جالب"
+      },
+      "distractorHints": [
+        "study-quality"
+      ]
+    }
+  ]
+}

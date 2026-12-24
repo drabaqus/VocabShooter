@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-migration-travel",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "migration",
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "passport",
+      "target": {
+        "text": "passport",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پاسپورت"
+      },
+      "distractorHints": [
+        "trip-paper"
+      ]
+    },
+    {
+      "id": "ticket",
+      "target": {
+        "text": "ticket",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بلیت"
+      },
+      "distractorHints": [
+        "trip-paper"
+      ]
+    },
+    {
+      "id": "map",
+      "target": {
+        "text": "map",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نقشه"
+      },
+      "distractorHints": [
+        "trip-paper"
+      ]
+    },
+    {
+      "id": "card",
+      "target": {
+        "text": "card",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارت"
+      },
+      "distractorHints": [
+        "trip-paper"
+      ]
+    },
+    {
+      "id": "photo",
+      "target": {
+        "text": "photo",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عکس"
+      },
+      "distractorHints": [
+        "trip-paper"
+      ]
+    },
+    {
+      "id": "country",
+      "target": {
+        "text": "country",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کشور"
+      },
+      "distractorHints": [
+        "where"
+      ]
+    },
+    {
+      "id": "street",
+      "target": {
+        "text": "street",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خیابان"
+      },
+      "distractorHints": [
+        "where"
+      ]
+    },
+    {
+      "id": "address",
+      "target": {
+        "text": "address",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آدرس"
+      },
+      "distractorHints": [
+        "where"
+      ]
+    },
+    {
+      "id": "world",
+      "target": {
+        "text": "world",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دنیا"
+      },
+      "distractorHints": [
+        "where"
+      ]
+    },
+    {
+      "id": "go",
+      "target": {
+        "text": "go",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رفتن"
+      },
+      "distractorHints": [
+        "come-go"
+      ]
+    },
+    {
+      "id": "come",
+      "target": {
+        "text": "come",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "آمدن"
+      },
+      "distractorHints": [
+        "come-go"
+      ]
+    },
+    {
+      "id": "stay",
+      "target": {
+        "text": "stay",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ماندن"
+      },
+      "distractorHints": [
+        "come-go"
+      ]
+    },
+    {
+      "id": "leave",
+      "target": {
+        "text": "leave",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ترک کردن"
+      },
+      "distractorHints": [
+        "come-go"
+      ]
+    },
+    {
+      "id": "visit",
+      "target": {
+        "text": "visit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بازدید کردن"
+      },
+      "distractorHints": [
+        "come-go"
+      ]
+    }
+  ]
+}

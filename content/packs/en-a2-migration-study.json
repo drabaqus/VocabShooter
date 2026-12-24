@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-migration-study",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "migration",
+    "study"
+  ],
+  "items": [
+    {
+      "id": "grammar",
+      "target": {
+        "text": "grammar",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دستور زبان"
+      },
+      "distractorHints": [
+        "language-study"
+      ]
+    },
+    {
+      "id": "meaning",
+      "target": {
+        "text": "meaning",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معنی"
+      },
+      "distractorHints": [
+        "language-study"
+      ]
+    },
+    {
+      "id": "conversation",
+      "target": {
+        "text": "conversation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گفت‌وگو"
+      },
+      "distractorHints": [
+        "language-study"
+      ]
+    },
+    {
+      "id": "course",
+      "target": {
+        "text": "course",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوره"
+      },
+      "distractorHints": [
+        "language-study"
+      ]
+    },
+    {
+      "id": "practise",
+      "target": {
+        "text": "practise",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمرین کردن"
+      },
+      "distractorHints": [
+        "language-practice"
+      ]
+    },
+    {
+      "id": "translate",
+      "target": {
+        "text": "translate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ترجمه کردن"
+      },
+      "distractorHints": [
+        "language-practice"
+      ]
+    },
+    {
+      "id": "describe",
+      "target": {
+        "text": "describe",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "توصیف کردن"
+      },
+      "distractorHints": [
+        "language-practice"
+      ]
+    },
+    {
+      "id": "mean",
+      "target": {
+        "text": "mean",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "معنی دادن"
+      },
+      "distractorHints": [
+        "language-practice"
+      ]
+    },
+    {
+      "id": "clear",
+      "target": {
+        "text": "clear",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "واضح"
+      },
+      "distractorHints": [
+        "language-describe"
+      ]
+    },
+    {
+      "id": "possible",
+      "target": {
+        "text": "possible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ممکن"
+      },
+      "distractorHints": [
+        "language-describe"
+      ]
+    },
+    {
+      "id": "useful",
+      "target": {
+        "text": "useful",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مفید"
+      },
+      "distractorHints": [
+        "language-describe"
+      ]
+    }
+  ]
+}
