@@ -1,7 +1,7 @@
 import type { Plant } from '../../core/learning/garden';
 import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
-import type { CefrLevel } from '../../core/types';
+import type { CefrLevel, LanguageCode } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
 import type { PracticeGameId } from '../../config/games';
 import type { ListeningChoice } from '../../config/speech';
@@ -50,6 +50,10 @@ export interface PageContext {
   readonly sound: SoundSwitch;
   readonly say: SayWord;
   readonly voice: VoiceTest;
+  /** Languages the player can learn; a choice is only shown when there are several. */
+  readonly languages: readonly LanguageCode[];
+  readonly language: LanguageCode;
+  setLanguage(code: LanguageCode): void;
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;

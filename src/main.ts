@@ -10,7 +10,7 @@ import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
 import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
 import { LISTEN_PAUSE_MS, LISTENING_CHOICES, SPEECH_LOCALES, type ListeningChoice } from './config/speech';
-import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
+import { createUiText, loadLocales, loadPacks, taughtLanguages, WordLibrary } from './content';
 import {
   createWebAudio,
   createWebSpeech,
@@ -36,7 +36,7 @@ import { PRACTICE_GAME_IDS, PRACTICE_GAMES } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
-import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from './config/settings';
+import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, wordMemoryKey } from './config/settings';
 import { createBrowserBackStack } from './ui/BackStack';
 import { createGame } from './ui/createGame';
 import { GameFlow } from './ui/GameFlow';
@@ -47,6 +47,7 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
+import { loadLanguageChoice } from './wiring/language';
 import { createRound, type RoundKind } from './wiring/rounds';
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
@@ -58,15 +59,20 @@ async function main(): Promise<void> {
   const locales = loadLocales(bundledLocaleSources, log);
   const locale = locales.get(DEFAULT_SETTINGS.nativeLanguage) ?? locales.values().next().value;
   if (locale === undefined) throw new Error('No valid locale bundled');
-  const text = createUiText(locale, locales.get(DEFAULT_SETTINGS.fallbackLanguage));
+  const storage: StorageService = new LocalStorageService(STORAGE_NAMESPACE);
+  const allPacks = loadPacks(bundledPackSources, log);
+  const languages = taughtLanguages(allPacks, locale.lang, GOAL_IDS, BASE_GOAL, GAME_RULES.laneCount);
+  const language = await loadLanguageChoice(storage, languages, () => location.reload());
+  const targetLanguage = language.current;
+  const fallbackLocale = locales.get(DEFAULT_SETTINGS.fallbackLanguage);
+  const text = createUiText(locale, fallbackLocale, { language: createUiText(locale, fallbackLocale).t(`language.${targetLanguage}`) });
   document.documentElement.lang = text.lang;
   document.documentElement.dir = text.dir;
   document.title = text.t('app.title');
 
   const theme = new ThemeSwitch();
   const menu = new Menu(host, text, (): HTMLElement => nav.bar());
-  const packs = loadPacks(bundledPackSources, log)
-    .filter((pack) => pack.targetLanguage === DEFAULT_SETTINGS.targetLanguage);
+  const packs = allPacks.filter((pack) => pack.targetLanguage === targetLanguage);
   const library = new WordLibrary(packs, text.lang, GOAL_IDS, BASE_GOAL, GAME_RULES.laneCount);
   const { levels } = library;
   const firstLevel = levels[0];
@@ -76,11 +82,9 @@ async function main(): Promise<void> {
     return;
   }
 
-  const storage: StorageService = new LocalStorageService(STORAGE_NAMESPACE);
   const analytics: AnalyticsService = new NoopAnalyticsService();
   const audio: AudioService = createWebAudio();
   const sharing: ShareService = new WebShareService(navigator, location.origin + location.pathname);
-  const { targetLanguage } = DEFAULT_SETTINGS;
   const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
   await Promise.all([
@@ -91,7 +95,7 @@ async function main(): Promise<void> {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
   const rng = createSeededRng(seed);
   const prefs = new PreferencesService(storage, {
-    level: oneOf(STORAGE_KEYS.lastLevel, levels, firstLevel),
+    level: oneOf<CefrLevel | null>(levelKey(targetLanguage), levels, null),
     speed: oneOf(STORAGE_KEYS.speed, GAME_SPEEDS, DEFAULT_SPEED),
     goal: oneOf<GoalId | null>(STORAGE_KEYS.goal, GOAL_IDS, null),
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
@@ -118,7 +122,7 @@ async function main(): Promise<void> {
   };
 
   const progress = new ProgressService(storage, systemClock, LEARNING_RULES, {
-    words: wordMemoryKey(DEFAULT_SETTINGS.targetLanguage),
+    words: wordMemoryKey(targetLanguage),
     daily: STORAGE_KEYS.daily,
   });
   await progress.load();
@@ -143,7 +147,7 @@ async function main(): Promise<void> {
   const backStack = createBrowserBackStack();
   let kind: RoundKind = { type: 'normal' };
   const placementAnswers: boolean[] = [];
-  const level = () => prefs.get('level');
+  const level = (): CefrLevel => prefs.get('level') ?? firstLevel;
   const farm = new FarmService(storage, STORAGE_KEYS.farm, FARM_RULES, createFarmWords(library, progress, level, goal));
   await farm.load();
   const round = new RoundLog(progress, farm);
@@ -202,7 +206,7 @@ async function main(): Promise<void> {
 
   const showStart = (): void => {
     menu.showStart({
-      path: text.t('menu.path', { goal: goalName(), level: level() }),
+      path: text.t(languages.length > 1 ? 'menu.path.language' : 'menu.path', { goal: goalName(), level: level() }),
       coins: farm.view().coins,
       isFirstVisit: !progress.hasAnswers(),
       due: progress.summary(library.allWords().map((item) => item.id)).due,
@@ -274,6 +278,12 @@ async function main(): Promise<void> {
       prefs.set('theme', value);
       theme.set(value);
     },
+    languages,
+    language: targetLanguage,
+    setLanguage: (code) => {
+      nav.release();
+      backStack.unwind(() => void language.choose(code));
+    },
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {
       nav.release();
@@ -292,7 +302,11 @@ async function main(): Promise<void> {
     playGame: (id) => playFromMenu({ type: 'game', id }),
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
     buyPlot: (id) => withBuySound(farm.buyPlot(id)),
-    farm: () => farm.view(),
+    farm: () => {
+      // A language may have no words yet for some goals; their plots wait until it does.
+      const view = farm.view();
+      return { ...view, plots: view.plots.filter(({ id }) => library.plotWords(id, level()).length >= GAME_RULES.laneCount) };
+    },
     buy: (item) => withBuySound(farm.buy(item)),
     openPage: (id) => nav.openPage(id),
     playLevel: (level) => {
@@ -302,8 +316,23 @@ async function main(): Promise<void> {
   };
   const nav = new TabNav(menu, menuPages, pages, backStack, showStart);
 
-  if (prefs.get('goal') === null) onboarding.start();
-  else showStart();
+  const askLanguage = (): void => onboarding.askLanguage(languages, (code) => {
+    void language.choose(code);
+    if (code !== targetLanguage) return;
+    backStack.push(askLanguage);
+    onboarding.start();
+  });
+  const isNewLanguage = prefs.get('level') === null && !progress.hasAnswers();
+  if (prefs.get('goal') === null) {
+    if (languages.length > 1 && !language.isChosen) askLanguage();
+    else onboarding.start();
+  } else if (isNewLanguage && levels.length > 1) {
+    onboarding.askOnlyLevel((chosen) => {
+      if (chosen === null) return showPlacementIntro();
+      prefs.set('level', chosen);
+      showStart();
+    });
+  } else showStart();
 }
 
 void main();

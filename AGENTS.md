@@ -54,7 +54,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Future feature | How it is added |
 |---|---|
 | New native language | add `content/locales/<lang>.json` + translations in packs. No code change |
-| New taught language | add a new pack. No code change |
+| New taught language | add a pack, its name as locale text `language.<code>`, and its accents to `SPEECH_LOCALES` in `src/config/speech.ts`. The choice appears by itself (ADR 0010) |
 | New CEFR level / topic | add a pack or entries. No code change |
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Game in the practice tab | add an entry to `PRACTICE_GAMES` in `src/config/games.ts` + a best score key in `src/config/settings.ts` and `main.ts` + locale texts `game.<id>` and `game.<id>.about` (ADR 0009) |

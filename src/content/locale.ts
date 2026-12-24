@@ -29,17 +29,18 @@ export function validateLocale(raw: unknown): { locale: Locale | null; issues: s
 /**
  * Builds the UI's text lookup. "{name}" placeholders are filled from params; numbers are
  * formatted for the locale (Persian digits in fa). Missing keys fall back, then show the key.
+ * `defaults` fill placeholders that mean the same everywhere, such as the taught language.
  */
-export function createUiText(locale: Locale, fallback?: Locale): UiText {
+export function createUiText(locale: Locale, fallback?: Locale, defaults?: Readonly<Record<string, string>>): UiText {
   const numbers = new Intl.NumberFormat(locale.lang);
   return {
     lang: locale.lang,
     dir: locale.dir,
     t(key, params) {
       const template = locale.strings[key] ?? fallback?.strings[key] ?? key;
-      if (params === undefined) return template;
+      if (params === undefined && defaults === undefined) return template;
       return template.replace(/\{(\w+)\}/g, (match, name: string) => {
-        const value = params[name];
+        const value = params?.[name] ?? defaults?.[name];
         if (value === undefined) return match;
         return typeof value === 'number' ? numbers.format(value) : value;
       });

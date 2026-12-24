@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (language choice)
+
+- The player can choose which language to learn, on the first visit or in the settings. The choice
+  appears once a second language has a playable level; until then nothing changes.
+- Words and level are kept per language. Coins, farm, streak and goal are shared.
+
 ### Changed (word meanings)
 
 - Clearer Persian meanings for elegant, mitigate, robust and viable, and one spelling style for

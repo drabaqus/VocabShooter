@@ -6,12 +6,12 @@ import { soundButton } from '../soundButton';
 import { voiceTest } from '../voiceTest';
 import type { MenuPage, PageContext } from './MenuPage';
 
-/** One choice of a few; the texts are `settings.<name>` and `settings.<name>.<option>`. */
-function picker<T extends string>(ctx: PageContext, name: string, options: readonly T[], current: T, choose: (option: T) => void): HTMLElement {
+/** One choice of a few; the texts are `settings.<name>` and, unless said otherwise, `settings.<name>.<option>`. */
+function picker<T extends string>(ctx: PageContext, name: string, options: readonly T[], current: T, choose: (option: T) => void, optionKey = `settings.${name}`): HTMLElement {
   const group = el('fieldset', '', 'choices');
   group.append(el('legend', ctx.text.t(`settings.${name}`)));
   for (const option of options) {
-    const label = el('label', ctx.text.t(`settings.${name}.${option}`));
+    const label = el('label', ctx.text.t(`${optionKey}.${option}`));
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = name;
@@ -39,6 +39,7 @@ export const settingsPage: MenuPage = {
     const help = el('details', '', 'panel');
     help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')), el('p', ctx.text.t('menu.howToPlay.more')));
     return [
+      ...(ctx.languages.length > 1 ? [picker(ctx, 'language', ctx.languages, ctx.language, (code) => ctx.setLanguage(code), 'language')] : []),
       picker(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
       picker(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
       el('p', ctx.text.t('settings.speedHint'), 'muted small'),
