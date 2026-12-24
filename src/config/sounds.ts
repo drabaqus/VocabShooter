@@ -51,6 +51,10 @@ export const SOUNDS = {
     { wave: 'triangle', from: 784, start: 0.4, length: 0.16, volume: 0.25 },
     { wave: 'triangle', from: 1047, start: 0.52, length: 0.5, volume: 0.28 },
   ] },
+  caw: { minGapMs: 500, notes: [
+    { wave: 'triangle', from: 520, to: 330, start: 0.35, length: 0.14, volume: 0.22 },
+    { wave: 'triangle', from: 500, to: 300, start: 0.55, length: 0.2, volume: 0.22 },
+  ] },
   tick: { minGapMs: 500, notes: [
     { wave: 'sine', from: 880, start: 0, length: 0.07, volume: 0.2 },
   ] },

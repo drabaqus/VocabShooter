@@ -52,6 +52,7 @@ export const PLAIN_VARIETY: VarietyRules = {
   bossFromStart: false,
   bossPoints: 50,
   minWordsForBoss: 99,
+  plants: 0,
   swapShare: 0,
   swapStarts: [0.2],
   swapLength: 0.2,

@@ -7,7 +7,7 @@ import { pickPower, removedOptions, type PowerUp } from './powerups';
 import { randomInt } from './rng';
 import type { SessionEvent, SessionState } from './sessionTypes';
 
-export type { BossResult, Phase, SessionEvent, SessionState } from './sessionTypes';
+export type { BossResult, Phase, PlantsResult, SessionEvent, SessionState } from './sessionTypes';
 
 /**
  * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
@@ -60,6 +60,7 @@ export class GameSession {
       isGolden: false,
       bossHealth: null,
       timeLeftMs: ctx.rules.timeLimitMs ?? null,
+      plantsLeft: variety?.plants || null,
     };
     this.aimX = this.s.cannonX;
   }
@@ -75,6 +76,11 @@ export class GameSession {
   /** 0 when this round has no power-ups. */
   get streakForPower(): number {
     return this.ctx.variety?.streakForPower ?? 0;
+  }
+
+  /** 0 when there is nothing to defend. */
+  get plants(): number {
+    return this.ctx.variety?.plants ?? 0;
   }
 
   start(): SessionEvent[] {
@@ -150,8 +156,7 @@ export class GameSession {
 
     if (progress >= 1) {
       events.push({ type: 'missed', correctLane: this.s.question?.correctLane ?? 0 });
-      this.countMistake();
-      return events;
+      return [...events, ...this.countMistake()];
     }
     // The word still falling when the time is up does not count as asked.
     return timeLeftMs === 0 ? [...events, ...this.finish(this.s.questionIndex)] : events;
@@ -161,8 +166,7 @@ export class GameSession {
     const { question, isGolden } = this.s;
     if (question === null) return [];
     if (lane !== question.correctLane) {
-      this.countMistake();
-      return [{ type: 'wrong', lane, correctLane: question.correctLane }];
+      return [{ type: 'wrong', lane, correctLane: question.correctLane }, ...this.countMistake()];
     }
     const streak = this.s.streak + 1;
     const points = this.mode.pointsForCorrect(streak, this.rules) * (isGolden ? (this.ctx.variety?.goldenFactor ?? 1) : 1);
@@ -195,9 +199,13 @@ export class GameSession {
     return questionIndex + 1 >= this.ctx.rules.wordsPerRound || bossHealth === 0 || timeLeftMs === 0;
   }
 
-  private countMistake(): void {
+  private countMistake(): SessionEvent[] {
     this.s = { ...this.s, streak: 0, powerCharge: 0 };
     this.enterFeedback(this.rules.mistakeFeedbackMs);
+    if (!this.s.plantsLeft) return [];
+    const plantsLeft = this.s.plantsLeft - 1;
+    this.s = { ...this.s, plantsLeft };
+    return [{ type: 'raid', plantsLeft }];
   }
 
   private enterFeedback(durationMs: number): void {
@@ -237,9 +245,10 @@ export class GameSession {
   }
 
   private finish(answered = this.s.questionIndex + 1): SessionEvent[] {
-    const { score, correct, bossHealth } = this.s;
+    const { score, correct, bossHealth, plantsLeft } = this.s;
     this.s = { ...this.s, phase: 'over', bullets: [] };
     const boss = bossHealth === null ? null : bossHealth === 0 ? 'defeated' : 'escaped';
-    return [{ type: 'gameOver', score, correct, answered, boss }];
+    const plants = plantsLeft === null ? null : { saved: plantsLeft, total: this.ctx.variety?.plants ?? 0 };
+    return [{ type: 'gameOver', score, correct, answered, boss, plants }];
   }
 }

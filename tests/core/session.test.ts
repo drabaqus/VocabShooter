@@ -195,7 +195,7 @@ describe('GameSession', () => {
     const s = newSession(ITEMS, { ...RULES, hitsToSelect: hitsFor(1000) });
     s.start();
     const over = runFor(s, 10_000).find((e) => e.type === 'gameOver');
-    expect(over).toEqual({ type: 'gameOver', score: 0, correct: 0, answered: RULES.wordsPerRound, boss: null });
+    expect(over).toEqual({ type: 'gameOver', score: 0, correct: 0, answered: RULES.wordsPerRound, boss: null, plants: null });
     expect(s.state.phase).toBe('over');
     expect(s.tick(1000)).toEqual([]);
   });

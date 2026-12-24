@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import type { BossResult, GameSession, SessionEvent } from '../core/session';
+import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { optionWidth } from '../config/layout';
@@ -9,12 +9,15 @@ import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
 import { Banner } from './views/Banner';
 import { Boss } from './views/Boss';
+import { Crows } from './views/Crows';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
 import { PowerMeter } from './views/PowerMeter';
 import { SkipButton } from './views/SkipButton';
 import { TargetRow } from './views/TargetRow';
 import { createTextures } from './views/textures';
+
+export type RoundResult = Extract<SessionEvent, { type: 'gameOver' }>;
 
 export interface GameSceneDeps {
   readonly text: UiText;
@@ -30,7 +33,7 @@ export interface GameSceneDeps {
   onCannotListen(): void;
   onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
-  onGameOver(score: number, correct: number, answered: number, boss: BossResult): void;
+  onGameOver(result: RoundResult): void;
 }
 
 export const GAME_SCENE_KEY = 'game';
@@ -43,6 +46,7 @@ export class GameScene extends Phaser.Scene {
   private targets!: TargetRow;
   private hud!: Hud;
   private boss!: Boss;
+  private crows!: Crows;
   private banner!: Banner;
   private meter!: PowerMeter;
   private skip!: SkipButton;
@@ -70,6 +74,7 @@ export class GameScene extends Phaser.Scene {
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
+    this.crows = new Crows(this, this.lanes, this.session.plants);
     this.meter = new PowerMeter(this, theme, this.session.streakForPower);
     this.banner = new Banner(this, this.deps.text, theme);
 
@@ -92,14 +97,16 @@ export class GameScene extends Phaser.Scene {
     this.handle(this.session.start());
   }
 
-  update(_time: number, delta: number): void {
+  update(time: number, delta: number): void {
     this.steerByArrows();
     this.session.setTrigger(this.isFiring());
     this.handle(this.session.tick(delta));
     const state = this.session.state;
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
-    this.boss.follow(this.targets.place(state.progress, state.centres));
+    const rowY = this.targets.place(state.progress, state.centres);
+    this.boss.follow(rowY);
+    this.crows.follow(rowY, state.centres, state.removed, time);
     this.meter.update(state.powerCharge, state.power?.icon ?? null);
     const secondsLeft = state.timeLeftMs === null ? null : Math.ceil(state.timeLeftMs / 1000);
     this.hud.update(state.score, state.questionIndex + 1, this.session.wordsPerRound, secondsLeft);
@@ -175,6 +182,7 @@ export class GameScene extends Phaser.Scene {
           this.field.setPrompt(e.question.prompt, e.question.caption);
           this.targets.setQuestion(e.question, this.session.state.isGolden);
           this.targets.place(0, this.session.state.centres);
+          this.crows.arrive();
           if (this.session.state.isGolden) news.push('news.golden');
           this.skip.show(this.sayPrompt());
           break;
@@ -187,6 +195,9 @@ export class GameScene extends Phaser.Scene {
           this.playSound('boss');
           this.boss.appear(e.health);
           news.push('news.boss');
+          break;
+        case 'raid':
+          this.playSound('caw');
           break;
         case 'bossHit':
           this.boss.takeHit(e.health);
@@ -207,20 +218,23 @@ export class GameScene extends Phaser.Scene {
           this.reportAnswer(true);
           this.playSound('correct');
           this.targets.showResult(e.lane, e.lane);
+          this.crows.leave(null, 0);
           break;
         case 'wrong':
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, e.lane);
+          this.crows.leave(e.lane, this.session.state.plantsLeft ?? 0);
           break;
         case 'missed':
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, null);
+          this.crows.leave(e.correctLane, this.session.state.plantsLeft ?? 0);
           break;
         case 'gameOver':
           this.scene.pause();
-          this.deps.onGameOver(e.score, e.correct, e.answered, e.boss);
+          this.deps.onGameOver(e);
           break;
       }
     }

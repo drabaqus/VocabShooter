@@ -57,6 +57,29 @@ export const BOSS = {
   defeatMs: 700,
 } as const;
 
+/** The crows above the options and the plants they are after. */
+export const CROWS = {
+  width: 170,
+  height: 110,
+  aboveRow: 92,
+  depth: -1,
+  beatMs: 90,
+  beatPx: 6,
+  beatScale: 0.06,
+  plantSize: 96,
+  /** Pictures in the plant sheet: two young ones, then the flowers. */
+  sheetColumns: 7,
+  sheetRows: 2,
+  firstFlower: 2,
+  plantY: 1128,
+  plantDepth: -3,
+  grabAbove: 70,
+  diveMs: 750,
+  fleeX: 260,
+  fleeY: 1300,
+  fleeMs: 1000,
+} as const;
+
 /** The button under a word that is only heard. */
 export const SKIP = {
   width: 330,
@@ -121,4 +144,6 @@ export const COLORS = {
   cannon: 0xea7128,
   bullet: 0xffbd20,
   boss: 0x8d79c9,
+  crow: 0x4c5677,
+  plant: 0x8bbe29,
 } as const;

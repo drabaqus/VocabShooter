@@ -12,6 +12,8 @@ Rounds became varied (ADR 0008), and the owner wants more kinds of games next to
   changes in the rules and the twists. The session, scene and result screen are shared.
 - New building blocks in core: a time limit, a boss for the whole round, and `askOnly`, which
   limits the words that are asked while all words still serve as wrong options.
+- `plants` gives a round something to defend. Losing all of them does not end the round: the
+  owner found lives stressful, so they only count for the result.
 - These games never teach new words. That stays the job of the normal round.
 - The clock only runs while options fall. A mistake costs its answer, not reading time.
 
