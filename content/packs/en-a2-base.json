@@ -1,0 +1,1311 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a2-base",
+  "targetLanguage": "en",
+  "level": "A2",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "january",
+      "target": {
+        "text": "January",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ژانویه"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "february",
+      "target": {
+        "text": "February",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فوریه"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "march",
+      "target": {
+        "text": "March",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مارس"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "april",
+      "target": {
+        "text": "April",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آوریل"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "may",
+      "target": {
+        "text": "May",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماه مه"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "june",
+      "target": {
+        "text": "June",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ژوئن"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "july",
+      "target": {
+        "text": "July",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ژوئیه"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "august",
+      "target": {
+        "text": "August",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اوت"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "september",
+      "target": {
+        "text": "September",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سپتامبر"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "october",
+      "target": {
+        "text": "October",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اکتبر"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "november",
+      "target": {
+        "text": "November",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نوامبر"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "december",
+      "target": {
+        "text": "December",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دسامبر"
+      },
+      "distractorHints": [
+        "month"
+      ]
+    },
+    {
+      "id": "fridge",
+      "target": {
+        "text": "fridge",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "یخچال"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "oven",
+      "target": {
+        "text": "oven",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فر"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "shower",
+      "target": {
+        "text": "shower",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دوش"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "mirror",
+      "target": {
+        "text": "mirror",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آینه"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "carpet",
+      "target": {
+        "text": "carpet",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرش"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "curtain",
+      "target": {
+        "text": "curtain",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرده"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "stairs",
+      "target": {
+        "text": "stairs",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پله"
+      },
+      "distractorHints": [
+        "home"
+      ]
+    },
+    {
+      "id": "bottle",
+      "target": {
+        "text": "bottle",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بطری"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "pot",
+      "target": {
+        "text": "pot",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قابلمه"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "pan",
+      "target": {
+        "text": "pan",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تابه"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "kettle",
+      "target": {
+        "text": "kettle",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کتری"
+      },
+      "distractorHints": [
+        "kitchen-item"
+      ]
+    },
+    {
+      "id": "honey",
+      "target": {
+        "text": "honey",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عسل"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "yogurt",
+      "target": {
+        "text": "yogurt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماست"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "onion",
+      "target": {
+        "text": "onion",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیاز"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "garlic",
+      "target": {
+        "text": "garlic",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سیر"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "lemon",
+      "target": {
+        "text": "lemon",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "لیمو"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "target": {
+        "text": "cucumber",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خیار"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "pepper",
+      "target": {
+        "text": "pepper",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فلفل"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "target": {
+        "text": "chocolate",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شکلات"
+      },
+      "distractorHints": [
+        "food"
+      ]
+    },
+    {
+      "id": "belt",
+      "target": {
+        "text": "belt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کمربند"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "glove",
+      "target": {
+        "text": "glove",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دستکش"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "scarf",
+      "target": {
+        "text": "scarf",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شال‌گردن"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "boot",
+      "target": {
+        "text": "boot",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چکمه"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "pocket",
+      "target": {
+        "text": "pocket",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جیب"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "button",
+      "target": {
+        "text": "button",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دکمه"
+      },
+      "distractorHints": [
+        "clothes"
+      ]
+    },
+    {
+      "id": "neck",
+      "target": {
+        "text": "neck",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گردن"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "back",
+      "target": {
+        "text": "back",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کمر"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "finger",
+      "target": {
+        "text": "finger",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "انگشت"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "knee",
+      "target": {
+        "text": "knee",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زانو"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "stomach",
+      "target": {
+        "text": "stomach",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معده"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "tooth",
+      "target": {
+        "text": "tooth",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دندان"
+      },
+      "distractorHints": [
+        "body"
+      ]
+    },
+    {
+      "id": "medicine",
+      "target": {
+        "text": "medicine",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دارو"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "headache",
+      "target": {
+        "text": "headache",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سردرد"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "fever",
+      "target": {
+        "text": "fever",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تب"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "pain",
+      "target": {
+        "text": "pain",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "درد"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "cough",
+      "target": {
+        "text": "cough",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سرفه"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "sport",
+      "target": {
+        "text": "sport",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ورزش"
+      },
+      "distractorHints": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "football",
+      "target": {
+        "text": "football",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فوتبال"
+      },
+      "distractorHints": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "painting",
+      "target": {
+        "text": "painting",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نقاشی"
+      },
+      "distractorHints": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "guitar",
+      "target": {
+        "text": "guitar",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گیتار"
+      },
+      "distractorHints": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "movie",
+      "target": {
+        "text": "movie",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فیلم"
+      },
+      "distractorHints": [
+        "hobby"
+      ]
+    },
+    {
+      "id": "hill",
+      "target": {
+        "text": "hill",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تپه"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "desert",
+      "target": {
+        "text": "desert",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بیابان"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "stone",
+      "target": {
+        "text": "stone",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سنگ"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "wood",
+      "target": {
+        "text": "wood",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چوب"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "leaf",
+      "target": {
+        "text": "leaf",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برگ"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "fog",
+      "target": {
+        "text": "fog",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مه"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "storm",
+      "target": {
+        "text": "storm",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "طوفان"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "ice",
+      "target": {
+        "text": "ice",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "یخ"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "rainbow",
+      "target": {
+        "text": "rainbow",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رنگین‌کمان"
+      },
+      "distractorHints": [
+        "weather"
+      ]
+    },
+    {
+      "id": "corner",
+      "target": {
+        "text": "corner",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گوشه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "square",
+      "target": {
+        "text": "square",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "میدان"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "farm",
+      "target": {
+        "text": "farm",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مزرعه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "stadium",
+      "target": {
+        "text": "stadium",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ورزشگاه"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "mosque",
+      "target": {
+        "text": "mosque",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مسجد"
+      },
+      "distractorHints": [
+        "place"
+      ]
+    },
+    {
+      "id": "repair",
+      "target": {
+        "text": "repair",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تعمیر کردن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "break",
+      "target": {
+        "text": "break",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شکستن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "cut",
+      "target": {
+        "text": "cut",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بریدن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "push",
+      "target": {
+        "text": "push",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "هل دادن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "pull",
+      "target": {
+        "text": "pull",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کشیدن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "build",
+      "target": {
+        "text": "build",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ساختن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "paint",
+      "target": {
+        "text": "paint",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رنگ زدن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "bake",
+      "target": {
+        "text": "bake",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پختن"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "laugh",
+      "target": {
+        "text": "laugh",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خندیدن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "cry",
+      "target": {
+        "text": "cry",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "گریه کردن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "smile",
+      "target": {
+        "text": "smile",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لبخند زدن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "shout",
+      "target": {
+        "text": "shout",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فریاد زدن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "hug",
+      "target": {
+        "text": "hug",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بغل کردن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "kiss",
+      "target": {
+        "text": "kiss",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بوسیدن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "believe",
+      "target": {
+        "text": "believe",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "باور کردن"
+      },
+      "distractorHints": [
+        "mind-action"
+      ]
+    },
+    {
+      "id": "hope",
+      "target": {
+        "text": "hope",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "امیدوار بودن"
+      },
+      "distractorHints": [
+        "mind-action"
+      ]
+    },
+    {
+      "id": "agree",
+      "target": {
+        "text": "agree",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "موافقت کردن"
+      },
+      "distractorHints": [
+        "mind-action"
+      ]
+    },
+    {
+      "id": "worry",
+      "target": {
+        "text": "worry",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نگران بودن"
+      },
+      "distractorHints": [
+        "mind-action"
+      ]
+    },
+    {
+      "id": "wish",
+      "target": {
+        "text": "wish",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "آرزو کردن"
+      },
+      "distractorHints": [
+        "mind-action"
+      ]
+    },
+    {
+      "id": "soft",
+      "target": {
+        "text": "soft",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نرم"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "hard",
+      "target": {
+        "text": "hard",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سفت"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "heavy",
+      "target": {
+        "text": "heavy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سنگین"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "light",
+      "target": {
+        "text": "light",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سبک"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "sharp",
+      "target": {
+        "text": "sharp",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تیز"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "thick",
+      "target": {
+        "text": "thick",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ضخیم"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "proud",
+      "target": {
+        "text": "proud",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مفتخر"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "nervous",
+      "target": {
+        "text": "nervous",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مضطرب"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "surprised",
+      "target": {
+        "text": "surprised",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "متعجب"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "brave",
+      "target": {
+        "text": "brave",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "شجاع"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "already",
+      "target": {
+        "text": "already",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "قبلاً"
+      },
+      "distractorHints": [
+        "time-adverb"
+      ]
+    },
+    {
+      "id": "soon",
+      "target": {
+        "text": "soon",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "به‌زودی"
+      },
+      "distractorHints": [
+        "time-adverb"
+      ]
+    },
+    {
+      "id": "still",
+      "target": {
+        "text": "still",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "هنوز"
+      },
+      "distractorHints": [
+        "time-adverb"
+      ]
+    },
+    {
+      "id": "later",
+      "target": {
+        "text": "later",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "بعداً"
+      },
+      "distractorHints": [
+        "time-adverb"
+      ]
+    }
+  ]
+}
