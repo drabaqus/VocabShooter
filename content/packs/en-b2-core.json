@@ -183,7 +183,7 @@
         "pos": "noun"
       },
       "translations": {
-        "fa": "سکتهٔ مغزی"
+        "fa": "سکته‌ی مغزی"
       },
       "distractorHints": [
         "health"
@@ -326,7 +326,7 @@
         "pos": "noun"
       },
       "translations": {
-        "fa": "گونه زیستی"
+        "fa": "گونه‌ی زیستی"
       },
       "distractorHints": [
         "nature"
@@ -1525,7 +1525,7 @@
         "pos": "adjective"
       },
       "translations": {
-        "fa": "خوش‌پوش"
+        "fa": "شیک"
       },
       "distractorHints": [
         "quality"
@@ -1876,7 +1876,7 @@
         "pos": "adverb"
       },
       "translations": {
-        "fa": "در درجه اول"
+        "fa": "در درجه‌ی اول"
       },
       "distractorHints": [
         "adverb"
