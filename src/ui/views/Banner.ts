@@ -10,11 +10,13 @@ export class Banner {
   private readonly lines: Phaser.GameObjects.Text[] = [];
 
   constructor(private readonly scene: Phaser.Scene, private readonly text: UiText, private readonly theme: CanvasTheme) {
-    this.root = scene.add.container(VIEW.width / 2, BANNER.y).setVisible(false);
+    this.root = scene.add.container(VIEW.width / 2, 0).setVisible(false);
   }
 
-  show(keys: readonly string[]): void {
+  show(keys: readonly string[], rowY: number): void {
     if (keys.length === 0) return;
+    const below = rowY + BANNER.belowRow;
+    this.root.setY(below <= BANNER.maxY ? below : rowY - BANNER.aboveRow);
     const lines = keys.flatMap((key) => this.text.t(key).split('\n'));
     while (this.lines.length < lines.length) this.lines.push(this.addLine());
     this.lines.forEach((label, i) => {

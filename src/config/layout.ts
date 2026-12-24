@@ -58,7 +58,11 @@ export const BOSS = {
 } as const;
 
 export const BANNER = {
-  y: 660,
+  /** Distance from the options, so it never covers a word that is being read. */
+  belowRow: 290,
+  aboveRow: 240,
+  /** Lowest place; when the options are further down it goes above them. */
+  maxY: 1040,
   lineHeight: 72,
   maxWidth: 680,
   startScale: 0.6,

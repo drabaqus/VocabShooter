@@ -191,6 +191,6 @@ export class GameScene extends Phaser.Scene {
           break;
       }
     }
-    this.banner.show(news);
+    this.banner.show(news, this.lanes.fallY(this.session.state.progress));
   }
 }
