@@ -310,7 +310,8 @@
       "id": "close",
       "target": {
         "text": "close",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to close"
       },
       "translations": {
         "fa": "بستن"

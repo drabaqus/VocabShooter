@@ -206,7 +206,8 @@
       "id": "wind",
       "target": {
         "text": "wind",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "the wind"
       },
       "translations": {
         "fa": "باد"

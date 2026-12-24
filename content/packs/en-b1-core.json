@@ -544,7 +544,8 @@
       "id": "update",
       "target": {
         "text": "update",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "an update"
       },
       "translations": {
         "fa": "به‌روزرسانی"
@@ -765,7 +766,8 @@
       "id": "entrance",
       "target": {
         "text": "entrance",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "the entrance"
       },
       "translations": {
         "fa": "ورودی"
@@ -1259,7 +1261,8 @@
       "id": "refuse",
       "target": {
         "text": "refuse",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to refuse"
       },
       "translations": {
         "fa": "رد کردن"
@@ -1350,7 +1353,8 @@
       "id": "increase",
       "target": {
         "text": "increase",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to increase"
       },
       "translations": {
         "fa": "افزایش دادن"

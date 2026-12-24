@@ -2,6 +2,7 @@ import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
+import type { SayWord } from './listenButton';
 import { soundButton, type SoundSwitch } from './soundButton';
 import { bloomedWords, dailyPanel, missedWords, wordsPanel, type MissedWord } from './progressPanel';
 
@@ -60,7 +61,7 @@ export class Menu {
     ], true);
   }
 
-  showGameOver(result: GameResult, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
+  showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onGarden: () => void, onChangeLevel: () => void): void {
     const { score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
     this.showCard([
       el('h2', this.text.t('gameOver.title')),
@@ -70,7 +71,7 @@ export class Menu {
       ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
       ...earnedBadges(this.text, badges),
       ...bloomedWords(this.text, bloomed),
-      ...missedWords(this.text, missed),
+      ...missedWords(this.text, missed, say),
       dailyPanel(this.text, progress),
       wordsPanel(this.text, progress),
       button(this.text.t('gameOver.playAgain'), 'primary', onPlay),

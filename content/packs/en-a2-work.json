@@ -193,7 +193,8 @@
       "id": "contract",
       "target": {
         "text": "contract",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a contract"
       },
       "translations": {
         "fa": "قرارداد"
@@ -258,7 +259,8 @@
       "id": "discount",
       "target": {
         "text": "discount",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a discount"
       },
       "translations": {
         "fa": "تخفیف"
@@ -310,7 +312,8 @@
       "id": "report",
       "target": {
         "text": "report",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a report"
       },
       "translations": {
         "fa": "گزارش"

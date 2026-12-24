@@ -7,9 +7,11 @@ import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel,
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
+import { SPEECH_LOCALES } from './config/speech';
 import { createUiText, loadLocales, loadPacks, WordLibrary } from './content';
 import {
   createWebAudio,
+  createWebSpeech,
   FarmService,
   LocalStorageService,
   NoopAnalyticsService,
@@ -20,6 +22,7 @@ import {
   systemClock,
   type AnalyticsService,
   type AudioService,
+  type SpeechService,
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
@@ -67,6 +70,8 @@ async function main(): Promise<void> {
   const storage: StorageService = new LocalStorageService(STORAGE_NAMESPACE);
   const analytics: AnalyticsService = new NoopAnalyticsService();
   const audio: AudioService = createWebAudio();
+  const { targetLanguage } = DEFAULT_SETTINGS;
+  const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
   await Promise.all([
     document.fonts.load(`400 ${FONT.optionSize}px Vazirmatn`, 'سیب apple'),
@@ -92,6 +97,7 @@ async function main(): Promise<void> {
     set: (on) => {
       prefs.set('sound', on);
       audio.setMuted(!on);
+      if (!on) speech.stop();
     },
   };
 
@@ -108,6 +114,9 @@ async function main(): Promise<void> {
 
   const goal = (): GoalId => prefs.get('goal') ?? BASE_GOAL;
   const levelProgress = (level: CefrLevel) => progress.summary(library.words(level, goal()).map((item) => item.id));
+  const spokenOf = ({ target }: WordItem) => target.spoken ?? target.text;
+  const spokenById = new Map(library.allWords().map((item) => [item.id, spokenOf(item)]));
+  const say = (spoken: string): void => speech.say(spoken);
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
   const backStack = createBrowserBackStack();
@@ -135,6 +144,10 @@ async function main(): Promise<void> {
       placementAnswers.length = 0;
       return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed') });
     },
+    sayWord: (itemId) => {
+      const spoken = spokenById.get(itemId);
+      if (sound.isOn() && spoken !== undefined) say(spoken);
+    },
     onMenu: () => flow.leave(),
     onAnswer: (itemId, correct) => {
       if (kind.type === 'placement') placementAnswers.push(correct);
@@ -149,9 +162,9 @@ async function main(): Promise<void> {
       const played = library.allWords();
       const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
       const missed = played.filter((item) => round.missed.has(item.id))
-        .map((item) => ({ prompt: item.target.text, answer: answerOf(item) }));
+        .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
       const result = { score, correct, answered, bestScore: prefs.get('best'), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
-      showHome = () => menu.showGameOver(result, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
+      showHome = () => menu.showGameOver(result, say, play, () => sideMenu.openPage(GARDEN_PAGE_ID), () => sideMenu.openPage(LEVEL_PAGE_ID));
       flow.finish(showHome);
     },
   });
@@ -210,10 +223,12 @@ async function main(): Promise<void> {
       const record = progress.record(item.id);
       const plant = progress.plant(item.id);
       if (status === undefined || record === undefined || plant === undefined) return [];
-      return [{ id: item.id, plant, plots: plotsOf(item.id), prompt: item.target.text, answer: answerOf(item), status, correct: record.correct, wrong: record.lapses }];
+      return [{ id: item.id, plant, plots: plotsOf(item.id), prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item), status, correct: record.correct, wrong: record.lapses }];
     }),
     speed: () => prefs.get('speed'),
     sound,
+    say,
+    canSpeak: () => speech.isAvailable(),
     setSpeed: (value) => prefs.set('speed', value),
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {

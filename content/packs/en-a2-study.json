@@ -76,7 +76,8 @@
       "id": "project",
       "target": {
         "text": "project",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a project"
       },
       "translations": {
         "fa": "پروژه"

@@ -232,7 +232,8 @@
       "id": "minute",
       "target": {
         "text": "minute",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a minute"
       },
       "translations": {
         "fa": "دقیقه"

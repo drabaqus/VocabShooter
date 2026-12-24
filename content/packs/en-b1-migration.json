@@ -11,7 +11,8 @@
       "id": "permit",
       "target": {
         "text": "permit",
-        "pos": "noun"
+        "pos": "noun",
+        "spoken": "a permit"
       },
       "translations": {
         "fa": "مجوز"
@@ -297,7 +298,8 @@
       "id": "transfer",
       "target": {
         "text": "transfer",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to transfer"
       },
       "translations": {
         "fa": "انتقال دادن"

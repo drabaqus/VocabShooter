@@ -180,7 +180,8 @@
       "id": "invite",
       "target": {
         "text": "invite",
-        "pos": "verb"
+        "pos": "verb",
+        "spoken": "to invite"
       },
       "translations": {
         "fa": "دعوت کردن"

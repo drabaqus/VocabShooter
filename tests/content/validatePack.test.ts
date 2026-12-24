@@ -14,6 +14,14 @@ describe('validatePack', () => {
     expect(pack?.items[0]).toEqual({ id: 'apple', target: { text: 'apple', pos: 'noun' }, translations: { fa: 'سیب' } });
   });
 
+  it('keeps how a word is said, when given as text', () => {
+    const items = [
+      { id: 'live', target: { text: 'live', spoken: ' to live ' }, translations: { fa: 'زندگی کردن' } },
+      { id: 'cat', target: { text: 'cat', spoken: 7 }, translations: { fa: 'گربه' } },
+    ];
+    expect(validatePack({ ...header, items }).pack?.items.map((item) => item.target)).toEqual([{ text: 'live', spoken: 'to live' }, { text: 'cat' }]);
+  });
+
   it('rejects a broken header', () => {
     expect(validatePack({ ...header, level: 'Z9', items: [] }).pack).toBeNull();
     expect(validatePack({ ...header, items: 'nope' }).pack).toBeNull();
