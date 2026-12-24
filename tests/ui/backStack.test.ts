@@ -6,7 +6,7 @@ function setup() {
   let depth = 0;
   const stack: BackStack = new BackStack({
     push: (d) => void (depth = d),
-    back: () => stack.onMoved(--depth),
+    back: (steps) => stack.onMoved((depth -= steps)),
   });
   return { stack, log, note: (name: string) => () => void log.push(name), depth: () => depth };
 }
@@ -35,6 +35,15 @@ describe('BackStack', () => {
     stack.assign(note('home'), note('pause'));
     stack.back(note('round over'));
     expect(log).toEqual(['round over']);
+  });
+
+  it('leaves every screen at once', () => {
+    const { stack, log, note, depth } = setup();
+    stack.unwind(note('nothing open'));
+    stack.assign(note('a'), note('b'), note('c'));
+    stack.unwind(note('done'));
+    expect(log).toEqual(['nothing open', 'done']);
+    expect(depth()).toBe(0);
   });
 
   it('ignores the forward button', () => {

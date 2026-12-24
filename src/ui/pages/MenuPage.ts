@@ -28,6 +28,9 @@ export interface PageContext {
   words(): readonly WordInfo[];
   speed(): GameSpeed;
   setSpeed(speed: GameSpeed): void;
+  /** The goal and daily time, ready to show. */
+  plan(): { readonly goal: string; readonly time: string };
+  changePlan(): void;
   playLevel(level: CefrLevel): void;
 }
 

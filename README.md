@@ -35,7 +35,8 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Add content
 
-- **New word pack:** drop a JSON file in `content/packs/` (format in AGENTS.md §5).
+- **New word pack:** drop a JSON file in `content/packs/` (format in AGENTS.md §5). Name a goal
+  such as `work` in `topics` to show it only to players with that goal.
 - **New UI language:** drop `content/locales/<lang>.json` (copy `fa.json`) and add that
   language to the packs' `translations`.
 

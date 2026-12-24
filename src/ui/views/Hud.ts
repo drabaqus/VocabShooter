@@ -9,7 +9,7 @@ export class Hud {
   private shownScore = -1;
   private shownWord = -1;
 
-  constructor(scene: Phaser.Scene, private readonly text: UiText, private readonly wordsPerRound: number, onMenu: () => void) {
+  constructor(scene: Phaser.Scene, private readonly text: UiText, onMenu: () => void) {
     const rtl = text.dir === 'rtl';
     const style = { fontStyle: 'bold', fontFamily: FONT.family, fontSize: `${FONT.hudSize}px`, color: COLORS.text, rtl };
     // The menu button keeps the left corner, the same place as on the other screens.
@@ -38,10 +38,10 @@ export class Hud {
     scene.add.zone(x, LAYOUT.hudY, HUD.touchSize, HUD.touchSize).setInteractive().on('pointerdown', onMenu);
   }
 
-  update(score: number, word: number): void {
+  update(score: number, word: number, total: number): void {
     // Called every frame; formatting is only worth doing when a number changed.
     if (score !== this.shownScore) this.score.setText(this.text.t('hud.score', { score }));
-    if (word !== this.shownWord) this.round.setText(this.text.t('hud.word', { word, total: this.wordsPerRound }));
+    if (word !== this.shownWord) this.round.setText(this.text.t('hud.word', { word, total }));
     this.shownScore = score;
     this.shownWord = word;
   }

@@ -9,6 +9,8 @@ export interface ModeContext {
   readonly rng: Rng;
   /** The player's word memory; modes that do not use it work without. */
   readonly learning?: LearningView;
+  /** Words of the player's goal and the share of new words to take from them (0..1). */
+  readonly focus?: { readonly itemIds: ReadonlySet<string>; readonly share: number };
 }
 
 /**

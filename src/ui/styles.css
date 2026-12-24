@@ -284,3 +284,6 @@ button:focus-visible { outline: 3px solid #264613; outline-offset: 5px; }
 .card h1 + p { font-size: 0.94rem; line-height: 1.55; }
 .card:has(h1 + p) .panel { order: 1; margin-top: 20px; }
 .card:has(h1 + p) .primary { margin-top: 0; }
+
+.choice-list { display: grid; gap: 14px; }
+.choice-list .step { border-color: #dcbf87; }

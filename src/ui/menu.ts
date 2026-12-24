@@ -1,4 +1,3 @@
-import type { CefrLevel } from '../core/types';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import { button, el } from './dom';
@@ -23,15 +22,24 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart(level: CefrLevel, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
+  showStart(path: string, progress: ProgressSummary, isFirstVisit: boolean, onPlay: () => void): void {
     this.showCard([
       el('h1', this.text.t('app.title')),
       // Regular players know the rules; they stay available in the settings page.
       ...(isFirstVisit ? [el('p', this.text.t('menu.howToPlay'))] : []),
       dailyPanel(this.text, progress),
-      el('p', this.text.t('menu.level', { level }), 'muted'),
+      el('p', path, 'muted'),
       button(this.text.t('menu.play'), 'primary', onPlay),
     ], true);
+  }
+
+  /** One message with one way on. */
+  showMessage(titleKey: string, body: readonly string[], actionKey: string, onAction: () => void): void {
+    this.showCard([
+      el('h2', this.text.t(titleKey)),
+      ...body.map((line) => el('p', line)),
+      button(this.text.t(actionKey), 'primary', onAction),
+    ], false);
   }
 
   showPause(onResume: () => void, onQuit: () => void): void {

@@ -69,6 +69,10 @@ export class GameSession {
     return this.s;
   }
 
+  get wordsPerRound(): number {
+    return this.ctx.rules.wordsPerRound;
+  }
+
   start(): SessionEvent[] {
     if (this.s.phase !== 'idle') return [];
     return this.nextQuestion();

@@ -14,7 +14,6 @@ export interface GameSceneDeps {
   readonly text: UiText;
   readonly audio: AudioService;
   readonly laneCount: number;
-  readonly wordsPerRound: number;
   createSession(): GameSession;
   onMenu(): void;
   onAnswer(itemId: string, correct: boolean): void;
@@ -43,7 +42,7 @@ export class GameScene extends Phaser.Scene {
     createTextures(this, optionWidth(this.deps.laneCount));
     this.field = new Field(this, this.lanes);
     this.targets = new TargetRow(this, this.lanes);
-    this.hud = new Hud(this, this.deps.text, this.deps.wordsPerRound, () => this.deps.onMenu());
+    this.hud = new Hud(this, this.deps.text, () => this.deps.onMenu());
     this.session = this.deps.createSession();
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
@@ -69,7 +68,7 @@ export class GameScene extends Phaser.Scene {
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     this.targets.setProgress(state.progress);
-    this.hud.update(state.score, state.questionIndex + 1);
+    this.hud.update(state.score, state.questionIndex + 1, this.session.wordsPerRound);
   }
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */

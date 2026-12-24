@@ -1,7 +1,7 @@
 /** Where the stack lives; window.history in the app, a fake in tests. */
 export interface HistoryPort {
   push(depth: number): void;
-  back(): void;
+  back(steps: number): void;
 }
 
 /**
@@ -28,8 +28,20 @@ export class BackStack {
   /** Steps back once; `instead` replaces what the current entry would have done. */
   back(instead?: () => void): void {
     if (this.handlers.length === 0) return;
-    if (instead !== undefined) this.handlers[this.handlers.length - 1] = instead;
-    this.port.back();
+    if (instead !== undefined) this.replaceTop(instead);
+    this.port.back(1);
+  }
+
+  /** Leaves every screen at once, then runs the action. */
+  unwind(then: () => void): void {
+    if (this.handlers.length === 0) return then();
+    this.handlers[0] = then;
+    this.port.back(this.handlers.length);
+  }
+
+  /** Changes what leaving the current entry does, without moving. */
+  replaceTop(handler: () => void): void {
+    if (this.handlers.length > 0) this.handlers[this.handlers.length - 1] = handler;
   }
 
   /** The browser moved to the entry with this depth. Moving forward changes nothing. */
@@ -44,7 +56,7 @@ export class BackStack {
 export function createBrowserBackStack(): BackStack {
   const stack = new BackStack({
     push: (depth) => history.pushState({ depth }, ''),
-    back: () => history.back(),
+    back: (steps) => history.go(-steps),
   });
   // After a reload the browser may still hold an old depth; this page starts at zero.
   history.replaceState({ depth: 0 }, '');

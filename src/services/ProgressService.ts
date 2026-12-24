@@ -47,7 +47,7 @@ export class ProgressService implements LearningView {
   constructor(
     private readonly storage: StorageService,
     private readonly clock: Clock,
-    private readonly rules: LearningRules,
+    private rules: LearningRules,
     private readonly keys: { readonly words: string; readonly daily: string },
   ) {}
 
@@ -93,6 +93,11 @@ export class ProgressService implements LearningView {
 
   record(itemId: string): WordRecord | undefined {
     return this.words.get(itemId);
+  }
+
+  /** The player's own pace; the rest of the learning rules stay the same. */
+  setDailyPlan(plan: Pick<LearningRules, 'dailyGoal' | 'newWordsPerDay'>): void {
+    this.rules = { ...this.rules, ...plan };
   }
 
   hasAnswers(): boolean {

@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "id": "en-a1-work",
+  "targetLanguage": "en",
+  "level": "A1",
+  "topics": [
+    "work"
+  ],
+  "items": [
+    {
+      "id": "office",
+      "target": {
+        "text": "office",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دفتر کار"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "factory",
+      "target": {
+        "text": "factory",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارخانه"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "shop",
+      "target": {
+        "text": "shop",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مغازه"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "restaurant",
+      "target": {
+        "text": "restaurant",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رستوران"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "bank",
+      "target": {
+        "text": "bank",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بانک"
+      },
+      "distractorHints": [
+        "workplace"
+      ]
+    },
+    {
+      "id": "boss",
+      "target": {
+        "text": "boss",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رئیس"
+      },
+      "distractorHints": [
+        "work-person"
+      ]
+    },
+    {
+      "id": "worker",
+      "target": {
+        "text": "worker",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارگر"
+      },
+      "distractorHints": [
+        "work-person"
+      ]
+    },
+    {
+      "id": "customer",
+      "target": {
+        "text": "customer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مشتری"
+      },
+      "distractorHints": [
+        "work-person"
+      ]
+    },
+    {
+      "id": "waiter",
+      "target": {
+        "text": "waiter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "گارسون"
+      },
+      "distractorHints": [
+        "work-person"
+      ]
+    },
+    {
+      "id": "computer",
+      "target": {
+        "text": "computer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کامپیوتر"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "phone",
+      "target": {
+        "text": "phone",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تلفن"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "email",
+      "target": {
+        "text": "email",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ایمیل"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "printer",
+      "target": {
+        "text": "printer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چاپگر"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "key",
+      "target": {
+        "text": "key",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کلید"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "bag",
+      "target": {
+        "text": "bag",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کیف"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "paper",
+      "target": {
+        "text": "paper",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کاغذ"
+      },
+      "distractorHints": [
+        "work-object"
+      ]
+    },
+    {
+      "id": "job",
+      "target": {
+        "text": "job",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شغل"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "money",
+      "target": {
+        "text": "money",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پول"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "week",
+      "target": {
+        "text": "week",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هفته"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "hour",
+      "target": {
+        "text": "hour",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ساعت"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "call",
+      "target": {
+        "text": "call",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "زنگ زدن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "help",
+      "target": {
+        "text": "help",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کمک کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "open",
+      "target": {
+        "text": "open",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "باز کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "close",
+      "target": {
+        "text": "close",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بستن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "start",
+      "target": {
+        "text": "start",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شروع کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "finish",
+      "target": {
+        "text": "finish",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمام کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "send",
+      "target": {
+        "text": "send",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فرستادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "ask",
+      "target": {
+        "text": "ask",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پرسیدن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "answer",
+      "target": {
+        "text": "answer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جواب دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "busy",
+      "target": {
+        "text": "busy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پرمشغله"
+      },
+      "distractorHints": [
+        "work-state"
+      ]
+    },
+    {
+      "id": "late",
+      "target": {
+        "text": "late",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دیر"
+      },
+      "distractorHints": [
+        "work-state"
+      ]
+    },
+    {
+      "id": "early",
+      "target": {
+        "text": "early",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "زود"
+      },
+      "distractorHints": [
+        "work-state"
+      ]
+    }
+  ]
+}

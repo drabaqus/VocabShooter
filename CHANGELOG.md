@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (goals and work words)
+
+- Three one-tap questions before the first game: goal, level and daily time. They can be
+  changed in the settings. The daily time sets the daily goal and the new words per day.
+- A short placement test for players who do not know their level.
+- Work packs: `en-a1-work` (32 words) and `en-a2-work` (47 words). With the goal "work",
+  about 60 % of new words come from them.
+
 ### Added (pause)
 
 - The menu button now also works during a game: it pauses, with resume, end round and the

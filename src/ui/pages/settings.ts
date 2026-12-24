@@ -1,5 +1,5 @@
 import { GAME_SPEEDS } from '../../config/game';
-import { el } from '../dom';
+import { button, el } from '../dom';
 import type { MenuPage, PageContext } from './MenuPage';
 
 function speedPicker(ctx: PageContext): HTMLElement {
@@ -19,6 +19,13 @@ function speedPicker(ctx: PageContext): HTMLElement {
   return group;
 }
 
+function planPanel(ctx: PageContext): HTMLElement {
+  const { goal, time } = ctx.plan();
+  const panel = el('section', '', 'panel');
+  panel.append(el('h3', ctx.text.t('settings.plan')), el('p', goal), el('p', time), button(ctx.text.t('settings.changePlan'), 'secondary', () => ctx.changePlan()));
+  return panel;
+}
+
 export const settingsPage: MenuPage = {
   id: 'settings',
   icon: '⚙️',
@@ -27,6 +34,6 @@ export const settingsPage: MenuPage = {
   render(ctx) {
     const help = el('section', '', 'panel');
     help.append(el('h3', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')));
-    return [speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), help];
+    return [planPanel(ctx), speedPicker(ctx), el('p', ctx.text.t('settings.speedHint'), 'muted small'), help];
   },
 };

@@ -58,6 +58,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
+| Learning goal | add an entry in `src/config/goals.ts` + locale text; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Side-menu page | add a file in `src/ui/pages/` implementing `MenuPage`, register it in `src/ui/pages/index.ts` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
