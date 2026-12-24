@@ -172,3 +172,8 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - B1 word packs with Persian translations for the goals "migration", "travel" and "study",
   50 words per goal, with shared packs for words that suit two goals
   (`en-b1-migration-travel`, `en-b1-migration-study`).
+
+### Changed (Clay Garden farm artwork)
+
+- Added a meadow scene, illustrated decorations, plot thumbnails, badge medals and a
+  gentle new-badge reveal that respects reduced motion.
