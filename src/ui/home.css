@@ -1,6 +1,8 @@
-/* The home screen: a meadow with the road of the land, the elephant and today's goal. */
-.menu.home { background: url('./paper/meadow.webp') center / cover var(--light); background-blend-mode: multiply; }
-.home .card { justify-content: start; padding-block: 10px 4px; }
+/* The home screen: the road of the land through a meadow, from the start button up to the boss. */
+.menu.home { background: var(--stars), url('./paper/meadow.webp') center / cover var(--light); background-blend-mode: var(--sky-blend); }
+.home .card { justify-content: start; padding-block: 10px 0; }
+/* The road runs into the start button. */
+.home .actions { padding-top: 0; }
 .home-facts { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
 .home-link { min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: url('./paper/grain.webp') var(--card); box-shadow: 0 3px var(--edge), 0 6px 6px var(--shadow); color: inherit; font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
 /* A long plan gives way to the coins. */
@@ -9,69 +11,69 @@
 .home-facts + h1 { margin: auto 0 8px; }
 .home h1 ~ .mascot { margin-bottom: auto; }
 
-.path-panel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.home-scene { position: relative; display: flex; flex: 1; min-height: 230px; margin-inline: -18px; }
+.path-panel { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.path-panel.tappable::after { display: none; }
 /* A strip of paper with cut ends. */
-.ribbon { align-self: center; z-index: 1; padding: 3px 30px 5px; background: url('./paper/grain.webp') var(--outline); clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); font-size: 1.05rem; }
-.card .ribbon { margin: 13px 0 0; color: #fff7e4; }
-:root[data-theme='night'] .card .ribbon { background-color: #40539c; }
-.path-scene { position: relative; flex: 1; min-height: 190px; max-height: 320px; }
-.path-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 3px var(--shadow)); }
-.road, .road-shadow { fill: none; stroke: var(--road); stroke-width: 24px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.road-shadow { stroke: var(--road-edge); stroke-width: 29px; }
+.ribbon { align-self: center; z-index: 1; padding: 3px 30px 5px; background: url('./paper/grain.webp') var(--ribbon); clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); font-size: 1.1rem; }
+.card .ribbon { margin: 13px 0 0; color: var(--on-ribbon); }
+.path-scene { position: relative; flex: 1; }
+.path-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 4px 3px var(--shadow)); }
+.road { fill: var(--road); }
+.road-edge, .road-dot { fill: var(--road-edge); }
+.road-dot { opacity: 0.55; }
 .path-steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
 .path-steps li {
+  --size: calc(60px * var(--near));
   position: absolute;
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
+  width: var(--size);
+  height: var(--size);
   background: url('./paper/rosette-pale.webp') center / contain no-repeat;
-  color: #22305e;
-  font-size: 18px;
+  color: var(--medal-ink);
+  font-size: calc(var(--size) * .38);
   font-weight: 700;
   line-height: 1;
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, -54%);
 }
 .path-steps .icon { vertical-align: 0; }
-.path-steps .done { background-image: url('./paper/rosette-blue.webp'); }
-.path-steps .current { z-index: 1; width: 68px; height: 68px; background-image: url('./paper/rosette-yellow.webp'); font-size: 25px; }
-.path-steps .boss { width: 104px; height: 88px; background-size: contain; }
-.path-next { margin: 0 0 12px; padding: 6px 14px; }
-.path-next p { margin: 0; }
-.home .panel { margin-bottom: 10px; padding-block: 8px; }
-.home .path-next { padding-block: 5px; }
-.path-panel.tappable::after { display: none; }
+.path-steps .done { background-image: url('./paper/rosette-plum.webp'); }
+.path-steps .current { --size: calc(104px * var(--near)); z-index: 1; background-image: url('./paper/rosette-yellow.webp'); }
+/* Stands on the end of the road. */
+.path-steps .boss { --size: 118px; height: calc(var(--size) * .85); background-size: contain; transform: translate(-50%, -92%); filter: drop-shadow(0 4px 4px var(--shadow)); }
 
-/* The elephant stands beside its words, which leaves the height to the road. */
-.home:has(.path-panel) .mascot, .card:has(.guide) .mascot { flex-direction: row-reverse; justify-content: center; gap: 12px; margin: 0 0 6px; }
-.home:has(.path-panel) .mascot-art, .card:has(.guide) .mascot-art { flex: none; width: 104px; }
-.home:has(.path-panel) .bubble, .card:has(.guide) .bubble { margin: 0; padding: 6px 14px; }
-.home:has(.path-panel) .bubble::after, .card:has(.guide) .bubble::after { display: none; }
+.home .today { position: absolute; top: 54px; left: 18px; display: flex; align-items: center; gap: 7px; min-height: 44px; }
+.ring { width: 24px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--card) 52%, transparent 54%), conic-gradient(var(--edge) var(--done), var(--line) 0); }
+.ring.full { background: radial-gradient(circle, var(--card) 40%, transparent 42%), var(--strong); }
+
+/* The road leaves the lower left corner free; what the elephant says grows upwards. */
+.home-scene .mascot { position: absolute; left: 14px; bottom: 16px; align-items: start; width: 172px; margin: 0; pointer-events: none; }
+[dir='rtl'] .home-scene .mascot { align-items: end; }
+.home-scene .mascot-art { width: 112px; pointer-events: auto; }
+.home-scene .bubble { margin: 0 0 9px; padding: 4px 12px; font-size: 0.95rem; line-height: 1.5; }
+.home-scene .bubble::after { left: 50px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .path-steps .current { animation: step-calls 1.6s ease-in-out infinite; }
-  .path-steps .boss { animation: boss-waits 2.6s ease-in-out infinite; }
-  @keyframes step-calls { 50% { transform: translate(-50%, -50%) scale(1.1) rotate(8deg); } }
-  @keyframes boss-waits { 50% { transform: translate(-50%, -54%) rotate(-3deg); } }
+  .path-steps .boss { animation: boss-waits 2.6s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes step-calls { 50% { transform: translate(-50%, -54%) scale(1.1) rotate(8deg); } }
+  @keyframes boss-waits { 50% { transform: translate(-50%, -96%) rotate(-3deg); } }
 }
 
 /* Small phones: the whole home screen stays in view. */
-@media (max-height: 740px) {
-  .home:has(.path-panel) .mascot-art { width: 84px; }
-  .home .panel { margin-bottom: 8px; padding-block: 5px; }
-  .home .panel p { margin-bottom: 2px; line-height: 1.5; }
-  .home .panel .bar { margin-bottom: 4px; }
-  .home .path-scene { min-height: 170px; }
-}
 @media (max-height: 640px) {
-  .home .card { padding-block: 6px 2px; }
-  .home:has(.path-panel) .mascot-art { width: 60px; }
-  .home:has(.path-panel) .bubble { font-size: 0.9rem; padding-block: 2px; }
-  .home .path-scene { min-height: 116px; }
-  .card .ribbon { margin-top: 8px; font-size: 0.95rem; }
-  .home :is(.bar ~ .small, .path-next .small) { display: none; }
-  .path-steps li { width: 40px; height: 40px; font-size: 15px; }
-  .path-steps .current { width: 54px; height: 54px; font-size: 20px; }
-  .path-steps .boss { width: 78px; height: 66px; }
+  .home .card { padding-block: 6px 0; }
+  .home .hero { min-height: 58px; font-size: 1.5rem; }
+  .home .hero-icon .icon { width: 62px; height: 62px; }
   .home-link { min-height: 40px; padding: 0 10px; font-size: 0.82rem; }
+  .card .ribbon { margin-top: 8px; font-size: 0.95rem; }
+  .path-steps li { --size: calc(48px * var(--near)); }
+  .path-steps .current { --size: calc(84px * var(--near)); }
+  .path-steps .boss { --size: 88px; }
+  .home .today { top: 42px; }
+  .home-scene .mascot { left: 8px; bottom: 10px; width: 140px; }
+  .home-scene .mascot-art { width: 86px; }
+  .home-scene .bubble { padding: 2px 9px; font-size: 0.82rem; }
+  .home-scene .bubble::after { left: 36px; }
 }

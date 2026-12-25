@@ -1,4 +1,6 @@
-:root { font-family: Vazirmatn, Tahoma, sans-serif; }
+/* The font's Persian zero is a dot, easy to take for a full stop; this one is a ring (from Vazirmatn, OFL 1.1). */
+@font-face { font-family: 'Baloo Bhaijaan 2 Variable'; font-weight: 400 800; src: url('./fonts/zero.woff2') format('woff2'); unicode-range: U+06F0; }
+:root { font-family: 'Baloo Bhaijaan 2 Variable', Tahoma, sans-serif; }
 
 * { box-sizing: border-box; }
 
@@ -49,7 +51,7 @@ html, body {
 .card h1, .card h2, .card h3 { margin: 0 0 12px; color: var(--accent); }
 .card h1 { margin: 0; font-size: 2.1rem; }
 .card h2 { font-size: 1.4rem; }
-.card p { margin: 0 0 12px; line-height: 1.7; }
+.card p { margin: 0 0 12px; line-height: 1.6; }
 .card .big { margin-bottom: 4px; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
 .card .muted { color: var(--muted); }
 .card .small { font-size: 0.9rem; }
@@ -66,6 +68,16 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
   font-size: 1.35rem;
 }
 .primary:active { transform: translateY(3px); box-shadow: inset 0 0 0 4px var(--button), inset 0 0 0 6px #fff8, 0 2px var(--button-deep); }
+/* White paper on a thick pink rim. */
+.hero { position: relative; display: grid; place-content: center; min-height: 66px; margin-bottom: 6px; padding: 4px 80px; border-radius: 35px; background: url('./paper/grain.webp') var(--hero); box-shadow: inset 0 0 0 5px var(--hero-rim), 0 7px var(--hero-deep), 0 14px 10px var(--shadow); color: var(--on-hero); font-size: 1.75rem; line-height: 1.2; }
+.hero:active { transform: translateY(5px); box-shadow: inset 0 0 0 5px var(--hero-rim), 0 2px var(--hero-deep); }
+.hero small { font-size: 0.92rem; font-weight: 500; }
+.hero-icon { position: absolute; inset-inline-start: 10px; bottom: 0; }
+.hero-icon .icon { display: block; width: 76px; height: 76px; filter: drop-shadow(0 3px 2px var(--shadow)); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-icon { animation: hero-calls 2.6s ease-in-out infinite; transform-origin: 50% 80%; }
+  @keyframes hero-calls { 0%, 60%, 100% { transform: none; } 68%, 84% { transform: rotate(-12deg) scale(1.06); } 76%, 92% { transform: rotate(9deg) scale(1.06); } }
+}
 .secondary { min-height: 44px; padding: 6px 16px; background: transparent; color: var(--accent); font-size: 1.1rem; }
 
 /* A strip of paper with a scalloped edge. */
@@ -75,10 +87,10 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
   gap: 2px;
   margin-top: 9px;
   padding: 3px max(6px, calc(50% - 240px)) calc(5px + env(safe-area-inset-bottom));
-  background: url('./paper/grain.webp') var(--card);
+  background: url('./paper/grain.webp') var(--tabs);
   filter: drop-shadow(0 -2px 2px var(--shadow));
 }
-.tabs::before { content: ''; position: absolute; inset: -9px 0 auto; height: 10px; background: radial-gradient(circle at 50% 100%, var(--card) 10.5px, transparent 11px) center top / 24px 10px repeat-x; }
+.tabs::before { content: ''; position: absolute; inset: -9px 0 auto; height: 10px; background: radial-gradient(circle at 50% 100%, var(--tabs) 10.5px, transparent 11px) center top / 24px 10px repeat-x; }
 .tab {
   flex: 1;
   min-width: 0;
@@ -87,13 +99,12 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
   border: 0;
   border-radius: 16px;
   background: transparent;
-  color: var(--muted);
+  color: var(--on-tabs-muted);
   font-size: 0.8rem;
 }
 .tab-icon { display: grid; place-items: center; height: 36px; font-size: 24px; transition: transform .2s cubic-bezier(.3, 1.6, .6, 1); }
-.tab[aria-current] { color: var(--text); font-weight: 700; }
+.tab[aria-current] { color: var(--on-tabs); font-weight: 700; }
 .tab[aria-current] .tab-icon { transform: translateY(-3px) scale(1.24); }
-.tab:not([aria-current]) .icon { opacity: 0.82; }
 
 .segments { display: flex; gap: 4px; margin: 0 0 14px; padding: 4px; border-radius: 16px; background: url('./paper/grain.webp') var(--card); box-shadow: 0 3px var(--edge), 0 6px 6px var(--shadow); }
 .segment { flex: 1; min-height: 44px; padding: 0 4px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-weight: 700; }
@@ -273,7 +284,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .tappable::after { content: '›'; position: absolute; top: 8px; inset-inline-end: 14px; color: var(--muted); font-size: 1.4rem; line-height: 1; pointer-events: none; }
 
 .sheet { width: min(480px, 100%); max-width: none; max-height: 92%; margin: auto auto 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: url('./paper/grain.webp') var(--bg); color: var(--text); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
-.sheet::backdrop { background: #0008; }
+.sheet::backdrop { background: #2c1f4488; }
 .sheet-body.card { display: block; min-height: 0; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
 .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .sheet-head h2 { margin: 0; }

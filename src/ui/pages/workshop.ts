@@ -1,6 +1,7 @@
 import type { UiText } from '../../core/text';
 import { button, el } from '../dom';
 import { coinsLabel } from '../farmPanel';
+import { thingArt } from '../thingArt';
 import { paintCannon } from '../views/barrel';
 import type { MenuPage, PageContext, WorkshopItem, WorkshopView } from './MenuPage';
 
@@ -64,8 +65,7 @@ export const workshopPage: MenuPage = {
         ...(cannon.next === null ? [] : [next(cannonEffect(text, cannon.next, cannon.now))]),
       ]),
       ...helpers.map((helper) => {
-        const picture = el('span', helper.icon, 'helper-picture');
-        picture.setAttribute('aria-hidden', 'true');
+        const picture = thingArt(helper.id, helper.icon);
         const about = (count: number): string => text.t(`helper.${helper.id}.about`, { count });
         const lines = [
           ...(helper.amount === null ? [] : [about(helper.amount)]),

@@ -1,5 +1,6 @@
 import { addText } from './addText';
 import { Cannon } from './Cannon';
+import { paperRibbon } from './paperPill';
 import { iconTexture } from './textures';
 import { POWER_EVENT, POWERS, powerFor } from './power';
 import Phaser from 'phaser';
@@ -12,6 +13,7 @@ import type { LaneLayout } from '../LaneLayout';
 
 /** The prompt word, the cannon and the bullets in flight. */
 export class Field {
+  private readonly ribbon: Phaser.GameObjects.Graphics;
   private readonly prompt: Phaser.GameObjects.Text;
   private readonly caption: Phaser.GameObjects.Text;
   /** Shown instead of a prompt that is only an icon, such as the one of a word that is heard. */
@@ -19,8 +21,9 @@ export class Field {
   private readonly cannon: Cannon;
   private readonly bullets: Phaser.GameObjects.Image[] = [];
 
-  constructor(scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme, onPromptTap: (pointer: Phaser.Input.Pointer) => void) {
-    this.prompt = addText(scene, VIEW.width / 2, LAYOUT.promptY, { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.prompt })
+  constructor(scene: Phaser.Scene, private readonly lanes: LaneLayout, private readonly theme: CanvasTheme, onPromptTap: (pointer: Phaser.Input.Pointer) => void) {
+    this.ribbon = scene.add.graphics();
+    this.prompt = addText(scene, VIEW.width / 2, LAYOUT.promptY, { fontFamily: FONT.family, fontSize: `${FONT.promptSize}px`, fontStyle: 'bold', color: theme.ribbon.text, padding: { top: 6, bottom: 6 } })
       .setOrigin(0.5);
     this.caption = addText(scene, VIEW.width / 2, LAYOUT.captionY, { fontFamily: FONT.family, fontSize: `${FONT.captionSize}px`, color: theme.text })
       .setOrigin(0.5);
@@ -45,14 +48,19 @@ export class Field {
     const icon = ICONS[text];
     this.promptIcon.setVisible(icon !== undefined);
     if (icon !== undefined) this.promptIcon.setTexture(iconTexture(icon));
-    this.write(this.prompt, icon === undefined ? text : '', LAYOUT.promptMaxWidth);
+    this.writePrompt(icon === undefined ? text : '');
     this.write(this.caption, caption, VIEW.width - 64);
   }
 
   /** Shows the word that the prompt was hiding. */
   revealPrompt(text: string): void {
     this.promptIcon.setVisible(false);
+    this.writePrompt(text);
+  }
+
+  private writePrompt(text: string): void {
     this.write(this.prompt, text, LAYOUT.promptMaxWidth);
+    paperRibbon(this.ribbon, this.theme, VIEW.width / 2, LAYOUT.promptY, this.prompt.displayWidth);
   }
 
   private write(label: Phaser.GameObjects.Text, text: string, maxWidth: number): void {

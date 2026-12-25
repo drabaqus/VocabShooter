@@ -21,7 +21,10 @@ export interface CanvasTheme {
   /** Outlines and symbols. */
   readonly icon: number;
   readonly text: string;
+  /** Titles and signs that lie on the background. */
   readonly prompt: string;
+  /** The strip of paper with the word to look for. */
+  readonly ribbon: { readonly face: number; readonly text: string };
   readonly fireText: string;
   readonly target: BoxColors;
   readonly correct: BoxColors;
@@ -39,35 +42,37 @@ export const CANNON_SKINS: readonly (string | null)[] = [null, '#c9442f', '#7d56
 
 export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
   day: {
-    background: '#a9dcfb',
-    pill: 0xfdf5e3,
-    edge: 0xf0b02c,
-    icon: 0x2b4590,
-    text: '#22305e',
-    prompt: '#1d2c63',
-    fireText: '#22305e',
-    target: { face: '#fdf5e3', line: '#2b4590', edge: '#f0b02c' },
+    background: '#f9dcd3',
+    pill: 0xfffaf4,
+    edge: 0xe9a793,
+    icon: 0x7a4a63,
+    text: '#43283d',
+    prompt: '#5b2c47',
+    ribbon: { face: 0x7a4a63, text: '#fff7ec' },
+    fireText: '#43283d',
+    target: { face: '#fffaf4', line: '#7a4a63', edge: '#e9a793' },
     correct: { face: '#d5eab5', line: '#4d7a2b', edge: '#4d7a2b' },
     wrong: { face: '#fbd0c0', line: '#b23b27', edge: '#b23b27' },
     answer: { face: '#c9e3fb', line: '#2b66b3', edge: '#2b66b3' },
-    golden: { face: '#ffdf80', line: '#b36b0c', edge: '#c9442f' },
+    golden: { face: '#fbe3a4', line: '#b36b0c', edge: '#c9442f' },
     crack: '#7d6f58',
     crackGlow: '#ffffff',
   },
   night: {
-    background: '#17234a',
-    pill: 0x26356a,
-    edge: 0xc98f1e,
-    icon: 0xf3d9a0,
-    text: '#f8f0dd',
-    prompt: '#ffe3a6',
-    fireText: '#22305e',
-    target: { face: '#2f4180', line: '#f3d9a0', edge: '#c98f1e' },
+    background: '#66577f',
+    pill: 0x74638e,
+    edge: 0xd59aa0,
+    icon: 0xf3d9cd,
+    text: '#fff6ee',
+    prompt: '#ffe6d8',
+    ribbon: { face: 0x5b3a57, text: '#fff7ec' },
+    fireText: '#43283d',
+    target: { face: '#74638e', line: '#f3d9cd', edge: '#d59aa0' },
     correct: { face: '#3f7040', line: '#b7e08f', edge: '#2b4d2c' },
     wrong: { face: '#8f3d30', line: '#ffb3a0', edge: '#5f251b' },
     answer: { face: '#2f6299', line: '#a9d4ff', edge: '#1a3b60' },
-    golden: { face: '#94691a', line: '#ffe08a', edge: '#c9442f' },
+    golden: { face: '#a67c3c', line: '#ffe08a', edge: '#c9442f' },
     crack: '#dfe5f7',
-    crackGlow: '#17234a',
+    crackGlow: '#66577f',
   },
 };
