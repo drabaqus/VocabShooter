@@ -5,7 +5,7 @@ import type { AccountActions } from '../accountPanel';
 import type { Feedback } from '../feedbackPanel';
 import type { BackupActions } from '../backupPanel';
 import type { CefrLevel, LanguageCode } from '../../core/types';
-import type { FiringChoice, GameSpeed } from '../../config/game';
+import type { FireSide, FiringChoice, GameSpeed, VibrationChoice } from '../../config/game';
 import type { PracticeGameId } from '../../config/games';
 import type { ListeningChoice } from '../../config/speech';
 import type { SoundId } from '../../config/sounds';
@@ -66,6 +66,11 @@ export interface PageContext {
   setSpeed(speed: GameSpeed): void;
   firing(): FiringChoice;
   setFiring(choice: FiringChoice): void;
+  fireSide(): FireSide;
+  setFireSide(side: FireSide): void;
+  /** Null when this device cannot vibrate. */
+  vibration(): VibrationChoice | null;
+  setVibration(choice: VibrationChoice): void;
   theme(): ThemeChoice;
   setTheme(theme: ThemeChoice): void;
   listening(): ListeningChoice;

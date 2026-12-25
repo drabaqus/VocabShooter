@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (two buttons)
+
+- Two buttons below the field: one thumb steers the cannon, the other fires. Every tap is one shot, so
+  tapping faster fires faster (ADR 0019). A short guide explains it before the first round.
+- In the settings: tap an option with one hand, or hold as before; the side of the fire button; and
+  vibration.
+- Quick shots climb in pitch, and the phone gives a tiny pulse for each one.
+- On tall phones the game uses the whole height.
+
 ### Changed (warm look)
 
 - Warm pink by day and a light lilac dusk by night replace the bright blue, yellow and dark navy; a

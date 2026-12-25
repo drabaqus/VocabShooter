@@ -92,7 +92,7 @@ export interface GameRules {
   readonly maxAsksPerWord: number;
   /** Share of new words while others wait for review (0..1), up to the daily number of new words. */
   readonly newWordShare: number;
-  /** The cannon fires on its own; the player only aims. */
+  /** Time between shots while the trigger is held. */
   readonly fireIntervalMs: number;
   /** Bullets per shot, next to each other. */
   readonly bulletsPerShot: number;
@@ -102,6 +102,12 @@ export interface GameRules {
   readonly firstShotDelayMs: number;
   /** Pause between pressing the trigger and the first shot, so the cannon reaches the finger first. */
   readonly triggerDelayMs: number;
+  /** Least time between two shots that are tapped one by one. */
+  readonly tapIntervalMs: number;
+  /** Taps that are kept while the last shot is not over yet, so a fast hand loses none. */
+  readonly waitingTaps: number;
+  /** Taps this soon after a question were meant for the one before. */
+  readonly firstTapDelayMs: number;
   /** Hits needed by how well the asked word is known: learning a word makes the cannon stronger. */
   readonly hitsToSelect: Readonly<Record<WordStatus | 'new', number>>;
   /**

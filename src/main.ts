@@ -31,8 +31,10 @@ import {
   systemClock,
   WebAppService,
   WebFileService,
+  WebHapticsService,
   WebShareService,
   type FileService,
+  type HapticsService,
   type AnalyticsService,
   type AudioService,
   type ShareService,
@@ -40,7 +42,7 @@ import {
   type SpeechStatus,
   type StorageService,
 } from './services';
-import { DEFAULT_SPEED, FIRING_CHOICES, GAME_RULES, GAME_SPEEDS, nextSpeed, type FiringChoice } from './config/game';
+import { DEFAULT_FIRING, DEFAULT_SPEED, FIRE_SIDES, FIRING_CHOICES, GAME_RULES, GAME_SPEEDS, nextSpeed, SHOT_PULSE_MS, VIBRATION_CHOICES, type FireSide, type VibrationChoice } from './config/game';
 import { GUIDE_IDS, type GuideId } from './config/guides';
 import { isCardGame, PRACTICE_GAME_LIST, type CardGameId, type PracticeGameId } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
@@ -71,7 +73,7 @@ import { createFarmWords } from './wiring/farmWords';
 import { fetchFirebaseCode, loadFirebase, PlayerAccount } from './wiring/account';
 import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
-import { guideOf, guideOfGame, pageOf } from './wiring/guides';
+import { guidesOf, guideOfGame, pageOf } from './wiring/guides';
 import { isStepPassed, landViews, pathView, rewardFor, stepAt } from './wiring/path';
 import { loadLanguageChoice } from './wiring/language';
 import { cannonSkin, canUpgrade, gearOf, UPGRADES, workshopView } from './wiring/upgrades';
@@ -119,6 +121,7 @@ async function main(): Promise<void> {
 
   const analytics: AnalyticsService = new NoopAnalyticsService();
   const audio: AudioService = createWebAudio();
+  const haptics: HapticsService = new WebHapticsService(navigator);
   const files: FileService = new WebFileService(navigator, downloadInBrowser);
   const sharing: ShareService = new WebShareService(navigator, location.origin + location.pathname);
   const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
@@ -137,7 +140,9 @@ async function main(): Promise<void> {
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
     theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
     listening: oneOf<ListeningChoice>(STORAGE_KEYS.listening, LISTENING_CHOICES, 'on'),
-    firing: oneOf<FiringChoice>(STORAGE_KEYS.firing, FIRING_CHOICES, 'auto'),
+    firing: oneOf(STORAGE_KEYS.firing, FIRING_CHOICES, DEFAULT_FIRING),
+    fireSide: oneOf<FireSide>(STORAGE_KEYS.fireSide, FIRE_SIDES, 'left'),
+    vibration: oneOf<VibrationChoice>(STORAGE_KEYS.vibration, VIBRATION_CHOICES, 'on'),
     guides: someOf(STORAGE_KEYS.guides, GUIDE_IDS),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: score(STORAGE_KEYS.bestScore),
@@ -218,6 +223,10 @@ async function main(): Promise<void> {
       return prefs.get('speed');
     },
     firing: () => prefs.get('firing'),
+    fireSide: () => prefs.get('fireSide'),
+    vibrate: () => {
+      if (prefs.get('vibration') === 'on') haptics.pulse(SHOT_PULSE_MS);
+    },
     createSession: () => {
       round.start();
       placementAnswers.length = 0;
@@ -302,7 +311,7 @@ async function main(): Promise<void> {
   };
   const showPause = (): void => {
     const page = pageOf(kind);
-    menu.showPause(guideOf(kind), sound, () => flow.resume(), () => backStack.back(page === null ? undefined : () => nav.openPage(page)));
+    menu.showPause(guidesOf(kind, prefs.get('firing')), sound, () => flow.resume(), () => backStack.back(page === null ? undefined : () => nav.openPage(page)));
   };
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
 
@@ -311,18 +320,20 @@ async function main(): Promise<void> {
     startRound({ type: 'step', done: prefs.get('path') });
   }
 
-  /** Explains a game before the first time it is played. */
-  function withGuide(id: GuideId | null, start: () => void): void {
-    if (id === null || prefs.get('guides').includes(id)) return start();
-    sheet.open(guideTitle(text, id), [guideLines(text, id), button(text.t('guide.start'), 'primary', () => {
-      prefs.set('guides', [...prefs.get('guides'), id]);
+  /** Explains what is new to the player before a game. */
+  function withGuide(ids: readonly GuideId[], start: () => void): void {
+    const unseen = ids.filter((id) => !prefs.get('guides').includes(id));
+    const [first, ...others] = unseen;
+    if (first === undefined) return start();
+    sheet.open(guideTitle(text, first), [guideLines(text, first), ...others.flatMap((id) => [el('h3', guideTitle(text, id)), guideLines(text, id)]), button(text.t('guide.start'), 'primary', () => {
+      prefs.set('guides', [...prefs.get('guides'), ...unseen]);
       start();
     })]);
   }
 
   /** On top of whatever is open: a sheet gives its place in the history to the game. */
   function startRound(next: RoundKind, prepare: () => void = () => undefined): void {
-    withGuide(guideOf(next), () => {
+    withGuide(guidesOf(next, prefs.get('firing')), () => {
       const begin = (): void => {
         prepare();
         kind = next;
@@ -473,6 +484,10 @@ async function main(): Promise<void> {
     setSpeed: (value) => prefs.set('speed', value),
     firing: () => prefs.get('firing'),
     setFiring: (value) => prefs.set('firing', value),
+    fireSide: () => prefs.get('fireSide'),
+    setFireSide: (value) => prefs.set('fireSide', value),
+    vibration: () => (haptics.isAvailable ? prefs.get('vibration') : null),
+    setVibration: (value) => prefs.set('vibration', value),
     listening: () => prefs.get('listening'),
     setListening: (value) => {
       prefs.set('listening', value);
@@ -510,7 +525,7 @@ async function main(): Promise<void> {
     }),
     playGame: (id) => {
       if (!isCardGame(id)) return playFromMenu({ type: 'game', id });
-      withGuide(guideOfGame(id), () => {
+      withGuide([guideOfGame(id)], () => {
         const begin = (): void => {
           nav.release();
           playCards(id);

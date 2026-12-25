@@ -38,13 +38,13 @@ export interface Backup {
 }
 
 export function createBackup(storage: StorageService, languages: readonly LanguageCode[]): Backup {
-  const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing, guides } = STORAGE_KEYS;
+  const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing, fireSide, vibration, guides } = STORAGE_KEYS;
   const service = new BackupService(storage, STORAGE_NAMESPACE, [
     ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code)), best(pathKey(code))]),
     { key: daily, merge: (a, b) => mergeDaily(readDaily(a, LEARNING_RULES), readDaily(b, LEARNING_RULES)) },
     { key: farm, merge: (a, b, base) => mergeFarm(readFarm(a), readFarm(b), base === undefined ? undefined : readFarm(base)) },
     ...[bestScore, ...Object.values(bestGames)].map(best),
-    ...[targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing].map(choice),
+    ...[targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing, fireSide, vibration].map(choice),
     seen(guides),
   ]);
   return {

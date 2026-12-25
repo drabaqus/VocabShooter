@@ -31,7 +31,10 @@ export function gearOf(farm: Bought): Gear {
   const helpers = HELPER_IDS.map((id) => [HELPERS[id].rule, HELPERS[id].levels[levelsOf(farm, id) - 1]?.amount ?? 0]);
   return {
     variety: { strongHits: cannon?.strongHits ?? 0, ...Object.fromEntries(helpers) },
-    apply: (rules) => ({ ...rules, fireIntervalMs: rules.fireIntervalMs / (cannon?.fireRate ?? 1) }),
+    apply: (rules) => {
+      const rate = cannon?.fireRate ?? 1;
+      return { ...rules, fireIntervalMs: rules.fireIntervalMs / rate, tapIntervalMs: rules.tapIntervalMs / rate };
+    },
   };
 }
 

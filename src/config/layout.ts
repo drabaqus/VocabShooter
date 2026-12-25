@@ -174,8 +174,13 @@ export const SPEED_BUTTON = { x: 406, width: 124, height: 68, touchHeight: 88, r
 /** Dots between the cannon and the options, and the frame around the option that would be hit. */
 export const AIM = { dots: 16, gapPx: 44, startY: 1030, dotRadius: 7, alpha: 0.5, weakAlpha: 0.18, depth: -3, framePx: 9, frameLine: 6 } as const;
 
-/** Lies below the field, in the room that a smaller zoom leaves. */
-export const FIRE_BAR = { zoom: 0.87, y: 1366, height: 156, margin: 24, radius: 44, pressedScale: 0.96, pressMs: 160 } as const;
+/** The room for the two buttons, below the field. */
+export const CONTROL_PANEL = { height: 280, margin: 26, gap: 44 } as const;
+
+export const FIRE_BUTTON = { radius: 116, ring: 18, lift: 11, pressMs: 110 } as const;
+
+/** `edge` is how close to the side of the field the cannon can be steered, in lanes. */
+export const STEER_BAR = { height: 148, knobRadius: 60, inset: 14, edge: 0.3, grips: 3, gripGap: 18, gripHeight: 40 } as const;
 
 /** How options tremble before they trade places. */
 export const TREMBLE = { degrees: 5, beatMs: 45, tint: 0xffe08a } as const;

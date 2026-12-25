@@ -86,7 +86,8 @@ lets us swap Phaser, storage or hosting without touching it.
 | Picture in the game | add it to `src/ui/paper/parts/` and to `PARTS` in `src/ui/views/textures.ts`, its size to `src/config/layout.ts`; pictures hold no text |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
-| Speed on the button in the game, ways to fire | `SPEEDS` and `FIRING_CHOICES` in `src/config/game.ts` + locale texts `settings.speed.<id>`, `news.speed.<id>` and `settings.firing.<id>` |
+| Speed on the button in the game | `SPEEDS` in `src/config/game.ts` + locale texts `settings.speed.<id>` and `news.speed.<id>` |
+| Way to fire | add an entry to `FIRING` in `src/config/game.ts` + a guide of the same id in `GUIDES` + locale text `settings.firing.<id>`; when shots leave is in `src/core/trigger.ts`, fingers and keys are in `src/ui/GameControls.ts` (ADR 0019) |
 | Guide shown before a game | `GUIDES` in `src/config/guides.ts` + locale texts `guide.<id>.<line>`; which round has which guide is in `src/wiring/guides.ts` |
 | Panel over a screen | open it with `Sheet` in `src/ui/Sheet.ts`; the phone's back button closes it |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
