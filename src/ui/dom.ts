@@ -17,6 +17,15 @@ export function button(label: string, className: string, onClick: () => void): H
   return node;
 }
 
+/** The one big thing to do on a screen: a cut-out button with a picture that stands out of it. */
+export function heroButton(label: string, icon: string, onClick: () => void): HTMLButtonElement {
+  const node = button(label, 'primary hero', onClick);
+  const picture = el('span', icon, 'hero-icon');
+  picture.setAttribute('aria-hidden', 'true');
+  node.prepend(picture);
+  return node;
+}
+
 /** Makes a whole panel open something; its text stays readable for screen readers. */
 export function tappable(panel: HTMLElement, label: string, onClick: () => void): HTMLElement {
   const cover = button('', 'cover', onClick);

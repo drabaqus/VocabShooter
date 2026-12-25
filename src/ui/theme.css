@@ -12,6 +12,8 @@
   --on-accent: #fff7e4;
   --button: #f8c03a;
   --button-deep: #c27d12;
+  --button-light: #ffd467;
+  --hero-line: #2b4590;
   --on-button: #22305e;
   --text: #22305e;
   --muted: #465279;
@@ -37,6 +39,8 @@
   --on-accent: #22305e;
   --button: #f3b52f;
   --button-deep: #9c630b;
+  --button-light: #ffcb5a;
+  --hero-line: #101b40;
   --on-button: #1b2750;
   --text: #f8f0dd;
   --muted: #bcc6e6;

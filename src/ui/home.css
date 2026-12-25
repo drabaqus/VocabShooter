@@ -64,6 +64,9 @@
   .home .path-scene { min-height: 170px; }
 }
 @media (max-height: 640px) {
+  .home .hero { min-height: 54px; margin-bottom: 2px; font-size: 1.5rem; }
+  .home .hero-icon .icon { width: 64px; height: 64px; }
+  .home .actions { padding-top: 4px; }
   .home .card { padding-block: 6px 2px; }
   .home:has(.path-panel) .mascot-art { width: 60px; }
   .home:has(.path-panel) .bubble { font-size: 0.9rem; padding-block: 2px; }

@@ -1,6 +1,7 @@
+import { HERO_ICONS } from '../../config/icons';
 import { FARM_RULES } from '../../config/farm';
 import { HELPER_IDS } from '../../config/upgrades';
-import { button, el } from '../dom';
+import { button, el, heroButton } from '../dom';
 import { farmPanel, ordersPanel } from '../farmPanel';
 import { farmScene } from '../farmScene';
 import type { MenuPage, PageContext } from './MenuPage';
@@ -27,7 +28,7 @@ export const gardenPage: MenuPage = {
   action: (ctx) => {
     const { text } = ctx;
     if (ctx.words().length === 0) return null;
-    if (thirstyCount(ctx) > 0) return button(text.t('garden.water'), 'primary', () => ctx.waterGarden());
+    if (thirstyCount(ctx) > 0) return heroButton(text.t('garden.water'), HERO_ICONS.water, () => ctx.waterGarden());
     const hours = ctx.hoursToWater();
     const days = Math.round(hours / HOURS_PER_DAY);
     const node = button(days > 1 ? text.t('garden.waterDays', { days }) : text.t('garden.waterHours', { hours }), 'secondary', () => undefined);

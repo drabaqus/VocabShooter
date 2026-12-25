@@ -1,10 +1,11 @@
 import type { GuideId } from '../config/guides';
+import { HERO_ICONS } from '../config/icons';
 import type { SoundId } from '../config/sounds';
 import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import type { ShareOutcome } from '../services/ShareService';
-import { button, el, tappable } from './dom';
+import { button, el, heroButton, tappable } from './dom';
 import { earnedBadges } from './farmPanel';
 import { guideLines, guideTitle } from './guide';
 import type { SayWord } from './listenButton';
@@ -106,7 +107,7 @@ export class Menu {
       ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap())]),
       this.elephant(this.text.t(words, { due })),
       ...(isFirstVisit ? [] : [tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
-    ], { actions: [button(this.text.t('menu.play'), 'primary', () => actions.play())], hasTabs: true });
+    ], { actions: [heroButton(this.text.t('menu.play'), HERO_ICONS.play, () => actions.play())], hasTabs: true });
     this.root.classList.add('home');
   }
 
