@@ -1,0 +1,39 @@
+/* The celebration after a win: a paper rosette, flowers and falling paper. */
+.party { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; overflow: hidden; background: var(--party-sky); cursor: pointer; }
+.party svg { display: block; width: 100%; overflow: visible; }
+.party svg * { transform-box: view-box; }
+.party .blue { fill: var(--paper-blue); }
+.party .yellow { fill: var(--paper-yellow); }
+.party .cream { fill: var(--paper-cream); }
+.party .seed { fill: var(--paper-seed); }
+.party .fold { fill: #fff; opacity: 0.17; }
+.party .shade { fill: #000; opacity: 0.1; }
+.party .edge { fill: none; stroke: var(--paper-cream); stroke-width: 2; opacity: 0.8; }
+
+.party-stage { position: relative; width: min(280px, 72vw, 46svh); }
+.party-boss .party-stage { width: min(320px, 80vw, 52svh); }
+.party-rosette { position: relative; filter: drop-shadow(0 6px 3px #0004); }
+.pleat, .heart { transform-origin: 100px 100px; }
+.tail { transform-origin: 100px 150px; }
+.party-flower { position: absolute; width: 30%; transform: translate(-50%, -50%); filter: drop-shadow(0 3px 2px #0004); }
+.party-flower:nth-child(even) { width: 23%; }
+
+/* A strip of cream paper with folded ends. */
+.party-banner { position: relative; display: grid; justify-items: center; width: 112%; margin: -10% 0 0 -6%; padding: 8px 10px 10px; background: var(--paper-cream); box-shadow: 0 5px 5px #0004; color: var(--paper-ink); }
+[dir='rtl'] .party-banner { margin: -10% -6% 0 0; }
+.party-banner::before, .party-banner::after { content: ''; position: absolute; z-index: -1; top: 12px; width: 30px; height: 100%; background: var(--paper-yellow); }
+.party-banner::before { left: -20px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%); }
+.party-banner::after { right: -20px; clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%); }
+.party-banner strong { font-size: 1.9rem; line-height: 1.4; }
+.party-boss .party-banner strong { font-size: 2.3rem; }
+
+.paper-piece { position: absolute; left: 50%; top: 45%; width: 16px; height: 20px; margin: -10px; background: linear-gradient(105deg, #fff4 50%, #0002 50%), var(--paper); }
+.paper-piece.blue { --paper: var(--paper-blue); }
+.paper-piece.yellow { --paper: var(--paper-yellow); }
+.paper-piece.red { --paper: var(--paper-red); }
+.paper-piece.cream { --paper: var(--paper-cream); }
+.paper-piece.green { --paper: var(--paper-green); }
+.paper-piece.petal { height: 26px; clip-path: polygon(50% 0, 100% 35%, 75% 100%, 25% 100%, 0 35%); }
+.paper-piece.triangle { clip-path: polygon(0 0, 100% 30%, 25% 100%); }
+.paper-piece.strip { width: 8px; height: 26px; }
+.paper-piece.square { height: 16px; }

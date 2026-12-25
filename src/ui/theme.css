@@ -14,6 +14,15 @@
   --learning: #2a5f9e;
   --strong: #2a7444;
   --soil: #a9743f40;
+  /* The paper world of the celebration. */
+  --paper-blue: #2f55a4;
+  --paper-yellow: #f6bf26;
+  --paper-red: #c9442f;
+  --paper-green: #5d8a3c;
+  --paper-cream: #fbf1da;
+  --paper-seed: #7a4a1e;
+  --paper-ink: #22305e;
+  --party-sky: #8cc6ec;
 }
 :root[data-theme='night'] {
   color-scheme: dark;
@@ -30,4 +39,7 @@
   --learning: #9cc3ff;
   --strong: #7fd89b;
   --soil: #a9743f66;
+  --paper-blue: #4a73c9;
+  --paper-cream: #f3e6c9;
+  --party-sky: #14203f;
 }

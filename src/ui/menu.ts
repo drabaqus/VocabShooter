@@ -1,9 +1,11 @@
 import type { GuideId } from '../config/guides';
+import { PARTIES, type PartyId } from '../config/party';
 import type { SoundId } from '../config/sounds';
 import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import type { ShareOutcome } from '../services/ShareService';
+import { celebrate } from './celebration';
 import { button, el, tappable } from './dom';
 import { earnedBadges } from './farmPanel';
 import { guideLines, guideTitle } from './guide';
@@ -39,6 +41,8 @@ export interface GameResult {
   readonly boss: BossResult;
   readonly bossId: string | null;
   readonly plants: PlantsResult;
+  /** The celebration this round has earned. */
+  readonly party: PartyId | null;
   /** Set at moments worth asking the player what they think. */
   readonly feedback: Feedback | null;
 }
@@ -133,7 +137,7 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, wallet, badges, feedback } = result;
+    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, wallet, badges, party, feedback } = result;
     const reward = step?.isPassed === true ? step.reward : 0;
     const purse = coinWallet((sum) => this.text.t('home.coins', { coins: sum }), wallet, coins + reward);
     const again = button(this.text.t(step === null ? 'gameOver.playAgain' : step.isPassed ? 'step.next' : 'step.again'), 'primary', onPlay);
@@ -152,7 +156,11 @@ export class Menu {
       ...missedWords(this.text, missed, say),
       ...(feedback === null ? [] : [feedbackPanel(this.text, feedback)]),
     ], { actions: [again, shareButton(this.text, onShare)], hasTabs: true });
-    purse.start(again, () => this.play('coin'));
+    const payOut = (): void => purse.start(again, () => this.play('coin'));
+    if (party === null) return payOut();
+    this.play(PARTIES[party].sound);
+    // The coins fly once they can be seen.
+    celebrate(this.root, this.text, party, this.text.t('gameOver.correct', { correct, total: answered }), payOut);
   }
 
   showError(messageKey: string): void {

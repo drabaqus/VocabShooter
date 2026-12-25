@@ -1,3 +1,5 @@
+import { BIG_VICTORY, VICTORY } from './music';
+
 /** One tone or puff of noise. Times are seconds, frequencies Hz, volume 0..1. */
 export interface Note {
   readonly wave: 'sine' | 'triangle' | 'noise';
@@ -80,6 +82,8 @@ export const SOUNDS = {
     { wave: 'triangle', from: 1047, start: 0.32, length: 0.7, volume: 0.28 },
     { wave: 'sine', from: 2093, start: 0.36, length: 0.6, volume: 0.08 },
   ] },
+  victory: { minGapMs: 500, notes: VICTORY },
+  bigVictory: { minGapMs: 500, notes: BIG_VICTORY },
   // Things on the farm, and the elephant.
   trumpet: { minGapMs: 300, notes: [
     { wave: 'triangle', from: 330, to: 620, start: 0, length: 0.16, volume: 0.22 },

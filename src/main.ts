@@ -3,6 +3,7 @@ import '@fontsource/vazirmatn/700.css';
 import './ui/theme.css';
 import './ui/styles.css';
 import './ui/farm.css';
+import './ui/celebration.css';
 
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources, bundledThingSources } from './content/bundled';
@@ -72,6 +73,7 @@ import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
 import { guideOf, guideOfGame, pageOf } from './wiring/guides';
 import { isStepPassed, landViews, pathView, rewardFor, stepAt } from './wiring/path';
+import { partyFor } from './wiring/party';
 import { loadLanguageChoice } from './wiring/language';
 import { cannonSkin, canUpgrade, gearOf, UPGRADES, workshopView } from './wiring/upgrades';
 import { createRound, type RoundKind } from './wiring/rounds';
@@ -241,14 +243,16 @@ async function main(): Promise<void> {
     },
     onGameOver: (result) => {
       endRound(result, mode.id);
-      if (kind.type === 'placement') return flow.finish(showPlacementResult);
+      if (kind.type === 'placement') {
+        playSound('roundOver');
+        return flow.finish(showPlacementResult);
+      }
       flow.finish(roundResult(kind, result));
     },
   });
 
   function endRound({ score: points, correct, answered }: RoundScore, modeId: string): void {
     analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: modeId });
-    playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
     account.save();
   }
 
@@ -276,7 +280,10 @@ async function main(): Promise<void> {
     const missed = played.filter((item) => round.missed.has(item.id))
       .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
     const titleKey = step !== null ? (!step.isPassed ? 'step.failed' : boss === 'defeated' ? 'step.landDone' : 'step.passed') : gameId === null ? 'gameOver.title' : `game.${gameId}`;
-    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, wallet: farm.view().coins, badges: [...round.badges], feedback: step !== null && boss === 'defeated' ? feedback : null };
+    const party = partyFor({ boss, isStepPassed: step?.isPassed === true, isNewBest, correct, answered });
+    // A celebration brings its own music.
+    if (party === null) playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
+    const result = { titleKey, party, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, wallet: farm.view().coins, badges: [...round.badges], feedback: step !== null && boss === 'defeated' ? feedback : null };
     const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
     return () => menu.showGameOver(result, say, again, () => sharing.share(message));
   }
