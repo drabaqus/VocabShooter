@@ -1,8 +1,12 @@
 import type { SoundId } from '../config/sounds';
 import type { UiText } from '../core/text';
 import { button, el } from './dom';
-import picture from './mascot.svg?raw';
+import { write } from './icons';
 import { splash } from './motion';
+
+const files = import.meta.glob<string>('./paper/elephant/*.webp', { query: '?url', import: 'default', eager: true });
+/** From back to front; all but the body move with the head. The names are files, and classes in mascot.css. */
+const HEAD_PARTS = ['ear-left', 'ear-right', 'head', 'head-laughing', 'trunk', 'beret'];
 
 const LAUGH_MS = 1500;
 /** Texts `mascot.tap.<n>`, said one after the other. */
@@ -12,6 +16,15 @@ let nextJoke = 0;
 export interface Elephant {
   readonly text: UiText;
   play(sound: SoundId): void;
+}
+
+function part(name: string): HTMLImageElement {
+  const image = new Image();
+  image.src = files[`./paper/elephant/${name}.webp`] ?? '';
+  image.alt = '';
+  image.draggable = false;
+  image.className = name;
+  return image;
 }
 
 /** The elephant itself. It blinks and breathes by CSS, and laughs and sprays water when tapped. */
@@ -24,11 +37,12 @@ export function elephant({ text, play }: Elephant, say: (words: string) => void)
     node.classList.add('laughing');
     window.clearTimeout(timer);
     timer = window.setTimeout(() => node.classList.remove('laughing'), LAUGH_MS);
-    splash(node, 0.18, 0.5);
+    splash(node, 0.16, 0.46);
   });
   node.setAttribute('aria-label', text.t('mascot.name'));
-  // Part of the build, never content; inline, so that its parts can move.
-  node.append(new DOMParser().parseFromString(picture, 'image/svg+xml').documentElement);
+  const head = el('span', '', 'elephant-head');
+  head.append(...HEAD_PARTS.map(part));
+  node.append(part('body'), head);
   return node;
 }
 
@@ -38,7 +52,7 @@ export function mascot(owner: Elephant, words: string): HTMLElement {
   const bubble = el('p', words, 'bubble');
   bubble.setAttribute('aria-live', 'polite');
   node.append(bubble, elephant(owner, (joke) => {
-    bubble.textContent = joke;
+    write(bubble, joke);
   }));
   return node;
 }

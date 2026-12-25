@@ -1,0 +1,30 @@
+/* The paper elephant. Every part keeps its place in a square; all but the body belong to the head. */
+.mascot { display: flex; flex-direction: column; align-items: center; margin: 8px 0 12px; }
+.mascot-art { position: relative; width: min(210px, 24svh); aspect-ratio: 1; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.mascot-art img { position: absolute; height: auto; filter: drop-shadow(0 1px 1px #0b1a3d40); }
+.mascot-art .body { left: 27%; top: 52%; width: 46%; }
+.elephant-head { position: absolute; inset: 0; }
+.mascot-art .ear-left { left: 1%; top: 14%; width: 37%; }
+.mascot-art .ear-right { right: 1%; top: 14%; width: 37%; }
+.mascot-art :is(.head, .head-laughing) { left: 24%; top: 16%; width: 52%; }
+.mascot-art .trunk { left: 41%; top: 37%; width: 18%; transform-origin: 50% 12%; transition: transform .25s ease-out; }
+.mascot-art .beret { left: 30%; top: 2%; width: 42%; transform: rotate(-7deg); }
+.mascot-art .head-laughing { opacity: 0; }
+.mascot-art.laughing .head-laughing { opacity: 1; animation: none; }
+.laughing .trunk { transform: rotate(100deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-art .body { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite; }
+  .elephant-head { animation: nod 3.4s ease-in-out infinite; }
+  .mascot-art .head-laughing { animation: blink 4.6s infinite; }
+  .mascot-art .ear-left { transform-origin: 92% 45%; animation: flap-left 5.2s ease-in-out infinite; }
+  .mascot-art .ear-right { transform-origin: 8% 45%; animation: flap-right 5.2s ease-in-out infinite; }
+  .mascot-art:not(.laughing) .trunk { animation: swing 4.2s ease-in-out infinite; }
+  .mascot-art.laughing .elephant-head { animation: laugh .3s ease-in-out 5; }
+  @keyframes breathe { 50% { transform: scale(1.025, 1.02); } }
+  @keyframes nod { 50% { transform: translateY(-1.4%); } }
+  @keyframes blink { 0%, 95%, 98.5%, 100% { opacity: 0; } 95.5%, 98% { opacity: 1; } }
+  @keyframes flap-left { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(9deg) scaleX(.86); } 85% { transform: rotate(-4deg); } }
+  @keyframes flap-right { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(-9deg) scaleX(.86); } 85% { transform: rotate(4deg); } }
+  @keyframes swing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-6deg); } }
+  @keyframes laugh { 50% { transform: translateY(-3%) rotate(2.5deg); } }
+}

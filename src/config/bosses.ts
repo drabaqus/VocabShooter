@@ -1,6 +1,6 @@
 import type { VarietyRules } from '../core/variety';
 
-/** What makes a boss different; its picture is src/ui/views/bosses/<id>.svg. */
+/** What makes a boss different; its picture is src/ui/views/bosses/<id>.webp. */
 export const BOSSES = {
   /** Its options hold still more often, but its shield only breaks after right answers in a row. */
   stone: { words: 14, variety: { bossHealth: 7, bossShield: 3, swapShare: 0.25 } },

@@ -1,17 +1,18 @@
-import { POWERS, paintShot, trim } from './power';
-import { BOSS_PICTURES, bossTexture } from './bossPictures';
-import { paintSkin } from './cannonSkin';
-import plantsUrl from '../plants.svg';
-import crowUrl from './crow.svg';
-import cannonUrl from './cannon.webp';
-import Phaser from 'phaser';
-import { AIM, BOSS, COLORS, CROWS, LAYOUT, SHATTER } from '../../config/layout';
+import type Phaser from 'phaser';
+import { AIM, BOSS, BUTTERFLY, CANNON, CROWS, LAYOUT, METER, SHATTER, SPEED_BUTTON } from '../../config/layout';
 import { CANVAS_THEMES, type ThemeId } from '../../config/theme';
+import { SPEEDS } from '../../config/game';
+import { ICONS } from '../../config/icons';
+import plantsUrl from '../paper/plants.webp';
+import { paintBarrel } from './barrel';
+import { BOSS_PICTURES, bossTexture, TURNING_BOSSES } from './bossPictures';
 import { CRACK_STAGES, crackLines } from './cracks';
+import { loadGrain, loadIcon, loadPart, loadPicture } from './pictures';
+import { paintShot, POWERS } from './power';
 
 /**
- * Shapes drawn once into textures and shown as images. Vector shapes are re-tessellated
- * every frame, which costs the most on phones; images are batched by the GPU.
+ * Pictures drawn once at the size they are shown and used as images. Vector shapes are
+ * re-tessellated every frame, which costs the most on phones; images are batched by the GPU.
  */
 export const TEXTURES = {
   target: 'box-target',
@@ -23,6 +24,14 @@ export const TEXTURES = {
   aimFrame: 'aim-frame',
   crow: 'crow',
   plants: 'plants',
+  petals: 'petals',
+  face: 'face',
+  leaves: 'leaves',
+  butterfly: 'butterfly',
+  wingLeft: 'wing-left',
+  wingRight: 'wing-right',
+  giftBox: 'gift-box',
+  giftLid: 'gift-lid',
 } as const;
 
 export type BoxTexture = typeof TEXTURES.target | typeof TEXTURES.correct | typeof TEXTURES.wrong | typeof TEXTURES.golden;
@@ -30,35 +39,64 @@ export type BoxTexture = typeof TEXTURES.target | typeof TEXTURES.correct | type
 /** A flower of the garden; every plant in a row gets another one. */
 export const plantFrame = (index: number): string => `plant-${index % (CROWS.sheetColumns - CROWS.firstFlower)}`;
 export const crackTexture = (stage: number): string => `crack-${stage}`;
+export const iconTexture = (name: string): string => `icon-${name}`;
 /** The uncut picture; once a texture has shard frames, Phaser would otherwise pick the first shard. */
 export const WHOLE_FRAME = '__BASE';
 export const shardFrame = (index: number): string => `shard-${index}`;
 
+/** Icons the game draws, by name, with the width they are shown at. */
+const GAME_ICONS: ReadonlyArray<readonly [string, number]> = [
+  ['heart', BOSS.iconSize], ['shield', BOSS.iconSize], ['speaker', LAYOUT.promptIconSize],
+  ...Object.values(SPEEDS).map(({ icon }): readonly [string, number] => [ICONS[icon] ?? '', SPEED_BUTTON.iconSize]),
+];
+
+/** Paper parts by their texture, which is also their file name, with the width they are shown at. */
+const PARTS: ReadonlyArray<readonly [string, number]> = [
+  [TEXTURES.petals, CANNON.petalsWidth], [TEXTURES.face, CANNON.faceWidth], [TEXTURES.leaves, CANNON.leavesWidth],
+  [TEXTURES.butterfly, BUTTERFLY.bodyWidth], [TEXTURES.wingLeft, BUTTERFLY.wingWidth], [TEXTURES.wingRight, BUTTERFLY.wingWidth],
+  [TEXTURES.giftBox, METER.boxWidth], [TEXTURES.giftLid, METER.lidWidth],
+];
+
 /** Cuts a box texture into the pieces it breaks into. */
-function addShardFrames(scene: Phaser.Scene, key: string, width: number, height: number): void {
+function addShardFrames(textures: Phaser.Textures.TextureManager, key: string, width: number, height: number): void {
   const w = width / SHATTER.columns;
   const h = height / SHATTER.rows;
   for (let i = 0; i < SHATTER.columns * SHATTER.rows; i++) {
-    scene.textures.get(key).add(shardFrame(i), 0, (i % SHATTER.columns) * w, Math.floor(i / SHATTER.columns) * h, w, h);
+    textures.get(key).add(shardFrame(i), 0, (i % SHATTER.columns) * w, Math.floor(i / SHATTER.columns) * h, w, h);
   }
 }
 
 let baked = '';
 
-export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: ThemeId, skin: number): void {
-  // Textures belong to the game, not the scene, so they survive a restart.
+/** Textures belong to the game, not the scene, so they are only made again for another look. Resolves when all are drawn. */
+export async function createTextures(textures: Phaser.Textures.TextureManager, boxWidth: number, themeId: ThemeId, skin: number): Promise<void> {
   const look = `${themeId}-${skin}`;
   if (baked === look) return;
-  baked = look;
   const theme = CANVAS_THEMES[themeId];
+  const [grain, barrel, ball, plants, crow] = await Promise.all([loadGrain(), loadPart('barrel'), loadPart('ball'), loadPicture(plantsUrl), loadPart('crow')]);
+  const parts = await Promise.all(PARTS.map(async ([name, width]) => [name, width, await loadPart(name)] as const));
+  const icons = await Promise.all(GAME_ICONS.map(async ([name, width]) => [iconTexture(name), width, await loadIcon(name)] as const));
+  const bosses = await Promise.all(Object.entries(BOSS_PICTURES).map(async ([id, url]) => {
+    const turning = TURNING_BOSSES[id];
+    const blades = turning === undefined ? null : await loadPart(turning.blades);
+    return { id, body: turning === undefined ? await loadPicture(url) : await loadPart(turning.body), blades, bladesKey: turning?.blades ?? '' };
+  }));
+
   const bake = (key: string, w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => void): void => {
-    if (scene.textures.exists(key)) scene.textures.remove(key);
-    const texture = scene.textures.createCanvas(key, Math.ceil(w), h);
+    if (textures.exists(key)) textures.remove(key);
+    const texture = textures.createCanvas(key, Math.ceil(w), Math.ceil(h));
     if (!texture) return;
+    texture.context.imageSmoothingQuality = 'high';
     paint(texture.context);
     texture.refresh();
   };
+  const bakeImage = (key: string, width: number, image: HTMLImageElement): void => {
+    const height = (width * image.height) / image.width;
+    bake(key, width, height, (ctx) => ctx.drawImage(image, 0, 0, width, height));
+  };
+
   const h = LAYOUT.targetHeight;
+  const line = LAYOUT.targetLine;
   const boxes = [
     [TEXTURES.target, theme.target],
     [TEXTURES.correct, theme.correct],
@@ -66,25 +104,23 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     [TEXTURES.answer, theme.answer],
     [TEXTURES.golden, theme.golden],
   ] as const;
-  for (const [key, [light, color, edge]] of boxes) {
+  for (const [key, { face, edge, line: outline }] of boxes) {
     bake(key, boxWidth, h, (ctx) => {
-      const face = ctx.createLinearGradient(0, 0, 0, h);
-      face.addColorStop(0, light);
-      face.addColorStop(0.19, color);
-      face.addColorStop(0.79, color);
-      face.addColorStop(1, edge);
-      ctx.fillStyle = edge;
-      ctx.beginPath();
-      ctx.roundRect(0, 3, boxWidth, h - 3, LAYOUT.targetCornerRadius);
-      ctx.fill();
-      ctx.fillStyle = face;
-      ctx.beginPath();
-      ctx.roundRect(1, 0, boxWidth - 2, h - 6, LAYOUT.targetCornerRadius);
-      ctx.fill();
+      const paper = (inset: number, top: number, bottom: number, fill: string | CanvasPattern | null): void => {
+        if (fill === null) return;
+        ctx.fillStyle = fill;
+        ctx.beginPath();
+        ctx.roundRect(inset, top, boxWidth - inset * 2, bottom - top, LAYOUT.targetCornerRadius - inset);
+        ctx.fill();
+      };
+      paper(0, LAYOUT.targetEdge, h, edge);
+      paper(0, 0, h - LAYOUT.targetEdge, outline);
+      paper(line, line, h - LAYOUT.targetEdge - line, face);
+      paper(0, 0, h, ctx.createPattern(grain, 'repeat'));
     });
   }
-  addShardFrames(scene, TEXTURES.target, boxWidth, h);
-  addShardFrames(scene, TEXTURES.golden, boxWidth, h);
+  addShardFrames(textures, TEXTURES.target, boxWidth, h);
+  addShardFrames(textures, TEXTURES.golden, boxWidth, h);
   for (let stage = 1; stage <= CRACK_STAGES; stage++) {
     bake(crackTexture(stage), boxWidth, h, (ctx) => {
       ctx.strokeStyle = theme.crack;
@@ -92,9 +128,9 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
       ctx.lineJoin = 'round';
       ctx.shadowColor = theme.crackGlow;
       ctx.shadowOffsetY = 2;
-      for (const line of crackLines(stage)) {
+      for (const points of crackLines(stage)) {
         ctx.beginPath();
-        for (const [x, y] of line) ctx.lineTo(x * boxWidth, y * h);
+        for (const [x, y] of points) ctx.lineTo(x * boxWidth, y * h);
         ctx.stroke();
       }
     });
@@ -114,40 +150,21 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     ctx.roundRect(pad / 2, pad / 2, boxWidth + pad, h + pad, LAYOUT.targetCornerRadius + pad / 2);
     ctx.stroke();
   });
-  const r = LAYOUT.bulletRadius;
-  for (const power of POWERS) {
-    bake(power.bullet, r * 2, r * 5, (ctx) => paintShot(ctx, power));
-  }
 
-  // Refresh the shared textures once after decoding, even if the player starts immediately.
-  const picture = (key: string, url: string, w: number, height: number, fallback: number, decorate: (ctx: CanvasRenderingContext2D) => void): void => {
-    bake(key, w, height, (ctx) => {
-      ctx.fillStyle = '#' + fallback.toString(16);
-      ctx.beginPath();
-      ctx.roundRect(0, 0, w, height, 56);
-      ctx.fill();
-      decorate(ctx);
-      const image = new Image();
-      image.onload = () => {
-        if (!scene.textures.exists(key)) return;
-        ctx.clearRect(0, 0, w, height);
-        ctx.drawImage(image, 0, 0, w, height);
-        decorate(ctx);
-        (scene.textures.get(key) as Phaser.Textures.CanvasTexture).refresh();
-      };
-      image.src = url;
-    });
-  };
-  for (const [id, url] of Object.entries(BOSS_PICTURES)) picture(bossTexture(id), url, BOSS.width, BOSS.height, COLORS.boss, () => undefined);
-  picture(TEXTURES.crow, crowUrl, CROWS.width, CROWS.height, COLORS.crow, () => undefined);
-  picture(TEXTURES.plants, plantsUrl, CROWS.plantSize * CROWS.sheetColumns, CROWS.plantSize * CROWS.sheetRows, COLORS.plant, () => undefined);
-  for (let i = 0; i < CROWS.sheetColumns - CROWS.firstFlower; i++) {
-    scene.textures.get(TEXTURES.plants).add(plantFrame(i), 0, (CROWS.firstFlower + i) * CROWS.plantSize, 0, CROWS.plantSize, CROWS.plantSize);
-  }
+  for (const [key, width, image] of [...parts, ...icons]) bakeImage(key, width, image);
   for (const power of POWERS) {
-    picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => {
-      paintSkin(ctx, LAYOUT.cannonWidth, LAYOUT.cannonHeight, skin);
-      trim(ctx, power);
-    });
+    bake(power.bullet, LAYOUT.bulletRadius * 2, LAYOUT.bulletRadius * 5, (ctx) => paintShot(ctx, ball, power));
+    bake(power.barrel, CANNON.barrelWidth, CANNON.barrelHeight, (ctx) => paintBarrel(ctx, barrel, CANNON.barrelWidth, CANNON.barrelHeight, skin, power));
   }
+  for (const { id, body, blades, bladesKey } of bosses) {
+    // As high as the room allows; the windmill is narrow, the others are wide.
+    bakeImage(bossTexture(id), Math.min(BOSS.width, (BOSS.height * body.width) / body.height), body);
+    if (blades !== null) bakeImage(bladesKey, BOSS.bladesWidth, blades);
+  }
+  bakeImage(TEXTURES.crow, CROWS.width, crow);
+  bakeImage(TEXTURES.plants, CROWS.plantSize * CROWS.sheetColumns, plants);
+  for (let i = 0; i < CROWS.sheetColumns - CROWS.firstFlower; i++) {
+    textures.get(TEXTURES.plants).add(plantFrame(i), 0, (CROWS.firstFlower + i) * CROWS.plantSize, 0, CROWS.plantSize, CROWS.plantSize);
+  }
+  baked = look;
 }

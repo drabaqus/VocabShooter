@@ -3,6 +3,7 @@ import type { UiText } from '../../core/text';
 import type { CanvasTheme } from '../../config/theme';
 import { FONT, HUD, LAYOUT, VIEW } from '../../config/layout';
 import { addText } from './addText';
+import { paperPill } from './paperPill';
 
 /** Pause button, score and place in the round. Score and round swap sides in right-to-left locales. */
 export class Hud {
@@ -19,11 +20,11 @@ export class Hud {
     const right = VIEW.width - HUD.gap - HUD.padding;
     const start = rtl ? right : left;
     const end = rtl ? left : right;
-    const pills = scene.add.graphics().setDepth(-3).fillStyle(theme.pill, 1);
+    const pills = scene.add.graphics().setDepth(-3);
     const top = LAYOUT.hudY - HUD.height / 2;
-    pills.fillRoundedRect(HUD.gap, top, HUD.menuSize, HUD.height, HUD.radius);
-    pills.fillRoundedRect(left - HUD.padding, top, HUD.pillWidth, HUD.height, HUD.radius);
-    pills.fillRoundedRect(right + HUD.padding - HUD.pillWidth, top, HUD.pillWidth, HUD.height, HUD.radius);
+    for (const [x, width] of [[HUD.gap, HUD.menuSize], [left - HUD.padding, HUD.pillWidth], [right + HUD.padding - HUD.pillWidth, HUD.pillWidth]] as const) {
+      paperPill(pills, theme, x, top, width, HUD.height, HUD.radius);
+    }
     this.addPauseButton(scene, pills.fillStyle(theme.icon, 1), onMenu);
     this.score = addText(scene, start, LAYOUT.hudY, style).setOrigin(rtl ? 1 : 0, 0.5);
     this.round = addText(scene, end, LAYOUT.hudY, style).setOrigin(rtl ? 0 : 1, 0.5);

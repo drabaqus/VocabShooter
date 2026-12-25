@@ -1,7 +1,9 @@
+import { write } from './icons';
+
 /** Creates an element with plain text; never HTML, so content data cannot inject markup. */
 export function el(tag: string, content = '', className?: string): HTMLElement {
   const node = document.createElement(tag);
-  node.textContent = content;
+  write(node, content);
   if (className !== undefined) node.className = className;
   return node;
 }
@@ -9,7 +11,7 @@ export function el(tag: string, content = '', className?: string): HTMLElement {
 export function button(label: string, className: string, onClick: () => void): HTMLButtonElement {
   const node = document.createElement('button');
   node.type = 'button';
-  node.textContent = label;
+  write(node, label);
   node.className = className;
   node.addEventListener('click', onClick);
   return node;

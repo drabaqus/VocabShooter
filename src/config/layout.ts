@@ -9,26 +9,70 @@ export const LAYOUT = {
   hudY: 48,
   fallTopY: 360,
   fallBottomY: 1040,
+  /** Where shots start, hidden inside the barrel. */
   cannonY: 1170,
   targetHeight: 110,
+  /** Middle of the face, which ends above the lower edge. */
+  targetLabelY: -5,
   targetPaddingX: 8,
   targetCornerRadius: 22,
+  /** Outline of an option, and the coloured paper that shows below it. */
+  targetLine: 4,
+  targetEdge: 9,
+  /** Drawn instead of a prompt that is only an icon. */
+  promptIconSize: 104,
   bulletRadius: 22,
   /** Bullets drawn at once; more than can be in flight with the fire rate in game.ts. */
   bulletPoolSize: 24,
-  cannonWidth: 174,
-  cannonHeight: 174,
-  recoilPx: 16,
-  recoilMs: 135,
   /** How much an option grows by the time it has taken all the hits it needs. */
   targetGrowMax: 0.25,
   hitPunchScale: 0.07,
   hitPunchMs: 125,
   crackWidth: 3,
   /** Distance of the two result lines (word and meaning) from the option's centre. */
-  resultLineOffset: 25,
+  resultLineOffset: 23,
   /** Options that played no part fade so the player reads the ones that matter. */
   unrelatedAlpha: 0.88,
+} as const;
+
+/** The parts of the sunflower cannon. */
+export const CANNON = {
+  barrelY: 1106,
+  barrelWidth: 74,
+  barrelHeight: 125,
+  headY: 1190,
+  petalsWidth: 158,
+  faceWidth: 98,
+  /** Lower edge of the leaves. */
+  leavesY: 1277,
+  leavesWidth: 178,
+  /** Flatter than the picture, so they leave the mouth free. */
+  leavesHeight: 0.72,
+  depth: -2,
+  recoilPx: 18,
+  recoilMs: 150,
+  swayDeg: 5,
+  swayMs: 1500,
+  breath: 1.07,
+} as const;
+
+/** The butterflies that carry the options; distances are from the option's centre. */
+export const BUTTERFLY = {
+  y: -88,
+  bodyWidth: 54,
+  wingWidth: 74,
+  /** How far the wings are fixed from the middle, and at which share of their height. */
+  wingX: 6,
+  wingPivot: 0.6,
+  beatMs: 130,
+  fleeBeatMs: 45,
+  /** Share of their width the wings lose when folded. */
+  fold: 0.38,
+  bobPx: 2,
+  fleeX: 130,
+  fleeY: 420,
+  fleeDeg: 24,
+  fleeMs: 900,
 } as const;
 
 /** The broken option's pieces; the negative depth keeps them behind the words. */
@@ -48,9 +92,13 @@ export const BOSS = {
   height: 150,
   /** Its centre above the centre of the options; they hide its feet. */
   aboveRow: 96,
-  heartsX: 96,
-  /** More health than this is written as a number. */
-  maxHearts: 3,
+  heartsX: 104,
+  iconSize: 44,
+  iconGap: 8,
+  bladesWidth: 136,
+  /** Hub of the turning part, from the boss's centre. */
+  bladesY: -30,
+  turnMs: 5200,
   shieldRadius: 92,
   shieldLine: 7,
   depth: -1,
@@ -65,7 +113,7 @@ export const BOSS = {
 export const CROWS = {
   width: 170,
   height: 110,
-  aboveRow: 92,
+  aboveRow: 102,
   depth: -1,
   beatMs: 90,
   beatPx: 6,
@@ -90,7 +138,6 @@ export const SKIP = {
   height: 62,
   touchHeight: 92,
   offsetY: 14,
-  line: 3,
 } as const;
 
 export const BANNER = {
@@ -104,7 +151,6 @@ export const BANNER = {
   padX: 16,
   padY: 6,
   radius: 30,
-  pillAlpha: 0.94,
   startScale: 0.6,
   popMs: 260,
   stayMs: 2400,
@@ -112,15 +158,18 @@ export const BANNER = {
 } as const;
 
 /** The present and its dots, beside the prompt, away from the cannon. */
-export const METER = { x: 68, y: 138, depth: 0 } as const;
+export const METER = {
+  x: 68, y: 154, depth: 0, boxWidth: 66, lidWidth: 78, lidY: -39, dotsY: 46,
+  powerY: -46, openPx: 44, openDeg: -20, joltScale: 1.25, moveMs: 320,
+} as const;
 
 /** The button for a word the player knows well, on the other side of the prompt. */
 export const KNOWN = { x: 650, y: 138, width: 112, height: 78, touchHeight: 104 } as const;
 
-export const SPEED_BUTTON = { x: 406, width: 124, height: 72, touchHeight: 88, radius: 22, line: 3 } as const;
+export const SPEED_BUTTON = { x: 406, width: 124, height: 68, touchHeight: 88, radius: 22, iconSize: 58 } as const;
 
 /** Dots between the cannon and the options, and the frame around the option that would be hit. */
-export const AIM = { dots: 16, gapPx: 44, startY: 1064, dotRadius: 7, alpha: 0.5, weakAlpha: 0.18, depth: -3, framePx: 9, frameLine: 6 } as const;
+export const AIM = { dots: 16, gapPx: 44, startY: 1030, dotRadius: 7, alpha: 0.5, weakAlpha: 0.18, depth: -3, framePx: 9, frameLine: 6 } as const;
 
 /** Lies below the field, in the room that a smaller zoom leaves. */
 export const FIRE_BAR = { zoom: 0.87, y: 1366, height: 156, margin: 24, radius: 44, pressedScale: 0.96, pressMs: 160 } as const;
@@ -131,11 +180,12 @@ export const TREMBLE = { degrees: 5, beatMs: 45, tint: 0xffe08a } as const;
 export const HUD = {
   gap: 16,
   padding: 18,
-  height: 72,
+  height: 68,
   radius: 22,
+  /** Outline of buttons and labels, and the coloured paper below them. */
+  line: 4,
+  edge: 6,
   pillWidth: 214,
-  /** Height of the ground the cannon stands on. */
-  groundHeight: 96,
   menuSize: 76,
   touchSize: 108,
   iconHeight: 30,
@@ -154,7 +204,7 @@ export const FONT = {
   captionSize: 38,
   bannerSize: 46,
   meterSize: 34,
-  speedSize: 44,
+  powerSize: 46,
   fireSize: 56,
   knownSize: 30,
   skipSize: 30,
@@ -165,11 +215,4 @@ export const FONT = {
 } as const;
 
 /** Colours that are the same in both themes; the rest are in theme.ts. */
-export const COLORS = {
-  cannon: 0xea7128,
-  bullet: 0xffbd20,
-  boss: 0x8d79c9,
-  shield: 0x5bb4e5,
-  crow: 0x4c5677,
-  plant: 0x8bbe29,
-} as const;
+export const COLORS = { shield: 0x5bb4e5 } as const;

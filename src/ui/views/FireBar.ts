@@ -3,6 +3,7 @@ import type { UiText } from '../../core/text';
 import { FIRE_BAR, FONT, VIEW } from '../../config/layout';
 import type { CanvasTheme } from '../../config/theme';
 import { addText } from './addText';
+import { paperPill } from './paperPill';
 
 /**
  * A wide button under the field, for players who aim with one finger and fire with another.
@@ -17,8 +18,8 @@ export class FireBar {
     const width = VIEW.width / zoom - FIRE_BAR.margin * 2;
     // Keeps the top of the field at the top of the screen.
     scene.cameras.main.setZoom(zoom).setScroll(0, VIEW.height / 2 / zoom - VIEW.height / 2);
-    const pill = scene.add.graphics().fillStyle(theme.icon, 1).fillRoundedRect(-width / 2, -height / 2, width, height, radius);
-    const label = addText(scene, 0, 0, { fontFamily: FONT.family, fontSize: `${FONT.fireSize}px`, fontStyle: 'bold', color: theme.background, rtl: text.dir === 'rtl', padding: { top: 8, bottom: 8 } })
+    const pill = paperPill(scene.add.graphics(), theme, -width / 2, -height / 2, width, height, radius, theme.edge);
+    const label = addText(scene, 0, 0, { fontFamily: FONT.family, fontSize: `${FONT.fireSize}px`, fontStyle: 'bold', color: theme.fireText, rtl: text.dir === 'rtl', padding: { top: 8, bottom: 8 } })
       .setText(text.t('fire.button')).setOrigin(0.5);
     const root = scene.add.container(VIEW.width / 2, y, [pill, label]);
     scene.add.zone(VIEW.width / 2, y, width, height).setInteractive().on('pointerdown', (pointer: Phaser.Input.Pointer) => {

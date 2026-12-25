@@ -3,6 +3,8 @@ import '@fontsource/vazirmatn/700.css';
 import './ui/theme.css';
 import './ui/styles.css';
 import './ui/farm.css';
+import './ui/mascot.css';
+import './ui/home.css';
 
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources, bundledThingSources } from './content/bundled';

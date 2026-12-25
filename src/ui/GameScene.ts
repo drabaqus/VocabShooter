@@ -4,7 +4,6 @@ import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
 import { SPEEDS, type FiringChoice, type GameSpeed } from '../config/game';
 import { optionHitAt } from '../core/bullets';
-import { optionWidth } from '../config/layout';
 import { COUNTDOWN_SECONDS, HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
@@ -21,7 +20,6 @@ import { addKnownButton } from './views/KnownButton';
 import { SkipButton } from './views/SkipButton';
 import { SpeedButton } from './views/SpeedButton';
 import { TargetRow } from './views/TargetRow';
-import { createTextures } from './views/textures';
 
 export type RoundResult = Extract<SessionEvent, { type: 'gameOver' }>;
 
@@ -83,16 +81,15 @@ export class GameScene extends Phaser.Scene {
 
   create(): void {
     this.lanes = new LaneLayout(this.deps.laneCount);
-    const themeId = this.deps.theme();
-    const theme = CANVAS_THEMES[themeId];
-    createTextures(this, optionWidth(this.deps.laneCount), themeId, this.deps.cannonSkin());
+    this.session = this.deps.createSession();
+    const theme = CANVAS_THEMES[this.deps.theme()];
     this.field = new Field(this, this.lanes, theme, (pointer) => {
       if (this.sayPrompt()) this.busyPointer = pointer;
     });
     this.skip = new SkipButton(this, this.deps.text, theme, (pointer) => this.skipListening(pointer));
-    this.targets = new TargetRow(this, this.lanes, theme);
+    // In the defence of the farm crows bring the options.
+    this.targets = new TargetRow(this, this.lanes, theme, this.session.plants === 0);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
-    this.session = this.deps.createSession();
     this.session.setPace(SPEEDS[this.deps.speed()]);
     this.aimLine = new AimLine(this, this.lanes);
     this.fireBar = this.deps.firing() === 'button' ? new FireBar(this, this.deps.text, theme) : null;
@@ -143,7 +140,7 @@ export class GameScene extends Phaser.Scene {
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     const rowY = this.targets.place(state.progress, state.centres, state.visibility);
-    this.targets.tremble(state.restless, time);
+    this.targets.animate(state.restless, time);
     const isFalling = state.phase === 'falling';
     const centres = state.centres.map((centre, lane) => (state.removed.includes(lane) ? null : centre));
     const aimedAt = isFalling ? optionHitAt(state.cannonX, centres, this.session.targetHalfWidth) : null;
@@ -246,6 +243,7 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'boss':
           this.playSound('boss');
+          this.targets.sendButterfliesAway();
           this.boss.appear(e.health, this.session.state.bossShield);
           news.push(`news.boss.${this.session.bossId}`);
           break;

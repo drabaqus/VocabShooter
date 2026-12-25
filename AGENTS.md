@@ -65,13 +65,13 @@ lets us swap Phaser, storage or hosting without touching it.
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + locale text `power.<id>` (ADR 0008) |
 | Way to ask a word | implement `QuestionKind` in `src/core/questions/`, register it; the UI only reads the fields of `Question` (ADR 0008) |
 | Golden word, swapping options, how often | edit `src/config/variety.ts` |
-| Boss | add an entry to `BOSSES` in `src/config/bosses.ts`, its picture `src/ui/views/bosses/<id>.svg` + locale texts `boss.<id>` and `news.boss.<id>` (ADR 0014) |
+| Boss | add an entry to `BOSSES` in `src/config/bosses.ts`, its picture `src/ui/views/bosses/<id>.webp` + locale texts `boss.<id>` and `news.boss.<id>` (ADR 0014); one with a turning part goes in `TURNING_BOSSES` in `src/ui/views/bossPictures.ts` |
 | Land of the path | add an entry at the end of `LANDS` in `src/config/path.ts` + locale text `land.<id>` |
 | Kind of step | add an entry to `STEP_KINDS` in `src/config/path.ts`, its round in `src/wiring/rounds.ts` + locale texts `step.<id>` and `step.<id>.goal` |
 | Word that sounds like or is spelled like two | add it to `soundAlike` or `twoSpellings` in `src/config/variety.ts` |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
 | Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
-| Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
+| Garden plant look | edit `src/ui/plants.ts`, `src/ui/paper/plants.webp` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
 | Cannon level | edit `CANNON_LEVELS` in `src/config/upgrades.ts`; its looks are `CANNON_SKINS` in `src/config/theme.ts` (ADR 0016) |
 | Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about` + its name in every `content/things/*.json`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
 | Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + locale text `decoration.<id>` + its name in every `content/things/*.json` |
@@ -79,7 +79,9 @@ lets us swap Phaser, storage or hosting without touching it.
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |
 | Colours, new theme | DOM colours are variables in `src/ui/theme.css`, canvas colours are in `src/config/theme.ts`; never write a colour elsewhere in new code |
-| Mascot picture | replace `src/ui/mascot.svg`; its parts move by their classes (`body`, `head`, `ear-left`, `ear-right`, `eyes`, `happy-eyes`, `trunk`); its words are locale texts `mascot.*` |
+| Mascot picture | replace the parts in `src/ui/paper/elephant/`; their places and movements are in `src/ui/mascot.css`; its words are locale texts `mascot.*` |
+| Icon | add its picture to `src/ui/paper/icons/` and its emoji to `src/config/icons.ts`; texts and settings keep the emoji (ADR 0017) |
+| Picture in the game | add it to `src/ui/paper/parts/` and to `PARTS` in `src/ui/views/textures.ts`, its size to `src/config/layout.ts`; pictures hold no text |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Speed on the button in the game, ways to fire | `SPEEDS` and `FIRING_CHOICES` in `src/config/game.ts` + locale texts `settings.speed.<id>`, `news.speed.<id>` and `settings.firing.<id>` |

@@ -1,8 +1,7 @@
 import type { UiText } from '../../core/text';
 import { button, el } from '../dom';
 import { coinsLabel } from '../farmPanel';
-import cannonUrl from '../views/cannon.webp';
-import { paintSkin } from '../views/cannonSkin';
+import { paintCannon } from '../views/barrel';
 import type { MenuPage, PageContext, WorkshopItem, WorkshopView } from './MenuPage';
 
 const ID = 'workshop';
@@ -13,14 +12,9 @@ function cannonPicture(skin: number): HTMLElement {
   canvas.width = canvas.height = PICTURE_PX;
   canvas.className = 'cannon-picture';
   canvas.setAttribute('aria-hidden', 'true');
-  const image = new Image();
-  image.onload = () => {
-    const ctx = canvas.getContext('2d');
-    if (ctx === null) return;
-    ctx.drawImage(image, 0, 0, PICTURE_PX, PICTURE_PX);
-    paintSkin(ctx, PICTURE_PX, PICTURE_PX, skin);
-  };
-  image.src = cannonUrl;
+  const ctx = canvas.getContext('2d');
+  // Only decoration: without it the workshop still works.
+  if (ctx !== null) paintCannon(ctx, PICTURE_PX, skin).catch(() => undefined);
   return canvas;
 }
 

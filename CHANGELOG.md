@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (paper look)
+
+- The whole app looks like folded paper, by day and by night: new colours, buttons, tabs, icons and
+  app icon (ADR 0017).
+- The game: a sunflower cannon, butterflies that carry the answers, new bosses with a windmill whose
+  sails turn, crows, a present that opens for a power-up, and a landscape behind it all.
+- The home screen shows the land as a road through a meadow, with the boss at its end.
+- The elephant is made of paper, wears a beret and still laughs and sprays water.
+
 ### Added (comfort)
 
 - The line at the top of the home screen opens a sheet with language, goal, level and daily time.

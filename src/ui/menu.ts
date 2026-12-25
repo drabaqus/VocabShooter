@@ -103,9 +103,11 @@ export class Menu {
     this.showScreen([
       facts,
       ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
+      ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap())]),
       this.elephant(this.text.t(words, { due })),
-      ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap()), tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
+      ...(isFirstVisit ? [] : [tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
     ], { actions: [button(this.text.t('menu.play'), 'primary', () => actions.play())], hasTabs: true });
+    this.root.classList.add('home');
   }
 
   private elephant(words: string): HTMLElement {
@@ -174,6 +176,7 @@ export class Menu {
     if (swiped !== undefined) onSwipe(scroll, this.text.dir, swiped);
     if (enterFrom !== null) card.classList.add(enterFrom > 0 ? 'from-end' : 'from-start');
     this.root.replaceChildren(scroll);
+    this.root.classList.remove('home');
     if (actions.length > 0) {
       const footer = el('div', '', 'actions');
       footer.append(...actions);
