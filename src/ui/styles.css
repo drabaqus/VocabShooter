@@ -97,7 +97,27 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .card:has(.home-facts) .panel { margin-bottom: auto; }
 
 .mascot { display: flex; flex-direction: column; align-items: center; margin: 8px 0 12px; }
-.mascot-art { width: min(190px, 21svh); aspect-ratio: 1; background: url('./mascot.svg') center / contain no-repeat; }
+.mascot-art { position: relative; width: min(190px, 21svh); aspect-ratio: 1; padding: 0; border: 0; background: none; }
+.mascot-art svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mascot-art g { transform-box: view-box; }
+.happy-eyes, .laughing .eyes { visibility: hidden; }
+.laughing .happy-eyes { visibility: visible; }
+.trunk { transform-origin: 100px 98px; transition: transform .25s ease-out; }
+.laughing .trunk { transform: rotate(100deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-art .body { transform-origin: 100px 194px; animation: breathe 3.4s ease-in-out infinite; }
+  .mascot-art .head { transform-origin: 100px 120px; animation: nod 3.4s ease-in-out infinite; }
+  .mascot-art .eyes { transform-origin: 100px 71px; animation: blink 4.6s infinite; }
+  .mascot-art .ear-left { transform-origin: 62px 78px; animation: flap-left 5.2s ease-in-out infinite; }
+  .mascot-art .ear-right { transform-origin: 138px 78px; animation: flap-right 5.2s ease-in-out infinite; }
+  .mascot-art.laughing svg { animation: laugh .3s ease-in-out 5; }
+  @keyframes breathe { 50% { transform: scale(1.025, 1.02); } }
+  @keyframes nod { 50% { transform: translateY(-2.5px); } }
+  @keyframes blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+  @keyframes flap-left { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(9deg) scaleX(.9); } 85% { transform: rotate(-4deg); } }
+  @keyframes flap-right { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(-9deg) scaleX(.9); } 85% { transform: rotate(4deg); } }
+  @keyframes laugh { 50% { transform: translateY(-4%) rotate(2deg); } }
+}
 .card .bubble {
   position: relative;
   margin: 0 0 14px;

@@ -7,6 +7,17 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icon-192.png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
+    <script>
+      // Before the first paint, or the page and the phone's own bars start in day colours at night.
+      // The key and the colours are those of src/config; src/ui/theme.ts takes over afterwards.
+      try {
+        const choice = JSON.parse(localStorage.getItem('vocab-shooter:theme') ?? '"auto"');
+        if (choice === 'night' || (choice !== 'day' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.dataset.theme = 'night';
+          document.querySelector('meta[name="theme-color"]').content = '#18213a';
+        }
+      } catch { /* The day theme is the default. */ }
+    </script>
     <title>Vocab Shooter</title>
   </head>
   <body>

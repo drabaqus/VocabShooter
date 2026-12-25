@@ -1,3 +1,4 @@
+import type { SoundId } from '../config/sounds';
 import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
@@ -6,6 +7,7 @@ import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
 import type { SayWord } from './listenButton';
 import { feedbackPanel, type Feedback } from './feedbackPanel';
+import { coinWallet } from './coinFlight';
 import { mascot } from './mascot';
 import { pathMap, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
@@ -27,6 +29,8 @@ export interface GameResult {
   readonly bloomed: readonly string[];
   /** Farm coins earned in this round. */
   readonly coins: number;
+  /** All coins the player has now. */
+  readonly wallet: number;
   /** Ids of badges earned in this round. */
   readonly badges: readonly string[];
   readonly boss: BossResult;
@@ -69,7 +73,7 @@ export class Menu {
   private readonly root: HTMLElement;
   private homeFacts: HTMLElement | null = null;
 
-  constructor(host: HTMLElement, private readonly text: UiText, private readonly createTabs: () => HTMLElement) {
+  constructor(host: HTMLElement, private readonly text: UiText, private readonly createTabs: () => HTMLElement, private readonly play: (sound: SoundId) => void) {
     this.root = el('div', '', 'menu');
     host.appendChild(this.root);
   }
@@ -84,9 +88,13 @@ export class Menu {
     this.showScreen([
       facts,
       ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
-      mascot(this.text.t(words, { due })),
+      this.elephant(this.text.t(words, { due })),
       ...(isFirstVisit ? [] : [pathMap(this.text, map), dailyPanel(this.text, progress)]),
     ], { actions: [button(this.text.t('menu.play'), 'primary', onPlay)], hasTabs: true });
+  }
+
+  private elephant(words: string): HTMLElement {
+    return mascot({ text: this.text, play: this.play }, words);
   }
 
   isHomeShown(): boolean {
@@ -100,7 +108,7 @@ export class Menu {
   }
 
   showPause(sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
-    this.showScreen([el('h2', this.text.t('pause.title')), mascot(this.text.t('pause.saved'))], {
+    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved'))], {
       actions: [
         button(this.text.t('pause.resume'), 'primary', onResume),
         soundButton(this.text, sound),
@@ -110,8 +118,12 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges, feedback } = result;
+    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, wallet, badges, feedback } = result;
+    const reward = step?.isPassed === true ? step.reward : 0;
+    const purse = coinWallet((sum) => this.text.t('home.coins', { coins: sum }), wallet, coins + reward);
+    const again = button(this.text.t(step === null ? 'gameOver.playAgain' : step.isPassed ? 'step.next' : 'step.again'), 'primary', onPlay);
     this.showScreen([
+      purse.node,
       el('h2', this.text.t(titleKey)),
       ...(step === null ? [] : [el('p', step.isPassed ? this.text.t('step.reward', { coins: step.reward }) : step.goal, 'due')]),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
@@ -124,7 +136,8 @@ export class Menu {
       dailyPanel(this.text, progress),
       ...missedWords(this.text, missed, say),
       ...(feedback === null ? [] : [feedbackPanel(this.text, feedback)]),
-    ], { actions: [button(this.text.t(step === null ? 'gameOver.playAgain' : step.isPassed ? 'step.next' : 'step.again'), 'primary', onPlay), shareButton(this.text, onShare)], hasTabs: true });
+    ], { actions: [again, shareButton(this.text, onShare)], hasTabs: true });
+    purse.start(again, () => this.play('coin'));
   }
 
   showError(messageKey: string): void {

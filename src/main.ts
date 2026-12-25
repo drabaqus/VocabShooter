@@ -96,7 +96,7 @@ async function main(): Promise<void> {
   document.title = text.t('app.title');
 
   const theme = new ThemeSwitch();
-  const menu = new Menu(host, text, (): HTMLElement => nav.bar());
+  const menu = new Menu(host, text, (): HTMLElement => nav.bar(), (sound) => playSound(sound));
   const packs = allPacks.filter((pack) => pack.targetLanguage === targetLanguage);
   const library = new WordLibrary(packs, text.lang, GOAL_IDS, BASE_GOAL, GAME_RULES.laneCount);
   const { levels } = library;
@@ -256,7 +256,7 @@ async function main(): Promise<void> {
     const missed = played.filter((item) => round.missed.has(item.id))
       .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
     const titleKey = step !== null ? (!step.isPassed ? 'step.failed' : boss === 'defeated' ? 'step.landDone' : 'step.passed') : gameId === null ? 'gameOver.title' : `game.${gameId}`;
-    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges], feedback: step !== null && boss === 'defeated' ? feedback : null };
+    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, wallet: farm.view().coins, badges: [...round.badges], feedback: step !== null && boss === 'defeated' ? feedback : null };
     const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
     return () => menu.showGameOver(result, say, again, () => sharing.share(message));
   }
@@ -392,6 +392,7 @@ async function main(): Promise<void> {
     speed: () => prefs.get('speed'),
     sound,
     say,
+    play: playSound,
     voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
     listening: () => prefs.get('listening'),

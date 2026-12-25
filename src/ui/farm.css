@@ -30,43 +30,87 @@
 .medal { background-image: url('./farm-awards.webp'); }
 .extras { background-image: url('./farm-plots.webp'); background-size: 300% 300%; }
 
-/* A stable location per purchase, including when only one piece is owned. */
+/* The farm as a place. Sizes follow its width, so it looks the same on every phone. */
 .farm-scene {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 1.6;
+  container-type: inline-size;
+  aspect-ratio: 1;
   margin-bottom: 14px;
+  overflow: hidden;
   border-radius: 16px;
   background:
-    radial-gradient(ellipse 18% 10% at 79% 87%, #90e2ed, #50b9dc 80%, #66943a 85%, transparent 95%),
-    linear-gradient(transparent 35%, #bad556 48%, #a6c549cc 61%, #73962122),
-    url("./views/garden.webp") center / 100% 100% no-repeat,
+    radial-gradient(ellipse 17% 7% at 79% 73%, #90e2ed, #50b9dc 80%, #66943a 85%, transparent 95%),
+    url("./views/garden.webp") bottom / 100% auto no-repeat,
     #ffe4a0;
-  box-shadow: inset 0 2px 6px #70431538, 0 2px #fff3c8;
 }
-.farm-scene .clay {
+.farm-scene::before, .farm-scene::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+.farm-scene::before { inset: auto 0 43%; height: 10.5cqw; background: url('./farm-fence.svg') bottom / 14.3cqw 100% repeat-x; }
+/* Moonlight: the same picture, but easy on the eyes at night. */
+:root[data-theme='night'] .farm-scene::after {
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 13%, #fff6d2 5%, #fff6d255 5.6%, transparent 13%),
+    radial-gradient(circle at 18% 22%, #fff 0.5%, transparent 0.8%), radial-gradient(circle at 36% 9%, #fff 0.6%, transparent 0.9%),
+    radial-gradient(circle at 55% 19%, #fff 0.5%, transparent 0.8%), radial-gradient(circle at 63% 6%, #fff 0.4%, transparent 0.7%),
+    linear-gradient(#141d47f2, #1b2a5ce0 45%, #14244ab3 70%, #10203fb0);
+}
+:root[data-theme='night'] :is(.piece, .farm-bed) { filter: brightness(.86) saturate(.92); }
+.piece {
   position: absolute;
   left: var(--x);
-  bottom: var(--y);
+  /* The bed of plants takes the lowest part. */
+  bottom: calc(var(--y) * .55 + 20%);
   width: var(--w);
+  padding: 0;
+  border: 0;
+  background: none;
   transform: translateX(-50%);
-  filter: drop-shadow(0 2px 1px #46240945);
 }
+.piece > .decoration { display: block; width: 100%; filter: drop-shadow(0 2px 1px #46240945); }
+.shed { display: block; aspect-ratio: 12 / 11; background: url('./farm-shed.svg') center / contain no-repeat; }
+.piece .mascot-art { width: 100%; }
+[data-piece="elephant"]  { --x: 57%; --y: -9%; --w: 23%; }
+[data-piece="shed"]      { --x: 74%; --y: 45%; --w: 25%; }
 [data-piece="wheel"]     { --x: 15%; --y: 52%; --w: 26%; }
 [data-piece="castle"]    { --x: 44%; --y: 56%; --w: 26%; }
 [data-piece="house"]     { --x: 70%; --y: 51%; --w: 24%; }
 [data-piece="tree"]      { --x: 90%; --y: 48%; --w: 20%; }
-[data-piece="butterfly"] { --x: 28%; --y: 79%; --w: 12%; }
-[data-piece="bee"]       { --x: 83%; --y: 79%; --w: 12%; }
+[data-piece="butterfly"] { --x: 26%; --y: 108%; --w: 12%; }
+[data-piece="bee"]       { --x: 86%; --y: 100%; --w: 12%; }
 [data-piece="horse"]     { --x: 13%; --y: 25%; --w: 19%; }
 [data-piece="sheep"]     { --x: 32%; --y: 32%; --w: 17%; }
-[data-piece="fountain"]  { --x: 51%; --y: 27%; --w: 19%; }
-[data-piece="chicken"]   { --x: 68%; --y: 30%; --w: 14%; }
+[data-piece="fountain"]  { --x: 52%; --y: 38%; --w: 19%; }
+[data-piece="chicken"]   { --x: 72%; --y: 25%; --w: 13%; }
 [data-piece="rabbit"]    { --x: 88%; --y: 27%; --w: 15%; }
-[data-piece="boat"]      { --x: 79%; --y: 8%; --w: 17%; }
+[data-piece="boat"]      { --x: 82%; --y: 8%; --w: 17%; }
 [data-piece="tractor"]   { --x: 35%; --y: 2%; --w: 22%; }
 [data-piece="mushroom"]  { --x: 11%; --y: 4%; --w: 13%; }
-.farm-scene p { position: absolute; inset: auto 6% 6%; padding: 6px; border-radius: 12px; background: var(--card); }
+.farm-bed {
+  position: absolute;
+  inset: auto 2.5% 2%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1%;
+  border-radius: 4cqw;
+  background: linear-gradient(transparent 52%, #b57a45 52%, #8a5529 88%, #6d4120);
+}
+.bed-place { position: relative; display: grid; place-items: end center; width: 13cqw; height: 17cqw; padding: 0 0 3cqw; border: 0; background: none; }
+.bed-place .plant-art { --size: 13cqw; transform-origin: 50% 100%; }
+.bed-place.empty::after { content: ''; width: 8cqw; height: 3cqw; border-radius: 50%; background: #6d4120; box-shadow: inset 0 1px 2px #0005; }
+.farm-scene .scene-bubble { position: absolute; z-index: 1; inset: 3% 8% auto; margin: 0; padding: 6px 12px; border-radius: 14px; background: var(--card); font-weight: 700; pointer-events: none; }
+
+.wallet { align-self: center; padding: 2px 16px; border: 2px solid var(--line); border-radius: 999px; background: var(--card); font-size: 1.1rem; font-weight: 700; }
+.flying-coin { position: fixed; z-index: 20; font-size: 1.6rem; pointer-events: none; }
+.drop { position: absolute; width: 7px; height: 9px; border-radius: 50% 50% 50% 50% / 65% 65% 40% 40%; background: #5fc3ee; pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece[data-piece="butterfly"], .piece[data-piece="bee"] { animation: float 3.2s ease-in-out infinite alternate; }
+  .piece[data-piece="bee"] { animation-duration: 2.3s; }
+  .piece[data-piece="boat"] { animation: rock 2.8s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+  @keyframes float { from { transform: translate(-60%, 0); } to { transform: translate(-35%, -22%) rotate(5deg); } }
+  @keyframes rock { from { transform: translateX(-50%) rotate(-4deg); } to { transform: translateX(-50%) rotate(4deg); } }
+}
 
 .shop, .badges { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow-wrap: anywhere; }
 .shop .step strong, .badge strong { font-size: 0.95rem; }
