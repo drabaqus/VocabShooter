@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (backup file)
+
+- The settings make a backup file of all progress. It can be opened on another phone, there or on
+  the first screen, and is merged with the progress of that phone, so nothing is lost.
+
 ### Added (word building)
 
 - "Build the word" in the practice tab: the meaning is shown, and the player taps the mixed letters

@@ -14,6 +14,7 @@ import { createUiText, loadLocales, loadPacks, taughtLanguages, WordLibrary } fr
 import {
   createWebAudio,
   createWebSpeech,
+  downloadInBrowser,
   FarmService,
   LocalStorageService,
   NoopAnalyticsService,
@@ -23,7 +24,9 @@ import {
   ProgressService,
   RoundLog,
   systemClock,
+  WebFileService,
   WebShareService,
+  type FileService,
   type AnalyticsService,
   type AudioService,
   type ShareService,
@@ -38,8 +41,10 @@ import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, wordMemoryKey } from './config/settings';
 import { createBrowserBackStack } from './ui/BackStack';
+import { restoreButton } from './ui/backupPanel';
 import { createGame } from './ui/createGame';
 import type { RoundResult } from './ui/GameScene';
+import { button, el } from './ui/dom';
 import { GameFlow } from './ui/GameFlow';
 import { Menu } from './ui/menu';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
@@ -48,6 +53,7 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
+import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
 import { loadLanguageChoice } from './wiring/language';
 import { createRound, type RoundKind } from './wiring/rounds';
@@ -89,6 +95,7 @@ async function main(): Promise<void> {
 
   const analytics: AnalyticsService = new NoopAnalyticsService();
   const audio: AudioService = createWebAudio();
+  const files: FileService = new WebFileService(navigator, downloadInBrowser);
   const sharing: ShareService = new WebShareService(navigator, location.origin + location.pathname);
   const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
@@ -268,13 +275,32 @@ async function main(): Promise<void> {
     menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => startRound({ type: 'placement' }));
   }
 
+  const backup = createBackup(storage, languages);
+  /** Shows what a backup holds. Nothing changes before the player agrees. */
+  function openBackup(content: string, onCancel: () => void): boolean {
+    const data = backup.read(content);
+    if (data === null) return false;
+    const restore = async (): Promise<void> => {
+      await backup.restore(data);
+      nav.release();
+      // Everything in memory is out of date now.
+      backStack.unwind(() => location.reload());
+    };
+    menu.showScreen([
+      el('h2', text.t('backup.found')),
+      el('p', text.t('backup.words', { count: backup.countWords(data) }), 'big'),
+      el('p', text.t('backup.merge')),
+    ], { actions: [button(text.t('backup.restore'), 'primary', () => void restore()), button(text.t('backup.cancel'), 'secondary', onCancel)] });
+    return true;
+  }
+
   const onboarding = new Onboarding(menu, text, backStack, levels, (id) => id === BASE_GOAL || library.hasGoalWords(id), (plan: LearningPlan) => {
     prefs.set('goal', plan.goal);
     prefs.set('minutes', plan.minutes);
     if (plan.level !== null) prefs.set('level', plan.level);
     applyDailyPlan();
     backStack.unwind(plan.level === null ? showPlacementIntro : showStart);
-  });
+  }, () => (prefs.get('goal') === null ? restoreButton(text, (content) => openBackup(content, startOnboarding)) : []));
 
   const plotIds = GOAL_IDS.map((id) => ({ id, words: new Set(library.plotWords(id).map((item) => item.id)) }));
   const plotsOf = (itemId: string) => plotIds.filter(({ words }) => words.has(itemId)).map(({ id }) => id);
@@ -325,6 +351,10 @@ async function main(): Promise<void> {
       backStack.replaceTop(showStart);
       onboarding.start();
     },
+    backup: {
+      save: async () => files.save(`${STORAGE_NAMESPACE}-${new Date().toLocaleDateString('sv')}.txt`, await backup.create()),
+      open: (content) => openBackup(content, () => nav.openPage('settings')),
+    },
     waterGarden: () => {
       playSound('water');
       playFromMenu({ type: 'watering' });
@@ -361,10 +391,12 @@ async function main(): Promise<void> {
     onboarding.start();
   });
   const isNewLanguage = prefs.get('level') === null && !progress.hasAnswers();
-  if (prefs.get('goal') === null) {
+  function startOnboarding(): void {
     if (languages.length > 1 && !language.isChosen) askLanguage();
     else onboarding.start();
-  } else if (isNewLanguage && levels.length > 1) {
+  }
+  if (prefs.get('goal') === null) startOnboarding();
+  else if (isNewLanguage && levels.length > 1) {
     onboarding.askOnlyLevel((chosen) => {
       if (chosen === null) return showPlacementIntro();
       prefs.set('level', chosen);

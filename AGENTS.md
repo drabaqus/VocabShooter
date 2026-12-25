@@ -75,6 +75,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
+| New saved value | add its key to `STORAGE_KEYS` and say in `src/wiring/backup.ts` how two devices are merged (ADR 0012) |
 | Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
 | Accounts | new `AuthService`; game works logged-out by default |
