@@ -373,3 +373,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (Spanish B1 vocabulary)
 
 - Added 150 Spanish B1 words with Persian and English meanings and spoken articles for all 65 nouns.
+
+### Added (English B1 and B2 vocabulary)
+
+- Added 150 everyday English words with Persian meanings at each of B1 and B2, doubling both base pools to 300 words.

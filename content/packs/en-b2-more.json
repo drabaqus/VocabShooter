@@ -1,0 +1,1965 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b2-more",
+  "targetLanguage": "en",
+  "level": "B2",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "debt",
+      "target": {
+        "text": "debt",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بدهی"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "loan",
+      "target": {
+        "text": "loan",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "وام"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "fare",
+      "target": {
+        "text": "fare",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کرایه‌ی سفر"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "wage",
+      "target": {
+        "text": "wage",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دستمزد"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "refund",
+      "target": {
+        "text": "refund",
+        "pos": "noun",
+        "spoken": "a refund"
+      },
+      "translations": {
+        "fa": "بازپرداخت وجه"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "witness",
+      "target": {
+        "text": "witness",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شاهد"
+      },
+      "distractorHints": [
+        "justice"
+      ]
+    },
+    {
+      "id": "suspect",
+      "target": {
+        "text": "suspect",
+        "pos": "noun",
+        "spoken": "a suspect"
+      },
+      "translations": {
+        "fa": "مظنون"
+      },
+      "distractorHints": [
+        "justice"
+      ]
+    },
+    {
+      "id": "jail",
+      "target": {
+        "text": "jail",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زندان"
+      },
+      "distractorHints": [
+        "justice"
+      ]
+    },
+    {
+      "id": "gang",
+      "target": {
+        "text": "gang",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "باند تبهکار"
+      },
+      "distractorHints": [
+        "justice"
+      ]
+    },
+    {
+      "id": "justice",
+      "target": {
+        "text": "justice",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عدالت"
+      },
+      "distractorHints": [
+        "justice"
+      ]
+    },
+    {
+      "id": "infection",
+      "target": {
+        "text": "infection",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عفونت"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "pill",
+      "target": {
+        "text": "pill",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "قرص"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "cancer",
+      "target": {
+        "text": "cancer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سرطان"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "lung",
+      "target": {
+        "text": "lung",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ریه"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "skull",
+      "target": {
+        "text": "skull",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جمجمه"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "minority",
+      "target": {
+        "text": "minority",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اقلیت"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "violence",
+      "target": {
+        "text": "violence",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خشونت"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "parliament",
+      "target": {
+        "text": "parliament",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مجلس"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "crisis",
+      "target": {
+        "text": "crisis",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بحران"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "revolution",
+      "target": {
+        "text": "revolution",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "انقلاب"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "principle",
+      "target": {
+        "text": "principle",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اصل"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "origin",
+      "target": {
+        "text": "origin",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "منشأ"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "capacity",
+      "target": {
+        "text": "capacity",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ظرفیت"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "concept",
+      "target": {
+        "text": "concept",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مفهوم"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "perspective",
+      "target": {
+        "text": "perspective",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دیدگاه"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "courage",
+      "target": {
+        "text": "courage",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شجاعت"
+      },
+      "distractorHints": [
+        "feeling-noun"
+      ]
+    },
+    {
+      "id": "regret",
+      "target": {
+        "text": "regret",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پشیمانی"
+      },
+      "distractorHints": [
+        "feeling-noun"
+      ]
+    },
+    {
+      "id": "nightmare",
+      "target": {
+        "text": "nightmare",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کابوس"
+      },
+      "distractorHints": [
+        "feeling-noun"
+      ]
+    },
+    {
+      "id": "pride",
+      "target": {
+        "text": "pride",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "غرور"
+      },
+      "distractorHints": [
+        "feeling-noun"
+      ]
+    },
+    {
+      "id": "desire",
+      "target": {
+        "text": "desire",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "میل"
+      },
+      "distractorHints": [
+        "feeling-noun"
+      ]
+    },
+    {
+      "id": "committee",
+      "target": {
+        "text": "committee",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کمیته"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "workforce",
+      "target": {
+        "text": "workforce",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نیروی کار"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "proposal",
+      "target": {
+        "text": "proposal",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیشنهاد"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "reputation",
+      "target": {
+        "text": "reputation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شهرت"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "procedure",
+      "target": {
+        "text": "procedure",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روال کار"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "mayor",
+      "target": {
+        "text": "mayor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شهردار"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "ancestor",
+      "target": {
+        "text": "ancestor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نیا"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "firefighter",
+      "target": {
+        "text": "firefighter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آتش‌نشان"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "sibling",
+      "target": {
+        "text": "sibling",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خواهر یا برادر"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "spectator",
+      "target": {
+        "text": "spectator",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تماشاگر"
+      },
+      "distractorHints": [
+        "person"
+      ]
+    },
+    {
+      "id": "broadcast",
+      "target": {
+        "text": "broadcast",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پخش برنامه"
+      },
+      "distractorHints": [
+        "media-tech"
+      ]
+    },
+    {
+      "id": "preview",
+      "target": {
+        "text": "preview",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیش‌نمایش"
+      },
+      "distractorHints": [
+        "media-tech"
+      ]
+    },
+    {
+      "id": "rating",
+      "target": {
+        "text": "rating",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "امتیاز"
+      },
+      "distractorHints": [
+        "media-tech"
+      ]
+    },
+    {
+      "id": "animation",
+      "target": {
+        "text": "animation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پویانمایی"
+      },
+      "distractorHints": [
+        "media-tech"
+      ]
+    },
+    {
+      "id": "database",
+      "target": {
+        "text": "database",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پایگاه داده"
+      },
+      "distractorHints": [
+        "media-tech"
+      ]
+    },
+    {
+      "id": "strike",
+      "target": {
+        "text": "strike",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اعتصاب"
+      },
+      "distractorHints": [
+        "event"
+      ]
+    },
+    {
+      "id": "coincidence",
+      "target": {
+        "text": "coincidence",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اتفاق تصادفی"
+      },
+      "distractorHints": [
+        "event"
+      ]
+    },
+    {
+      "id": "anniversary",
+      "target": {
+        "text": "anniversary",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سالگرد"
+      },
+      "distractorHints": [
+        "event"
+      ]
+    },
+    {
+      "id": "defeat",
+      "target": {
+        "text": "defeat",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شکست"
+      },
+      "distractorHints": [
+        "event"
+      ]
+    },
+    {
+      "id": "victory",
+      "target": {
+        "text": "victory",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیروزی"
+      },
+      "distractorHints": [
+        "event"
+      ]
+    },
+    {
+      "id": "cave",
+      "target": {
+        "text": "cave",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "غار"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "bay",
+      "target": {
+        "text": "bay",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خلیج"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "ecosystem",
+      "target": {
+        "text": "ecosystem",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زیست‌بوم"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "mineral",
+      "target": {
+        "text": "mineral",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ماده‌ی معدنی"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "oxygen",
+      "target": {
+        "text": "oxygen",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اکسیژن"
+      },
+      "distractorHints": [
+        "nature"
+      ]
+    },
+    {
+      "id": "deny",
+      "target": {
+        "text": "deny",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انکار کردن"
+      },
+      "distractorHints": [
+        "communication-verb"
+      ]
+    },
+    {
+      "id": "demand",
+      "target": {
+        "text": "demand",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مطالبه کردن"
+      },
+      "distractorHints": [
+        "communication-verb"
+      ]
+    },
+    {
+      "id": "interrupt",
+      "target": {
+        "text": "interrupt",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حرف را قطع کردن"
+      },
+      "distractorHints": [
+        "communication-verb"
+      ]
+    },
+    {
+      "id": "clarify",
+      "target": {
+        "text": "clarify",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "روشن کردن"
+      },
+      "distractorHints": [
+        "communication-verb"
+      ]
+    },
+    {
+      "id": "imply",
+      "target": {
+        "text": "imply",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به‌طور ضمنی گفتن"
+      },
+      "distractorHints": [
+        "communication-verb"
+      ]
+    },
+    {
+      "id": "speculate",
+      "target": {
+        "text": "speculate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "گمانه‌زنی کردن"
+      },
+      "distractorHints": [
+        "thinking-verb"
+      ]
+    },
+    {
+      "id": "hesitate",
+      "target": {
+        "text": "hesitate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دودل بودن"
+      },
+      "distractorHints": [
+        "thinking-verb"
+      ]
+    },
+    {
+      "id": "interpret",
+      "target": {
+        "text": "interpret",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تفسیر کردن"
+      },
+      "distractorHints": [
+        "thinking-verb"
+      ]
+    },
+    {
+      "id": "estimate",
+      "target": {
+        "text": "estimate",
+        "pos": "verb",
+        "spoken": "to estimate"
+      },
+      "translations": {
+        "fa": "برآورد کردن"
+      },
+      "distractorHints": [
+        "thinking-verb"
+      ]
+    },
+    {
+      "id": "observe",
+      "target": {
+        "text": "observe",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مشاهده کردن"
+      },
+      "distractorHints": [
+        "thinking-verb"
+      ]
+    },
+    {
+      "id": "blame",
+      "target": {
+        "text": "blame",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مقصر دانستن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "embrace",
+      "target": {
+        "text": "embrace",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "در آغوش گرفتن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "swear",
+      "target": {
+        "text": "swear",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قسم خوردن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "offend",
+      "target": {
+        "text": "offend",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رنجاندن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "beg",
+      "target": {
+        "text": "beg",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "التماس کردن"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "handle",
+      "target": {
+        "text": "handle",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رسیدگی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "fund",
+      "target": {
+        "text": "fund",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تأمین مالی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "monitor",
+      "target": {
+        "text": "monitor",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "زیر نظر گرفتن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "launch",
+      "target": {
+        "text": "launch",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "راه‌اندازی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "dismiss",
+      "target": {
+        "text": "dismiss",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اخراج کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "collapse",
+      "target": {
+        "text": "collapse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فرو ریختن"
+      },
+      "distractorHints": [
+        "change-verb"
+      ]
+    },
+    {
+      "id": "emerge",
+      "target": {
+        "text": "emerge",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پدیدار شدن"
+      },
+      "distractorHints": [
+        "change-verb"
+      ]
+    },
+    {
+      "id": "melt",
+      "target": {
+        "text": "melt",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ذوب شدن"
+      },
+      "distractorHints": [
+        "change-verb"
+      ]
+    },
+    {
+      "id": "transform",
+      "target": {
+        "text": "transform",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دگرگون کردن"
+      },
+      "distractorHints": [
+        "change-verb"
+      ]
+    },
+    {
+      "id": "recover",
+      "target": {
+        "text": "recover",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بهبود یافتن"
+      },
+      "distractorHints": [
+        "change-verb"
+      ]
+    },
+    {
+      "id": "defend",
+      "target": {
+        "text": "defend",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "دفاع کردن"
+      },
+      "distractorHints": [
+        "public-action"
+      ]
+    },
+    {
+      "id": "obey",
+      "target": {
+        "text": "obey",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اطاعت کردن"
+      },
+      "distractorHints": [
+        "public-action"
+      ]
+    },
+    {
+      "id": "rescue",
+      "target": {
+        "text": "rescue",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نجات دادن"
+      },
+      "distractorHints": [
+        "public-action"
+      ]
+    },
+    {
+      "id": "threaten",
+      "target": {
+        "text": "threaten",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تهدید کردن"
+      },
+      "distractorHints": [
+        "public-action"
+      ]
+    },
+    {
+      "id": "resist",
+      "target": {
+        "text": "resist",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مقاومت کردن"
+      },
+      "distractorHints": [
+        "public-action"
+      ]
+    },
+    {
+      "id": "wrap",
+      "target": {
+        "text": "wrap",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پیچیدن"
+      },
+      "distractorHints": [
+        "practical-verb"
+      ]
+    },
+    {
+      "id": "sweep",
+      "target": {
+        "text": "sweep",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جارو کردن"
+      },
+      "distractorHints": [
+        "practical-verb"
+      ]
+    },
+    {
+      "id": "dig",
+      "target": {
+        "text": "dig",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کندن"
+      },
+      "distractorHints": [
+        "practical-verb"
+      ]
+    },
+    {
+      "id": "rub",
+      "target": {
+        "text": "rub",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مالیدن"
+      },
+      "distractorHints": [
+        "practical-verb"
+      ]
+    },
+    {
+      "id": "stretch",
+      "target": {
+        "text": "stretch",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کش دادن"
+      },
+      "distractorHints": [
+        "practical-verb"
+      ]
+    },
+    {
+      "id": "grab",
+      "target": {
+        "text": "grab",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قاپیدن"
+      },
+      "distractorHints": [
+        "action-verb"
+      ]
+    },
+    {
+      "id": "drag",
+      "target": {
+        "text": "drag",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "روی زمین کشیدن"
+      },
+      "distractorHints": [
+        "action-verb"
+      ]
+    },
+    {
+      "id": "slip",
+      "target": {
+        "text": "slip",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لیز خوردن"
+      },
+      "distractorHints": [
+        "action-verb"
+      ]
+    },
+    {
+      "id": "stare",
+      "target": {
+        "text": "stare",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خیره شدن"
+      },
+      "distractorHints": [
+        "action-verb"
+      ]
+    },
+    {
+      "id": "chase",
+      "target": {
+        "text": "chase",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تعقیب کردن"
+      },
+      "distractorHints": [
+        "action-verb"
+      ]
+    },
+    {
+      "id": "owe",
+      "target": {
+        "text": "owe",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بدهکار بودن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "deserve",
+      "target": {
+        "text": "deserve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سزاوار بودن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "rely",
+      "target": {
+        "text": "rely",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تکیه کردن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "struggle",
+      "target": {
+        "text": "struggle",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تقلا کردن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "cope",
+      "target": {
+        "text": "cope",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کنار آمدن"
+      },
+      "distractorHints": [
+        "life-action"
+      ]
+    },
+    {
+      "id": "enable",
+      "target": {
+        "text": "enable",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "امکان دادن"
+      },
+      "distractorHints": [
+        "effect-verb"
+      ]
+    },
+    {
+      "id": "generate",
+      "target": {
+        "text": "generate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ایجاد کردن"
+      },
+      "distractorHints": [
+        "effect-verb"
+      ]
+    },
+    {
+      "id": "expose",
+      "target": {
+        "text": "expose",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "در معرض گذاشتن"
+      },
+      "distractorHints": [
+        "effect-verb"
+      ]
+    },
+    {
+      "id": "restrict",
+      "target": {
+        "text": "restrict",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "محدود کردن"
+      },
+      "distractorHints": [
+        "effect-verb"
+      ]
+    },
+    {
+      "id": "isolate",
+      "target": {
+        "text": "isolate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جدا کردن"
+      },
+      "distractorHints": [
+        "effect-verb"
+      ]
+    },
+    {
+      "id": "sensitive",
+      "target": {
+        "text": "sensitive",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "حساس"
+      },
+      "distractorHints": [
+        "attitude"
+      ]
+    },
+    {
+      "id": "willing",
+      "target": {
+        "text": "willing",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مایل"
+      },
+      "distractorHints": [
+        "attitude"
+      ]
+    },
+    {
+      "id": "depressed",
+      "target": {
+        "text": "depressed",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "افسرده"
+      },
+      "distractorHints": [
+        "attitude"
+      ]
+    },
+    {
+      "id": "desperate",
+      "target": {
+        "text": "desperate",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "درمانده"
+      },
+      "distractorHints": [
+        "attitude"
+      ]
+    },
+    {
+      "id": "bold",
+      "target": {
+        "text": "bold",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جسور"
+      },
+      "distractorHints": [
+        "attitude"
+      ]
+    },
+    {
+      "id": "artificial",
+      "target": {
+        "text": "artificial",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مصنوعی"
+      },
+      "distractorHints": [
+        "general-adj"
+      ]
+    },
+    {
+      "id": "constant",
+      "target": {
+        "text": "constant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "همیشگی"
+      },
+      "distractorHints": [
+        "general-adj"
+      ]
+    },
+    {
+      "id": "relevant",
+      "target": {
+        "text": "relevant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مرتبط"
+      },
+      "distractorHints": [
+        "general-adj"
+      ]
+    },
+    {
+      "id": "deliberate",
+      "target": {
+        "text": "deliberate",
+        "pos": "adjective",
+        "spoken": "a deliberate choice"
+      },
+      "translations": {
+        "fa": "عمدی"
+      },
+      "distractorHints": [
+        "general-adj"
+      ]
+    },
+    {
+      "id": "unique",
+      "target": {
+        "text": "unique",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "منحصربه‌فرد"
+      },
+      "distractorHints": [
+        "general-adj"
+      ]
+    },
+    {
+      "id": "raw",
+      "target": {
+        "text": "raw",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خام"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "bitter",
+      "target": {
+        "text": "bitter",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تلخ"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "sticky",
+      "target": {
+        "text": "sticky",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "چسبناک"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "hollow",
+      "target": {
+        "text": "hollow",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "توخالی"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "loose",
+      "target": {
+        "text": "loose",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "شل"
+      },
+      "distractorHints": [
+        "quality"
+      ]
+    },
+    {
+      "id": "steep",
+      "target": {
+        "text": "steep",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پرشیب"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "shallow",
+      "target": {
+        "text": "shallow",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کم‌عمق"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "massive",
+      "target": {
+        "text": "massive",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عظیم"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "vertical",
+      "target": {
+        "text": "vertical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عمودی"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "distant",
+      "target": {
+        "text": "distant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دوردست"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "virtual",
+      "target": {
+        "text": "virtual",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مجازی"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "capable",
+      "target": {
+        "text": "capable",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "توانا"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "realistic",
+      "target": {
+        "text": "realistic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "واقع‌بینانه"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "junior",
+      "target": {
+        "text": "junior",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "رده‌پایین"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "comprehensive",
+      "target": {
+        "text": "comprehensive",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جامع"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "rural",
+      "target": {
+        "text": "rural",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "روستایی"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "urban",
+      "target": {
+        "text": "urban",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "شهری"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "domestic",
+      "target": {
+        "text": "domestic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "داخلی"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "ethnic",
+      "target": {
+        "text": "ethnic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قومی"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "military",
+      "target": {
+        "text": "military",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نظامی"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "nasty",
+      "target": {
+        "text": "nasty",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ناخوشایند"
+      },
+      "distractorHints": [
+        "negative-adj"
+      ]
+    },
+    {
+      "id": "weird",
+      "target": {
+        "text": "weird",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عجیب"
+      },
+      "distractorHints": [
+        "negative-adj"
+      ]
+    },
+    {
+      "id": "homeless",
+      "target": {
+        "text": "homeless",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بی‌خانمان"
+      },
+      "distractorHints": [
+        "negative-adj"
+      ]
+    },
+    {
+      "id": "fake",
+      "target": {
+        "text": "fake",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تقلبی"
+      },
+      "distractorHints": [
+        "negative-adj"
+      ]
+    },
+    {
+      "id": "unconscious",
+      "target": {
+        "text": "unconscious",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بیهوش"
+      },
+      "distractorHints": [
+        "negative-adj"
+      ]
+    },
+    {
+      "id": "nevertheless",
+      "target": {
+        "text": "nevertheless",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "با این حال"
+      },
+      "distractorHints": [
+        "adverb"
+      ]
+    },
+    {
+      "id": "relatively",
+      "target": {
+        "text": "relatively",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "نسبتاً"
+      },
+      "distractorHints": [
+        "adverb"
+      ]
+    },
+    {
+      "id": "otherwise",
+      "target": {
+        "text": "otherwise",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "وگرنه"
+      },
+      "distractorHints": [
+        "adverb"
+      ]
+    },
+    {
+      "id": "somehow",
+      "target": {
+        "text": "somehow",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "به شکلی"
+      },
+      "distractorHints": [
+        "adverb"
+      ]
+    },
+    {
+      "id": "apparently",
+      "target": {
+        "text": "apparently",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "ظاهراً"
+      },
+      "distractorHints": [
+        "adverb"
+      ]
+    },
+    {
+      "id": "besides",
+      "target": {
+        "text": "besides",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "علاوه بر این"
+      },
+      "distractorHints": [
+        "context-adverb"
+      ]
+    },
+    {
+      "id": "elsewhere",
+      "target": {
+        "text": "elsewhere",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "جای دیگر"
+      },
+      "distractorHints": [
+        "context-adverb"
+      ]
+    },
+    {
+      "id": "annually",
+      "target": {
+        "text": "annually",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "سالانه"
+      },
+      "distractorHints": [
+        "context-adverb"
+      ]
+    },
+    {
+      "id": "lately",
+      "target": {
+        "text": "lately",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "اخیراً"
+      },
+      "distractorHints": [
+        "context-adverb"
+      ]
+    },
+    {
+      "id": "overseas",
+      "target": {
+        "text": "overseas",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "در خارج از کشور"
+      },
+      "distractorHints": [
+        "context-adverb"
+      ]
+    }
+  ]
+}
