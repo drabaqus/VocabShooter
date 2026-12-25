@@ -80,6 +80,11 @@ export class FarmService {
     return { coins: this.state.coins - coins, badges: this.state.badges.filter((id) => !badges.includes(id)) };
   }
 
+  /** Coins that do not come from a single answer. */
+  reward(coins: number): void {
+    this.save({ ...this.state, coins: this.state.coins + coins });
+  }
+
   buy(item: { readonly id: string; readonly price: number; readonly level: number }): boolean {
     return this.trySave(buy(this.state, item, this.rules));
   }

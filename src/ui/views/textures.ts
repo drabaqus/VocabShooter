@@ -1,5 +1,5 @@
 import { POWERS, paintShot, trim } from './power';
-import bossUrl from './boss.svg';
+import { BOSS_PICTURES, bossTexture } from './bossPictures';
 import plantsUrl from '../plants.svg';
 import crowUrl from './crow.svg';
 import cannonUrl from './cannon.webp';
@@ -17,7 +17,6 @@ export const TEXTURES = {
   correct: 'box-correct',
   wrong: 'box-wrong',
   golden: 'box-golden',
-  boss: 'boss',
   crow: 'crow',
   plants: 'plants',
 } as const;
@@ -118,7 +117,7 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
       image.src = url;
     });
   };
-  picture(TEXTURES.boss, bossUrl, BOSS.width, BOSS.height, COLORS.boss, () => undefined);
+  for (const [id, url] of Object.entries(BOSS_PICTURES)) picture(bossTexture(id), url, BOSS.width, BOSS.height, COLORS.boss, () => undefined);
   picture(TEXTURES.crow, crowUrl, CROWS.width, CROWS.height, COLORS.crow, () => undefined);
   picture(TEXTURES.plants, plantsUrl, CROWS.plantSize * CROWS.sheetColumns, CROWS.plantSize * CROWS.sheetRows, COLORS.plant, () => undefined);
   for (let i = 0; i < CROWS.sheetColumns - CROWS.firstFlower; i++) {

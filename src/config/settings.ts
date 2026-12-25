@@ -37,6 +37,11 @@ export function levelKey(targetLanguage: string): string {
   return targetLanguage === 'en' ? 'lastLevel' : `lastLevel:${targetLanguage}`;
 }
 
+/** Finished steps of the path, per taught language, since a new one starts with new words. */
+export function pathKey(targetLanguage: string): string {
+  return `path:${targetLanguage}`;
+}
+
 export const ANALYTICS_EVENTS = {
   gameStart: 'game_start',
   gameOver: 'game_over',

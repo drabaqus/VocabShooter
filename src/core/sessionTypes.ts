@@ -31,6 +31,10 @@ export interface SessionState {
   readonly isGolden: boolean;
   /** Right answers the boss still takes; null while there is none. */
   readonly bossHealth: number | null;
+  /** Right answers in a row that still break its shield; 0 when it has none. */
+  readonly bossShield: number;
+  /** How well the options can be read (0..1). */
+  readonly visibility: number;
   /** Null when there is nothing to defend. */
   readonly plantsLeft: number | null;
   /** Null when the round has no time limit. */
@@ -51,9 +55,11 @@ export type SessionEvent =
   /** A mistake cost a plant; comes right after it. */
   | { readonly type: 'raid'; readonly plantsLeft: number }
   | { readonly type: 'bossHit'; readonly health: number }
+  /** The shield took a right answer, or is whole again after a mistake. */
+  | { readonly type: 'shield'; readonly left: number }
   | { readonly type: 'fired'; readonly x: number }
   | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }
   | { readonly type: 'wrong'; readonly lane: number; readonly correctLane: number }
   | { readonly type: 'missed'; readonly correctLane: number }
-  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number; readonly boss: BossResult; readonly plants: PlantsResult };
+  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number; readonly boss: BossResult; readonly bossId: string | null; readonly plants: PlantsResult };

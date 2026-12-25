@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (path and bosses)
+
+- The home screen shows a path of lands with six steps each: normal rounds, farm defence and
+  sprints, with a boss at the end. Each step has a small goal and gives coins. A step that was not
+  reached is played again and costs nothing.
+- Three bosses: the stone one has a shield that breaks after right answers in a row, the ghost makes
+  the options fade, and the whirlwind keeps moving them.
+
+### Changed (path and bosses)
+
+- "Start" plays the next step of the path. The monster of forgetting still ends rounds started from a level, a plot or the garden.
+
 ### Added (account)
 
 - Optional sign-in with Google keeps progress the same on every phone. It can be found in the

@@ -1,5 +1,5 @@
 import { LEARNING_RULES } from '../config/learning';
-import { levelKey, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from '../config/settings';
+import { levelKey, pathKey, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from '../config/settings';
 import { CEFR_LEVELS, mergeDaily, mergeFarm, mergeWords, type LanguageCode } from '../core';
 import { BackupService, type BackupData, type BackupField, type StorageService } from '../services';
 import { readFarm } from '../services/readFarm';
@@ -33,7 +33,7 @@ export interface Backup {
 export function createBackup(storage: StorageService, languages: readonly LanguageCode[]): Backup {
   const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening } = STORAGE_KEYS;
   const service = new BackupService(storage, STORAGE_NAMESPACE, [
-    ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code))]),
+    ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code)), best(pathKey(code))]),
     { key: daily, merge: (a, b) => mergeDaily(readDaily(a, LEARNING_RULES), readDaily(b, LEARNING_RULES)) },
     { key: farm, merge: (a, b, base) => mergeFarm(readFarm(a), readFarm(b), base === undefined ? undefined : readFarm(base)) },
     ...[bestScore, ...Object.values(bestGames)].map(best),

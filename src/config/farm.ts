@@ -23,7 +23,7 @@ export const BADGES: readonly Badge[] = [
   { id: 'five-hundred-words', icon: '🏆', stat: 'words', target: 500 },
 ];
 
-/** Coins only come from learning, so the farm can never grow faster than the player's memory. */
+/** Coins only come from learning, steps of the path included, so the farm can never grow faster than the player's memory. */
 export const FARM_RULES: FarmRules = {
   coinsForNewWord: 1,
   coinsForHarvest: { sprout: 2, bud: 3, flower: 5 },

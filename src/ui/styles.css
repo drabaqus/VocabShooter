@@ -248,3 +248,24 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 
 .primary:disabled { opacity: 0.6; cursor: default; }
 .card a { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 700; }
+
+/* The path on the home screen: steps in a gentle wave, the boss at the end. */
+.path-steps { display: flex; align-items: center; justify-content: space-between; margin: 0 0 4px; padding: 10px 0; list-style: none; }
+.path-steps li {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  font-size: 1.15rem;
+  transform: translateY(7px);
+}
+.path-steps li:nth-child(even) { transform: translateY(-7px); }
+.path-steps .done { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.path-steps .current { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 5px var(--accent-soft); }
+.path-steps .boss { width: 66px; height: 58px; border-radius: 18px; background-position: center; background-repeat: no-repeat; background-size: 48px; }
+.card:has(.path-panel) .mascot-art { width: min(120px, 14svh); }
+.card:has(.path-panel) .mascot { margin-top: 0; }

@@ -49,6 +49,8 @@ export const BOSS = {
   heartsX: 96,
   /** More health than this is written as a number. */
   maxHearts: 3,
+  shieldRadius: 92,
+  shieldLine: 7,
   depth: -1,
   appearMs: 450,
   flashMs: 110,
@@ -144,6 +146,7 @@ export const COLORS = {
   cannon: 0xea7128,
   bullet: 0xffbd20,
   boss: 0x8d79c9,
+  shield: 0x5bb4e5,
   crow: 0x4c5677,
   plant: 0x8bbe29,
 } as const;

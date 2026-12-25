@@ -62,7 +62,10 @@ lets us swap Phaser, storage or hosting without touching it.
 | Card game in the practice tab | add an entry to `CARD_GAMES` in `src/config/games.ts`, its rules in `src/core/`, its screen in `src/ui/`, and register it in `cardGames` in `src/wiring/cards.ts` + best score key and locale texts as above (ADR 0011) |
 | Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + locale text `power.<id>` (ADR 0008) |
 | Way to ask a word | implement `QuestionKind` in `src/core/questions/`, register it; the UI only reads the fields of `Question` (ADR 0008) |
-| Boss, golden word, swapping options, how often | edit `src/config/variety.ts`; the boss picture is `src/ui/views/boss.svg` |
+| Golden word, swapping options, how often | edit `src/config/variety.ts` |
+| Boss | add an entry to `BOSSES` in `src/config/bosses.ts`, its picture `src/ui/views/bosses/<id>.svg` + locale texts `boss.<id>` and `news.boss.<id>` (ADR 0014) |
+| Land of the path | add an entry at the end of `LANDS` in `src/config/path.ts` + locale text `land.<id>` |
+| Kind of step | add an entry to `STEP_KINDS` in `src/config/path.ts`, its round in `src/wiring/rounds.ts` + locale texts `step.<id>` and `step.<id>.goal` |
 | Word that sounds like or is spelled like two | add it to `soundAlike` or `twoSpellings` in `src/config/variety.ts` |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
 | Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |

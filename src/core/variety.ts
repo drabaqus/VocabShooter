@@ -8,10 +8,16 @@ export interface VarietyRules {
   readonly goldenFactor: number;
   /** The golden question is one of the first ones, up to this many. */
   readonly goldenWithin: number;
+  /** Names its picture and texts. */
+  readonly bossId: string;
   /** Right answers that defeat the boss, which also ends the round. */
   readonly bossHealth: number;
   /** Whether it is there for the whole round instead of the last questions, as many as its health. */
   readonly bossFromStart: boolean;
+  /** Right answers in a row that break its shield before it loses health; 0 for none. */
+  readonly bossShield: number;
+  /** The boss makes options fade: when, as positions in the fall (0..1), and how much is left. */
+  readonly fade: { readonly from: number; readonly to: number; readonly least: number } | null;
   readonly bossPoints: number;
   /** Shorter rounds have no boss. */
   readonly minWordsForBoss: number;

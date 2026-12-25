@@ -70,10 +70,10 @@ export class GameScene extends Phaser.Scene {
       if (this.sayPrompt()) this.busyPointer = pointer;
     });
     this.skip = new SkipButton(this, this.deps.text, theme, (pointer) => this.skipListening(pointer));
-    this.boss = new Boss(this, this.deps.text, theme);
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
+    this.boss = new Boss(this, this.deps.text, theme, this.session.bossId);
     this.crows = new Crows(this, this.lanes, this.session.plants);
     this.meter = new PowerMeter(this, theme, this.session.streakForPower);
     this.banner = new Banner(this, this.deps.text, theme);
@@ -104,7 +104,7 @@ export class GameScene extends Phaser.Scene {
     const state = this.session.state;
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
-    const rowY = this.targets.place(state.progress, state.centres);
+    const rowY = this.targets.place(state.progress, state.centres, state.visibility);
     this.boss.follow(rowY);
     this.crows.follow(rowY, state.centres, state.removed, time);
     this.meter.update(state.powerCharge, state.power?.icon ?? null);
@@ -181,7 +181,7 @@ export class GameScene extends Phaser.Scene {
         case 'question':
           this.field.setPrompt(e.question.prompt, e.question.caption);
           this.targets.setQuestion(e.question, this.session.state.isGolden);
-          this.targets.place(0, this.session.state.centres);
+          this.targets.place(0, this.session.state.centres, 1);
           this.crows.arrive();
           if (this.session.state.isGolden) news.push('news.golden');
           this.skip.show(this.sayPrompt());
@@ -193,11 +193,15 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'boss':
           this.playSound('boss');
-          this.boss.appear(e.health);
-          news.push('news.boss');
+          this.boss.appear(e.health, this.session.state.bossShield);
+          news.push(`news.boss.${this.session.bossId}`);
           break;
         case 'raid':
           this.playSound('caw');
+          break;
+        case 'shield':
+          this.boss.setShield(this.session.state.bossHealth ?? 0, e.left);
+          if (e.left === 0) news.push('news.shieldDown');
           break;
         case 'bossHit':
           this.boss.takeHit(e.health);
