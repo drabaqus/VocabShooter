@@ -5,6 +5,7 @@ import type { ShareOutcome } from '../services/ShareService';
 import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
 import type { SayWord } from './listenButton';
+import { feedbackPanel, type Feedback } from './feedbackPanel';
 import { mascot } from './mascot';
 import { pathMap, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
@@ -31,6 +32,8 @@ export interface GameResult {
   readonly boss: BossResult;
   readonly bossId: string | null;
   readonly plants: PlantsResult;
+  /** Set at moments worth asking the player what they think. */
+  readonly feedback: Feedback | null;
 }
 
 export interface StepOutcome {
@@ -107,7 +110,7 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
+    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges, feedback } = result;
     this.showScreen([
       el('h2', this.text.t(titleKey)),
       ...(step === null ? [] : [el('p', step.isPassed ? this.text.t('step.reward', { coins: step.reward }) : step.goal, 'due')]),
@@ -120,6 +123,7 @@ export class Menu {
       ...bloomedWords(this.text, bloomed),
       dailyPanel(this.text, progress),
       ...missedWords(this.text, missed, say),
+      ...(feedback === null ? [] : [feedbackPanel(this.text, feedback)]),
     ], { actions: [button(this.text.t(step === null ? 'gameOver.playAgain' : step.isPassed ? 'step.next' : 'step.again'), 'primary', onPlay), shareButton(this.text, onShare)], hasTabs: true });
   }
 

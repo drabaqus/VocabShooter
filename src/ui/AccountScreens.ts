@@ -20,7 +20,7 @@ export class AccountScreens {
     private readonly menu: Menu,
     private readonly text: UiText,
     private readonly flow: AccountFlow,
-    private readonly facts: { readonly minAge: number; readonly contactUrl: string },
+    private readonly facts: { readonly minAge: number; readonly contactUrl: string; readonly contactEmail: string },
     /** The progress in memory is out of date; starts the app again. */
     private readonly onProgressChanged: () => void,
   ) {}
@@ -71,7 +71,7 @@ export class AccountScreens {
 
   privacy(onBack: () => void): void {
     const { text } = this;
-    const contact = Object.assign(document.createElement('a'), { href: this.facts.contactUrl, textContent: text.t('privacy.link'), target: '_blank', rel: 'noopener' });
+    const contact = Object.assign(document.createElement('a'), { href: this.facts.contactUrl, textContent: text.t('privacy.link', { email: this.facts.contactEmail }) });
     this.menu.showScreen([
       el('h2', text.t('privacy.title')),
       ...PRIVACY_PARTS.map((id) => {

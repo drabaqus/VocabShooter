@@ -6,7 +6,8 @@ import './ui/farm.css';
 
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
-import { CONTACT_URL, MIN_ACCOUNT_AGE } from './config/firebase';
+import { CONTACT_EMAIL } from './config/contact';
+import { MIN_ACCOUNT_AGE } from './config/firebase';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
 import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
@@ -18,6 +19,7 @@ import {
   downloadInBrowser,
   FarmService,
   LocalStorageService,
+  mailLink,
   NoopAnalyticsService,
   oneOf,
   score,
@@ -45,6 +47,7 @@ import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, le
 import { createBrowserBackStack } from './ui/BackStack';
 import { accountButton, type AccountActions } from './ui/accountPanel';
 import { AccountScreens } from './ui/AccountScreens';
+import type { Feedback } from './ui/feedbackPanel';
 import { restoreButton } from './ui/backupPanel';
 import { createGame } from './ui/createGame';
 import type { RoundResult } from './ui/GameScene';
@@ -170,6 +173,10 @@ async function main(): Promise<void> {
   const [sampleWord = ''] = spokenById.values();
   const answerOf = (item: WordItem) => item.translations[text.lang] ?? '';
   const goalName = () => text.t(`goal.${goal()}`);
+  const feedback: Feedback = {
+    email: CONTACT_EMAIL,
+    link: () => mailLink(CONTACT_EMAIL, text.t('feedback.subject'), text.t('feedback.letter', { level: level(), steps: prefs.get('path'), device: navigator.userAgent })),
+  };
   const backStack = createBrowserBackStack();
   let kind: RoundKind = { type: 'normal' };
   const placementAnswers: boolean[] = [];
@@ -249,7 +256,7 @@ async function main(): Promise<void> {
     const missed = played.filter((item) => round.missed.has(item.id))
       .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
     const titleKey = step !== null ? (!step.isPassed ? 'step.failed' : boss === 'defeated' ? 'step.landDone' : 'step.passed') : gameId === null ? 'gameOver.title' : `game.${gameId}`;
-    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges], feedback: step !== null && boss === 'defeated' ? feedback : null };
     const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
     return () => menu.showGameOver(result, say, again, () => sharing.share(message));
   }
@@ -321,7 +328,7 @@ async function main(): Promise<void> {
     replacePlayer: () => account.replacePlayer(),
     cancelSignIn: () => account.cancelSignIn(),
     delete: () => account.delete(),
-  }, { minAge: MIN_ACCOUNT_AGE, contactUrl: CONTACT_URL }, restart);
+  }, { minAge: MIN_ACCOUNT_AGE, contactUrl: mailLink(CONTACT_EMAIL), contactEmail: CONTACT_EMAIL }, restart);
   const openSettings = (): void => nav.openPage('settings');
   const accountActions: AccountActions = {
     isSignedIn: () => account.isSignedIn(),
@@ -414,6 +421,7 @@ async function main(): Promise<void> {
       open: (content) => openBackup(content, openSettings),
     },
     account: accountActions,
+    feedback,
     app,
     waterGarden: () => {
       playSound('water');

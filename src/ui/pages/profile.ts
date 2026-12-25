@@ -1,4 +1,5 @@
 import { el } from '../dom';
+import { feedbackPanel } from '../feedbackPanel';
 import { dailyPanel, wordsBar } from '../progressPanel';
 import type { MenuPage, PageContext } from './MenuPage';
 
@@ -35,6 +36,7 @@ export const profilePage: MenuPage = {
       facts(ctx, strong),
       levels,
       el('p', ctx.text.t('profile.strongMeaning'), 'muted small'),
+      feedbackPanel(ctx.text, ctx.feedback),
     ];
   },
 };

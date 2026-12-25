@@ -85,6 +85,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | New saved value | add its key to `STORAGE_KEYS` and say in `src/wiring/backup.ts` how two devices are merged (ADR 0012) |
 | Another server or database | implement `CloudBackend` in `src/services/cloud/` and load it in `src/wiring/account.ts`; `core` and `ui` unchanged (ADR 0013) |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
+| Contact address | `src/config/contact.ts`; the questions players get are locale text `feedback.letter` |
 | Another way to sign in | add it to `AccountService` in `src/services/cloud/`; the game works signed out by default |
 | Who may read or write online data | `firestore.rules`; changes only count after the owner publishes them in the Firebase console |
 | What is saved for playing offline | `offline/plugin.ts`; new files of the build are included by themselves (ADR 0015) |

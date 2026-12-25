@@ -14,3 +14,4 @@ export { WebShareService, type ShareOutcome, type ShareService } from './ShareSe
 export { BackupService, type BackupData, type BackupField } from './BackupService';
 export { downloadInBrowser, WebFileService, type FileOutcome, type FileService } from './FileService';
 export { WebAppService, type AppService } from './AppService';
+export { mailLink } from './mailLink';
