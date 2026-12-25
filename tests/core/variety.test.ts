@@ -65,6 +65,50 @@ describe('boss', () => {
   });
 });
 
+describe('boss with a shield', () => {
+  const stone = { bossId: 'stone', minWordsForBoss: 0, bossFromStart: true, bossHealth: 2, bossShield: 2 };
+
+  it('loses health only after the shield is broken', () => {
+    const { of } = playRound(stone, () => true);
+    expect(of('shield').map((e) => e.left)).toEqual([1, 0]);
+    expect(of('bossHit').map((e) => e.health)).toEqual([1, 0]);
+    expect(of('gameOver')[0]).toMatchObject({ boss: 'defeated', bossId: 'stone', correct: 4 });
+  });
+
+  it('has a whole shield again after a mistake, but not once it is broken', () => {
+    const { of } = playRound(stone, (i) => i !== 1 && i !== 4, 7);
+    expect(of('shield').map((e) => e.left)).toEqual([1, 2, 1, 0]);
+    expect(of('gameOver')[0]).toMatchObject({ boss: 'defeated' });
+  });
+});
+
+describe('fading options', () => {
+  const lowest = (variety: Partial<VarietyRules>) => {
+    const rules = { ...RULES, wordsPerRound: 2 };
+    const session = new GameSession(classicMode, { items: ITEMS, nativeLanguage: 'fa', rules, rng: createSeededRng(1), variety: { ...PLAIN_VARIETY, ...variety } });
+    session.start();
+    const seen = [session.state.visibility];
+    while (session.state.phase === 'falling') {
+      session.tick(20);
+      if (session.state.phase === 'falling') seen.push(session.state.visibility);
+    }
+    return { seen, after: session.state.visibility };
+  };
+  const fade = { from: 0.3, to: 0.6, least: 0.1 };
+
+  it('can be read first, then fade, and come back with the result', () => {
+    const { seen, after } = lowest({ fade, bossFromStart: true, minWordsForBoss: 0 });
+    expect(seen[0]).toBe(1);
+    expect(Math.min(...seen)).toBeCloseTo(0.1);
+    expect([...seen].sort((a, b) => b - a)).toEqual(seen);
+    expect(after).toBe(1);
+  });
+
+  it('stay readable without the boss', () => {
+    expect(Math.min(...lowest({ fade }).seen)).toBe(1);
+  });
+});
+
 describe('golden question', () => {
   it('is worth more, once per round', () => {
     const points = (goldenFactor: number) => playRound({ goldenFactor }, () => true).of('correct').map((e) => e.points);

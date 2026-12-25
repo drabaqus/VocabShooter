@@ -63,9 +63,12 @@ export class TargetRow {
     this.row.setVisible(true);
   }
 
-  /** Where the row is, and each option in it. Returns the row's y. */
-  place(progress: number, centres: readonly number[]): number {
-    this.slots.forEach(({ root }, lane) => root.setX(this.lanes.toPixelX(centres[lane] ?? lane + 0.5)));
+  /** Where the row is, each option in it, and how well they can be read (0..1). Returns the row's y. */
+  place(progress: number, centres: readonly number[], visibility: number): number {
+    this.slots.forEach(({ root, label }, lane) => {
+      root.setX(this.lanes.toPixelX(centres[lane] ?? lane + 0.5));
+      label.setAlpha(visibility);
+    });
     this.row.setY(this.lanes.fallY(progress));
     return this.row.y;
   }

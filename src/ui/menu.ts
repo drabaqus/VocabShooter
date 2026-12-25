@@ -6,12 +6,15 @@ import { button, el } from './dom';
 import { earnedBadges } from './farmPanel';
 import type { SayWord } from './listenButton';
 import { mascot } from './mascot';
+import { pathMap, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
 import { soundButton, type SoundSwitch } from './soundButton';
 import { bloomedWords, dailyPanel, missedWords, type MissedWord } from './progressPanel';
 
 export interface GameResult {
   readonly titleKey: string;
+  /** Null when the game was not a step of the path. */
+  readonly step: StepOutcome | null;
   readonly score: number;
   readonly correct: number;
   readonly answered: number;
@@ -26,12 +29,22 @@ export interface GameResult {
   /** Ids of badges earned in this round. */
   readonly badges: readonly string[];
   readonly boss: BossResult;
+  readonly bossId: string | null;
   readonly plants: PlantsResult;
+}
+
+export interface StepOutcome {
+  readonly isPassed: boolean;
+  /** Extra coins for the step. */
+  readonly reward: number;
+  /** Shown when it was not reached. */
+  readonly goal: string;
 }
 
 export interface HomeInfo {
   /** Goal and level, ready to show. */
-  readonly path: string;
+  readonly plan: string;
+  readonly map: PathView;
   readonly coins: number;
   readonly isFirstVisit: boolean;
   /** Words waiting for review, in all levels. */
@@ -56,18 +69,18 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart({ path, coins, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void): void {
+  showStart({ plan, map, coins, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void): void {
     const facts = el('div', '', 'home-facts');
     this.homeFacts = facts;
-    facts.append(el('span', path), el('span', this.text.t('home.coins', { coins })));
+    facts.append(el('span', plan), el('span', this.text.t('home.coins', { coins })));
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
     const words = isFirstVisit ? 'menu.howToPlay' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
     this.showScreen([
       facts,
-      el('h1', this.text.t('app.title')),
+      ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
       mascot(this.text.t(words, { due })),
-      ...(isFirstVisit ? [] : [dailyPanel(this.text, progress)]),
+      ...(isFirstVisit ? [] : [pathMap(this.text, map), dailyPanel(this.text, progress)]),
     ], { actions: [button(this.text.t('menu.play'), 'primary', onPlay)], hasTabs: true });
   }
 
@@ -92,19 +105,20 @@ export class Menu {
   }
 
   showGameOver(result: GameResult, say: SayWord, onPlay: () => void, onShare: () => Promise<ShareOutcome>): void {
-    const { titleKey, boss, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
+    const { titleKey, step, boss, bossId, plants, score, correct, answered, bestScore, isNewBest, progress, missed, bloomed, coins, badges } = result;
     this.showScreen([
       el('h2', this.text.t(titleKey)),
+      ...(step === null ? [] : [el('p', step.isPassed ? this.text.t('step.reward', { coins: step.reward }) : step.goal, 'due')]),
       el('p', this.text.t('gameOver.correct', { correct, total: answered }), 'big'),
       el('p', `${this.text.t('gameOver.score', { score })} · ${this.text.t(isNewBest ? 'gameOver.newBest' : 'menu.bestScore', { score: bestScore })}`, 'muted'),
-      ...(boss === null ? [] : [el('p', this.text.t(`gameOver.boss.${boss}`), 'due')]),
+      ...(boss === null ? [] : [el('p', this.text.t(`gameOver.boss.${boss}`, { boss: this.text.t(`boss.${bossId}`) }), 'due')]),
       ...(plants === null ? [] : [el('p', this.text.t(plants.saved === plants.total ? 'gameOver.plants.all' : 'gameOver.plants', plants), 'due')]),
       ...(coins > 0 ? [el('p', this.text.t('gameOver.coins', { coins }), 'coins')] : []),
       ...earnedBadges(this.text, badges),
       ...bloomedWords(this.text, bloomed),
       dailyPanel(this.text, progress),
       ...missedWords(this.text, missed, say),
-    ], { actions: [button(this.text.t('gameOver.playAgain'), 'primary', onPlay), shareButton(this.text, onShare)], hasTabs: true });
+    ], { actions: [button(this.text.t(step === null ? 'gameOver.playAgain' : step.isPassed ? 'step.next' : 'step.again'), 'primary', onPlay), shareButton(this.text, onShare)], hasTabs: true });
   }
 
   showError(messageKey: string): void {

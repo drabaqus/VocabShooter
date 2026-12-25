@@ -40,7 +40,7 @@ import { isCardGame, PRACTICE_GAME_LIST, type CardGameId, type PracticeGameId } 
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
-import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, wordMemoryKey } from './config/settings';
+import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, pathKey, wordMemoryKey } from './config/settings';
 import { createBrowserBackStack } from './ui/BackStack';
 import { accountButton, type AccountActions } from './ui/accountPanel';
 import { AccountScreens } from './ui/AccountScreens';
@@ -49,7 +49,8 @@ import { createGame } from './ui/createGame';
 import type { RoundResult } from './ui/GameScene';
 import { button, el } from './ui/dom';
 import { GameFlow } from './ui/GameFlow';
-import { Menu } from './ui/menu';
+import { Menu, type StepOutcome } from './ui/menu';
+import { stepGoal } from './ui/pathMap';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
 import { menuPages, type PageContext, type WordInfo } from './ui/pages';
 import { TabNav } from './ui/TabNav';
@@ -59,11 +60,12 @@ import { createFarmWords } from './wiring/farmWords';
 import { loadFirebase, PlayerAccount } from './wiring/account';
 import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
+import { isStepPassed, pathView, rewardFor, stepAt } from './wiring/path';
 import { loadLanguageChoice } from './wiring/language';
 import { createRound, type RoundKind } from './wiring/rounds';
 
 /** How a game ended; boss and plants only where there were any. */
-type RoundScore = Pick<RoundResult, 'score' | 'correct' | 'answered'> & Partial<Pick<RoundResult, 'boss' | 'plants'>>;
+type RoundScore = Pick<RoundResult, 'score' | 'correct' | 'answered'> & Partial<Pick<RoundResult, 'boss' | 'bossId' | 'plants'>>;
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
 async function main(): Promise<void> {
@@ -119,6 +121,7 @@ async function main(): Promise<void> {
     listening: oneOf<ListeningChoice>(STORAGE_KEYS.listening, LISTENING_CHOICES, 'on'),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: score(STORAGE_KEYS.bestScore),
+    path: score(pathKey(targetLanguage)),
     sprint: score(STORAGE_KEYS.bestGames.sprint),
     battle: score(STORAGE_KEYS.bestGames.battle),
     defence: score(STORAGE_KEYS.bestGames.defence),
@@ -206,11 +209,7 @@ async function main(): Promise<void> {
     onGameOver: (result) => {
       endRound(result, mode.id);
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
-      const finished = kind;
-      const showResult = finished.type === 'game'
-        ? resultScreen(finished.id, result, () => startRound(finished))
-        : resultScreen(null, result, () => startRound({ type: 'normal' }));
-      flow.finish(showResult);
+      flow.finish(roundResult(kind, result));
     },
   });
 
@@ -220,8 +219,22 @@ async function main(): Promise<void> {
     account.save();
   }
 
+  function roundResult(finished: RoundKind, result: RoundResult): () => void {
+    if (finished.type === 'game') return resultScreen(finished.id, result, () => startRound(finished));
+    if (finished.type !== 'step') return resultScreen(null, result, () => startRound({ type: 'normal' }));
+    const step = stepAt(finished.done);
+    const isPassed = isStepPassed(step, result);
+    const outcome: StepOutcome = { isPassed, reward: rewardFor(step), goal: stepGoal(text, pathView(finished.done)) };
+    if (isPassed) {
+      farm.reward(outcome.reward);
+      prefs.set('path', Math.max(prefs.get('path'), finished.done + 1));
+    }
+    const gameId = step.kind === 'normal' ? null : step.kind === 'boss' ? 'battle' : step.kind;
+    return resultScreen(gameId, result, play, outcome);
+  }
+
   /** Saves a new best score; the screen itself is drawn when the returned function runs. */
-  function resultScreen(gameId: PracticeGameId | null, { score: points, correct, answered, boss = null, plants = null }: RoundScore, again: () => void): () => void {
+  function resultScreen(gameId: PracticeGameId | null, { score: points, correct, answered, boss = null, bossId = null, plants = null }: RoundScore, again: () => void, step: StepOutcome | null = null): () => void {
     const record = gameId ?? 'best';
     const isNewBest = points > prefs.get(record);
     if (isNewBest) prefs.set(record, points);
@@ -229,14 +242,16 @@ async function main(): Promise<void> {
     const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
     const missed = played.filter((item) => round.missed.has(item.id))
       .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
-    const result = { titleKey: gameId === null ? 'gameOver.title' : `game.${gameId}`, boss, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+    const titleKey = step !== null ? (!step.isPassed ? 'step.failed' : boss === 'defeated' ? 'step.landDone' : 'step.passed') : gameId === null ? 'gameOver.title' : `game.${gameId}`;
+    const result = { titleKey, step, boss, bossId, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
     const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
     return () => menu.showGameOver(result, say, again, () => sharing.share(message));
   }
 
   const showStart = (): void => {
     menu.showStart({
-      path: text.t(languages.length > 1 ? 'menu.path.language' : 'menu.path', { goal: goalName(), level: level() }),
+      map: pathView(prefs.get('path')),
+      plan: text.t(languages.length > 1 ? 'menu.path.language' : 'menu.path', { goal: goalName(), level: level() }),
       coins: farm.view().coins,
       isFirstVisit: !progress.hasAnswers(),
       due: progress.summary(library.allWords().map((item) => item.id)).due,
@@ -248,8 +263,9 @@ async function main(): Promise<void> {
   };
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
 
+  /** The next step of the path. */
   function play(): void {
-    startRound({ type: 'normal' });
+    startRound({ type: 'step', done: prefs.get('path') });
   }
 
   function startRound(next: RoundKind): void {

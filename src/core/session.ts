@@ -59,6 +59,8 @@ export class GameSession {
       powerCharge: 0,
       isGolden: false,
       bossHealth: null,
+      bossShield: 0,
+      visibility: 1,
       timeLeftMs: ctx.rules.timeLimitMs ?? null,
       plantsLeft: variety?.plants || null,
     };
@@ -81,6 +83,11 @@ export class GameSession {
   /** 0 when there is nothing to defend. */
   get plants(): number {
     return this.ctx.variety?.plants ?? 0;
+  }
+
+  /** Empty when this round has no twists. */
+  get bossId(): string {
+    return this.ctx.variety?.bossId ?? '';
   }
 
   start(): SessionEvent[] {
@@ -146,7 +153,7 @@ export class GameSession {
     });
     const hits = [...this.s.hits];
     const hitsNeeded = this.s.question?.hitsNeeded ?? Infinity;
-    this.s = { ...this.s, progress, centres, bullets: step.flying, hits, timeLeftMs };
+    this.s = { ...this.s, progress, centres, bullets: step.flying, hits, timeLeftMs, visibility: this.visibilityAt(progress) };
     for (const lane of step.hitLanes) {
       const count = (hits[lane] ?? 0) + 1;
       hits[lane] = count;
@@ -188,10 +195,23 @@ export class GameSession {
 
   private hitBoss(): SessionEvent[] {
     if (this.s.bossHealth === null) return [];
+    if (this.s.bossShield > 0) return this.setShield(this.s.bossShield - 1);
     const health = this.s.bossHealth - 1;
     this.s = { ...this.s, bossHealth: health };
     if (health === 0) this.s = { ...this.s, score: this.s.score + (this.ctx.variety?.bossPoints ?? 0) };
     return [{ type: 'bossHit', health }];
+  }
+
+  private setShield(bossShield: number): SessionEvent[] {
+    this.s = { ...this.s, bossShield };
+    return [{ type: 'shield', left: bossShield }];
+  }
+
+  private visibilityAt(progress: number): number {
+    const fade = this.ctx.variety?.fade ?? null;
+    if (fade === null || this.s.bossHealth === null) return 1;
+    const share = Math.min(1, Math.max(0, (progress - fade.from) / (fade.to - fade.from)));
+    return 1 - share * (1 - fade.least);
   }
 
   private isRoundDone(): boolean {
@@ -202,16 +222,19 @@ export class GameSession {
   private countMistake(): SessionEvent[] {
     this.s = { ...this.s, streak: 0, powerCharge: 0 };
     this.enterFeedback(this.rules.mistakeFeedbackMs);
-    if (!this.s.plantsLeft) return [];
+    // A broken shield stays broken.
+    const fullShield = this.ctx.variety?.bossShield ?? 0;
+    const shield = this.s.bossShield > 0 && this.s.bossShield < fullShield ? this.setShield(fullShield) : [];
+    if (!this.s.plantsLeft) return shield;
     const plantsLeft = this.s.plantsLeft - 1;
     this.s = { ...this.s, plantsLeft };
-    return [{ type: 'raid', plantsLeft }];
+    return [...shield, { type: 'raid', plantsLeft }];
   }
 
   private enterFeedback(durationMs: number): void {
     // Options that were passing each other finish first, so the result can be read.
     const centres = positionsAt(this.s.progress, this.rules.laneCount, this.swaps, true);
-    this.s = { ...this.s, phase: 'feedback', bullets: [], centres };
+    this.s = { ...this.s, phase: 'feedback', bullets: [], centres, visibility: 1 };
     this.feedbackLeftMs = durationMs;
   }
 
@@ -230,8 +253,9 @@ export class GameSession {
     this.fireCooldownMs = rules.firstShotDelayMs;
     this.swaps = variety === undefined || questionIndex < variety.firstSwapQuestion ? [] : planSwaps(rules.laneCount, variety, rng);
     const bossHealth = questionIndex === this.bossIndex ? (variety?.bossHealth ?? null) : this.s.bossHealth;
+    const bossShield = questionIndex === this.bossIndex ? (variety?.bossShield ?? 0) : this.s.bossShield;
     this.s = {
-      ...this.s, phase: 'falling', question, questionIndex, progress: 0, bullets: [], power, bossHealth,
+      ...this.s, phase: 'falling', question, questionIndex, progress: 0, bossShield, visibility: 1, bullets: [], power, bossHealth,
       hits: new Array<number>(rules.laneCount).fill(0),
       centres: positionsAt(0, rules.laneCount, []),
       removed: removedOptions(power, question.correctLane, rules.laneCount, rng),
@@ -249,6 +273,6 @@ export class GameSession {
     this.s = { ...this.s, phase: 'over', bullets: [] };
     const boss = bossHealth === null ? null : bossHealth === 0 ? 'defeated' : 'escaped';
     const plants = plantsLeft === null ? null : { saved: plantsLeft, total: this.ctx.variety?.plants ?? 0 };
-    return [{ type: 'gameOver', score, correct, answered, boss, plants }];
+    return [{ type: 'gameOver', score, correct, answered, boss, bossId: boss && (this.ctx.variety?.bossId ?? null), plants }];
   }
 }
