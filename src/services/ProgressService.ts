@@ -1,6 +1,7 @@
-import { addCorrectAnswer, correctToday, currentStreak, dayNumber, NO_PROGRESS, shieldsInUse, type DailyProgress } from '../core/learning/daily';
+import { addCorrectAnswer, correctToday, currentStreak, dayNumber, shieldsInUse, type DailyProgress } from '../core/learning/daily';
 import { plantOf, type Plant } from '../core/learning/garden';
-import { DAY_MS, isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
+import { isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
+import { readDaily, readWords } from './readProgress';
 import type { StorageService } from './StorageService';
 
 export interface Clock {
@@ -22,25 +23,6 @@ export interface ProgressSummary {
   readonly total: number;
 }
 
-const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
-const hasNumbers = (v: unknown, keys: readonly string[]): boolean => isRecord(v) && keys.every((k) => Number.isFinite(v[k]));
-
-type SavedRecord = Omit<WordRecord, 'correct' | 'lastCorrect'> & Partial<Pick<WordRecord, 'correct' | 'lastCorrect'>>;
-const isSavedRecord = (v: unknown): v is SavedRecord =>
-  hasNumbers(v, ['firstSeen', 'lastSeen', 'dueAt', 'stabilityDays', 'lapses']);
-
-/** Records saved before answers were counted get the least their other numbers prove. */
-function upgrade(saved: SavedRecord, rules: LearningRules): WordRecord {
-  return {
-    ...saved,
-    correct: Number.isFinite(saved.correct) ? (saved.correct ?? 0) : Number(saved.stabilityDays > 0),
-    lastCorrect: typeof saved.lastCorrect === 'boolean' ? saved.lastCorrect : saved.dueAt - saved.lastSeen > (rules.firstStabilityDays * DAY_MS) / 2,
-  };
-}
-
-type SavedDaily = Omit<DailyProgress, 'shields'> & { readonly shields?: number | undefined };
-const isDaily = (v: unknown): v is SavedDaily => hasNumbers(v, ['day', 'correct', 'streak', 'goalDay']);
-
 /**
  * Keeps the player's word memory and daily progress, and saves them through StorageService.
  * All rules live in core/learning; syncing to a server later only needs another StorageService.
@@ -55,18 +37,12 @@ export class ProgressService implements LearningView {
     private rules: LearningRules,
     private readonly keys: { readonly words: string; readonly daily: string },
   ) {
-    this.daily = this.withShields({ ...NO_PROGRESS, shields: undefined });
+    this.daily = readDaily(null, this.rules);
   }
 
-  /** Damaged entries are dropped, so bad saved data can never stop the game. */
   async load(): Promise<void> {
-    const words = await this.storage.load<unknown>(this.keys.words);
-    const daily = await this.storage.load<unknown>(this.keys.daily);
-    this.words = new Map(
-      Object.entries(isRecord(words) ? words : {}).flatMap(([id, saved]) =>
-        isSavedRecord(saved) ? [[id, upgrade(saved, this.rules)] as const] : []),
-    );
-    this.daily = this.withShields(isDaily(daily) ? daily : { ...NO_PROGRESS, shields: undefined });
+    this.words = new Map(Object.entries(readWords(await this.storage.load<unknown>(this.keys.words), this.rules)));
+    this.daily = readDaily(await this.storage.load<unknown>(this.keys.daily), this.rules);
   }
 
   /** Saved after every answer, so closing the tab mid-game loses nothing. */
@@ -135,12 +111,6 @@ export class ProgressService implements LearningView {
     for (const record of this.words.values()) if (!record.fromTest && this.dayOf(record.firstSeen) === today) introduced += 1;
     const portions = 1 + Math.floor(correctToday(this.daily, today) / this.rules.dailyGoal);
     return Math.max(0, this.rules.newWordsPerDay * portions - introduced);
-  }
-
-  /** Progress saved before shields existed gets the first one too. */
-  private withShields(saved: SavedDaily): DailyProgress {
-    const shields = hasNumbers(saved, ['shields']) ? (saved.shields ?? 0) : this.rules.firstShields;
-    return { ...saved, shields: Math.min(this.rules.maxShields, Math.max(0, shields)) };
   }
 
   today(): number {

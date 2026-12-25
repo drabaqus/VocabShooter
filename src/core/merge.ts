@@ -1,0 +1,52 @@
+import type { FarmState } from './farm';
+import type { DailyProgress, WordRecord } from './learning';
+
+/** Joining the progress of two devices. Nothing earned on either of them is lost. */
+
+export type WordMemory = Readonly<Record<string, WordRecord>>;
+
+/** The device that asked a word last knows best how well it is remembered. */
+export function mergeWords(a: WordMemory, b: WordMemory): WordMemory {
+  const merged = new Map(Object.entries(a));
+  for (const [id, record] of Object.entries(b)) {
+    const other = merged.get(id);
+    const latest = other === undefined || record.lastSeen > other.lastSeen ? record : other;
+    merged.set(id, { ...latest, firstSeen: Math.min(record.firstSeen, other?.firstSeen ?? record.firstSeen) });
+  }
+  return Object.fromEntries(merged);
+}
+
+export function mergeDaily(a: DailyProgress, b: DailyProgress): DailyProgress {
+  const [early, late] = a.goalDay <= b.goalDay ? [a, b] : [b, a];
+  const latest = a.day === b.day ? { day: a.day, correct: Math.max(a.correct, b.correct) } : a.day > b.day ? a : b;
+  // Days without a goal between the two streaks; shields may bridge them, as on one device.
+  const gap = Math.max(0, late.goalDay - late.streak - early.goalDay);
+  const isJoined = early.streak > 0 && gap <= early.shields;
+  return {
+    day: latest.day,
+    correct: latest.correct,
+    goalDay: late.goalDay,
+    streak: isJoined ? Math.max(late.streak, late.goalDay - early.goalDay - gap + early.streak) : late.streak,
+    shields: Math.max(late.shields, early.shields - (isJoined ? gap : 0)),
+  };
+}
+
+const union = (a: readonly string[], b: readonly string[]): string[] => [...new Set([...a, ...b])];
+
+/** Takes the higher number instead of the sum, so restoring twice never pays. */
+export function mergeFarm(a: FarmState, b: FarmState): FarmState {
+  const latest = b.ordersDay > a.ordersDay ? b : a;
+  const plotIds = union(Object.keys(a.plotFlowers), Object.keys(b.plotFlowers));
+  return {
+    coins: Math.max(a.coins, b.coins),
+    owned: union(a.owned, b.owned),
+    mostFlowers: Math.max(a.mostFlowers, b.mostFlowers),
+    ordersDay: latest.ordersDay,
+    orders: latest.orders,
+    plots: union(a.plots, b.plots),
+    plotFlowers: Object.fromEntries(plotIds.map((id) => [id, Math.max(a.plotFlowers[id] ?? 0, b.plotFlowers[id] ?? 0)])),
+    watered: Math.max(a.watered, b.watered),
+    ordersDone: Math.max(a.ordersDone, b.ordersDone),
+    badges: union(a.badges, b.badges),
+  };
+}

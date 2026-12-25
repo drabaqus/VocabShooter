@@ -11,3 +11,5 @@ export { createWebAudio } from './WebAudioService';
 export type { SpeechService, SpeechStatus } from './SpeechService';
 export { createWebSpeech } from './WebSpeechService';
 export { WebShareService, type ShareOutcome, type ShareService } from './ShareService';
+export { BackupService, type BackupData, type BackupField } from './BackupService';
+export { downloadInBrowser, WebFileService, type FileOutcome, type FileService } from './FileService';

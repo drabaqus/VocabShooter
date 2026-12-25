@@ -29,11 +29,13 @@ export class Onboarding {
     private readonly levels: readonly CefrLevel[],
     private readonly hasGoalWords: (goal: GoalId) => boolean,
     private readonly onDone: (plan: LearningPlan) => void,
+    /** Shown under the first question, for players who have a backup. */
+    private readonly firstStepExtras: () => readonly HTMLElement[],
   ) {}
 
   /** Only for players who can choose between languages. */
   askLanguage(codes: readonly LanguageCode[], choose: (code: LanguageCode) => void): void {
-    this.ask(null, 'plan.language', codes.map((code) => ({ label: this.text.t(`language.${code}`), choose: () => choose(code) })));
+    this.ask(null, 'plan.language', codes.map((code) => ({ label: this.text.t(`language.${code}`), choose: () => choose(code) })), this.firstStepExtras());
   }
 
   /** The only question for a player who starts another language. */
@@ -47,7 +49,7 @@ export class Onboarding {
       // Honest about goals whose words are not written yet.
       ...(this.hasGoalWords(id) ? {} : { note: this.text.t('plan.baseOnly') }),
       choose: () => this.next(() => this.start(), () => this.askLevel(id)),
-    })));
+    })), this.firstStepExtras());
   }
 
   private askLevel(goal: GoalId): void {
@@ -75,7 +77,7 @@ export class Onboarding {
     show();
   }
 
-  private ask(step: number | null, questionKey: string, choices: readonly Choice[]): void {
+  private ask(step: number | null, questionKey: string, choices: readonly Choice[], extras: readonly HTMLElement[] = []): void {
     const list = el('div', '', 'choice-list');
     for (const { label, note, choose } of choices) {
       const node = button('', 'step', choose);
@@ -87,6 +89,7 @@ export class Onboarding {
       ...(step === null ? [] : [el('p', this.text.t('plan.step', { step, total: STEP_COUNT }), 'muted small')]),
       el('h2', this.text.t(questionKey)),
       list,
+      ...extras,
     ]);
   }
 }

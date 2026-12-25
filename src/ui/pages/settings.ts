@@ -1,6 +1,7 @@
 import { GAME_SPEEDS } from '../../config/game';
 import { LISTENING_CHOICES } from '../../config/speech';
 import { THEME_CHOICES } from '../../config/theme';
+import { backupPanel } from '../backupPanel';
 import { button, el } from '../dom';
 import { soundButton } from '../soundButton';
 import { voiceTest } from '../voiceTest';
@@ -47,6 +48,7 @@ export const settingsPage: MenuPage = {
       soundButton(ctx.text, ctx.sound),
       ...voiceTest(ctx.text, ctx.voice),
       planPanel(ctx),
+      backupPanel(ctx.text, ctx.backup),
       help,
     ];
   },

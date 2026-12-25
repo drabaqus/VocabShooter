@@ -13,3 +13,4 @@ export * from './questions';
 export * from './variety';
 export * from './learning';
 export * from './farm';
+export * from './merge';

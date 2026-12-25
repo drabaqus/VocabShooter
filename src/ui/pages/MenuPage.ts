@@ -1,6 +1,7 @@
 import type { Plant } from '../../core/learning/garden';
 import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
+import type { BackupActions } from '../backupPanel';
 import type { CefrLevel, LanguageCode } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
 import type { PracticeGameId } from '../../config/games';
@@ -57,6 +58,7 @@ export interface PageContext {
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;
+  readonly backup: BackupActions;
   /** Starts a round of the words that are due for review, from all levels. */
   waterGarden(): void;
   farm(): FarmView;

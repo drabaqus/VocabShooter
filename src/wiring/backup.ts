@@ -1,0 +1,47 @@
+import { LEARNING_RULES } from '../config/learning';
+import { levelKey, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from '../config/settings';
+import { CEFR_LEVELS, mergeDaily, mergeFarm, mergeWords, type LanguageCode } from '../core';
+import { BackupService, type BackupData, type BackupField, type StorageService } from '../services';
+import { readFarm } from '../services/readFarm';
+import { readDaily, readWords } from '../services/readProgress';
+
+const words = (key: string): BackupField => ({ key, merge: (a, b) => mergeWords(readWords(a, LEARNING_RULES), readWords(b, LEARNING_RULES)) });
+
+/** The higher level: a new phone starts low only because it knows nothing yet. */
+const level = (key: string): BackupField => ({
+  key,
+  merge: (a, b) => CEFR_LEVELS[Math.max(...[a, b].map((value) => CEFR_LEVELS.findIndex((known) => known === value)))],
+});
+
+const best = (key: string): BackupField => ({
+  key,
+  merge: (a, b) => Math.max(0, ...[a, b].filter((value): value is number => Number.isFinite(value))),
+});
+
+/** What the player chose on this device stays; the backup only fills what is still open. */
+const choice = (key: string): BackupField => ({ key, merge: (a, b) => a ?? b });
+
+export interface Backup {
+  create(): Promise<string>;
+  read(content: string): BackupData | null;
+  restore(data: BackupData): Promise<void>;
+  /** Words in all languages, to show the player what a file holds. */
+  countWords(data: BackupData): number;
+}
+
+export function createBackup(storage: StorageService, languages: readonly LanguageCode[]): Backup {
+  const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening } = STORAGE_KEYS;
+  const service = new BackupService(storage, STORAGE_NAMESPACE, [
+    ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code))]),
+    { key: daily, merge: (a, b) => mergeDaily(readDaily(a, LEARNING_RULES), readDaily(b, LEARNING_RULES)) },
+    { key: farm, merge: (a, b) => mergeFarm(readFarm(a), readFarm(b)) },
+    ...[bestScore, ...Object.values(bestGames)].map(best),
+    ...[targetLanguage, goal, dailyMinutes, speed, sound, theme, listening].map(choice),
+  ]);
+  return {
+    create: () => service.create(),
+    read: (content) => service.read(content),
+    restore: (data) => service.restore(data),
+    countWords: (data) => languages.reduce((sum, code) => sum + Object.keys(readWords(data[wordMemoryKey(code)], LEARNING_RULES)).length, 0),
+  };
+}
