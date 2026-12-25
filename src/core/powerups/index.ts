@@ -22,8 +22,8 @@ export function pickPower(ids: readonly string[], lastId: string | undefined, rn
   return getPowerUp(choices[randomInt(rng, choices.length)] ?? '') ?? null;
 }
 
-/** The wrong options a power-up takes away. At least one always stays, or there is no question. */
-export function removedOptions(power: PowerUp | null, correctLane: number, laneCount: number, rng: Rng): number[] {
+/** The wrong options a power-up or a hint takes away. At least one always stays, or there is no question. */
+export function removedOptions(power: Pick<PowerUp, 'removesOptions'> | null, correctLane: number, laneCount: number, rng: Rng): number[] {
   const count = Math.min(power?.removesOptions ?? 0, laneCount - 2);
   if (count <= 0) return [];
   const wrong = Array.from({ length: laneCount }, (_, lane) => lane).filter((lane) => lane !== correctLane);

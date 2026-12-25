@@ -5,6 +5,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (workshop)
+
+- A workshop in the farm tab, where coins make the cannon stronger in ten levels: it fires faster, hits
+  bosses harder and changes its colour.
+- Three helpers: the dog chases crows away, the owl removes a wrong option after a mistake, and the
+  squirrel fills part of the gift meter at the start of a round.
+- The coins on the home screen open the workshop and tell when an upgrade can be bought.
+
 ### Added (offline)
 
 - After the first visit the game opens and plays without a connection. New versions still arrive by

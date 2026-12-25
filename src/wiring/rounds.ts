@@ -3,9 +3,10 @@ import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
 import type { WordLibrary } from '../content';
 import { PRACTICE_GAMES, type PracticeGame, type ShootingGameId } from '../config/games';
 import { VARIETY } from '../config/variety';
-import { createPlacementMode, GameSession, hardestWords, type CefrLevel, type GameMode, type Rng } from '../core';
+import { createPlacementMode, GameSession, hardestWords, type CefrLevel, type GameRules, type GameMode, type Rng } from '../core';
 import type { ProgressService } from '../services';
 import { bossRules, stepAt } from './path';
+import type { Gear } from './upgrades';
 
 export type RoundKind =
   | { readonly type: 'normal' }
@@ -27,6 +28,8 @@ export interface RoundDeps {
   level(): CefrLevel;
   goal(): GoalId;
   speed(): GameSpeed;
+  /** The player's cannon and helpers. */
+  gear(): Gear;
   /** Whether words can be heard right now. */
   canListen(): boolean;
 }
@@ -34,9 +37,11 @@ export interface RoundDeps {
 /** Chooses the words and rules of a round. */
 export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
   const { library, progress, mode, rng, nativeLanguage } = deps;
-  const rules = rulesForSpeed(deps.speed());
-  const plain = { nativeLanguage, rng, learning: progress, rules };
-  const common = { ...plain, variety: { ...VARIETY, canListen: () => deps.canListen() } };
+  const gear = deps.gear();
+  const rulesWith = (changes?: Partial<GameRules>): GameRules => gear.apply(rulesForSpeed(deps.speed(), changes));
+  const rules = rulesWith();
+  const plain = { nativeLanguage, rng, learning: progress, rules: rulesForSpeed(deps.speed()) };
+  const common = { ...plain, rules, variety: { ...VARIETY, ...gear.variety, canListen: () => deps.canListen() } };
   /** New and known words of the player's level and goal. */
   const levelWords = () => {
     const itemIds = new Set(library.goalWords(deps.level(), deps.goal()).map((item) => item.id));
@@ -51,7 +56,7 @@ export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
     case 'placement': {
       const pools = library.levels.map((level) => library.baseWords(level));
       const wordsPerRound = pools.length * PLACEMENT.wordsPerLevel;
-      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...plain, items: pools.flat(), rules: { ...rules, wordsPerRound } });
+      return new GameSession(createPlacementMode(pools, PLACEMENT.wordsPerLevel), { ...plain, items: pools.flat(), rules: { ...plain.rules, wordsPerRound } });
     }
     case 'watering': {
       const items = library.allWords();
@@ -62,7 +67,7 @@ export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
     }
     case 'game': {
       const game: PracticeGame = PRACTICE_GAMES[kind.id];
-      return new GameSession(mode, { ...common, ...knownWords(game), rules: rulesForSpeed(deps.speed(), game.rules), variety: { ...common.variety, ...game.variety } });
+      return new GameSession(mode, { ...common, ...knownWords(game), rules: rulesWith(game.rules), variety: { ...common.variety, ...game.variety } });
     }
     case 'plot':
       return new GameSession(mode, { ...common, items: library.plotWords(kind.plot, deps.level()) });
@@ -77,7 +82,7 @@ export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
         ...common,
         // The path is never blocked: without enough known words, new ones come too.
         ...(met >= game.minWords ? knownWords(game) : levelWords()),
-        rules: rulesForSpeed(deps.speed(), { ...game.rules, ...(fight && { wordsPerRound: fight.wordsPerRound }) }),
+        rules: rulesWith({ ...game.rules, ...(fight && { wordsPerRound: fight.wordsPerRound }) }),
         variety: { ...common.variety, ...game.variety, ...fight?.variety },
       });
     }

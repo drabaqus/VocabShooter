@@ -14,6 +14,11 @@ export const VARIETY: Omit<VarietyRules, 'canListen'> = {
   bossPoints: 50,
   minWordsForBoss: 8,
   plants: 0,
+  // The player's cannon and helpers change these, see upgrades.ts.
+  guards: 0,
+  hints: 0,
+  startCharge: 0,
+  strongHits: 0,
   swapShare: 0.35,
   swapStarts: [0.18, 0.42],
   swapLength: 0.12,

@@ -1,5 +1,6 @@
 import { POWERS, paintShot, trim } from './power';
 import { BOSS_PICTURES, bossTexture } from './bossPictures';
+import { paintSkin } from './cannonSkin';
 import plantsUrl from '../plants.svg';
 import crowUrl from './crow.svg';
 import cannonUrl from './cannon.webp';
@@ -39,12 +40,13 @@ function addShardFrames(scene: Phaser.Scene, key: string, width: number, height:
   }
 }
 
-let bakedTheme: ThemeId | null = null;
+let baked = '';
 
-export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: ThemeId): void {
+export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: ThemeId, skin: number): void {
   // Textures belong to the game, not the scene, so they survive a restart.
-  if (bakedTheme === themeId) return;
-  bakedTheme = themeId;
+  const look = `${themeId}-${skin}`;
+  if (baked === look) return;
+  baked = look;
   const theme = CANVAS_THEMES[themeId];
   const bake = (key: string, w: number, h: number, paint: (ctx: CanvasRenderingContext2D) => void): void => {
     if (scene.textures.exists(key)) scene.textures.remove(key);
@@ -124,6 +126,9 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     scene.textures.get(TEXTURES.plants).add(plantFrame(i), 0, (CROWS.firstFlower + i) * CROWS.plantSize, 0, CROWS.plantSize, CROWS.plantSize);
   }
   for (const power of POWERS) {
-    picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => trim(ctx, power));
+    picture(power.cannon, cannonUrl, LAYOUT.cannonWidth, LAYOUT.cannonHeight, COLORS.cannon, (ctx) => {
+      paintSkin(ctx, LAYOUT.cannonWidth, LAYOUT.cannonHeight, skin);
+      trim(ctx, power);
+    });
   }
 }

@@ -9,6 +9,8 @@ import type { SessionEvent, SessionState } from './sessionTypes';
 
 export type { BossResult, Phase, PlantsResult, SessionEvent, SessionState } from './sessionTypes';
 
+const HINT = { removesOptions: 1 };
+
 /**
  * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
  * then draws state and reacts to the returned events. No timers or rendering here.
@@ -27,6 +29,10 @@ export class GameSession {
   private rules: GameRules;
   private swaps: readonly Swap[] = [];
   private waitingPower: PowerUp | null = null;
+  private guardsLeft: number;
+  private hintsLeft: number;
+  private strongHitsLeft: number;
+  private wasMistake = false;
   private readonly goldenIndex: number | null;
   /** Index of the boss's first question. */
   private readonly bossIndex: number | null;
@@ -56,7 +62,7 @@ export class GameSession {
       centres: positionsAt(0, laneCount, []),
       removed: [],
       power: null,
-      powerCharge: 0,
+      powerCharge: Math.min(variety?.startCharge ?? 0, Math.max(0, (variety?.streakForPower ?? 0) - 1)),
       isGolden: false,
       bossHealth: null,
       bossShield: 0,
@@ -65,6 +71,9 @@ export class GameSession {
       plantsLeft: variety?.plants || null,
     };
     this.aimX = this.s.cannonX;
+    this.guardsLeft = variety?.guards ?? 0;
+    this.hintsLeft = variety?.hints ?? 0;
+    this.strongHitsLeft = variety?.strongHits ?? 0;
   }
 
   get state(): SessionState {
@@ -196,10 +205,12 @@ export class GameSession {
   private hitBoss(): SessionEvent[] {
     if (this.s.bossHealth === null) return [];
     if (this.s.bossShield > 0) return this.setShield(this.s.bossShield - 1);
-    const health = this.s.bossHealth - 1;
+    const isStrong = this.strongHitsLeft > 0;
+    if (isStrong) this.strongHitsLeft -= 1;
+    const health = Math.max(0, this.s.bossHealth - (isStrong ? 2 : 1));
     this.s = { ...this.s, bossHealth: health };
     if (health === 0) this.s = { ...this.s, score: this.s.score + (this.ctx.variety?.bossPoints ?? 0) };
-    return [{ type: 'bossHit', health }];
+    return [{ type: 'bossHit', health, isStrong }];
   }
 
   private setShield(bossShield: number): SessionEvent[] {
@@ -220,12 +231,17 @@ export class GameSession {
   }
 
   private countMistake(): SessionEvent[] {
+    this.wasMistake = true;
     this.s = { ...this.s, streak: 0, powerCharge: 0 };
     this.enterFeedback(this.rules.mistakeFeedbackMs);
     // A broken shield stays broken.
     const fullShield = this.ctx.variety?.bossShield ?? 0;
     const shield = this.s.bossShield > 0 && this.s.bossShield < fullShield ? this.setShield(fullShield) : [];
     if (!this.s.plantsLeft) return shield;
+    if (this.guardsLeft > 0) {
+      this.guardsLeft -= 1;
+      return [...shield, { type: 'guarded' }];
+    }
     const plantsLeft = this.s.plantsLeft - 1;
     this.s = { ...this.s, plantsLeft };
     return [...shield, { type: 'raid', plantsLeft }];
@@ -247,6 +263,9 @@ export class GameSession {
     const question = this.mode.nextQuestion({ ...this.ctx, rules, ...(this.s.question && { lastKind: this.s.question.kind }) }, this.asked);
     if (question === null) return this.finish();
     this.asked.push(question.itemId);
+    const isHint = this.wasMistake && this.hintsLeft > 0;
+    if (isHint) this.hintsLeft -= 1;
+    this.wasMistake = false;
 
     const questionIndex = this.s.questionIndex + 1;
     this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, rules));
@@ -258,12 +277,13 @@ export class GameSession {
       ...this.s, phase: 'falling', question, questionIndex, progress: 0, bossShield, visibility: 1, bullets: [], power, bossHealth,
       hits: new Array<number>(rules.laneCount).fill(0),
       centres: positionsAt(0, rules.laneCount, []),
-      removed: removedOptions(power, question.correctLane, rules.laneCount, rng),
+      removed: removedOptions(isHint ? HINT : power, question.correctLane, rules.laneCount, rng),
       isGolden: questionIndex === this.goldenIndex,
     };
     return [
       { type: 'question', question, fallMs: this.fallMs },
       ...(power === null ? [] : [{ type: 'power', power } as const]),
+      ...(isHint ? [{ type: 'hint' } as const] : []),
       ...(questionIndex === this.bossIndex && bossHealth !== null ? [{ type: 'boss', health: bossHealth } as const] : []),
     ];
   }

@@ -35,10 +35,12 @@ export interface FarmState {
   readonly watered: number;
   readonly ordersDone: number;
   readonly badges: readonly string[];
+  /** Levels bought of each upgrade, see ./upgrades. */
+  readonly upgrades: Readonly<Record<string, number>>;
 }
 
 export const NEW_FARM: FarmState = {
-  coins: 0, owned: [], mostFlowers: 0, ordersDay: 0, orders: [], plots: [], plotFlowers: {}, watered: 0, ordersDone: 0, badges: [],
+  coins: 0, owned: [], mostFlowers: 0, ordersDay: 0, orders: [], plots: [], plotFlowers: {}, watered: 0, ordersDone: 0, badges: [], upgrades: {},
 };
 
 /** What the farm must know about the player's words right now. */

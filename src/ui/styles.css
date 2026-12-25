@@ -91,6 +91,8 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .segment[aria-current] { background: var(--accent); color: var(--on-accent); }
 
 .home-facts { display: flex; justify-content: space-between; margin-bottom: auto; padding: 0 4px; font-weight: 700; }
+/* The negative margin gives the finger room without moving anything. */
+.home-coins { min-height: 44px; margin: -11px -8px; padding: 0 8px; border: 0; background: none; color: inherit; font-weight: 700; }
 .home-facts + h1 { margin-top: 8px; }
 .card:has(.home-facts) .panel { margin-bottom: auto; }
 

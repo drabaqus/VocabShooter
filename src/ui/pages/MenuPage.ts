@@ -9,6 +9,7 @@ import type { PracticeGameId } from '../../config/games';
 import type { ListeningChoice } from '../../config/speech';
 import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
+import type { CannonLevel } from '../../config/upgrades';
 import type { AppService } from '../../services/AppService';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
@@ -34,6 +35,21 @@ export interface WordInfo {
   readonly plots: readonly string[];
   readonly correct: number;
   readonly wrong: number;
+}
+
+export interface WorkshopItem {
+  readonly id: string;
+  /** 0 when the player does not have it yet. */
+  readonly level: number;
+  readonly maxLevel: number;
+  /** Of the next level; null at the highest one. */
+  readonly price: number | null;
+}
+
+export interface WorkshopView {
+  readonly coins: number;
+  readonly cannon: WorkshopItem & { readonly skin: number; readonly now: CannonLevel | null; readonly next: CannonLevel | null };
+  readonly helpers: ReadonlyArray<WorkshopItem & { readonly icon: string; readonly amount: number | null; readonly nextAmount: number | null }>;
 }
 
 /** What pages may read and do; main.ts provides it, so pages know nothing about storage. */
@@ -68,6 +84,9 @@ export interface PageContext {
   farm(): FarmView;
   /** False when the item cannot be bought. */
   buy(item: Decoration): boolean;
+  workshop(): WorkshopView;
+  /** Buys the next level; false when that is not possible. */
+  buyUpgrade(id: string): boolean;
   /** False when the plot cannot be bought. */
   buyPlot(id: string): boolean;
   playPlot(id: string): void;

@@ -46,6 +46,8 @@ export interface HomeInfo {
   readonly plan: string;
   readonly map: PathView;
   readonly coins: number;
+  /** Whether the coins are enough for an upgrade. */
+  readonly canUpgrade: boolean;
   readonly isFirstVisit: boolean;
   /** Words waiting for review, in all levels. */
   readonly due: number;
@@ -69,10 +71,10 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart({ plan, map, coins, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void): void {
+  showStart({ plan, map, coins, canUpgrade, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void, onCoins: () => void): void {
     const facts = el('div', '', 'home-facts');
     this.homeFacts = facts;
-    facts.append(el('span', plan), el('span', this.text.t('home.coins', { coins })));
+    facts.append(el('span', plan), button(this.text.t(canUpgrade ? 'home.coins.upgrade' : 'home.coins', { coins }), 'home-coins', onCoins));
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
     const words = isFirstVisit ? 'menu.howToPlay' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';

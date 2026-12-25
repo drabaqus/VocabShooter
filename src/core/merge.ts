@@ -31,6 +31,10 @@ export function mergeDaily(a: DailyProgress, b: DailyProgress): DailyProgress {
   };
 }
 
+/** The higher number of each id. */
+const highest = (a: Readonly<Record<string, number>>, b: Readonly<Record<string, number>>): Record<string, number> =>
+  Object.fromEntries(union(Object.keys(a), Object.keys(b)).map((id) => [id, Math.max(a[id] ?? 0, b[id] ?? 0)]));
+
 const union = (a: readonly string[], b: readonly string[]): string[] => [...new Set([...a, ...b])];
 
 /** With a common past, what each device earned and spent since counts; without one, summing up would pay twice. */
@@ -41,7 +45,6 @@ function mergeCoins(a: number, b: number, base: number | undefined): number {
 /** `base` is the farm both had when they last met. */
 export function mergeFarm(a: FarmState, b: FarmState, base?: FarmState): FarmState {
   const latest = b.ordersDay > a.ordersDay ? b : a;
-  const plotIds = union(Object.keys(a.plotFlowers), Object.keys(b.plotFlowers));
   return {
     coins: mergeCoins(a.coins, b.coins, base?.coins),
     owned: union(a.owned, b.owned),
@@ -49,9 +52,10 @@ export function mergeFarm(a: FarmState, b: FarmState, base?: FarmState): FarmSta
     ordersDay: latest.ordersDay,
     orders: latest.orders,
     plots: union(a.plots, b.plots),
-    plotFlowers: Object.fromEntries(plotIds.map((id) => [id, Math.max(a.plotFlowers[id] ?? 0, b.plotFlowers[id] ?? 0)])),
+    plotFlowers: highest(a.plotFlowers, b.plotFlowers),
     watered: Math.max(a.watered, b.watered),
     ordersDone: Math.max(a.ordersDone, b.ordersDone),
     badges: union(a.badges, b.badges),
+    upgrades: highest(a.upgrades, b.upgrades),
   };
 }

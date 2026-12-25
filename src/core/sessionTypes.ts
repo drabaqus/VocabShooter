@@ -21,7 +21,7 @@ export interface SessionState {
   readonly bullets: readonly Bullet[];
   /** Where each option's centre is now, in lane units; options are named by their starting lane. */
   readonly centres: readonly number[];
-  /** Options taken away by a power-up. */
+  /** Options taken away by a power-up or a hint. */
   readonly removed: readonly number[];
   /** The power-up at work in this question. */
   readonly power: PowerUp | null;
@@ -54,7 +54,11 @@ export type SessionEvent =
   | { readonly type: 'boss'; readonly health: number }
   /** A mistake cost a plant; comes right after it. */
   | { readonly type: 'raid'; readonly plantsLeft: number }
-  | { readonly type: 'bossHit'; readonly health: number }
+  /** A mistake that would have cost a plant did not. */
+  | { readonly type: 'guarded' }
+  /** Comes right after its question: a wrong option is gone, because the last answer was a mistake. */
+  | { readonly type: 'hint' }
+  | { readonly type: 'bossHit'; readonly health: number; readonly isStrong: boolean }
   /** The shield took a right answer, or is whole again after a mistake. */
   | { readonly type: 'shield'; readonly left: number }
   | { readonly type: 'fired'; readonly x: number }
