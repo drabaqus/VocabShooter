@@ -62,7 +62,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Game in the practice tab | add an entry to `PRACTICE_GAMES` in `src/config/games.ts` + a best score key in `src/config/settings.ts` and `main.ts` + locale texts `game.<id>` and `game.<id>.about` (ADR 0009) |
 | Card game in the practice tab | add an entry to `CARD_GAMES` in `src/config/games.ts`, its rules in `src/core/`, its screen in `src/ui/`, and register it in `cardGames` in `src/wiring/cards.ts` + best score key and locale texts as above (ADR 0011) |
-| Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + locale text `power.<id>` (ADR 0008) |
+| Power-up | implement `PowerUp` in `src/core/powerups/`, register it in `index.ts`, add its id to `powerUpIds` in `src/config/variety.ts` + a picture for its emoji in `src/config/icons.ts` + locale text `power.<id>` (ADR 0008) |
 | Way to ask a word | implement `QuestionKind` in `src/core/questions/`, register it; the UI only reads the fields of `Question` (ADR 0008) |
 | Golden word, swapping options, how often | edit `src/config/variety.ts` |
 | Boss | add an entry to `BOSSES` in `src/config/bosses.ts`, its picture `src/ui/views/bosses/<id>.webp` + locale texts `boss.<id>` and `news.boss.<id>` (ADR 0014); one with a turning part goes in `TURNING_BOSSES` in `src/ui/views/bossPictures.ts` |
@@ -70,16 +70,18 @@ lets us swap Phaser, storage or hosting without touching it.
 | Kind of step | add an entry to `STEP_KINDS` in `src/config/path.ts`, its round in `src/wiring/rounds.ts` + locale texts `step.<id>` and `step.<id>.goal` |
 | Word that sounds like or is spelled like two | add it to `soundAlike` or `twoSpellings` in `src/config/variety.ts` |
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
-| Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
+| Learning goal | add an entry in `src/config/goals.ts` + its picture `src/ui/paper/things/<id>.webp` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Garden plant look | edit `src/ui/plants.ts`, `src/ui/paper/plants.webp` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
 | Cannon level | edit `CANNON_LEVELS` in `src/config/upgrades.ts`; its looks are `CANNON_SKINS` in `src/config/theme.ts` (ADR 0016) |
-| Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about` + its name in every `content/things/*.json`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
-| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + locale text `decoration.<id>` + its name in every `content/things/*.json` |
-| Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
+| Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + its picture `src/ui/paper/things/<id>.webp` + locale texts `helper.<id>` and `helper.<id>.about` + its name in every `content/things/*.json`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
+| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + its picture `src/ui/paper/things/<id>.webp`, its place in `src/ui/farm.css` + locale text `decoration.<id>` + its name in every `content/things/*.json` |
+| Badge | add an entry to `BADGES` in `src/config/farm.ts` + its picture `src/ui/paper/things/<id>.webp` (the medal is drawn around it) + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |
 | Colours, new theme | DOM colours are variables in `src/ui/theme.css`, canvas colours are in `src/config/theme.ts`; never write a colour elsewhere in new code |
-| Mascot picture | replace the parts in `src/ui/paper/elephant/`; their places and movements are in `src/ui/mascot.css`; its words are locale texts `mascot.*` |
+| Mascot picture | replace the parts in `src/ui/paper/elephant/`; their places and movements are in `src/ui/mascot.css`; `trunk.webp` is a strip of twelve pictures from hanging to raised, and `NOZZLE` in `src/ui/mascot.ts` says where its end is, so water leaves it there; its words are locale texts `mascot.*` |
+| Font | the variable font imported in `src/main.ts`, its name in `src/config/layout.ts` and `src/ui/styles.css` (ADR 0018) |
+| Road on the home screen | its shape and the places of the steps are numbers at the top of `src/ui/pathMap.ts` (ADR 0018) |
 | Icon | add its picture to `src/ui/paper/icons/` and its emoji to `src/config/icons.ts`; texts and settings keep the emoji (ADR 0017) |
 | Picture in the game | add it to `src/ui/paper/parts/` and to `PARTS` in `src/ui/views/textures.ts`, its size to `src/config/layout.ts`; pictures hold no text |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |

@@ -3,10 +3,10 @@ import { HELPERS, type HelperId } from '../config/upgrades';
 import type { FarmView } from '../services';
 import { button, el } from './dom';
 import { write } from './icons';
-import { farmArt } from './farmPanel';
 import type { SayWord } from './listenButton';
 import { elephant, type Elephant } from './mascot';
 import { move } from './motion';
+import { thingArt } from './thingArt';
 import type { WordInfo } from './pages/MenuPage';
 import type { SoundSwitch } from './soundButton';
 import { plantArt } from './plants';
@@ -63,7 +63,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
 
   if (!farm.owned.includes('house')) {
     const name = text.t('farm.shed');
-    scene.append(piece('shed', name, el('span', '', 'shed'), (picture) => {
+    scene.append(piece('shed', name, thingArt('shed', '🏚️'), (picture) => {
       move(picture, 'bounce');
       owner.play('knock');
       tell('shed', name);
@@ -71,7 +71,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
   }
   for (const { id, icon, move: moveId, sound } of DECORATIONS.filter((item) => farm.owned.includes(item.id))) {
     const name = text.t(`decoration.${id}`);
-    scene.append(piece(id, name, farmArt('decor', id, icon), (picture) => {
+    scene.append(piece(id, name, thingArt(id, icon), (picture) => {
       move(picture, moveId);
       owner.play(sound);
       tell(id, name);
@@ -81,7 +81,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
   for (const id of helpers) {
     const { icon, move: moveId, sound } = HELPERS[id];
     const name = text.t(`helper.${id}`);
-    const picture = el('span', icon, 'helper-piece');
+    const picture = thingArt(id, icon);
     scene.append(piece(id, name, picture, () => {
       move(picture, moveId);
       owner.play(sound);
@@ -89,6 +89,8 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
     }));
   }
 
+  const pond = thingArt('pond', '');
+  pond.classList.add('pond');
   const home = el('div', '', 'piece');
   home.dataset.piece = 'elephant';
   home.append(elephant(owner, say));
@@ -105,6 +107,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
     node.append(art);
     return node;
   }), ...Array.from({ length: BED_PLACES - plants.length }, () => el('span', '', 'bed-place empty')));
+  scene.prepend(pond);
   scene.append(home, bed, bubble);
   return scene;
 }

@@ -2,10 +2,10 @@
 export const VIEW = { width: 720, height: 1280 } as const;
 
 export const LAYOUT = {
-  promptY: 130,
+  promptY: 146,
   /** Leaves room for the present and the "I know it" button beside it. */
-  promptMaxWidth: 450,
-  captionY: 198,
+  promptMaxWidth: 366,
+  captionY: 218,
   hudY: 48,
   fallTopY: 360,
   fallBottomY: 1040,
@@ -20,7 +20,7 @@ export const LAYOUT = {
   targetLine: 4,
   targetEdge: 9,
   /** Drawn instead of a prompt that is only an icon. */
-  promptIconSize: 104,
+  promptIconSize: 82,
   bulletRadius: 22,
   /** Bullets drawn at once; more than can be in flight with the fire rate in game.ts. */
   bulletPoolSize: 24,
@@ -157,10 +157,13 @@ export const BANNER = {
   fadeMs: 350,
 } as const;
 
+/** The strip of paper with cut ends that holds the prompt; it is as wide as the word needs. */
+export const RIBBON = { height: 90, notch: 24, padding: 42, minWidth: 280, shadowY: 7, shadowAlpha: 0.28 } as const;
+
 /** The present and its dots, beside the prompt, away from the cannon. */
 export const METER = {
-  x: 68, y: 154, depth: 0, boxWidth: 66, lidWidth: 78, lidY: -39, dotsY: 46,
-  powerY: -46, openPx: 44, openDeg: -20, joltScale: 1.25, moveMs: 320,
+  x: 68, y: 166, depth: 0, boxWidth: 66, lidWidth: 78, lidY: -39, dotsY: 46,
+  powerY: -8, powerSize: 82, openPx: 24, openDeg: -24, joltScale: 1.25, moveMs: 320,
 } as const;
 
 /** The button for a word the player knows well, on the other side of the prompt. */
@@ -198,13 +201,16 @@ export function optionWidth(laneCount: number): number {
   return (VIEW.width / laneCount - LAYOUT.targetPaddingX * 2) / (1 + LAYOUT.targetGrowMax);
 }
 
+const FONT_FACE = '"Baloo Bhaijaan 2 Variable"';
+
 export const FONT = {
-  family: 'Vazirmatn, Tahoma, sans-serif',
-  promptSize: 72,
+  /** The same as in ui/styles.css. */
+  face: FONT_FACE,
+  family: `${FONT_FACE}, Tahoma, sans-serif`,
+  promptSize: 62,
   captionSize: 38,
   bannerSize: 46,
   meterSize: 34,
-  powerSize: 46,
   fireSize: 56,
   knownSize: 30,
   skipSize: 30,

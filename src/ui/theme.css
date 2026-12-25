@@ -1,55 +1,84 @@
 /* The two themes. The canvas uses the same colours from config/theme.ts; keep them close. */
 :root {
   color-scheme: light;
-  --bg: #a9dcfb;
-  --card: #fdf5e3;
-  --line: #dccba5;
+  --bg: #f9dcd3;
+  --card: #fffaf4;
+  --line: #ecd3c6;
   /* Outline of the important pieces of paper, and the coloured paper below them. */
-  --outline: #2b4590;
-  --edge: #f0b02c;
-  --accent: #2b4590;
-  --accent-soft: #ffe19a;
-  --on-accent: #fff7e4;
-  --button: #f8c03a;
-  --button-deep: #c27d12;
-  --button-light: #ffd467;
-  --hero-line: #2b4590;
-  --on-button: #22305e;
-  --text: #22305e;
-  --muted: #465279;
+  --outline: #7a4a63;
+  --edge: #e9a793;
+  --accent: #8a3f60;
+  --accent-soft: #fbdccf;
+  --on-accent: #fff8f1;
+  --button: #f5b3a3;
+  --button-deep: #cf8072;
+  --on-button: #43283d;
+  /* The one big button of a screen: white paper on a pink rim. */
+  --hero: #fff8f0;
+  --hero-rim: #f0a593;
+  --hero-deep: #d98775;
+  --on-hero: #8a3f60;
+  --ribbon: #7a4a63;
+  --on-ribbon: #fff7ec;
+  --text: #43283d;
+  --muted: #73566a;
   --mistake: #ad3823;
-  --learning: #1f5fa8;
+  --learning: #2b5f9e;
   --strong: #2f6f35;
   --soil: #a9743f40;
-  --shadow: #1d2c6333;
-  --road: #fbf1d8;
-  --road-edge: #b98a3a;
+  --shadow: #7a4a6333;
+  --road: #fff6ec;
+  --road-edge: #cf9a86;
+  /* The strip of tabs is light in both themes, so that its pictures stay clear. */
+  --tabs: #fffaf4;
+  --on-tabs: #43283d;
+  --on-tabs-muted: #73566a;
+  --medal-ink: #43283d;
   /* Multiplied with the pictures behind the screens. */
   --light: #ffffff;
+  /* Drawn over the picture of the home screen, with one blend mode for each layer; the picture is the last. */
+  --stars: none;
+  --sky-blend: normal, multiply;
+  --moonlight: none;
+  --water: linear-gradient(90deg, #8fd6f8 0 28%, #5fb9ec 28% 50%, #a9e2fb 50% 74%, #4aa3dc 74%);
+  --drop: linear-gradient(120deg, #a5e0fb, #4aa9e2);
 }
 :root[data-theme='night'] {
   color-scheme: dark;
-  --bg: #17234a;
-  --card: #26356a;
-  --line: #45568f;
-  --outline: #8d9bd0;
-  --edge: #c98f1e;
-  --accent: #ffc862;
-  --accent-soft: #4b4d6b;
-  --on-accent: #22305e;
-  --button: #f3b52f;
-  --button-deep: #9c630b;
-  --button-light: #ffcb5a;
-  --hero-line: #101b40;
-  --on-button: #1b2750;
-  --text: #f8f0dd;
-  --muted: #bcc6e6;
-  --mistake: #ffa28f;
-  --learning: #a3c9ff;
-  --strong: #94da9b;
+  --bg: #66577f;
+  --card: #6f5e89;
+  --line: #9585ac;
+  --outline: #b9a8cc;
+  --edge: #d59aa0;
+  --accent: #ffd9c8;
+  --accent-soft: #8a779f;
+  --on-accent: #43283d;
+  --button: #f5b3a3;
+  --button-deep: #a85d5c;
+  --hero: #fff3ea;
+  --hero-deep: #b86c66;
+  --ribbon: #5b3a57;
+  --text: #fff6ee;
+  --muted: #ebdfee;
+  --mistake: #ffc3b4;
+  --learning: #c4dcff;
+  --strong: #b5ecb4;
   --soil: #a9743f66;
-  --shadow: #0006;
-  --road: #cdbf9d;
-  --road-edge: #6d5322;
-  --light: #5568ab;
+  --shadow: #2c1f4455;
+  --road: #ecdcd8;
+  --road-edge: #8c6a7d;
+  --tabs: #e9dcec;
+  --on-tabs-muted: #5d4a6b;
+  --light: #c9c0f2;
+  --stars:
+    radial-gradient(circle at 12% 24%, #fff1d6 16px, #fff1d655 17px, transparent 38px),
+    radial-gradient(circle at 5% 10%, #fff 1.5px, transparent 2.4px), radial-gradient(circle at 93% 13%, #fff 1.6px, transparent 2.6px),
+    radial-gradient(circle at 27% 20%, #fff 1.2px, transparent 2px), radial-gradient(circle at 85% 18%, #fff 1.2px, transparent 2px),
+    radial-gradient(circle at 34% 18%, #fff 1.4px, transparent 2.2px);
+  --sky-blend: normal, normal, normal, normal, normal, normal, multiply;
+  --moonlight:
+    radial-gradient(circle at 80% 13%, #fff3dc 5%, #fff3dc55 5.6%, transparent 13%),
+    radial-gradient(circle at 18% 22%, #fff 0.5%, transparent 0.8%), radial-gradient(circle at 36% 9%, #fff 0.6%, transparent 0.9%),
+    radial-gradient(circle at 55% 19%, #fff 0.5%, transparent 0.8%), radial-gradient(circle at 63% 6%, #fff 0.4%, transparent 0.7%),
+    linear-gradient(#6f5a90e6, #a67a9cb0 45%, #6b5a8a8c 70%, #5b4d7a90);
 }

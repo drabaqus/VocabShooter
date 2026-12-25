@@ -1,7 +1,8 @@
 import { DECORATIONS, type Decoration } from '../../config/farm';
 import type { FarmView } from '../../services';
 import { button, el } from '../dom';
-import { coinsLabel, farmArt } from '../farmPanel';
+import { coinsLabel } from '../farmPanel';
+import { thingArt } from '../thingArt';
 import type { MenuPage, PageContext } from './MenuPage';
 
 const ID = 'shop';
@@ -19,7 +20,7 @@ function shopItem(ctx: PageContext, farm: FarmView, item: Decoration): HTMLEleme
   });
   node.disabled = isOwned || isLocked || farm.coins < item.price;
   if (isOwned) node.classList.add('owned');
-  node.append(farmArt('decor', item.id, item.icon), el('strong', text.t(`decoration.${item.id}`)), el('span', state));
+  node.append(thingArt(item.id, item.icon), el('strong', text.t(`decoration.${item.id}`)), el('span', state));
   row.append(node);
   return row;
 }

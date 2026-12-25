@@ -2,7 +2,7 @@ import { GOALS } from '../config/goals';
 import { PLANT_STAGES } from '../core/learning/garden';
 import type { PlotView } from '../services';
 import { bar, button, el } from './dom';
-import { farmArt } from './farmPanel';
+import { thingArt } from './thingArt';
 import type { PageContext, WordInfo } from './pages/MenuPage';
 import { plantArt } from './plants';
 
@@ -47,7 +47,7 @@ export function plotPanel(ctx: PageContext, plot: PlotView, words: readonly Word
   const { text } = ctx;
   const icon = GOALS.find((goal) => goal.id === plot.id)?.icon ?? '🌱';
   const name = el('strong', text.t(`goal.${plot.id}`));
-  name.prepend(farmArt('plot', plot.id, icon));
+  name.prepend(thingArt(plot.id, icon));
   if (!plot.isOpen) {
     const locked = el('section', '', 'plot locked');
     const { coins, plotPrice: price } = ctx.farm();

@@ -12,7 +12,8 @@ import type { SayWord } from './listenButton';
 import { feedbackPanel, type Feedback } from './feedbackPanel';
 import { coinWallet } from './coinFlight';
 import { mascot } from './mascot';
-import { pathMap, type PathView } from './pathMap';
+import { homeScene, todayChip } from './homeScene';
+import { pathMap, stepName, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
 import { soundButton, type SoundSwitch } from './soundButton';
 import { onSwipe, type SwipeStep } from './swipe';
@@ -101,13 +102,13 @@ export class Menu {
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
     const words = isFirstVisit ? 'mascot.first' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
+    const elephant = this.elephant(this.text.t(words, { due }));
     this.showScreen([
       facts,
-      ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
-      ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap())]),
-      this.elephant(this.text.t(words, { due })),
-      ...(isFirstVisit ? [] : [tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
-    ], { actions: [heroButton(this.text.t('menu.play'), HERO_ICONS.play, () => actions.play())], hasTabs: true });
+      ...(isFirstVisit ? [el('h1', this.text.t('app.title')), elephant] : [
+        homeScene(tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap()), todayChip(this.text, progress, () => actions.openProfile()), elephant),
+      ]),
+    ], { actions: [heroButton(this.text.t('menu.play'), HERO_ICONS.play, () => actions.play(), isFirstVisit ? undefined : stepName(this.text, map))], hasTabs: true });
     this.root.classList.add('home');
   }
 

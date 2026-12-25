@@ -17,9 +17,10 @@ export function button(label: string, className: string, onClick: () => void): H
   return node;
 }
 
-/** The one big thing to do on a screen: a cut-out button with a picture that stands out of it. */
-export function heroButton(label: string, icon: string, onClick: () => void): HTMLButtonElement {
+/** The one big thing to do on a screen: a cut-out button with a picture that stands out of it, and maybe a line of detail. */
+export function heroButton(label: string, icon: string, onClick: () => void, detail?: string): HTMLButtonElement {
   const node = button(label, 'primary hero', onClick);
+  if (detail !== undefined) node.append(el('small', detail));
   const picture = el('span', icon, 'hero-icon');
   picture.setAttribute('aria-hidden', 'true');
   node.prepend(picture);

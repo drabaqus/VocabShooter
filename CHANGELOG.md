@@ -5,6 +5,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (warm look)
+
+- Warm pink by day and a light lilac dusk by night replace the bright blue, yellow and dark navy; a
+  rounder font (ADR 0018).
+- The home screen is one road that winds from the start button up to the boss. The step is named on
+  the button, the words to review are said by the elephant, and today's goal is a small ring.
+- The start and watering buttons are white paper on a pink rim, with a picture that calls.
+- The elephant bends its trunk up and the water leaves the end of it.
+- Paper pictures for everything on the farm, the helpers, goals, badges on medals, and power-ups.
+- The word to look for lies on a ribbon.
+- The tabs stay light at night, so their pictures are clear.
+
 ### Changed (paper look)
 
 - The whole app looks like folded paper, by day and by night: new colours, buttons, tabs, icons and

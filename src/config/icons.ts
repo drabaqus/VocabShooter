@@ -33,4 +33,7 @@ export const ICONS: Readonly<Record<string, string>> = {
   '🔊': 'speaker',
   '🔇': 'muted',
   '🚿': 'watering-can',
+  '💣': 'bomb',
+  '❄️': 'snowflake',
+  '🔱': 'triple',
 };

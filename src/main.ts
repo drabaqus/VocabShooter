@@ -1,5 +1,4 @@
-import '@fontsource/vazirmatn/400.css';
-import '@fontsource/vazirmatn/700.css';
+import '@fontsource-variable/baloo-bhaijaan-2';
 import './ui/theme.css';
 import './ui/styles.css';
 import './ui/farm.css';
@@ -125,8 +124,8 @@ async function main(): Promise<void> {
   const speech: SpeechService = createWebSpeech(targetLanguage, SPEECH_LOCALES[targetLanguage] ?? []);
   // Canvas text does not wait for web fonts; load both scripts before the first frame.
   await Promise.all([
-    document.fonts.load(`400 ${FONT.optionSize}px Vazirmatn`, 'سیب apple'),
-    document.fonts.load(`700 ${FONT.promptSize}px Vazirmatn`, 'سیب apple'),
+    document.fonts.load(`400 ${FONT.optionSize}px ${FONT.face}`, 'سیب apple'),
+    document.fonts.load(`700 ${FONT.promptSize}px ${FONT.face}`, 'سیب apple'),
   ]).catch(() => undefined);
 
   const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;

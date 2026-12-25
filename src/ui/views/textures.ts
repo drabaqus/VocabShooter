@@ -3,6 +3,7 @@ import { AIM, BOSS, BUTTERFLY, CANNON, CROWS, LAYOUT, METER, SHATTER, SPEED_BUTT
 import { CANVAS_THEMES, type ThemeId } from '../../config/theme';
 import { SPEEDS } from '../../config/game';
 import { ICONS } from '../../config/icons';
+import { powerUps } from '../../core/powerups';
 import plantsUrl from '../paper/plants.webp';
 import { paintBarrel } from './barrel';
 import { BOSS_PICTURES, bossTexture, TURNING_BOSSES } from './bossPictures';
@@ -47,6 +48,7 @@ export const shardFrame = (index: number): string => `shard-${index}`;
 /** Icons the game draws, by name, with the width they are shown at. */
 const GAME_ICONS: ReadonlyArray<readonly [string, number]> = [
   ['heart', BOSS.iconSize], ['shield', BOSS.iconSize], ['speaker', LAYOUT.promptIconSize],
+  ...[...powerUps.values()].map(({ icon }): readonly [string, number] => [ICONS[icon] ?? '', METER.powerSize]),
   ...Object.values(SPEEDS).map(({ icon }): readonly [string, number] => [ICONS[icon] ?? '', SPEED_BUTTON.iconSize]),
 ];
 
