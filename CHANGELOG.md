@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (celebration)
+
+- Passing a step, beating a boss and a new best score are celebrated in the middle of the screen: a
+  paper rosette opens, flowers grow and folded paper falls, with a short victory tune.
+
 ### Added (comfort)
 
 - The line at the top of the home screen opens a sheet with language, goal, level and daily time.
