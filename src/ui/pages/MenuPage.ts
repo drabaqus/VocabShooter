@@ -51,6 +51,7 @@ export interface WorkshopItem {
 export interface WorkshopView {
   readonly coins: number;
   readonly cannon: WorkshopItem & { readonly skin: number; readonly now: CannonLevel | null; readonly next: CannonLevel | null };
+  readonly rapid: WorkshopItem;
   readonly helpers: ReadonlyArray<WorkshopItem & { readonly icon: string; readonly amount: number | null; readonly nextAmount: number | null }>;
 }
 

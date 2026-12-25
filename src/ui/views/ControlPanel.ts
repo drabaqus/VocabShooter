@@ -18,6 +18,7 @@ export class ControlPanel {
   /** Fingers that went down on the panel; pointers are reused, so the moment counts too. */
   private readonly fingers = new Map<Phaser.Input.Pointer, number>();
   private steering: Phaser.Input.Pointer | null = null;
+  private firing: Phaser.Input.Pointer | null = null;
 
   constructor(scene: Phaser.Scene, text: UiText, theme: CanvasTheme, side: FireSide, laneCount: number, private readonly actions: PanelActions) {
     const { height, margin, gap } = CONTROL_PANEL;
@@ -32,12 +33,15 @@ export class ControlPanel {
 
     const button = new FireButton(scene, text, theme, fireX, y);
     this.bar = new SteerBar(scene, theme, steerLeft + (isLeft ? gap / 2 : margin), y, steerWidth - margin - gap / 2, laneCount);
-    this.zone(scene, isLeft ? left : left + steerWidth, fireWidth, () => {
+    this.zone(scene, isLeft ? left : left + steerWidth, fireWidth, (pointer) => {
+      this.firing = pointer;
+      if (this.steering === pointer) this.steering = null;
       button.press();
       actions.fire();
     });
     this.zone(scene, steerLeft, steerWidth, (pointer) => {
       this.steering = pointer;
+      if (this.firing === pointer) this.firing = null;
       this.steer(pointer);
     });
     scene.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
@@ -58,6 +62,11 @@ export class ControlPanel {
 
   owns(pointer: Phaser.Input.Pointer): boolean {
     return this.fingers.get(pointer) === pointer.downTime;
+  }
+
+  /** Whether a finger stays on the fire button; asked rather than tracked, so a cancelled touch cannot leave it firing. */
+  isFiring(): boolean {
+    return this.firing !== null && this.firing.isDown && this.owns(this.firing);
   }
 
   follow(laneX: number): void {

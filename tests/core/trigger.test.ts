@@ -58,6 +58,27 @@ describe('Trigger', () => {
     expect(count(trigger, 100)).toBe(1);
   });
 
+  it('goes on by itself when the finger stays down after a tap', () => {
+    const trigger = new Trigger(RULES);
+    trigger.tap();
+    trigger.hold(true);
+    expect(count(trigger, HOLD_MS - 20)).toBe(1);
+    expect(count(trigger, HOLD_MS * 2)).toBe(2);
+  });
+
+  it('fires once for a short tap on a button, and lets quick taps beat holding', () => {
+    const trigger = new Trigger(RULES);
+    let shots = 0;
+    for (let i = 0; i < 10; i++) {
+      trigger.tap();
+      trigger.hold(true);
+      shots += count(trigger, 120);
+      trigger.hold(false);
+      shots += count(trigger, 80);
+    }
+    expect(shots).toBe(10);
+  });
+
   it('fires on its own while held', () => {
     const trigger = new Trigger(RULES);
     trigger.hold(true);
