@@ -245,3 +245,6 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .letter-tile.hint { border-color: var(--accent); background: var(--accent-soft); }
 .letter-tile.mismatched { border-color: var(--mistake); color: var(--mistake); animation: pair-shake 0.3s; }
 @media (prefers-reduced-motion: reduce) { .letter-tile.mismatched { animation: none; } }
+
+.primary:disabled { opacity: 0.6; cursor: default; }
+.card a { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 700; }

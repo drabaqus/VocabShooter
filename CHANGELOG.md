@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (account)
+
+- Optional sign-in with Google keeps progress the same on every phone. It can be found in the
+  settings and on the first screen, together with a privacy page, signing out and deleting the
+  account. The game stays complete without an account.
+
 ### Added (backup file)
 
 - The settings make a backup file of all progress. It can be opened on another phone, there or on

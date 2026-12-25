@@ -33,12 +33,17 @@ export function mergeDaily(a: DailyProgress, b: DailyProgress): DailyProgress {
 
 const union = (a: readonly string[], b: readonly string[]): string[] => [...new Set([...a, ...b])];
 
-/** Takes the higher number instead of the sum, so restoring twice never pays. */
-export function mergeFarm(a: FarmState, b: FarmState): FarmState {
+/** With a common past, what each device earned and spent since counts; without one, summing up would pay twice. */
+function mergeCoins(a: number, b: number, base: number | undefined): number {
+  return base === undefined ? Math.max(a, b) : Math.max(0, a + b - base);
+}
+
+/** `base` is the farm both had when they last met. */
+export function mergeFarm(a: FarmState, b: FarmState, base?: FarmState): FarmState {
   const latest = b.ordersDay > a.ordersDay ? b : a;
   const plotIds = union(Object.keys(a.plotFlowers), Object.keys(b.plotFlowers));
   return {
-    coins: Math.max(a.coins, b.coins),
+    coins: mergeCoins(a.coins, b.coins, base?.coins),
     owned: union(a.owned, b.owned),
     mostFlowers: Math.max(a.mostFlowers, b.mostFlowers),
     ordersDay: latest.ordersDay,

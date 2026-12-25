@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource/vazirmatn": "^5.3.1",
+    "firebase": "^13.5.1",
     "phaser": "^3.90.0"
   },
   "devDependencies": {

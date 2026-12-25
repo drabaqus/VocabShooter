@@ -24,7 +24,8 @@ const choice = (key: string): BackupField => ({ key, merge: (a, b) => a ?? b });
 export interface Backup {
   create(): Promise<string>;
   read(content: string): BackupData | null;
-  restore(data: BackupData): Promise<void>;
+  restore(data: BackupData, base?: BackupData): Promise<void>;
+  clear(): Promise<void>;
   /** Words in all languages, to show the player what a file holds. */
   countWords(data: BackupData): number;
 }
@@ -34,14 +35,15 @@ export function createBackup(storage: StorageService, languages: readonly Langua
   const service = new BackupService(storage, STORAGE_NAMESPACE, [
     ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code))]),
     { key: daily, merge: (a, b) => mergeDaily(readDaily(a, LEARNING_RULES), readDaily(b, LEARNING_RULES)) },
-    { key: farm, merge: (a, b) => mergeFarm(readFarm(a), readFarm(b)) },
+    { key: farm, merge: (a, b, base) => mergeFarm(readFarm(a), readFarm(b), base === undefined ? undefined : readFarm(base)) },
     ...[bestScore, ...Object.values(bestGames)].map(best),
     ...[targetLanguage, goal, dailyMinutes, speed, sound, theme, listening].map(choice),
   ]);
   return {
     create: () => service.create(),
     read: (content) => service.read(content),
-    restore: (data) => service.restore(data),
+    restore: (data, base) => service.restore(data, base),
+    clear: () => service.clear(),
     countWords: (data) => languages.reduce((sum, code) => sum + Object.keys(readWords(data[wordMemoryKey(code)], LEARNING_RULES)).length, 0),
   };
 }

@@ -24,7 +24,8 @@ rewriting existing code.**
 - Vitest for tests
 - Static hosting on GitHub Pages (deployed by GitHub Actions from `main`)
 - Later, store apps via Capacitor wrapping the same web build (no rewrite)
-- No backend in the MVP
+- No server of our own. Optional accounts use Firebase Authentication and Firestore, loaded only for
+  players who sign in (ADR 0013)
 
 ## 3. Architecture: four layers, one direction
 
@@ -76,9 +77,10 @@ lets us swap Phaser, storage or hosting without touching it.
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | New saved value | add its key to `STORAGE_KEYS` and say in `src/wiring/backup.ts` how two devices are merged (ADR 0012) |
-| Save progress to a server | add a new `StorageService` implementation; `core` and `ui` unchanged |
+| Another server or database | implement `CloudBackend` in `src/services/cloud/` and load it in `src/wiring/account.ts`; `core` and `ui` unchanged (ADR 0013) |
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
-| Accounts | new `AuthService`; game works logged-out by default |
+| Another way to sign in | add it to `AccountService` in `src/services/cloud/`; the game works signed out by default |
+| Who may read or write online data | `firestore.rules`; changes only count after the owner publishes them in the Firebase console |
 | Store app | Capacitor wrapper around `dist/`; no game code changes |
 
 Registries (modes, power-ups) are plain maps of `id → implementation`. Nothing in `ui` may
@@ -138,6 +140,9 @@ answer:
 - Mobile first: touch controls, portrait layout, 60 fps target on mid-range phones,
   assets kept small.
 
+- Personal data: store nothing online beyond what the privacy page (locale texts `privacy.*`) says.
+  Whoever stores more changes that page, `firestore.rules` and the deletion in the same PR.
+
 ## 8. Tests and checks
 
 - Every `core` and `content` module has unit tests. UI needs no unit tests in the MVP.
@@ -184,5 +189,5 @@ rules in them, or the agents will drift apart.
 
 ## 10. Out of scope for the MVP
 
-Backend, accounts, payments, ads, leaderboards, store builds. Leave the interfaces ready;
+Own backend, payments, ads, leaderboards, store builds. Leave the interfaces ready;
 do not implement them.
