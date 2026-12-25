@@ -30,6 +30,13 @@ describe('backup', () => {
     expect([await used.storage.load('lastLevel'), await used.storage.load('bestRoundScore'), await used.storage.load('theme')]).toEqual(['B1', 120, 'day']);
   });
 
+  it('counts a guide as seen when either phone has shown it', async () => {
+    const old = await phone({ guides: ['normal', 'boss'] });
+    const used = await phone({ guides: ['pairs', 'gone'] });
+    await used.backup.restore(used.backup.read(await old.backup.create()) ?? {});
+    expect(await used.storage.load('guides')).toEqual(['normal', 'boss', 'pairs']);
+  });
+
   it('refuses other files', async () => {
     const { backup } = await phone({});
     for (const content of ['', 'hello', '[]', 'null', '{"app":"other","version":1,"data":{}}', '{"app":"vocab-shooter","version":2,"data":{}}', '{"app":"vocab-shooter","version":1}']) {

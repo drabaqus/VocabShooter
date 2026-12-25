@@ -92,7 +92,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 
 .home-facts { display: flex; justify-content: space-between; margin-bottom: auto; padding: 0 4px; font-weight: 700; }
 /* The negative margin gives the finger room without moving anything. */
-.home-coins { min-height: 44px; margin: -11px -8px; padding: 0 8px; border: 0; background: none; color: inherit; font-weight: 700; }
+.home-link { min-height: 44px; margin: -11px -8px; padding: 0 8px; border: 0; background: none; color: inherit; font-weight: 700; white-space: nowrap; }
 .home-facts + h1 { margin-top: 8px; }
 .card:has(.home-facts) .panel { margin-bottom: auto; }
 
@@ -174,12 +174,17 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 
 .words { margin: 0 0 16px; padding: 0; list-style: none; }
 .words li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
-.word-group { margin: 0 0 12px; text-align: start; }
-.word-group summary { padding: 8px; font-weight: 700; cursor: pointer; }
-.word-group.mistake summary { color: var(--mistake); }
-.word-group.learning summary { color: var(--learning); }
-.word-group.strong summary { color: var(--strong); }
-.word-group li { display: grid; grid-template-columns: 1fr 1fr 5.5rem; }
+.word-group { text-align: start; }
+.word-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 12px; }
+.word-tab { display: grid; align-content: center; min-height: 68px; padding: 6px 4px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); font-size: 0.9rem; }
+.word-tab strong { font-size: 1.5rem; line-height: 1.3; }
+.word-tab.mistake strong { color: var(--mistake); }
+.word-tab.learning strong { color: var(--learning); }
+.word-tab.strong strong { color: var(--strong); }
+.word-tab[aria-pressed='true'] { border-color: currentColor; font-weight: 700; }
+.word-group .words { margin: 0; }
+.word-group li:last-child { border: 0; }
+.word-group li { display: grid; grid-template-columns: 1fr 1fr auto; padding: 6px 0; }
 /* Lines both languages up by the page's direction, not by each word's own. */
 .word-group li > * { justify-self: start; }
 .listen { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: -6px 0; padding: 0 4px; border: 0; background: none; color: inherit; }
@@ -208,7 +213,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .step .here { color: var(--accent); font-weight: 700; }
 .step.current { border-color: var(--accent); }
 .step:disabled { opacity: 0.6; cursor: default; }
-.step + h3 { margin-top: 18px; }
+.review { margin-bottom: 14px; border-color: var(--accent); }
 .game-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
 .game-cards .step { align-content: start; padding: 10px 8px; }
 .game-cards .step:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -292,3 +297,77 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .path-steps .boss { width: 66px; height: 58px; border-radius: 18px; background-position: center; background-repeat: no-repeat; background-size: 48px; }
 .card:has(.path-panel) .mascot-art { width: min(120px, 14svh); }
 .card:has(.path-panel) .mascot { margin-top: 0; }
+
+/* A panel that opens something as a whole. The arrow is mirrored by the page's direction. */
+.tappable { position: relative; }
+.tappable .cover { position: absolute; inset: 0; width: 100%; border: 0; border-radius: 16px; background: none; }
+.tappable .cover:active { background: var(--accent-soft); opacity: 0.4; }
+.tappable::after { content: '›'; position: absolute; top: 8px; inset-inline-end: 14px; color: var(--muted); font-size: 1.4rem; line-height: 1; pointer-events: none; }
+
+.sheet { width: min(480px, 100%); max-width: none; max-height: 92%; margin: auto auto 0; padding: 0; border: 0; border-radius: 24px 24px 0 0; background: var(--bg); color: var(--text); overflow-y: auto; touch-action: pan-y; overscroll-behavior: contain; }
+.sheet::backdrop { background: #0008; }
+.sheet-body.card { display: block; min-height: 0; padding: 12px 18px calc(16px + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.sheet-head h2 { margin: 0; }
+.sheet-close { width: 44px; height: 44px; margin-inline-end: -10px; border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 1.2rem; }
+.sheet .choices { gap: 6px; margin-bottom: 8px; }
+.sheet .choices legend { margin: 0 0 2px; font-weight: 700; }
+.sheet .choices label { min-height: 44px; }
+.sheet .choices + .small { margin: 0; }
+/* Stays in view while the sheet scrolls. */
+.sheet .primary { position: sticky; bottom: 12px; }
+.choices.columns-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choices.columns-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.columns-2 label:last-child:nth-of-type(odd) { grid-column: 1 / -1; }
+
+.guide { display: grid; gap: 12px; margin: 4px 0 18px; padding: 0; list-style: none; text-align: start; }
+.guide li { display: grid; grid-template-columns: 44px 1fr; align-items: center; gap: 12px; line-height: 1.6; }
+.guide-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--accent-soft); font-size: 1.4rem; }
+
+.lands { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; text-align: start; }
+.land { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 4px 12px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 18px; background: var(--card); }
+.land > div { display: grid; }
+.land.current { border-color: var(--accent); }
+.land.ahead .land-boss { filter: grayscale(1); opacity: 0.55; }
+.land-boss { width: 52px; height: 52px; background: center / contain no-repeat; }
+.land-steps { grid-column: 1 / -1; display: grid; gap: 6px; margin: 6px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); list-style: none; }
+.land-steps [aria-current] { font-weight: 700; }
+.land .here { color: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet { animation: sheet-up .22s ease-out; }
+  .from-end { animation: slide-in .2s ease-out; --from: 40px; }
+  .from-start { animation: slide-in .2s ease-out; --from: -40px; }
+  [dir='rtl'] .from-end { --from: -40px; }
+  [dir='rtl'] .from-start { --from: 40px; }
+  @keyframes sheet-up { from { transform: translateY(100%); } }
+  @keyframes slide-in { from { transform: translateX(var(--from)); opacity: 0; } }
+}
+
+/* The elephant beside its words, where the rest needs the height. */
+.card:has(.guide) .mascot { flex-direction: row-reverse; justify-content: center; gap: 14px; }
+.card:has(.guide) .mascot-art { flex: none; width: 88px; }
+.card:has(.guide) .bubble { margin: 0; }
+.card:has(.guide) .bubble::after { display: none; }
+
+/* Small phones: the start button and the whole home screen stay in view. */
+@media (max-height: 740px) {
+  .card:has(.path-panel) { padding-block: 10px; }
+  .card:has(.path-panel) .mascot { flex-direction: row-reverse; justify-content: center; gap: 14px; margin-bottom: 8px; }
+  .card:has(.path-panel) .mascot-art { flex: none; width: 88px; }
+  .card:has(.path-panel) .bubble { margin: 0; padding: 6px 12px; }
+  .card:has(.path-panel) .bubble::after { display: none; }
+}
+@media (max-height: 640px) {
+  .card:has(.path-panel) .mascot-art { width: 64px; }
+  .card:has(.path-panel) .bubble { font-size: 0.9rem; }
+  .card:has(.path-panel) .panel { margin-bottom: 8px; padding: 6px 14px; }
+  .card:has(.path-panel) .panel h3 { margin-bottom: 0; }
+  .card:has(.path-panel) .panel p { margin-bottom: 2px; line-height: 1.45; }
+  .home-link { font-size: 0.9rem; }
+}
+@media (max-width: 345px) {
+  .path-steps li { width: 34px; height: 34px; }
+  .path-steps .boss { width: 54px; height: 50px; background-size: 40px; }
+  .home-link { font-size: 0.8rem; }
+}

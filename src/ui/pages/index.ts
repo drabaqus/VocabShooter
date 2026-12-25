@@ -1,5 +1,6 @@
 import { badgesPage } from './badges';
 import { gardenPage } from './garden';
+import { levelsPage } from './levels';
 import type { MenuPage } from './MenuPage';
 import { plotsPage } from './plots';
 import { practicePage } from './practice';
@@ -24,7 +25,7 @@ export const HOME_TAB_ID = 'home';
 /** Registry of the bottom tabs, in order. */
 export const tabs: readonly Tab[] = [
   { id: HOME_TAB_ID, icon: '🏠', pages: [] },
-  { id: 'practice', icon: '🎯', pages: [practicePage] },
+  { id: 'practice', icon: '🎯', pages: [practicePage, levelsPage] },
   { id: 'farm', icon: '🌾', pages: [gardenPage, plotsPage, workshopPage, shopPage] },
   { id: 'words', icon: '📖', pages: [wordsPage] },
   { id: 'me', icon: '👤', pages: [profilePage, badgesPage, settingsPage] },

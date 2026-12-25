@@ -5,26 +5,14 @@ import { accountPanel } from '../accountPanel';
 import { appPanel } from '../appPanel';
 import { backupPanel } from '../backupPanel';
 import { button, el } from '../dom';
+import { picker } from '../picker';
 import { soundButton } from '../soundButton';
 import { voiceTest } from '../voiceTest';
 import type { MenuPage, PageContext } from './MenuPage';
 
-/** One choice of a few; the texts are `settings.<name>` and, unless said otherwise, `settings.<name>.<option>`. */
-function picker<T extends string>(ctx: PageContext, name: string, options: readonly T[], current: T, choose: (option: T) => void, optionKey = `settings.${name}`): HTMLElement {
-  const group = el('fieldset', '', 'choices');
-  group.append(el('legend', ctx.text.t(`settings.${name}`)));
-  for (const option of options) {
-    const label = el('label', ctx.text.t(`${optionKey}.${option}`));
-    const input = document.createElement('input');
-    input.type = 'radio';
-    input.name = name;
-    input.value = option;
-    input.checked = option === current;
-    input.addEventListener('change', () => choose(option));
-    label.prepend(input);
-    group.append(label);
-  }
-  return group;
+/** The texts are `settings.<name>` and, unless said otherwise, `settings.<name>.<option>`. */
+function setting<T extends string>(ctx: PageContext, name: string, options: readonly T[], current: T, choose: (option: T) => void, optionKey = `settings.${name}`): HTMLElement {
+  return picker(name, ctx.text.t(`settings.${name}`), options.map((value) => ({ value, label: ctx.text.t(`${optionKey}.${value}`) })), current, choose);
 }
 
 function planPanel(ctx: PageContext): HTMLElement {
@@ -42,12 +30,12 @@ export const settingsPage: MenuPage = {
     const help = el('details', '', 'panel');
     help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')), el('p', ctx.text.t('menu.howToPlay.more')));
     return [
-      ...(ctx.languages.length > 1 ? [picker(ctx, 'language', ctx.languages, ctx.language, (code) => ctx.setLanguage(code), 'language')] : []),
-      picker(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
-      picker(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
+      ...(ctx.languages.length > 1 ? [setting(ctx, 'language', ctx.languages, ctx.language, (code) => ctx.setLanguage(code), 'language')] : []),
+      setting(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
+      setting(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
       el('p', ctx.text.t('settings.speedHint'), 'muted small'),
-      picker(ctx, 'firing', FIRING_CHOICES, ctx.firing(), (choice) => ctx.setFiring(choice)),
-      picker(ctx, 'listening', LISTENING_CHOICES, ctx.listening(), (choice) => ctx.setListening(choice)),
+      setting(ctx, 'firing', FIRING_CHOICES, ctx.firing(), (choice) => ctx.setFiring(choice)),
+      setting(ctx, 'listening', LISTENING_CHOICES, ctx.listening(), (choice) => ctx.setListening(choice)),
       soundButton(ctx.text, ctx.sound),
       ...voiceTest(ctx.text, ctx.voice),
       planPanel(ctx),

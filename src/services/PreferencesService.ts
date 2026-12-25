@@ -11,6 +11,11 @@ export function oneOf<T>(key: string, options: readonly T[], fallback: T): Prefe
   return { key, fallback, isValid: (value): value is T => options.some((option) => option === value) };
 }
 
+/** Any of these, such as the hints already seen. */
+export function someOf<T>(key: string, options: readonly T[]): Preference<readonly T[]> {
+  return { key, fallback: [], isValid: (value): value is readonly T[] => Array.isArray(value) && value.every((one) => options.some((option) => option === one)) };
+}
+
 /** A best score; 0 until there is one. */
 export function score(key: string): Preference<number> {
   return { key, fallback: 0, isValid: (value): value is number => Number.isFinite(value) };

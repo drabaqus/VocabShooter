@@ -1,11 +1,12 @@
-import { VARIETY } from '../config/variety';
+import type { GuideId } from '../config/guides';
 import type { SoundId } from '../config/sounds';
 import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
 import type { ProgressSummary } from '../services/ProgressService';
 import type { ShareOutcome } from '../services/ShareService';
-import { button, el } from './dom';
+import { button, el, tappable } from './dom';
 import { earnedBadges } from './farmPanel';
+import { guideLines, guideTitle } from './guide';
 import type { SayWord } from './listenButton';
 import { feedbackPanel, type Feedback } from './feedbackPanel';
 import { coinWallet } from './coinFlight';
@@ -13,6 +14,7 @@ import { mascot } from './mascot';
 import { pathMap, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
 import { soundButton, type SoundSwitch } from './soundButton';
+import { onSwipe, type SwipeStep } from './swipe';
 import { bloomedWords, dailyPanel, missedWords, type MissedWord } from './progressPanel';
 
 export interface GameResult {
@@ -62,11 +64,23 @@ export interface HomeInfo {
   readonly progress: ProgressSummary;
 }
 
+/** Where the parts of the home screen lead. */
+export interface HomeActions {
+  play(): void;
+  openPlan(): void;
+  openShop(): void;
+  openMap(): void;
+  openProfile(): void;
+}
+
 export interface ScreenOptions {
   /** Buttons that stay in view below the scrolling part. */
   readonly actions?: readonly HTMLElement[];
   readonly hasTabs?: boolean;
   readonly keepScroll?: boolean;
+  onSwipe?(step: SwipeStep): void;
+  /** The side a page next to the last one slides in from. */
+  readonly enterFrom?: SwipeStep | null;
 }
 
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
@@ -79,19 +93,19 @@ export class Menu {
     host.appendChild(this.root);
   }
 
-  showStart({ plan, map, coins, canUpgrade, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void, onCoins: () => void): void {
+  showStart({ plan, map, coins, canUpgrade, isFirstVisit, due, progress }: HomeInfo, actions: HomeActions): void {
     const facts = el('div', '', 'home-facts');
     this.homeFacts = facts;
-    facts.append(el('span', plan), button(this.text.t(canUpgrade ? 'home.coins.upgrade' : 'home.coins', { coins }), 'home-coins', onCoins));
+    facts.append(button(plan, 'home-link', () => actions.openPlan()), button(this.text.t(canUpgrade ? 'home.coins.upgrade' : 'home.coins', { coins }), 'home-link', () => actions.openShop()));
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
-    const words = isFirstVisit ? 'menu.howToPlay' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
+    const words = isFirstVisit ? 'mascot.first' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
     this.showScreen([
       facts,
       ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
       this.elephant(this.text.t(words, { due })),
-      ...(isFirstVisit ? [] : [pathMap(this.text, map), dailyPanel(this.text, progress)]),
-    ], { actions: [button(this.text.t('menu.play'), 'primary', onPlay)], hasTabs: true });
+      ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap()), tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
+    ], { actions: [button(this.text.t('menu.play'), 'primary', () => actions.play())], hasTabs: true });
   }
 
   private elephant(words: string): HTMLElement {
@@ -103,13 +117,13 @@ export class Menu {
   }
 
   /** One message with one way on. */
-  showMessage(titleKey: string, body: readonly string[], actionKey: string, onAction: () => void): void {
+  showMessage(titleKey: string, body: readonly string[], actionKey: string, onAction: () => void, others: readonly HTMLElement[] = []): void {
     this.showScreen([el('h2', this.text.t(titleKey)), ...body.map((line) => el('p', line))],
-      { actions: [button(this.text.t(actionKey), 'primary', onAction)] });
+      { actions: [button(this.text.t(actionKey), 'primary', onAction), ...others] });
   }
 
-  showPause(sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
-    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved')), el('p', this.text.t('pause.present', { count: VARIETY.streakForPower }), 'small'), el('p', this.text.t('pause.known'), 'small')], {
+  showPause(guide: GuideId | null, sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
+    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved')), ...(guide === null ? [] : [el('h3', guideTitle(this.text, guide)), guideLines(this.text, guide)])], {
       actions: [
         button(this.text.t('pause.resume'), 'primary', onResume),
         soundButton(this.text, sound),
@@ -151,12 +165,14 @@ export class Menu {
   }
 
   /** Replaces the current screen: a part that scrolls when it must, buttons that never do, and the tabs. */
-  showScreen(children: readonly HTMLElement[], { actions = [], hasTabs = false, keepScroll = false }: ScreenOptions = {}): void {
+  showScreen(children: readonly HTMLElement[], { actions = [], hasTabs = false, keepScroll = false, onSwipe: swiped, enterFrom = null }: ScreenOptions = {}): void {
     const scrollTop = keepScroll ? (this.root.querySelector('.scroll')?.scrollTop ?? 0) : 0;
     const scroll = el('div', '', 'scroll');
     const card = el('main', '', 'card');
     card.append(...children);
     scroll.append(card);
+    if (swiped !== undefined) onSwipe(scroll, this.text.dir, swiped);
+    if (enterFrom !== null) card.classList.add(enterFrom > 0 ? 'from-end' : 'from-start');
     this.root.replaceChildren(scroll);
     if (actions.length > 0) {
       const footer = el('div', '', 'actions');
