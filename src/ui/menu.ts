@@ -49,6 +49,7 @@ export interface ScreenOptions {
 /** DOM overlay for screens that are mostly text; real HTML gives free RTL layout and accessibility. */
 export class Menu {
   private readonly root: HTMLElement;
+  private homeFacts: HTMLElement | null = null;
 
   constructor(host: HTMLElement, private readonly text: UiText, private readonly createTabs: () => HTMLElement) {
     this.root = el('div', '', 'menu');
@@ -57,6 +58,7 @@ export class Menu {
 
   showStart({ path, coins, isFirstVisit, due, progress }: HomeInfo, onPlay: () => void): void {
     const facts = el('div', '', 'home-facts');
+    this.homeFacts = facts;
     facts.append(el('span', path), el('span', this.text.t('home.coins', { coins })));
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
@@ -67,6 +69,10 @@ export class Menu {
       mascot(this.text.t(words, { due })),
       ...(isFirstVisit ? [] : [dailyPanel(this.text, progress)]),
     ], { actions: [button(this.text.t('menu.play'), 'primary', onPlay)], hasTabs: true });
+  }
+
+  isHomeShown(): boolean {
+    return this.homeFacts?.isConnected ?? false;
   }
 
   /** One message with one way on. */

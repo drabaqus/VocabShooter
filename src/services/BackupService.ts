@@ -3,8 +3,11 @@ import type { StorageService } from './StorageService';
 /** One saved value: how what is on this device and what is in a backup become one. */
 export interface BackupField {
   readonly key: string;
-  /** Both may be missing or damaged. Returns undefined when there is nothing worth saving. */
-  merge(local: unknown, incoming: unknown): unknown;
+  /**
+   * All may be missing or damaged. `base` is the last value both had in common.
+   * Returns undefined when there is nothing worth saving.
+   */
+  merge(local: unknown, incoming: unknown, base?: unknown): unknown;
 }
 
 export type BackupData = Readonly<Record<string, unknown>>;
@@ -33,11 +36,16 @@ export class BackupService {
   }
 
   /** Joins a backup with what is saved here. The app must start again afterwards. */
-  async restore(data: BackupData): Promise<void> {
+  async restore(data: BackupData, base: BackupData = {}): Promise<void> {
     for (const { key, merge } of this.fields) {
       if (!Object.hasOwn(data, key)) continue;
-      const merged = merge(await this.storage.load<unknown>(key), data[key]);
+      const merged = merge(await this.storage.load<unknown>(key), data[key], base[key]);
       if (merged !== undefined) await this.storage.save(key, merged);
     }
+  }
+
+  /** Takes the player's progress and choices off this device. */
+  async clear(): Promise<void> {
+    await Promise.all(this.fields.map(({ key }) => this.storage.remove(key)));
   }
 }

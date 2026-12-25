@@ -6,6 +6,7 @@ import './ui/farm.css';
 
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
 import { bundledLocaleSources, bundledPackSources } from './content/bundled';
+import { CONTACT_URL, MIN_ACCOUNT_AGE } from './config/firebase';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
 import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
@@ -41,6 +42,8 @@ import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, wordMemoryKey } from './config/settings';
 import { createBrowserBackStack } from './ui/BackStack';
+import { accountButton, type AccountActions } from './ui/accountPanel';
+import { AccountScreens } from './ui/AccountScreens';
 import { restoreButton } from './ui/backupPanel';
 import { createGame } from './ui/createGame';
 import type { RoundResult } from './ui/GameScene';
@@ -53,6 +56,7 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
+import { loadFirebase, PlayerAccount } from './wiring/account';
 import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
 import { loadLanguageChoice } from './wiring/language';
@@ -213,6 +217,7 @@ async function main(): Promise<void> {
   function endRound({ score: points, correct, answered }: RoundScore, modeId: string): void {
     analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: modeId });
     playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
+    account.save();
   }
 
   /** Saves a new best score; the screen itself is drawn when the returned function runs. */
@@ -276,15 +281,41 @@ async function main(): Promise<void> {
   }
 
   const backup = createBackup(storage, languages);
+  /** Everything in memory is out of date after progress from elsewhere came in. */
+  const restart = (): void => {
+    nav.release();
+    backStack.unwind(() => location.reload());
+  };
+  const account = new PlayerAccount(storage, backup, async () => {
+    await Promise.all([progress.load(), farm.load(), prefs.load()]);
+    if (menu.isHomeShown()) showStart();
+  }, loadFirebase);
+  await account.load();
+  const accountScreens = new AccountScreens(menu, text, {
+    prepare: () => account.prepare(),
+    signIn: () => account.signIn(),
+    replacePlayer: () => account.replacePlayer(),
+    cancelSignIn: () => account.cancelSignIn(),
+    delete: () => account.delete(),
+  }, { minAge: MIN_ACCOUNT_AGE, contactUrl: CONTACT_URL }, restart);
+  const openSettings = (): void => nav.openPage('settings');
+  const accountActions: AccountActions = {
+    isSignedIn: () => account.isSignedIn(),
+    email: () => account.email(),
+    status: () => account.status(),
+    onChange: (listener) => account.onChange(listener),
+    openSignIn: () => accountScreens.signIn(openSettings),
+    openDelete: () => accountScreens.delete(openSettings),
+    openPrivacy: () => accountScreens.privacy(openSettings),
+    signOut: () => void account.signOut().then(openSettings),
+  };
   /** Shows what a backup holds. Nothing changes before the player agrees. */
   function openBackup(content: string, onCancel: () => void): boolean {
     const data = backup.read(content);
     if (data === null) return false;
     const restore = async (): Promise<void> => {
       await backup.restore(data);
-      nav.release();
-      // Everything in memory is out of date now.
-      backStack.unwind(() => location.reload());
+      restart();
     };
     menu.showScreen([
       el('h2', text.t('backup.found')),
@@ -300,7 +331,10 @@ async function main(): Promise<void> {
     if (plan.level !== null) prefs.set('level', plan.level);
     applyDailyPlan();
     backStack.unwind(plan.level === null ? showPlacementIntro : showStart);
-  }, () => (prefs.get('goal') === null ? restoreButton(text, (content) => openBackup(content, startOnboarding)) : []));
+  }, () => (prefs.get('goal') === null ? [
+    accountButton(text, { isSignedIn: accountActions.isSignedIn, openSignIn: () => accountScreens.signIn(startOnboarding) }),
+    ...restoreButton(text, (content) => openBackup(content, startOnboarding)),
+  ] : []));
 
   const plotIds = GOAL_IDS.map((id) => ({ id, words: new Set(library.plotWords(id).map((item) => item.id)) }));
   const plotsOf = (itemId: string) => plotIds.filter(({ words }) => words.has(itemId)).map(({ id }) => id);
@@ -353,8 +387,9 @@ async function main(): Promise<void> {
     },
     backup: {
       save: async () => files.save(`${STORAGE_NAMESPACE}-${new Date().toLocaleDateString('sv')}.txt`, await backup.create()),
-      open: (content) => openBackup(content, () => nav.openPage('settings')),
+      open: (content) => openBackup(content, openSettings),
     },
+    account: accountActions,
     waterGarden: () => {
       playSound('water');
       playFromMenu({ type: 'watering' });
@@ -403,6 +438,13 @@ async function main(): Promise<void> {
       showStart();
     });
   } else showStart();
+
+  // Beside the game: the player never waits for the network.
+  void account.resume();
+  window.addEventListener('online', () => account.save());
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') account.save();
+  });
 }
 
 void main();

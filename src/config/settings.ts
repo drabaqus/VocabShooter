@@ -23,6 +23,8 @@ export const STORAGE_KEYS = {
   sound: 'sound',
   theme: 'theme',
   listening: 'listening',
+  /** Belongs to this device, so it is never part of a backup. */
+  account: 'account',
 } as const;
 
 /** Word memory is kept per taught language, since item ids are only unique within one. */

@@ -1,0 +1,29 @@
+rules_version = '2';
+
+// The only guard of the players' data. Paste into Firebase: Firestore → Rules → Publish.
+// Everything that is not allowed here is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(playerId) {
+      return request.auth != null && request.auth.uid == playerId;
+    }
+
+    // Progress as one text, a version and the time; nothing else fits in.
+    function isSave() {
+      let save = request.resource.data;
+      return save.keys().hasOnly(['progress', 'version', 'savedAt'])
+        && save.keys().hasAll(['progress', 'version', 'savedAt'])
+        && save.progress is string && save.progress.size() <= 900000
+        && save.version is int
+        && save.savedAt == request.time;
+    }
+
+    match /players/{playerId} {
+      allow get, delete: if isOwner(playerId);
+      allow create: if isOwner(playerId) && isSave() && request.resource.data.version == 1;
+      // Only the next version, so two phones cannot overwrite each other unnoticed.
+      allow update: if isOwner(playerId) && isSave()
+        && request.resource.data.version == resource.data.version + 1;
+    }
+  }
+}
