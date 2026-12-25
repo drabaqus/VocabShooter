@@ -25,6 +25,7 @@ import {
   ProgressService,
   RoundLog,
   systemClock,
+  WebAppService,
   WebFileService,
   WebShareService,
   type FileService,
@@ -72,6 +73,9 @@ async function main(): Promise<void> {
   const host = document.getElementById('app');
   if (host === null) return;
   const log = (message: string): void => console.warn(message);
+  const app = new WebAppService(window);
+  // While developing, a saved copy would hide changes.
+  if (import.meta.env.PROD) void app.start('./sw.js');
 
   const locales = loadLocales(bundledLocaleSources, log);
   const locale = locales.get(DEFAULT_SETTINGS.nativeLanguage) ?? locales.values().next().value;
@@ -406,6 +410,7 @@ async function main(): Promise<void> {
       open: (content) => openBackup(content, openSettings),
     },
     account: accountActions,
+    app,
     waterGarden: () => {
       playSound('water');
       playFromMenu({ type: 'watering' });
@@ -457,7 +462,7 @@ async function main(): Promise<void> {
 
   // Beside the game: the player never waits for the network.
   void account.resume();
-  window.addEventListener('online', () => account.save());
+  window.addEventListener('online', () => void account.resume());
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') account.save();
   });
