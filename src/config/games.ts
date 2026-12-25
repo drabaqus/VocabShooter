@@ -1,19 +1,24 @@
 import type { VarietyRules } from '../core/variety';
+import type { PairsRules } from '../core/pairs';
 import type { GameRules } from '../core/types';
 import { GAME_RULES } from './game';
 
-/** A game of its own in the practice tab. It only differs in its words, rules and twists. */
-export interface PracticeGame {
+/** What every game in the practice tab has. Texts are `game.<id>` and `game.<id>.about`. */
+interface GameCard {
   readonly icon: string;
   /** Words the player must have met before; these games never teach new ones. */
   readonly minWords: number;
+}
+
+/** A shooting game. It only differs in its words, rules and twists. */
+export interface PracticeGame extends GameCard {
   /** Asks only this many of the player's hardest words; every known word when missing. */
   readonly hardestWords?: number;
   readonly rules: Partial<GameRules>;
   readonly variety: Partial<VarietyRules>;
 }
 
-/** Texts are `game.<id>` and `game.<id>.about`. Order is the order in the practice tab. */
+/** Order is the order in the practice tab. */
 export const PRACTICE_GAMES = {
   sprint: {
     icon: '⏱️',
@@ -48,5 +53,21 @@ export const PRACTICE_GAMES = {
   },
 } as const satisfies Record<string, PracticeGame>;
 
-export type PracticeGameId = keyof typeof PRACTICE_GAMES;
-export const PRACTICE_GAME_IDS = Object.keys(PRACTICE_GAMES) as PracticeGameId[];
+/** Games played with cards instead of the cannon; they come after the shooting games. */
+export const CARD_GAMES = {
+  pairs: {
+    icon: '🃏',
+    minWords: 10,
+    rules: { boards: 4, pairsPerBoard: 5, points: 10, streakPoints: 2, maxStreak: 5 },
+  },
+} as const satisfies Record<string, GameCard & { readonly rules: PairsRules }>;
+
+export const CARD_TIMES = { mistakeMs: 600, boardDoneMs: 700 } as const;
+
+export type ShootingGameId = keyof typeof PRACTICE_GAMES;
+export type CardGameId = keyof typeof CARD_GAMES;
+export type PracticeGameId = ShootingGameId | CardGameId;
+
+const ALL_GAMES: Readonly<Record<PracticeGameId, GameCard>> = { ...PRACTICE_GAMES, ...CARD_GAMES };
+export const PRACTICE_GAME_LIST = (Object.keys(ALL_GAMES) as PracticeGameId[]).map((id) => ({ id, icon: ALL_GAMES[id].icon, minWords: ALL_GAMES[id].minWords }));
+export const isCardGame = (id: PracticeGameId): id is CardGameId => id in CARD_GAMES;

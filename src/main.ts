@@ -32,13 +32,14 @@ import {
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
-import { PRACTICE_GAME_IDS, PRACTICE_GAMES } from './config/games';
+import { isCardGame, PRACTICE_GAME_LIST, type CardGameId, type PracticeGameId } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
 import { FONT } from './config/layout';
 import { ANALYTICS_EVENTS, DEFAULT_SETTINGS, STORAGE_KEYS, STORAGE_NAMESPACE, levelKey, wordMemoryKey } from './config/settings';
 import { createBrowserBackStack } from './ui/BackStack';
 import { createGame } from './ui/createGame';
+import type { RoundResult } from './ui/GameScene';
 import { GameFlow } from './ui/GameFlow';
 import { Menu } from './ui/menu';
 import { Onboarding, type LearningPlan } from './ui/Onboarding';
@@ -47,8 +48,12 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
+import { startCards } from './wiring/cards';
 import { loadLanguageChoice } from './wiring/language';
 import { createRound, type RoundKind } from './wiring/rounds';
+
+/** How a game ended; boss and plants only where there were any. */
+type RoundScore = Pick<RoundResult, 'score' | 'correct' | 'answered'> & Partial<Pick<RoundResult, 'boss' | 'plants'>>;
 
 /** Wiring only: pick implementations, load content, hand everything to the UI. */
 async function main(): Promise<void> {
@@ -106,6 +111,7 @@ async function main(): Promise<void> {
     sprint: score(STORAGE_KEYS.bestGames.sprint),
     battle: score(STORAGE_KEYS.bestGames.battle),
     defence: score(STORAGE_KEYS.bestGames.defence),
+    pairs: score(STORAGE_KEYS.bestGames.pairs),
   });
   await prefs.load();
   theme.set(prefs.get('theme'));
@@ -185,24 +191,35 @@ async function main(): Promise<void> {
       if (isTest) placementAnswers.push(correct);
       round.record(itemId, correct, isTest);
     },
-    onGameOver: ({ score: points, correct, answered, boss, plants }) => {
-      analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: mode.id });
-      playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
+    onGameOver: (result) => {
+      endRound(result, mode.id);
       if (kind.type === 'placement') return flow.finish(showPlacementResult);
-      const record = kind.type === 'game' ? kind.id : 'best';
-      const isNewBest = points > prefs.get(record);
-      if (isNewBest) prefs.set(record, points);
-      const played = library.allWords();
-      const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
-      const missed = played.filter((item) => round.missed.has(item.id))
-        .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
-      const result = { titleKey: kind.type === 'game' ? `game.${kind.id}` : 'gameOver.title', boss, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
       const finished = kind;
-      const again = (): void => startRound(finished.type === 'game' ? finished : { type: 'normal' });
-      const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
-      flow.finish(() => menu.showGameOver(result, say, again, () => sharing.share(message)));
+      const showResult = finished.type === 'game'
+        ? resultScreen(finished.id, result, () => startRound(finished))
+        : resultScreen(null, result, () => startRound({ type: 'normal' }));
+      flow.finish(showResult);
     },
   });
+
+  function endRound({ score: points, correct, answered }: RoundScore, modeId: string): void {
+    analytics.track(ANALYTICS_EVENTS.gameOver, { score: points, correct, answered, mode: modeId });
+    playSound(round.badges.length > 0 ? 'badge' : 'roundOver');
+  }
+
+  /** Saves a new best score; the screen itself is drawn when the returned function runs. */
+  function resultScreen(gameId: PracticeGameId | null, { score: points, correct, answered, boss = null, plants = null }: RoundScore, again: () => void): () => void {
+    const record = gameId ?? 'best';
+    const isNewBest = points > prefs.get(record);
+    if (isNewBest) prefs.set(record, points);
+    const played = library.allWords();
+    const bloomed = played.filter((item) => round.bloomed.has(item.id)).map((item) => item.target.text);
+    const missed = played.filter((item) => round.missed.has(item.id))
+      .map((item) => ({ prompt: item.target.text, answer: answerOf(item), spoken: spokenOf(item) }));
+    const result = { titleKey: gameId === null ? 'gameOver.title' : `game.${gameId}`, boss, plants, score: points, correct, answered, bestScore: prefs.get(record), isNewBest, progress: levelProgress(level()), missed, bloomed, coins: round.coins, badges: [...round.badges] };
+    const message = text.t('share.message', { correct, total: answered, app: text.t('app.title') });
+    return () => menu.showGameOver(result, say, again, () => sharing.share(message));
+  }
 
   const showStart = (): void => {
     menu.showStart({
@@ -226,6 +243,23 @@ async function main(): Promise<void> {
     kind = next;
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     flow.play();
+  }
+
+  function playCards(id: CardGameId): void {
+    round.start();
+    analytics.track(ANALYTICS_EVENTS.gameStart, { mode: id });
+    backStack.assign(showStart);
+    startCards(id, {
+      menu, text, library, progress, round, rng, playSound,
+      sayItem: (itemId) => {
+        if (sound.isOn()) say(spokenById.get(itemId) ?? '');
+      },
+      onQuit: () => backStack.back(),
+      onGameOver: (result) => {
+        endRound(result, id);
+        resultScreen(id, result, () => playCards(id))();
+      },
+    });
   }
 
   function showPlacementIntro(): void {
@@ -294,12 +328,15 @@ async function main(): Promise<void> {
       playSound('water');
       playFromMenu({ type: 'watering' });
     },
-    games: () => PRACTICE_GAME_IDS.map((id) => {
-      const { icon, minWords } = PRACTICE_GAMES[id];
+    games: () => PRACTICE_GAME_LIST.map(({ id, icon, minWords }) => {
       const known = library.allWords().filter((item) => progress.record(item.id) !== undefined).length;
       return { id, icon, best: prefs.get(id), wordsNeeded: Math.max(0, minWords - known) };
     }),
-    playGame: (id) => playFromMenu({ type: 'game', id }),
+    playGame: (id) => {
+      if (!isCardGame(id)) return playFromMenu({ type: 'game', id });
+      nav.release();
+      playCards(id);
+    },
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
     buyPlot: (id) => withBuySound(farm.buyPlot(id)),
     farm: () => {

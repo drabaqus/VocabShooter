@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (card pairs)
+
+- "Card pairs" in the practice tab: join known words with their meanings, up to four boards of
+  five. No cannon and no clock; tapping a word says it.
+
 ### Added (language choice)
 
 - The player can choose which language to learn, on the first visit or in the settings. The choice

@@ -13,7 +13,7 @@ export const STORAGE_KEYS = {
   // Renamed when rounds got a fixed length: scores of the old endless game are not comparable.
   bestScore: 'bestRoundScore',
   /** Best scores of the games in the practice tab, by game id. */
-  bestGames: { sprint: 'bestSprint', battle: 'bestBattle', defence: 'bestDefence' },
+  bestGames: { sprint: 'bestSprint', battle: 'bestBattle', defence: 'bestDefence', pairs: 'bestPairs' },
   targetLanguage: 'targetLanguage',
   daily: 'daily',
   speed: 'speed',

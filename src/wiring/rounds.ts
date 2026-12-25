@@ -1,7 +1,7 @@
 import { rulesForSpeed, type GameSpeed } from '../config/game';
 import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
 import type { WordLibrary } from '../content';
-import { PRACTICE_GAMES, type PracticeGame, type PracticeGameId } from '../config/games';
+import { PRACTICE_GAMES, type PracticeGame, type ShootingGameId } from '../config/games';
 import { VARIETY } from '../config/variety';
 import { createPlacementMode, GameSession, hardestWords, type CefrLevel, type GameMode, type Rng } from '../core';
 import type { ProgressService } from '../services';
@@ -12,7 +12,7 @@ export type RoundKind =
   | { readonly type: 'watering' }
   /** Words of one plot, up to the player's level. */
   | { readonly type: 'plot'; readonly plot: string }
-  | { readonly type: 'game'; readonly id: PracticeGameId }
+  | { readonly type: 'game'; readonly id: ShootingGameId }
   | { readonly type: 'placement' };
 
 export interface RoundDeps {
