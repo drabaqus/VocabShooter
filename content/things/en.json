@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "targetLanguage": "en",
+  "words": {
+    "mushroom": "mushroom",
+    "butterfly": "butterfly",
+    "chicken": "chicken",
+    "bee": "bee",
+    "rabbit": "rabbit",
+    "tree": "tree",
+    "sheep": "sheep",
+    "fountain": "fountain",
+    "horse": "horse",
+    "house": "house",
+    "tractor": "tractor",
+    "boat": "sailboat",
+    "wheel": "Ferris wheel",
+    "castle": "castle",
+    "shed": "shed",
+    "dog": "dog",
+    "owl": "owl",
+    "squirrel": "squirrel"
+  }
+}

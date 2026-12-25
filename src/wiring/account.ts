@@ -12,6 +12,11 @@ export function loadFirebase(): Promise<CloudBackend> {
   return import('../services/cloud/firebaseBackend').then(({ createFirebaseBackend }) => createFirebaseBackend(FIREBASE_CONFIG, emulators));
 }
 
+/** Only downloads the code from our own site; nothing is set up and Google is not contacted. */
+export function fetchFirebaseCode(): void {
+  void import('../services/cloud/firebaseBackend').catch(() => undefined);
+}
+
 /** Everything the app does with the player's account. The game is complete without one. */
 export class PlayerAccount {
   private readonly sync: CloudSync;

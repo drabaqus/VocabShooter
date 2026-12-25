@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PRACTICE_GAMES, type PracticeGame } from '../../src/config/games';
-import { hardestWords, type LearningView, type WordRecord } from '../../src/core/learning';
+import type { LearningView, WordRecord } from '../../src/core/learning';
 import { classicMode } from '../../src/core/modes/classic';
 import { recallMode } from '../../src/core/modes/recall';
 import { createSeededRng } from '../../src/core/rng';
@@ -70,20 +70,8 @@ describe('plants to defend', () => {
   });
 });
 
-describe('hardest words', () => {
-  const records: Record<string, WordRecord> = {
-    apple: record({ stabilityDays: 40 }),
-    banana: record({ lapses: 4 }),
-    cat: record({ lastCorrect: false, lapses: 1 }),
-    dog: record({ stabilityDays: 1 }),
-  };
-  const learning: LearningView = { now: () => 0, record: (id) => records[id], status: () => 'learning', newWordsLeft: () => 5 };
-  const ids = ITEMS.map((i) => i.id);
-
-  it('puts open mistakes first, then frequent ones, then fresh ones, without unknown words', () => {
-    expect(hardestWords(ids, learning, 10)).toEqual(['cat', 'banana', 'dog', 'apple']);
-    expect(hardestWords(ids, learning, 2)).toEqual(['cat', 'banana']);
-  });
+describe('a choice of words to ask', () => {
+  const learning: LearningView = { now: () => 0, record: () => record({}), status: () => 'learning', newWordsLeft: () => 5 };
 
   it.each([classicMode, recallMode])('$id asks only those, with other words as wrong options', (mode) => {
     const askOnly = new Set(['cat', 'dog']);
@@ -96,11 +84,38 @@ describe('hardest words', () => {
   });
 });
 
-it.each(Object.entries<PracticeGame>(PRACTICE_GAMES))('%s can be won with the words it needs', (_id, game) => {
-  const words = Math.min(game.hardestWords ?? Infinity, game.minWords);
+it.each(Object.entries<PracticeGame>(PRACTICE_GAMES))('%s is open from the start and can be won', (_id, game) => {
   const { bossFromStart, bossHealth = 0 } = game.variety;
-  // Every word may come twice, so there are enough questions to defeat the boss.
-  if (bossFromStart) expect(words * RULES.maxAsksPerWord).toBeGreaterThanOrEqual(game.rules.wordsPerRound ?? 0);
+  expect(game.minWords).toBe(0);
   if (bossFromStart) expect(game.rules.wordsPerRound).toBeGreaterThan(bossHealth);
-  expect(words).toBeGreaterThanOrEqual(10);
+});
+
+describe('a word the player knows', () => {
+  const start = (variety: Partial<VarietyRules> | null) => {
+    const session = new GameSession(classicMode, { items: ITEMS, nativeLanguage: 'fa', rules: RULES, rng: createSeededRng(4), ...(variety && { variety: { ...PLAIN_VARIETY, ...variety } }) });
+    session.start();
+    return session;
+  };
+
+  it('is replaced by another one in the same place, for free', () => {
+    const session = start({});
+    const first = session.state.question?.itemId;
+    expect(session.skipKnown().map((e) => e.type)).toEqual(['known', 'question']);
+    expect(session.state).toMatchObject({ questionIndex: 0, score: 0, correct: 0, streak: 0, progress: 0 });
+    expect(session.state.question?.itemId).not.toBe(first);
+  });
+
+  it('does not heal or call the boss again', () => {
+    const session = start({ bossFromStart: true, minWordsForBoss: 0, bossHealth: 3 });
+    expect(session.skipKnown().map((e) => e.type)).toEqual(['known', 'question']);
+    expect(session.state.bossHealth).toBe(3);
+  });
+
+  it('cannot be passed over in a test, nor between questions', () => {
+    expect(start(null).skipKnown()).toEqual([]);
+    const session = start({});
+    for (let i = 0; i < 30 && session.state.phase === 'falling'; i++) session.tick(100);
+    expect(session.state.phase).toBe('feedback');
+    expect(session.skipKnown()).toEqual([]);
+  });
 });

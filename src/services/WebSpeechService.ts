@@ -22,6 +22,7 @@ export class WebSpeechService implements SpeechService {
   private last: SpeechStatus = 'ready';
   /** Kept because some browsers drop an utterance nobody refers to, mid-word. */
   private current: SpeechSynthesisUtterance | null = null;
+  private hasBegun = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private endCurrent: (() => void) | null = null;
 
@@ -33,6 +34,7 @@ export class WebSpeechService implements SpeechService {
     if (synth === undefined || blocked !== null) return Promise.resolve(blocked ?? 'unsupported');
     const wasBusy = synth.speaking || synth.pending;
     this.stop();
+    this.hasBegun = false;
     return new Promise((resolve) => {
       const finish = (status: SpeechStatus): void => {
         if (status !== 'stopped') this.last = status;
@@ -64,6 +66,10 @@ export class WebSpeechService implements SpeechService {
     if (this.synth !== undefined && (this.synth.speaking || this.synth.pending)) this.synth.cancel();
   }
 
+  dropWaiting(): void {
+    if (this.endCurrent !== null && !this.hasBegun) this.stop();
+  }
+
   status(): SpeechStatus {
     return this.obstacle() ?? this.last;
   }
@@ -84,7 +90,10 @@ export class WebSpeechService implements SpeechService {
     utterance.lang = voice?.lang.replace('_', '-') ?? preferred[0] ?? language;
     utterance.rate = SPEECH.rate;
     const started = (): void => {
-      if (this.current === utterance) clearTimeout(this.timer);
+      if (this.current === utterance) {
+        clearTimeout(this.timer);
+        this.hasBegun = true;
+      }
       finish('started');
     };
     utterance.onstart = started;

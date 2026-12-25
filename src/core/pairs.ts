@@ -23,7 +23,7 @@ export interface PairsBoard {
 
 export type PairsEvent =
   | { readonly type: 'selected'; readonly side: CardSide; readonly itemId: string }
-  /** `proof` says what the pair shows about the word; null when it was missed before or simply left over. */
+  /** `proof` says what the pair shows about the word; null when it was missed before. */
   | { readonly type: 'matched'; readonly itemId: string; readonly proof: 'known' | null }
   /** `isFirst` is false when this word was already missed. */
   | { readonly type: 'mismatched'; readonly wordId: string; readonly meaningId: string; readonly isFirst: boolean }
@@ -95,15 +95,13 @@ export class PairsGame {
   }
 
   private match(itemId: string): PairsEvent[] {
-    // The last pair needs no knowledge: nothing else is left.
-    const isLeftOver = this.open.size === 1;
     this.open.delete(itemId);
     const isMissed = this.missed.has(itemId);
     if (!isMissed) {
       this.score += pointsFor(this.streak, this.rules);
       this.streak += 1;
     }
-    const events: PairsEvent[] = [{ type: 'matched', itemId, proof: isMissed || isLeftOver ? null : 'known' }];
+    const events: PairsEvent[] = [{ type: 'matched', itemId, proof: isMissed ? null : 'known' }];
     if (this.open.size > 0) return events;
     if (this.boardNumber < this.boardCount) return [...events, { type: 'boardDone' }];
     const answered = this.items.length;

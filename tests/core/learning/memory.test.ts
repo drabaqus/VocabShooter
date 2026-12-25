@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DAY_MS, isDue, overdueRatio, recallChance, reviewWord, wordStatus } from '../../../src/core/learning/memory';
+import { knowWord, DAY_MS, isDue, overdueRatio, recallChance, reviewWord, wordStatus } from '../../../src/core/learning/memory';
 import { LEARNING as R } from '../../learningRules';
 
 describe('word memory', () => {
@@ -59,5 +59,22 @@ describe('word memory', () => {
     const old = { ...first, stabilityDays: 300, dueAt: 300 * DAY_MS };
     expect(reviewWord(old, true, 900 * DAY_MS, R).stabilityDays).toBe(R.maxStabilityDays);
     expect(overdueRatio(first, 2 * DAY_MS)).toBe(2);
+  });
+});
+
+describe('a word the player says they know', () => {
+  it('is strong and stays away for a long time, without counting as an answer', () => {
+    const known = knowWord(undefined, 0, R);
+    expect(wordStatus(known, R)).toBe('strong');
+    expect(isDue(known, 59 * DAY_MS)).toBe(false);
+    expect(isDue(known, 60 * DAY_MS)).toBe(true);
+    expect(known).toMatchObject({ correct: 0, lapses: 0, fromTest: true });
+  });
+
+  it('keeps what was known about it, and a later mistake brings it back', () => {
+    const missed = reviewWord(undefined, false, 0, R);
+    const known = knowWord(missed, 1000, R);
+    expect(known).toMatchObject({ firstSeen: 0, lapses: 1, lastCorrect: true });
+    expect(wordStatus(reviewWord(known, false, 2000, R), R)).toBe('mistake');
   });
 });

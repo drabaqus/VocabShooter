@@ -18,6 +18,11 @@ Players also had no reason to come back tomorrow.
   then the words closest to being forgotten. `classic` stays registered.
 - Amended: a word is asked at most twice per round, words of the level test do not count as
   new, and each daily goal reached opens another portion of new words.
+- Amended (fresh words): players met the same words too often. On-time answers now multiply the
+  interval by 4, so a word known twice stays away for days. Reviews and new words take turns up to
+  the daily number of new words; after that new words go on once nothing waits for review. A word
+  just known is only asked again when the level has no new word left. Every shooting game uses the
+  words of the player's level and goal, not only known ones. "I know it" puts a word away for 60 days.
 - The daily goal is 20 correct answers. Reaching it extends the streak.
 - The model works on item ids and times only, so it is the same for every language.
 - Records are stored per taught language through `StorageService`, on the device.

@@ -110,6 +110,14 @@ export const SOUNDS = {
     { wave: 'noise', from: 2600, to: 1400, start: 0, length: 0.22, volume: 0.14 },
     { wave: 'noise', from: 2200, to: 1200, start: 0.2, length: 0.3, volume: 0.12 },
   ] },
+  bark: { minGapMs: 300, notes: [
+    { wave: 'triangle', from: 420, to: 240, start: 0, length: 0.09, volume: 0.28 },
+    { wave: 'triangle', from: 440, to: 230, start: 0.18, length: 0.11, volume: 0.28 },
+  ] },
+  hoot: { minGapMs: 300, notes: [
+    { wave: 'sine', from: 390, to: 370, start: 0, length: 0.16, volume: 0.25 },
+    { wave: 'sine', from: 400, to: 330, start: 0.24, length: 0.34, volume: 0.25 },
+  ] },
   baa: { minGapMs: 300, notes: [
     { wave: 'triangle', from: 420, to: 390, start: 0, length: 0.12, volume: 0.2 },
     { wave: 'triangle', from: 440, to: 380, start: 0.12, length: 0.12, volume: 0.2 },

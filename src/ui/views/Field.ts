@@ -22,10 +22,10 @@ export class Field {
       .setOrigin(0.5);
     this.caption = addText(scene, VIEW.width / 2, LAYOUT.captionY, { fontFamily: FONT.family, fontSize: `${FONT.captionSize}px`, color: theme.text })
       .setOrigin(0.5);
-    scene.add.zone(VIEW.width / 2, LAYOUT.promptY, VIEW.width - HUD.touchSize * 2, HUD.touchSize).setInteractive().on('pointerdown', onPromptTap);
+    scene.add.zone(VIEW.width / 2, LAYOUT.promptY, LAYOUT.promptMaxWidth, HUD.touchSize).setInteractive().on('pointerdown', onPromptTap);
     // Keep labels above projectiles even at the bottom of the field.
     for (let i = 0; i < LAYOUT.bulletPoolSize; i++) {
-      this.bullets.push(scene.add.image(0, 0, POWERS[0].bullet).setOrigin(0.5, 0.2).setVisible(false).setDepth(-2));
+      this.bullets.push(scene.add.image(0, 0, POWERS[0].bullet).setOrigin(0.5, 0).setVisible(false).setDepth(-2));
     }
     this.cannon = scene.add.image(0, LAYOUT.cannonY, POWERS[0].cannon).setDepth(-2);
     scene.events.on(POWER_EVENT, this.setPower, this);
@@ -39,19 +39,19 @@ export class Field {
   }
 
   setPrompt(text: string, caption = ''): void {
-    this.write(this.prompt, text);
-    this.write(this.caption, caption);
+    this.write(this.prompt, text, LAYOUT.promptMaxWidth);
+    this.write(this.caption, caption, VIEW.width - 64);
   }
 
   /** Shows the word that the prompt was hiding. */
   revealPrompt(text: string): void {
-    this.write(this.prompt, text);
+    this.write(this.prompt, text, LAYOUT.promptMaxWidth);
   }
 
-  private write(label: Phaser.GameObjects.Text, text: string): void {
+  private write(label: Phaser.GameObjects.Text, text: string, maxWidth: number): void {
     label.setRTL(detectDirection(text) === 'rtl');
     label.setText(text);
-    label.setScale(Math.min(1, (VIEW.width - 64) / Math.max(1, label.width)));
+    label.setScale(Math.min(1, maxWidth / Math.max(1, label.width)));
   }
 
   /** Follows the cannon exactly; core already smooths its movement. */

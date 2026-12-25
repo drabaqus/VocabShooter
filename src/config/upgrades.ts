@@ -1,4 +1,6 @@
 import type { VarietyRules } from '../core/variety';
+import type { MoveId } from './farm';
+import type { SoundId } from './sounds';
 
 /**
  * What coins can make stronger. It makes games easier, but never answers for the player.
@@ -31,6 +33,9 @@ export const CANNON_LEVELS: readonly CannonLevel[] = [
 
 export interface Helper {
   readonly icon: string;
+  /** How it answers a tap on the farm. */
+  readonly move: MoveId;
+  readonly sound: SoundId;
   /** The rule it changes; every level sets it to `amount`. */
   readonly rule: 'guards' | 'hints' | 'startCharge';
   readonly levels: ReadonlyArray<{ readonly price: number; readonly amount: number }>;
@@ -38,9 +43,9 @@ export interface Helper {
 
 /** Animals that help in shooting games. Texts are `helper.<id>` and `helper.<id>.about`. */
 export const HELPERS = {
-  dog: { icon: '🐕', rule: 'guards', levels: [{ price: 80, amount: 1 }, { price: 200, amount: 2 }, { price: 400, amount: 3 }] },
-  owl: { icon: '🦉', rule: 'hints', levels: [{ price: 120, amount: 1 }, { price: 260, amount: 2 }, { price: 500, amount: 3 }] },
-  squirrel: { icon: '🐿️', rule: 'startCharge', levels: [{ price: 150, amount: 1 }, { price: 350, amount: 2 }] },
+  dog: { icon: '🐕', move: 'hop', sound: 'bark', rule: 'guards', levels: [{ price: 80, amount: 1 }, { price: 200, amount: 2 }, { price: 400, amount: 3 }] },
+  owl: { icon: '🦉', move: 'flutter', sound: 'hoot', rule: 'hints', levels: [{ price: 120, amount: 1 }, { price: 260, amount: 2 }, { price: 500, amount: 3 }] },
+  squirrel: { icon: '🐿️', move: 'hop', sound: 'pop', rule: 'startCharge', levels: [{ price: 150, amount: 1 }, { price: 350, amount: 2 }] },
 } as const satisfies Record<string, Helper & { readonly rule: keyof VarietyRules }>;
 
 export type HelperId = keyof typeof HELPERS;

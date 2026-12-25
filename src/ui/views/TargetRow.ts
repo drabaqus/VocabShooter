@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { detectDirection } from '../../core/text';
 import type { Question } from '../../core/types';
 import type { CanvasTheme } from '../../config/theme';
-import { FONT, LAYOUT, optionWidth } from '../../config/layout';
+import { FONT, LAYOUT, optionWidth, TREMBLE } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
 import { addText } from './addText';
 import { crackStage } from './cracks';
@@ -73,6 +73,16 @@ export class TargetRow {
     return this.row.y;
   }
 
+  /** Options that are about to trade places tremble, so nobody shoots the wrong one by surprise. */
+  tremble(lanes: readonly number[], time: number): void {
+    this.slots.forEach(({ root, box }, lane) => {
+      const isRestless = lanes.includes(lane);
+      root.setAngle(isRestless ? Math.sin(time / TREMBLE.beatMs) * TREMBLE.degrees : 0);
+      if (isRestless) box.setTint(TREMBLE.tint);
+      else box.clearTint();
+    });
+  }
+
   /** A power-up took this wrong option away. */
   remove(lane: number): void {
     const slot = this.slots[lane];
@@ -89,7 +99,8 @@ export class TargetRow {
     const scale = 1 + LAYOUT.targetGrowMax * amount;
     this.row.bringToTop(slot.root);
     this.scene.tweens.killTweensOf(slot.root);
-    slot.root.setScale(scale + LAYOUT.hitPunchScale);
+    // It grows upwards only: bullets stop at its lower edge, which stays where it is.
+    slot.root.setScale(scale + LAYOUT.hitPunchScale).setY((-(scale - 1) * LAYOUT.targetHeight) / 2);
     this.scene.tweens.add({ targets: slot.root, scale, duration: LAYOUT.hitPunchMs, ease: 'Quad.Out' });
     // Cracks look the same on every option, so they never give the answer away.
     slot.crack.setTexture(crackTexture(crackStage(amount))).setVisible(true);
@@ -103,7 +114,7 @@ export class TargetRow {
         slot.root.setAlpha(LAYOUT.unrelatedAlpha);
         return;
       }
-      const texture = isCorrect ? TEXTURES.correct : TEXTURES.wrong;
+      const texture = !isCorrect ? TEXTURES.wrong : chosenLane === correctLane ? TEXTURES.correct : TEXTURES.answer;
       slot.crack.setVisible(false);
       slot.box.setTexture(texture, WHOLE_FRAME);
       this.scene.tweens.killTweensOf(slot.root);

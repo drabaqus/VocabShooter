@@ -13,6 +13,7 @@ import { Crows } from './views/Crows';
 import { Field } from './views/Field';
 import { Hud } from './views/Hud';
 import { PowerMeter } from './views/PowerMeter';
+import { addKnownButton } from './views/KnownButton';
 import { SkipButton } from './views/SkipButton';
 import { TargetRow } from './views/TargetRow';
 import { createTextures } from './views/textures';
@@ -31,6 +32,10 @@ export interface GameSceneDeps {
   /** Says a word aloud. */
   /** Resolves to false when nothing could be heard. */
   sayWord(itemId: string): Promise<boolean>;
+  /** Another question came; a word that is still waiting to be said is too late. */
+  dropWaitingWord(): void;
+  /** The player says they know this word. */
+  onKnown(itemId: string): void;
   /** The player cannot listen now, so no more words are asked by ear for a while. */
   onCannotListen(): void;
   onMenu(): void;
@@ -79,6 +84,12 @@ export class GameScene extends Phaser.Scene {
     this.crows = new Crows(this, this.lanes, this.session.plants);
     this.meter = new PowerMeter(this, theme, this.session.streakForPower);
     this.banner = new Banner(this, this.deps.text, theme);
+    if (!this.session.isTest) {
+      addKnownButton(this, this.deps.text, theme, (pointer) => {
+        this.busyPointer = pointer;
+        this.handle(this.session.skipKnown());
+      });
+    }
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
@@ -107,6 +118,7 @@ export class GameScene extends Phaser.Scene {
     this.field.drawCannon(state.cannonX);
     this.field.drawBullets(state.bullets);
     const rowY = this.targets.place(state.progress, state.centres, state.visibility);
+    this.targets.tremble(state.restless, time);
     this.boss.follow(rowY);
     this.crows.follow(rowY, state.centres, state.removed, time);
     this.meter.update(state.powerCharge, state.power?.icon ?? null);
@@ -164,12 +176,13 @@ export class GameScene extends Phaser.Scene {
   }
 
   private reportAnswer(correct: boolean): void {
-    const question = this.session.state.question;
+    const { question } = this.session.state;
+    const pauseMs = this.session.pauseMs(correct);
     if (question === null) return;
     this.deps.onAnswer(question.itemId, correct);
     this.skip.show(false);
     if (question.solution !== undefined) this.field.revealPrompt(question.solution);
-    this.time.delayedCall(SPEECH.delayMs, () => void this.deps.sayWord(question.itemId));
+    if (pauseMs >= SPEECH.leastPauseMs) this.time.delayedCall(SPEECH.delayMs, () => void this.deps.sayWord(question.itemId));
   }
 
   private playSound(id: SoundId, pitch?: number): void {
@@ -181,7 +194,12 @@ export class GameScene extends Phaser.Scene {
     const isRaid = events.some((e) => e.type === 'raid');
     for (const e of events) {
       switch (e.type) {
+        case 'known':
+          this.deps.onKnown(e.itemId);
+          this.playSound('pop');
+          break;
         case 'question':
+          this.deps.dropWaitingWord();
           this.field.setPrompt(e.question.prompt, e.question.caption);
           this.targets.setQuestion(e.question, this.session.state.isGolden);
           this.targets.place(0, this.session.state.centres, 1);
@@ -240,12 +258,14 @@ export class GameScene extends Phaser.Scene {
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, e.lane);
+          news.push('news.wrong');
           this.crows.leave(isRaid ? e.lane : null, this.session.state.plantsLeft ?? 0);
           break;
         case 'missed':
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, null);
+          news.push('news.missed');
           this.crows.leave(isRaid ? e.correctLane : null, this.session.state.plantsLeft ?? 0);
           break;
         case 'gameOver':

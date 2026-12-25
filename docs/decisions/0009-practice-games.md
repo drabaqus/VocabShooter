@@ -22,3 +22,5 @@ Rounds became varied (ADR 0008), and the owner wants more kinds of games next to
 - A game that needs another way of playing (cards, falling letters) is not such an entry; it
   needs its own mode or scene.
 - Answers count for the word memory and the daily goal like any other.
+
+Amended: shooting games are open from the start and also bring new words, see the amendment in ADR 0003.

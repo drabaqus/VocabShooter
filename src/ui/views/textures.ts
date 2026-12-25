@@ -17,6 +17,7 @@ export const TEXTURES = {
   target: 'box-target',
   correct: 'box-correct',
   wrong: 'box-wrong',
+  answer: 'box-answer',
   golden: 'box-golden',
   crow: 'crow',
   plants: 'plants',
@@ -60,6 +61,7 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
     [TEXTURES.target, theme.target],
     [TEXTURES.correct, theme.correct],
     [TEXTURES.wrong, theme.wrong],
+    [TEXTURES.answer, theme.answer],
     [TEXTURES.golden, theme.golden],
   ] as const;
   for (const [key, [light, color, edge]] of boxes) {

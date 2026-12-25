@@ -15,6 +15,8 @@ export interface SpeechService {
   /** Says the text now and drops whatever was being said. Never rejects. */
   say(text: string): Promise<SpeechStatus>;
   stop(): void;
+  /** Drops a word that has not begun yet; one that is being said may finish. */
+  dropWaiting(): void;
   /** The last known state. */
   status(): SpeechStatus;
 }

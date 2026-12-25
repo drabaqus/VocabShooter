@@ -5,14 +5,14 @@ import './ui/styles.css';
 import './ui/farm.css';
 
 import { CEFR_LEVELS, createSeededRng, getGameMode, placedLevel, type CefrLevel, type WordItem } from './core';
-import { bundledLocaleSources, bundledPackSources } from './content/bundled';
+import { bundledLocaleSources, bundledPackSources, bundledThingSources } from './content/bundled';
 import { CONTACT_EMAIL } from './config/contact';
 import { MIN_ACCOUNT_AGE } from './config/firebase';
 import { FARM_RULES } from './config/farm';
 import type { SoundId } from './config/sounds';
 import { DEFAULT_THEME, THEME_CHOICES } from './config/theme';
 import { LISTEN_PAUSE_MS, LISTENING_CHOICES, SPEECH_LOCALES, type ListeningChoice } from './config/speech';
-import { createUiText, loadLocales, loadPacks, taughtLanguages, WordLibrary } from './content';
+import { createUiText, loadLocales, loadPacks, taughtLanguages, thingNames, WordLibrary } from './content';
 import {
   createWebAudio,
   createWebSpeech,
@@ -61,13 +61,15 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
-import { loadFirebase, PlayerAccount } from './wiring/account';
+import { fetchFirebaseCode, loadFirebase, PlayerAccount } from './wiring/account';
 import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
 import { isStepPassed, pathView, rewardFor, stepAt } from './wiring/path';
 import { loadLanguageChoice } from './wiring/language';
 import { cannonSkin, canUpgrade, gearOf, UPGRADES, workshopView } from './wiring/upgrades';
 import { createRound, type RoundKind } from './wiring/rounds';
+
+const HOUR_MS = 3_600_000;
 
 /** How a game ended; boss and plants only where there were any. */
 type RoundScore = Pick<RoundResult, 'score' | 'correct' | 'answered'> & Partial<Pick<RoundResult, 'boss' | 'bossId' | 'plants'>>;
@@ -209,6 +211,8 @@ async function main(): Promise<void> {
       if (!sound.isOn() || spoken === undefined) return false;
       return isHeard(await speech.say(spoken));
     },
+    dropWaitingWord: () => speech.dropWaiting(),
+    onKnown: (itemId) => void progress.markKnown(itemId),
     onCannotListen: () => {
       speech.stop();
       listenAgainAt = systemClock.now() + LISTEN_PAUSE_MS;
@@ -335,6 +339,7 @@ async function main(): Promise<void> {
     email: () => account.email(),
     status: () => account.status(),
     onChange: (listener) => account.onChange(listener),
+    expectSignIn: fetchFirebaseCode,
     openSignIn: () => accountScreens.signIn(openSettings),
     openDelete: () => accountScreens.delete(openSettings),
     openPrivacy: () => accountScreens.privacy(openSettings),
@@ -377,6 +382,7 @@ async function main(): Promise<void> {
     if (isBought) playSound('buy');
     return isBought;
   };
+  const things = thingNames(bundledThingSources, targetLanguage);
   const pages: PageContext = {
     text,
     currentLevel: level,
@@ -393,6 +399,11 @@ async function main(): Promise<void> {
     sound,
     say,
     play: playSound,
+    thingName: (id) => things.get(id),
+    hoursToWater: () => {
+      const next = Math.min(...library.allWords().map((item) => progress.record(item.id)?.dueAt ?? Infinity));
+      return Math.max(1, Math.ceil((next - systemClock.now()) / HOUR_MS));
+    },
     voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
     listening: () => prefs.get('listening'),
@@ -475,7 +486,7 @@ async function main(): Promise<void> {
       if (chosen === null) return showPlacementIntro();
       prefs.set('level', chosen);
       showStart();
-    });
+    }, { codes: languages.filter((code) => code !== targetLanguage), choose: (code) => void language.choose(code) });
   } else showStart();
 
   // Beside the game: the player never waits for the network.

@@ -1,3 +1,4 @@
+import { VARIETY } from '../config/variety';
 import type { SoundId } from '../config/sounds';
 import type { BossResult, PlantsResult } from '../core/session';
 import type { UiText } from '../core/text';
@@ -108,7 +109,7 @@ export class Menu {
   }
 
   showPause(sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
-    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved'))], {
+    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved')), el('p', this.text.t('pause.present', { count: VARIETY.streakForPower }), 'small'), el('p', this.text.t('pause.known'), 'small')], {
       actions: [
         button(this.text.t('pause.resume'), 'primary', onResume),
         soundButton(this.text, sound),

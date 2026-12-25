@@ -20,6 +20,7 @@ export const GAME_RULES: GameRules = {
   // Short enough for a missed word to return within the same round.
   noRepeatWindow: 5,
   maxAsksPerWord: 2,
+  newWordShare: 0.5,
   fireIntervalMs: 160,
   bulletsPerShot: 1,
   bulletSpread: 0.14,

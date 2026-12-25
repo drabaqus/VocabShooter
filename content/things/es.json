@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "targetLanguage": "es",
+  "words": {
+    "mushroom": "la seta",
+    "butterfly": "la mariposa",
+    "chicken": "la gallina",
+    "bee": "la abeja",
+    "rabbit": "el conejo",
+    "tree": "el árbol",
+    "sheep": "la oveja",
+    "fountain": "la fuente",
+    "horse": "el caballo",
+    "house": "la casa",
+    "tractor": "el tractor",
+    "boat": "el velero",
+    "wheel": "la noria",
+    "castle": "el castillo",
+    "shed": "la cabaña",
+    "dog": "el perro",
+    "owl": "el búho",
+    "squirrel": "la ardilla"
+  }
+}

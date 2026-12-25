@@ -36,6 +36,8 @@ export interface VarietyRules {
   /** When they do so, as positions in the fall (0..1), in order and not overlapping. */
   readonly swapStarts: readonly number[];
   readonly swapLength: number;
+  /** How long before it the options show that they will. */
+  readonly swapWarning: number;
   /** Index of the first question that may do so. */
   readonly firstSwapQuestion: number;
   /** Letters that are plausible instead of each other; one string per group. */

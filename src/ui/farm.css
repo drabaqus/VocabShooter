@@ -71,6 +71,10 @@
 .shed { display: block; aspect-ratio: 12 / 11; background: url('./farm-shed.svg') center / contain no-repeat; }
 .piece .mascot-art { width: 100%; }
 [data-piece="elephant"]  { --x: 57%; --y: -9%; --w: 23%; }
+[data-piece="dog"]       { --x: 34%; --y: -12%; --w: 13%; }
+[data-piece="owl"]       { --x: 8%; --y: 118%; --w: 10%; }
+[data-piece="squirrel"]  { --x: 73%; --y: 81%; --w: 10%; }
+.helper-piece { display: block; font-size: calc(var(--w) / 1% * .85cqw); line-height: 1.1; }
 [data-piece="shed"]      { --x: 74%; --y: 45%; --w: 25%; }
 [data-piece="wheel"]     { --x: 15%; --y: 52%; --w: 26%; }
 [data-piece="castle"]    { --x: 44%; --y: 56%; --w: 26%; }

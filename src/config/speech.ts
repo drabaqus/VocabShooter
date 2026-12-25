@@ -10,7 +10,9 @@ export const SPEECH = {
   /** A little slower than normal talk, so learners hear every sound. */
   rate: 0.9,
   /** Lets the right/wrong sound finish before the word is said. */
-  delayMs: 400,
+  delayMs: 250,
+  /** After shorter pauses the next question is already there, so the word is left out. */
+  leastPauseMs: 1000,
   afterCancelMs: 80,
   /** Without a sign of life by then, the player is told how to fix it. */
   responseMs: 6000,
