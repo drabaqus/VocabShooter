@@ -1,7 +1,7 @@
 import { CARD_TIMES } from '../config/games';
 import type { CardSide, PairsCard, PairsEvent, PairsGame } from '../core/pairs';
 import type { UiText } from '../core/text';
-import { button, el } from './dom';
+import { button, el, whenStillShown } from './dom';
 import type { Menu } from './menu';
 
 export interface PairsHooks {
@@ -76,9 +76,7 @@ export class PairsScreen {
   /** Runs after a short pause, unless the player has left the board by then. */
   whenStillOpen(then: () => void): void {
     const [card] = this.cards.values();
-    setTimeout(() => {
-      if (card?.isConnected) then();
-    }, CARD_TIMES.boardDoneMs);
+    whenStillShown(card, CARD_TIMES.boardDoneMs, then);
   }
 
   private flash(nodes: readonly (HTMLElement | undefined)[]): void {

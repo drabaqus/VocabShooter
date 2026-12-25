@@ -15,6 +15,13 @@ export function button(label: string, className: string, onClick: () => void): H
   return node;
 }
 
+/** Runs after a pause, unless the player has left the screen that holds this element by then. */
+export function whenStillShown(node: HTMLElement | undefined, delayMs: number, then: () => void): void {
+  setTimeout(() => {
+    if (node?.isConnected) then();
+  }, delayMs);
+}
+
 export type BarPart = readonly [className: string, value: number];
 
 export function bar(parts: readonly BarPart[], total: number): HTMLElement {

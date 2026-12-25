@@ -1,4 +1,5 @@
 import type { VarietyRules } from '../core/variety';
+import type { LettersRules } from '../core/letters';
 import type { PairsRules } from '../core/pairs';
 import type { GameRules } from '../core/types';
 import { GAME_RULES } from './game';
@@ -60,9 +61,14 @@ export const CARD_GAMES = {
     minWords: 10,
     rules: { boards: 4, pairsPerBoard: 5, points: 10, streakPoints: 2, maxStreak: 5 },
   },
-} as const satisfies Record<string, GameCard & { readonly rules: PairsRules }>;
+  letters: {
+    icon: '🔤',
+    minWords: 10,
+    rules: { words: 8, minLetters: 3, maxLetters: 12, allowedSlips: 1, slipsBeforeHint: 2, points: 20, streakPoints: 4, maxStreak: 5 },
+  },
+} as const satisfies Record<string, GameCard & { readonly rules: PairsRules | LettersRules }>;
 
-export const CARD_TIMES = { mistakeMs: 600, boardDoneMs: 700 } as const;
+export const CARD_TIMES = { mistakeMs: 600, boardDoneMs: 700, wordDoneMs: 1400 } as const;
 
 export type ShootingGameId = keyof typeof PRACTICE_GAMES;
 export type CardGameId = keyof typeof CARD_GAMES;
