@@ -106,7 +106,7 @@ export interface GameRules {
   readonly tapIntervalMs: number;
   /** Taps that are kept while the last shot is not over yet, so a fast hand loses none. */
   readonly waitingTaps: number;
-  /** Taps this soon after a question were meant for the one before. */
+  /** Quiet start of a question: taps this soon were mostly meant for the one before. */
   readonly firstTapDelayMs: number;
   /** Hits needed by how well the asked word is known: learning a word makes the cannon stronger. */
   readonly hitsToSelect: Readonly<Record<WordStatus | 'new', number>>;

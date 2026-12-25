@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Fixed (two buttons)
+
+- Tapping a little above or beside the fire button no longer moves the cannon. With two buttons the
+  field takes no touches, and while one thumb steers the other one fires wherever it lands.
+- The fire button works between two words as well; those shots hit nothing. Very quick taps are no
+  longer lost, and the button stays down as long as the finger does.
+
 ### Changed (easier firing)
 
 - With two buttons options fall a fifth slower, and new words break after three shots instead of four.

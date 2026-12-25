@@ -28,8 +28,8 @@ export const GAME_RULES: GameRules = {
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,
   triggerDelayMs: 120,
-  // About as fast as a thumb can tap; a better cannon keeps up with the fastest ones.
-  tapIntervalMs: 160,
+  // Faster than a thumb can tap, so no tap is lost.
+  tapIntervalMs: 120,
   waitingTaps: 2,
   firstTapDelayMs: 300,
   // Never one: a stray shot must not answer.
@@ -65,15 +65,15 @@ export const nextSpeed = (speed: GameSpeed): GameSpeed => GAME_SPEEDS[(GAME_SPEE
 interface Firing {
   /** Two buttons below the field: one steers, one fires. */
   readonly hasPanel: boolean;
-  /** What a finger on the field does besides aiming: nothing, a shot at once and more while it stays, or only shots while it stays. */
-  readonly field: 'aim' | 'tap' | 'hold';
+  /** What a finger on the field does: nothing, aim and fire at once and go on while it stays, or aim and fire only while it stays. */
+  readonly field: 'none' | 'tap' | 'hold';
   /** Factor on the time an option falls: two thumbs have more to do. */
   readonly fallTime: number;
 }
 
 /** Ways to fire. Order is the order in the settings; each has a guide of the same name in guides.ts. */
 export const FIRING = {
-  buttons: { hasPanel: true, field: 'aim', fallTime: 1.2 },
+  buttons: { hasPanel: true, field: 'none', fallTime: 1.2 },
   tap: { hasPanel: false, field: 'tap', fallTime: 1 },
   hold: { hasPanel: false, field: 'hold', fallTime: 1 },
 } as const satisfies Record<string, Firing>;

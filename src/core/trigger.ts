@@ -23,7 +23,8 @@ export class Trigger {
   }
 
   tap(): void {
-    if (this.deafMs <= 0) this.taps = Math.min(this.rules.waitingTaps, this.taps + 1);
+    // One is kept from the first moments of a question: the button must never feel dead, and one shot never answers.
+    this.taps = Math.min(this.deafMs > 0 ? 1 : this.rules.waitingTaps, this.taps + 1);
   }
 
   /** Another question came: what was meant for the last one must not hit this one. */
@@ -39,7 +40,7 @@ export class Trigger {
     this.tapReloadMs = Math.max(0, this.tapReloadMs - dt);
     this.deafMs = Math.max(0, this.deafMs - dt);
     if (this.taps > 0) {
-      if (this.tapReloadMs > 0 || !isInPlace) return [];
+      if (this.tapReloadMs > 0 || this.deafMs > 0 || !isInPlace) return [];
       this.taps -= 1;
       this.tapReloadMs = this.rules.tapIntervalMs;
       // A finger that stays down after its tap goes on from here, so a short tap is never two shots.
