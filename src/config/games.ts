@@ -31,7 +31,7 @@ export const PRACTICE_GAMES = {
       feedbackMs: 550,
       mistakeFeedbackMs: 1600,
       firstShotDelayMs: 900,
-      hitsToSelect: { new: 5, mistake: 5, learning: 4, strong: 3 },
+      fireIntervalMs: 260,
     },
     // Slow fall would not help against the clock.
     variety: { minWordsForBoss: Infinity, powerUpIds: ['triple', 'bomb'] },

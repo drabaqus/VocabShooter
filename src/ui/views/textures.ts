@@ -5,7 +5,7 @@ import plantsUrl from '../plants.svg';
 import crowUrl from './crow.svg';
 import cannonUrl from './cannon.webp';
 import Phaser from 'phaser';
-import { BOSS, COLORS, CROWS, LAYOUT, SHATTER } from '../../config/layout';
+import { AIM, BOSS, COLORS, CROWS, LAYOUT, SHATTER } from '../../config/layout';
 import { CANVAS_THEMES, type ThemeId } from '../../config/theme';
 import { CRACK_STAGES, crackLines } from './cracks';
 
@@ -19,6 +19,8 @@ export const TEXTURES = {
   wrong: 'box-wrong',
   answer: 'box-answer',
   golden: 'box-golden',
+  aimDot: 'aim-dot',
+  aimFrame: 'aim-frame',
   crow: 'crow',
   plants: 'plants',
 } as const;
@@ -97,6 +99,21 @@ export function createTextures(scene: Phaser.Scene, boxWidth: number, themeId: T
       }
     });
   }
+  const aimColor = '#' + theme.icon.toString(16).padStart(6, '0');
+  bake(TEXTURES.aimDot, AIM.dotRadius * 2, AIM.dotRadius * 2, (ctx) => {
+    ctx.fillStyle = aimColor;
+    ctx.beginPath();
+    ctx.arc(AIM.dotRadius, AIM.dotRadius, AIM.dotRadius, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  const pad = AIM.framePx;
+  bake(TEXTURES.aimFrame, boxWidth + pad * 2, h + pad * 2, (ctx) => {
+    ctx.strokeStyle = aimColor;
+    ctx.lineWidth = AIM.frameLine;
+    ctx.beginPath();
+    ctx.roundRect(pad / 2, pad / 2, boxWidth + pad, h + pad, LAYOUT.targetCornerRadius + pad / 2);
+    ctx.stroke();
+  });
   const r = LAYOUT.bulletRadius;
   for (const power of POWERS) {
     bake(power.bullet, r * 2, r * 5, (ctx) => paintShot(ctx, power));

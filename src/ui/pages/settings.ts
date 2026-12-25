@@ -1,4 +1,4 @@
-import { GAME_SPEEDS } from '../../config/game';
+import { FIRING_CHOICES, GAME_SPEEDS } from '../../config/game';
 import { LISTENING_CHOICES } from '../../config/speech';
 import { THEME_CHOICES } from '../../config/theme';
 import { accountPanel } from '../accountPanel';
@@ -46,6 +46,7 @@ export const settingsPage: MenuPage = {
       picker(ctx, 'theme', THEME_CHOICES, ctx.theme(), (theme) => ctx.setTheme(theme)),
       picker(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
       el('p', ctx.text.t('settings.speedHint'), 'muted small'),
+      picker(ctx, 'firing', FIRING_CHOICES, ctx.firing(), (choice) => ctx.setFiring(choice)),
       picker(ctx, 'listening', LISTENING_CHOICES, ctx.listening(), (choice) => ctx.setListening(choice)),
       soundButton(ctx.text, ctx.sound),
       ...voiceTest(ctx.text, ctx.voice),

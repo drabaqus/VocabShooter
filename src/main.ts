@@ -38,7 +38,7 @@ import {
   type SpeechStatus,
   type StorageService,
 } from './services';
-import { DEFAULT_SPEED, GAME_RULES, GAME_SPEEDS } from './config/game';
+import { DEFAULT_SPEED, FIRING_CHOICES, GAME_RULES, GAME_SPEEDS, nextSpeed, type FiringChoice } from './config/game';
 import { isCardGame, PRACTICE_GAME_LIST, type CardGameId, type PracticeGameId } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
@@ -129,6 +129,7 @@ async function main(): Promise<void> {
     minutes: oneOf<DailyMinutes | null>(STORAGE_KEYS.dailyMinutes, DAILY_MINUTES, null),
     theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
     listening: oneOf<ListeningChoice>(STORAGE_KEYS.listening, LISTENING_CHOICES, 'on'),
+    firing: oneOf<FiringChoice>(STORAGE_KEYS.firing, FIRING_CHOICES, 'auto'),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: score(STORAGE_KEYS.bestScore),
     path: score(pathKey(targetLanguage)),
@@ -201,10 +202,16 @@ async function main(): Promise<void> {
     laneCount: GAME_RULES.laneCount,
     theme: () => theme.current(),
     cannonSkin: () => cannonSkin(farm.view()),
+    speed: () => prefs.get('speed'),
+    changeSpeed: () => {
+      prefs.set('speed', nextSpeed(prefs.get('speed')));
+      return prefs.get('speed');
+    },
+    firing: () => prefs.get('firing'),
     createSession: () => {
       round.start();
       placementAnswers.length = 0;
-      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed'), gear: () => gearOf(farm.view()), canListen });
+      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, gear: () => gearOf(farm.view()), canListen });
     },
     sayWord: async (itemId) => {
       const spoken = spokenById.get(itemId);
@@ -406,6 +413,8 @@ async function main(): Promise<void> {
     },
     voice: { status: () => speech.status(), run: () => speech.say(sampleWord) },
     setSpeed: (value) => prefs.set('speed', value),
+    firing: () => prefs.get('firing'),
+    setFiring: (value) => prefs.set('firing', value),
     listening: () => prefs.get('listening'),
     setListening: (value) => {
       prefs.set('listening', value);

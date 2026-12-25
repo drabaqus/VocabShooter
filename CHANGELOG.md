@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (calm shooting)
+
+- A dotted line and a frame show which option the next shot hits.
+- A button in the game changes its speed at once: slow, normal or fast, for falling and shooting.
+- Players can choose a fire button of its own in the settings; then one finger aims and another fires.
+
+### Changed (calm shooting)
+
+- Fewer and heavier shots: about two a second instead of six, and 4, 3 or 2 of them break an option
+  instead of 10, 8 or 5.
+
 ### Changed (fresh words)
 
 - Far fewer repeats: a word known twice stays away for days, every game brings new words of the

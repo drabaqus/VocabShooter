@@ -205,3 +205,51 @@ describe('GameSession', () => {
     expect(s.start()[0]?.type).toBe('gameOver');
   });
 });
+
+describe('pace', () => {
+  const start = (rules: Partial<typeof RULES>) => {
+    const session = new GameSession(classicMode, { items: ITEMS, nativeLanguage: 'fa', rules: { ...RULES, ...rules }, rng: createSeededRng(1) });
+    session.start();
+    return session;
+  };
+  const shots = (session: GameSession, ms: number): number => {
+    let count = 0;
+    for (let i = 0; i < ms / 10; i++) count += session.tick(10).filter((e) => e.type === 'fired').length;
+    return count;
+  };
+
+  it('changes the fall at once, in the middle of a question', () => {
+    const session = start({});
+    session.tick(100);
+    expect(session.state.progress).toBeCloseTo(0.1);
+    session.setPace({ fallTime: 2, shotTime: 1 });
+    session.tick(100);
+    expect(session.state.progress).toBeCloseTo(0.15);
+  });
+
+  it('changes the time between shots', () => {
+    const rules = { baseFallMs: 5000, minFallMs: 5000, fireIntervalMs: 200, hitsToSelect: { new: 99, mistake: 99, learning: 99, strong: 99 } };
+    const count = (shotTime: number): number => {
+      const session = start(rules);
+      session.setPace({ fallTime: 1, shotTime });
+      session.setTrigger(true);
+      return shots(session, 2000);
+    };
+    expect(count(1)).toBe(11);
+    expect(count(2)).toBe(6);
+  });
+
+  it('does not fire faster for tapping quickly', () => {
+    const rules = { baseFallMs: 5000, minFallMs: 5000, fireIntervalMs: 400, triggerDelayMs: 0, hitsToSelect: { new: 99, mistake: 99, learning: 99, strong: 99 } };
+    const session = start(rules);
+    let count = 0;
+    for (let i = 0; i < 40; i++) {
+      session.setTrigger(true);
+      count += shots(session, 30);
+      session.setTrigger(false);
+      count += shots(session, 20);
+    }
+    expect(count).toBeLessThanOrEqual(6);
+    expect(count).toBeGreaterThanOrEqual(4);
+  });
+});

@@ -56,6 +56,14 @@ export interface Question {
   readonly hitsNeeded: number;
 }
 
+/** How fast a round runs, compared with its rules; the player may change it at any time. */
+export interface Pace {
+  /** 2 = options take twice as long to fall. */
+  readonly fallTime: number;
+  /** 2 = twice as long between two shots. */
+  readonly shotTime: number;
+}
+
 /** Tunable numbers; values live in src/config, core only reads them. */
 export interface GameRules {
   readonly laneCount: number;
