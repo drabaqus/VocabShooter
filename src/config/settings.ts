@@ -24,6 +24,8 @@ export const STORAGE_KEYS = {
   theme: 'theme',
   listening: 'listening',
   firing: 'firing',
+  fireSide: 'fireSide',
+  vibration: 'vibration',
   /** Games whose guide the player has seen. */
   guides: 'guides',
   /** Belongs to this device, so it is never part of a backup. */

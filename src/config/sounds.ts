@@ -15,6 +15,9 @@ export interface Sound {
   readonly minGapMs: number;
 }
 
+/** Shots that follow each other within restMs climb by `rise` each. */
+export const SHOT_PITCH = { rise: 0.05, highest: 1.6, restMs: 380 } as const;
+
 export const SOUND_VOLUME = 0.8;
 
 /**

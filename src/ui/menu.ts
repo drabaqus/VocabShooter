@@ -126,8 +126,8 @@ export class Menu {
       { actions: [button(this.text.t(actionKey), 'primary', onAction), ...others] });
   }
 
-  showPause(guide: GuideId | null, sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
-    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved')), ...(guide === null ? [] : [el('h3', guideTitle(this.text, guide)), guideLines(this.text, guide)])], {
+  showPause(guides: readonly GuideId[], sound: SoundSwitch, onResume: () => void, onQuit: () => void): void {
+    this.showScreen([el('h2', this.text.t('pause.title')), this.elephant(this.text.t('pause.saved')), ...guides.flatMap((id) => [el('h3', guideTitle(this.text, id)), guideLines(this.text, id)])], {
       actions: [
         button(this.text.t('pause.resume'), 'primary', onResume),
         soundButton(this.text, sound),

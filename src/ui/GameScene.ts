@@ -2,18 +2,19 @@ import Phaser from 'phaser';
 import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
-import { SPEEDS, type FiringChoice, type GameSpeed } from '../config/game';
+import { SPEEDS, type FireSide, type FiringChoice, type GameSpeed } from '../config/game';
 import { optionHitAt } from '../core/bullets';
 import { COUNTDOWN_SECONDS, HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
+import { GameControls } from './GameControls';
 import { LaneLayout } from './LaneLayout';
+import { createShotPitch } from './shotPitch';
 import { AimLine } from './views/AimLine';
 import { Banner } from './views/Banner';
 import { Boss } from './views/Boss';
 import { Crows } from './views/Crows';
 import { Field } from './views/Field';
-import { FireBar } from './views/FireBar';
 import { Hud } from './views/Hud';
 import { PowerMeter } from './views/PowerMeter';
 import { addKnownButton } from './views/KnownButton';
@@ -36,9 +37,11 @@ export interface GameSceneDeps {
   changeSpeed(): GameSpeed;
   /** Asked every round. */
   firing(): FiringChoice;
+  fireSide(): FireSide;
+  /** The phone answers a shot. */
+  vibrate(): void;
   createSession(): GameSession;
-  /** Says a word aloud. */
-  /** Resolves to false when nothing could be heard. */
+  /** Says a word aloud. Resolves to false when nothing could be heard. */
   sayWord(itemId: string): Promise<boolean>;
   /** Another question came; a word that is still waiting to be said is too late. */
   dropWaitingWord(): void;
@@ -66,13 +69,8 @@ export class GameScene extends Phaser.Scene {
   private meter!: PowerMeter;
   private skip!: SkipButton;
   private aimLine!: AimLine;
-  /** Null when the aiming finger fires. */
-  private fireBar: FireBar | null = null;
-  /** A finger that pressed a button must not fire as well. */
-  private busyPointer: Phaser.Input.Pointer | null = null;
-  private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
-  private fireKey: Phaser.Input.Keyboard.Key | undefined;
-  private steering = false;
+  private controls!: GameControls;
+  private shotPitch = createShotPitch();
   private lastSecond: number | null = null;
 
   constructor(private readonly deps: GameSceneDeps) {
@@ -84,7 +82,7 @@ export class GameScene extends Phaser.Scene {
     this.session = this.deps.createSession();
     const theme = CANVAS_THEMES[this.deps.theme()];
     this.field = new Field(this, this.lanes, theme, (pointer) => {
-      if (this.sayPrompt()) this.busyPointer = pointer;
+      if (this.sayPrompt()) this.controls.ignore(pointer);
     });
     this.skip = new SkipButton(this, this.deps.text, theme, (pointer) => this.skipListening(pointer));
     // In the defence of the farm crows bring the options.
@@ -92,9 +90,10 @@ export class GameScene extends Phaser.Scene {
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session.setPace(SPEEDS[this.deps.speed()]);
     this.aimLine = new AimLine(this, this.lanes);
-    this.fireBar = this.deps.firing() === 'button' ? new FireBar(this, this.deps.text, theme) : null;
+    this.controls = new GameControls(this, this.session, this.lanes, this.deps.text, theme, this.deps.firing(), this.deps.fireSide());
+    this.shotPitch = createShotPitch();
     const speedButton = new SpeedButton(this, theme, this.deps.speed(), (pointer) => {
-      this.busyPointer = pointer;
+      this.controls.ignore(pointer);
       const speed = this.deps.changeSpeed();
       this.session.setPace(SPEEDS[speed]);
       speedButton.show(speed);
@@ -106,35 +105,16 @@ export class GameScene extends Phaser.Scene {
     this.banner = new Banner(this, this.deps.text, theme);
     if (!this.session.isTest) {
       addKnownButton(this, this.deps.text, theme, (pointer) => {
-        this.busyPointer = pointer;
+        this.controls.ignore(pointer);
         this.handle(this.session.skipKnown());
       });
     }
-
-    // The cannon follows the finger; update() keeps it firing while the finger is down.
-    const aimAtPointer = (p: Phaser.Input.Pointer): void => {
-      if (!p.isDown || p === this.busyPointer || this.fireBar?.owns(p)) return;
-      // The field may be drawn smaller than the canvas.
-      this.session.aim(this.lanes.toLaneX(this.cameras.main.getWorldPoint(p.x, p.y).x));
-    };
-    this.input.on('pointerdown', aimAtPointer);
-    this.input.on('pointermove', aimAtPointer);
-    this.busyPointer = null;
-    this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
-      if (p === this.busyPointer) this.busyPointer = null;
-    });
-    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => this.aimByKey(e.key));
-
-    this.arrows = this.input.keyboard?.createCursorKeys();
-    this.fireKey = this.input.keyboard?.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
-    this.steering = false;
 
     this.handle(this.session.start());
   }
 
   update(time: number, delta: number): void {
-    this.steerByArrows();
-    this.session.setTrigger(this.isFiring());
+    this.controls.update();
     this.handle(this.session.tick(delta));
     const state = this.session.state;
     this.field.drawCannon(state.cannonX);
@@ -155,27 +135,6 @@ export class GameScene extends Phaser.Scene {
     this.lastSecond = secondsLeft;
   }
 
-  /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
-  private isFiring(): boolean {
-    if (this.fireKey?.isDown) return true;
-    if (this.fireBar !== null) return this.fireBar.isPressed();
-    return this.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
-  }
-
-  /** Digit keys send the cannon to the middle of a lane. */
-  private aimByKey(key: string): void {
-    const digit = Number.parseInt(key, 10);
-    if (digit >= 1 && digit <= this.lanes.laneCount) this.session.aim(digit - 0.5);
-  }
-
-  /** Holding an arrow key slides the cannon until the key is released. */
-  private steerByArrows(): void {
-    const direction = Number(this.arrows?.right.isDown ?? false) - Number(this.arrows?.left.isDown ?? false);
-    if (direction !== 0) this.session.aim(direction > 0 ? this.lanes.laneCount : 0);
-    else if (this.steering) this.session.aim(this.session.state.cannonX);
-    this.steering = direction !== 0;
-  }
-
   /** Says the word of a question that is asked by ear; shows it when the device stays silent. False for other questions. */
   private sayPrompt(): boolean {
     const { question, phase } = this.session.state;
@@ -194,7 +153,7 @@ export class GameScene extends Phaser.Scene {
   private skipListening(pointer: Phaser.Input.Pointer): void {
     const { question, phase } = this.session.state;
     if (!question?.isSpoken || phase !== 'falling') return;
-    this.busyPointer = pointer;
+    this.controls.ignore(pointer);
     this.showSpokenWord();
     this.deps.onCannotListen();
     this.showNews(['news.listenPaused']);
@@ -270,7 +229,8 @@ export class GameScene extends Phaser.Scene {
           news.push('news.bossDefeated');
           break;
         case 'fired':
-          this.playSound('shoot');
+          this.playSound('shoot', this.shotPitch(this.time.now));
+          this.deps.vibrate();
           this.field.recoil();
           break;
         case 'hit':

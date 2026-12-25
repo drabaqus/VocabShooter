@@ -1,6 +1,7 @@
 import type { GameMode, ModeContext } from './modes/GameMode';
 import type { GameRules, Pace } from './types';
 import { advanceBullets } from './bullets';
+import { Trigger } from './trigger';
 import { newVolley } from './volley';
 import { planSwaps, positionsAt, restlessAt, type Swap } from './swaps';
 import { pickPower, removedOptions, type PowerUp } from './powerups';
@@ -12,18 +13,15 @@ export type { BossResult, Phase, PlantsResult, SessionEvent, SessionState } from
 const HINT = { removesOptions: 1 };
 
 /**
- * The whole game loop as plain data: the UI calls tick() every frame, aim() and setTrigger() on input,
+ * The whole game loop as plain data: the UI calls tick() every frame, aim() and the trigger on input,
  * then draws state and reacts to the returned events. No timers or rendering here.
  */
 export class GameSession {
   private s: SessionState;
   private fallMs = 1;
   private feedbackLeftMs = 0;
-  private fireCooldownMs = 0;
-  /** Until the last shot is over; letting go and pressing again does not fire faster. */
-  private reloadMs = 0;
   private pace: Pace = { fallTime: 1, shotTime: 1 };
-  private triggerHeld = false;
+  private readonly trigger: Trigger;
   private nextBulletId = 0;
   /** Where the player points; the cannon glides there. */
   private aimX: number;
@@ -47,6 +45,7 @@ export class GameSession {
     const { laneCount, wordsPerRound } = ctx.rules;
     const { variety } = ctx;
     this.rules = ctx.rules;
+    this.trigger = new Trigger(ctx.rules);
     const hasBoss = variety !== undefined && wordsPerRound >= variety.minWordsForBoss;
     this.bossIndex = !hasBoss ? null : variety.bossFromStart ? 0 : wordsPerRound - variety.bossHealth;
     // Before the boss, unless it is there all the time.
@@ -143,10 +142,14 @@ export class GameSession {
     return isCorrect ? this.rules.feedbackMs : this.rules.mistakeFeedbackMs;
   }
 
-  /** Bullets are fired only while the trigger is held. Safe to call every frame. */
+  /** Fires again and again while held. Safe to call every frame. */
   setTrigger(held: boolean): void {
-    if (held && !this.triggerHeld) this.fireCooldownMs = Math.max(this.ctx.rules.triggerDelayMs, this.reloadMs);
-    this.triggerHeld = held;
+    this.trigger.hold(held);
+  }
+
+  /** One shot, as soon as the cannon is where the player points. */
+  tapTrigger(): void {
+    if (this.s.phase === 'falling') this.trigger.tap();
   }
 
   tick(dtMs: number): SessionEvent[] {
@@ -177,16 +180,10 @@ export class GameSession {
 
     const bullets = [...this.s.bullets];
     const shotMs = rules.fireIntervalMs * this.pace.shotTime;
-    this.reloadMs = Math.max(0, this.reloadMs - dt);
-    if (this.triggerHeld) this.fireCooldownMs -= dt;
-    while (this.triggerHeld && this.fireCooldownMs <= 0) {
-      // A bullet fired part-way through this tick has already flown for the rest of it.
-      const flownMs = -this.fireCooldownMs;
+    for (const flownMs of this.trigger.shots(dt, shotMs, this.s.cannonX === this.aimX)) {
       bullets.push(...newVolley(this.nextBulletId, this.s.cannonX, flownMs, rules));
       this.nextBulletId += rules.bulletsPerShot;
       events.push({ type: 'fired', x: this.s.cannonX });
-      this.fireCooldownMs += shotMs;
-      this.reloadMs = this.fireCooldownMs;
     }
 
     const centres = positionsAt(progress, rules.laneCount, this.swaps);
@@ -305,7 +302,7 @@ export class GameSession {
 
     const questionIndex = this.s.questionIndex + 1;
     this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, rules));
-    this.fireCooldownMs = rules.firstShotDelayMs;
+    this.trigger.reset();
     this.swaps = variety === undefined || questionIndex < variety.firstSwapQuestion ? [] : planSwaps(rules.laneCount, variety, rng);
     // A word may be passed over, so the boss's first question can come twice.
     const isBossNew = questionIndex === this.bossIndex && this.s.bossHealth === null;

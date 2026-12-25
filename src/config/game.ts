@@ -28,6 +28,10 @@ export const GAME_RULES: GameRules = {
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,
   triggerDelayMs: 120,
+  // About as fast as a thumb can tap; a better cannon keeps up with the fastest ones.
+  tapIntervalMs: 160,
+  waitingTaps: 2,
+  firstTapDelayMs: 300,
   hitsToSelect: { new: 4, mistake: 4, learning: 3, strong: 2 },
   // Core works in field units; derive them from the layout so the picture and the rules agree.
   cannonPosition: (LAYOUT.cannonY - LAYOUT.fallTopY) / FIELD_UNIT_PX,
@@ -57,6 +61,29 @@ export const DEFAULT_SPEED: GameSpeed = 'normal';
 
 export const nextSpeed = (speed: GameSpeed): GameSpeed => GAME_SPEEDS[(GAME_SPEEDS.indexOf(speed) + 1) % GAME_SPEEDS.length] ?? DEFAULT_SPEED;
 
-/** 'auto' fires while the aiming finger is down; 'button' has a button of its own. */
-export const FIRING_CHOICES = ['auto', 'button'] as const;
-export type FiringChoice = (typeof FIRING_CHOICES)[number];
+interface Firing {
+  /** Two buttons below the field: one steers, one fires. */
+  readonly hasPanel: boolean;
+  /** What a finger on the field does besides aiming: nothing, one shot, or shots until it is lifted. */
+  readonly field: 'aim' | 'tap' | 'hold';
+}
+
+/** Ways to fire. Order is the order in the settings; each has a guide of the same name in guides.ts. */
+export const FIRING = {
+  buttons: { hasPanel: true, field: 'aim' },
+  tap: { hasPanel: false, field: 'tap' },
+  hold: { hasPanel: false, field: 'hold' },
+} as const satisfies Record<string, Firing>;
+
+export type FiringChoice = keyof typeof FIRING;
+export const FIRING_CHOICES = Object.keys(FIRING) as FiringChoice[];
+export const DEFAULT_FIRING: FiringChoice = 'buttons';
+
+/** Where the fire button is; the other thumb steers. */
+export const FIRE_SIDES = ['left', 'right'] as const;
+export type FireSide = (typeof FIRE_SIDES)[number];
+
+export const VIBRATION_CHOICES = ['on', 'off'] as const;
+export type VibrationChoice = (typeof VIBRATION_CHOICES)[number];
+/** Short enough to feel like a click. */
+export const SHOT_PULSE_MS = 12;

@@ -1,4 +1,4 @@
-import { FIRING_CHOICES, GAME_SPEEDS } from '../../config/game';
+import { FIRE_SIDES, FIRING_CHOICES, GAME_SPEEDS, VIBRATION_CHOICES } from '../../config/game';
 import { LISTENING_CHOICES } from '../../config/speech';
 import { THEME_CHOICES } from '../../config/theme';
 import { accountPanel } from '../accountPanel';
@@ -27,6 +27,7 @@ export const settingsPage: MenuPage = {
   titleKey: 'settings.title',
 
   render(ctx) {
+    const vibration = ctx.vibration();
     const help = el('details', '', 'panel');
     help.append(el('summary', ctx.text.t('settings.help')), el('p', ctx.text.t('menu.howToPlay')), el('p', ctx.text.t('menu.howToPlay.more')));
     return [
@@ -35,6 +36,8 @@ export const settingsPage: MenuPage = {
       setting(ctx, 'speed', GAME_SPEEDS, ctx.speed(), (speed) => ctx.setSpeed(speed)),
       el('p', ctx.text.t('settings.speedHint'), 'muted small'),
       setting(ctx, 'firing', FIRING_CHOICES, ctx.firing(), (choice) => ctx.setFiring(choice)),
+      setting(ctx, 'fireSide', FIRE_SIDES, ctx.fireSide(), (side) => ctx.setFireSide(side)),
+      ...(vibration === null ? [] : [setting(ctx, 'vibration', VIBRATION_CHOICES, vibration, (choice) => ctx.setVibration(choice))]),
       setting(ctx, 'listening', LISTENING_CHOICES, ctx.listening(), (choice) => ctx.setListening(choice)),
       soundButton(ctx.text, ctx.sound),
       ...voiceTest(ctx.text, ctx.voice),

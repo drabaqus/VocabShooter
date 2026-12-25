@@ -57,6 +57,21 @@ describe('GameSession', () => {
     expect(runFor(s, 300).filter((e) => e.type === 'fired')).toEqual([]);
   });
 
+  it('fires where the player points for a tap, but not between two questions', () => {
+    const s = newSession(ITEMS, { ...RULES, cannonSpeed: 5, hitsToSelect: hitsFor(1) }, false);
+    s.start();
+    s.aim(0.5);
+    s.tapTrigger();
+    const shot = runUntil(s, 'fired').find((e) => e.type === 'fired');
+    expect(shot).toEqual({ type: 'fired', x: 0.5 });
+    runUntil(s, 'question');
+    expect(s.state.phase).toBe('falling');
+    runFor(s, RULES.baseFallMs - 100);
+    runUntil(s, 'missed');
+    s.tapTrigger();
+    expect(runFor(s, RULES.mistakeFeedbackMs + 200).some((e) => e.type === 'fired')).toBe(false);
+  });
+
   it('fires at the configured rate while the trigger is held', () => {
     const s = newSession();
     s.start();

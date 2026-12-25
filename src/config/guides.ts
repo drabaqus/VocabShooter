@@ -3,7 +3,11 @@
  * one line; the lines are locale texts `guide.<id>.1`, `guide.<id>.2`, ...
  */
 export const GUIDES = {
-  normal: { titleKey: 'step.normal', icons: ['👆', '🎯', '💛', '✓'] },
+  // One for every way to fire, by its id in FIRING.
+  buttons: { titleKey: 'guide.controls', icons: ['↔️', '👆', '👍'] },
+  tap: { titleKey: 'guide.controls', icons: ['👆', '💥'] },
+  hold: { titleKey: 'guide.controls', icons: ['👆', '🎯'] },
+  normal: { titleKey: 'step.normal', icons: ['🔍', '🎯', '💛', '✓'] },
   defence: { titleKey: 'step.defence', icons: ['🐦‍⬛', '🌻', '🎯'] },
   sprint: { titleKey: 'step.sprint', icons: ['⏱️', '⚡', '🔁'] },
   boss: { titleKey: 'step.boss', icons: ['👾', '❤️', '🎁'] },
