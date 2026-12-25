@@ -13,6 +13,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ['offline/sw.js'],
+    languageOptions: { globals: { ...globals.serviceworker } },
+  },
+  {
     // In tests a wrong assumption fails the test anyway, so `!` only removes noise.
     files: ['tests/**/*.ts'],
     rules: { '@typescript-eslint/no-non-null-assertion': 'off' },

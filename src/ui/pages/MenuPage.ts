@@ -9,6 +9,7 @@ import type { PracticeGameId } from '../../config/games';
 import type { ListeningChoice } from '../../config/speech';
 import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
+import type { AppService } from '../../services/AppService';
 import type { FarmView } from '../../services/FarmService';
 import type { ProgressSummary } from '../../services/ProgressService';
 import type { GameInfo } from '../gameCards';
@@ -61,6 +62,7 @@ export interface PageContext {
   changePlan(): void;
   readonly backup: BackupActions;
   readonly account: AccountActions;
+  readonly app: AppService;
   /** Starts a round of the words that are due for review, from all levels. */
   waterGarden(): void;
   farm(): FarmView;

@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (offline)
+
+- After the first visit the game opens and plays without a connection. New versions still arrive by
+  themselves. The settings tell whether it is ready and offer to install the game on the phone.
+
 ### Added (path and bosses)
 
 - The home screen shows a path of lands with six steps each: normal rounds, farm defence and

@@ -38,6 +38,7 @@ src/
   config/     game settings (speeds, lane count, scores, timings)
   wiring/     helpers of main.ts that connect the layers; only main.ts imports them (ADR 0006)
   main.ts     wiring: builds services, loads content, starts ui
+offline/      service worker and the build step that lists its files (ADR 0015)
 content/
   packs/      word packs (JSON)
   locales/    UI text per language (JSON)
@@ -84,6 +85,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Analytics / ads / payments | new service behind an interface in `src/services/` |
 | Another way to sign in | add it to `AccountService` in `src/services/cloud/`; the game works signed out by default |
 | Who may read or write online data | `firestore.rules`; changes only count after the owner publishes them in the Firebase console |
+| What is saved for playing offline | `offline/plugin.ts`; new files of the build are included by themselves (ADR 0015) |
 | Store app | Capacitor wrapper around `dist/`; no game code changes |
 
 Registries (modes, power-ups) are plain maps of `id → implementation`. Nothing in `ui` may
