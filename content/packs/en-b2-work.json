@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b2-work",
+  "targetLanguage": "en",
+  "level": "B2",
+  "topics": [
+    "work"
+  ],
+  "items": [
+    {
+      "id": "founder",
+      "target": {
+        "text": "founder",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بنیان‌گذار"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "spokesperson",
+      "target": {
+        "text": "spokesperson",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سخنگو"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "clerk",
+      "target": {
+        "text": "clerk",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارمند دفتری"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "executive",
+      "target": {
+        "text": "executive",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مدیر ارشد"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "chairman",
+      "target": {
+        "text": "chairman",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رئیس جلسه"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "dealer",
+      "target": {
+        "text": "dealer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فروشنده"
+      },
+      "distractorHints": [
+        "work-role"
+      ]
+    },
+    {
+      "id": "corporation",
+      "target": {
+        "text": "corporation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شرکت بزرگ"
+      },
+      "distractorHints": [
+        "business"
+      ]
+    },
+    {
+      "id": "headquarters",
+      "target": {
+        "text": "headquarters",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "دفتر مرکزی"
+      },
+      "distractorHints": [
+        "business"
+      ]
+    },
+    {
+      "id": "sector",
+      "target": {
+        "text": "sector",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بخش اقتصادی"
+      },
+      "distractorHints": [
+        "business"
+      ]
+    },
+    {
+      "id": "retail",
+      "target": {
+        "text": "retail",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خرده‌فروشی"
+      },
+      "distractorHints": [
+        "business"
+      ]
+    },
+    {
+      "id": "partnership",
+      "target": {
+        "text": "partnership",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شراکت"
+      },
+      "distractorHints": [
+        "business"
+      ]
+    },
+    {
+      "id": "commission",
+      "target": {
+        "text": "commission",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پورسانت"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "margin",
+      "target": {
+        "text": "margin",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حاشیه‌ی سود"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "incentive",
+      "target": {
+        "text": "incentive",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مشوق"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "stock",
+      "target": {
+        "text": "stock",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "موجودی کالا"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "bond",
+      "target": {
+        "text": "bond",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اوراق قرضه"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "bid",
+      "target": {
+        "text": "bid",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیشنهاد قیمت"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "leadership",
+      "target": {
+        "text": "leadership",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رهبری"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "workshop",
+      "target": {
+        "text": "workshop",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کارگاه آموزشی"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "convention",
+      "target": {
+        "text": "convention",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "همایش"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "phase",
+      "target": {
+        "text": "phase",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مرحله"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "outcome",
+      "target": {
+        "text": "outcome",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نتیجه‌ی کار"
+      },
+      "distractorHints": [
+        "work-idea"
+      ]
+    },
+    {
+      "id": "credit",
+      "target": {
+        "text": "credit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به حساب واریز کردن"
+      },
+      "distractorHints": [
+        "business-action"
+      ]
+    },
+    {
+      "id": "sponsor",
+      "target": {
+        "text": "sponsor",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حمایت مالی کردن"
+      },
+      "distractorHints": [
+        "business-action"
+      ]
+    },
+    {
+      "id": "purchase",
+      "target": {
+        "text": "purchase",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "خریداری کردن"
+      },
+      "distractorHints": [
+        "business-action"
+      ]
+    },
+    {
+      "id": "ship",
+      "target": {
+        "text": "ship",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارسال کردن"
+      },
+      "distractorHints": [
+        "business-action"
+      ]
+    },
+    {
+      "id": "undertake",
+      "target": {
+        "text": "undertake",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بر عهده گرفتن"
+      },
+      "distractorHints": [
+        "project-action"
+      ]
+    },
+    {
+      "id": "accomplish",
+      "target": {
+        "text": "accomplish",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به انجام رساندن"
+      },
+      "distractorHints": [
+        "project-action"
+      ]
+    },
+    {
+      "id": "modify",
+      "target": {
+        "text": "modify",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تغییر دادن"
+      },
+      "distractorHints": [
+        "project-action"
+      ]
+    },
+    {
+      "id": "maintain",
+      "target": {
+        "text": "maintain",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نگهداری کردن"
+      },
+      "distractorHints": [
+        "project-action"
+      ]
+    },
+    {
+      "id": "specify",
+      "target": {
+        "text": "specify",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مشخص کردن"
+      },
+      "distractorHints": [
+        "contract-action"
+      ]
+    },
+    {
+      "id": "guarantee",
+      "target": {
+        "text": "guarantee",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تضمین کردن"
+      },
+      "distractorHints": [
+        "contract-action"
+      ]
+    },
+    {
+      "id": "fulfill",
+      "target": {
+        "text": "fulfill",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "برآورده کردن"
+      },
+      "distractorHints": [
+        "contract-action"
+      ]
+    },
+    {
+      "id": "exceed",
+      "target": {
+        "text": "exceed",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فراتر رفتن"
+      },
+      "distractorHints": [
+        "contract-action"
+      ]
+    },
+    {
+      "id": "represent",
+      "target": {
+        "text": "represent",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نمایندگی کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "operate",
+      "target": {
+        "text": "operate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به کار انداختن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "boost",
+      "target": {
+        "text": "boost",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رونق دادن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "conduct",
+      "target": {
+        "text": "conduct",
+        "pos": "verb",
+        "spoken": "to conduct"
+      },
+      "translations": {
+        "fa": "برگزار کردن"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "senior",
+      "target": {
+        "text": "senior",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ارشد"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "freelance",
+      "target": {
+        "text": "freelance",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آزادکار"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "industrial",
+      "target": {
+        "text": "industrial",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "صنعتی"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "joint",
+      "target": {
+        "text": "joint",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مشترک"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "prior",
+      "target": {
+        "text": "prior",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قبلی"
+      },
+      "distractorHints": [
+        "project-quality"
+      ]
+    },
+    {
+      "id": "internal",
+      "target": {
+        "text": "internal",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "درون‌سازمانی"
+      },
+      "distractorHints": [
+        "project-quality"
+      ]
+    },
+    {
+      "id": "external",
+      "target": {
+        "text": "external",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بیرونی"
+      },
+      "distractorHints": [
+        "project-quality"
+      ]
+    },
+    {
+      "id": "overall",
+      "target": {
+        "text": "overall",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کلی"
+      },
+      "distractorHints": [
+        "project-quality"
+      ]
+    },
+    {
+      "id": "steady",
+      "target": {
+        "text": "steady",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ثابت"
+      },
+      "distractorHints": [
+        "job-quality"
+      ]
+    },
+    {
+      "id": "dynamic",
+      "target": {
+        "text": "dynamic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پویا"
+      },
+      "distractorHints": [
+        "job-quality"
+      ]
+    },
+    {
+      "id": "manual",
+      "target": {
+        "text": "manual",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دستی"
+      },
+      "distractorHints": [
+        "job-quality"
+      ]
+    },
+    {
+      "id": "casual",
+      "target": {
+        "text": "casual",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "غیررسمی"
+      },
+      "distractorHints": [
+        "job-quality"
+      ]
+    }
+  ]
+}

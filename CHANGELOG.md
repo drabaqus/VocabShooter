@@ -377,3 +377,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (English B1 and B2 vocabulary)
 
 - Added 150 everyday English words with Persian meanings at each of B1 and B2, doubling both base pools to 300 words.
+
+### Added (English B2 vocabulary by goal)
+
+- Added 50 B2 words with Persian meanings for each goal of work, travel, migration and study.
