@@ -3,7 +3,7 @@ import { HELPERS, type HelperId } from '../config/upgrades';
 import type { FarmView } from '../services';
 import { button, el } from './dom';
 import { write } from './icons';
-import { farmArt } from './farmPanel';
+import { farmArt, thingArt } from './farmPanel';
 import type { SayWord } from './listenButton';
 import { elephant, type Elephant } from './mascot';
 import { move } from './motion';
@@ -81,7 +81,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
   for (const id of helpers) {
     const { icon, move: moveId, sound } = HELPERS[id];
     const name = text.t(`helper.${id}`);
-    const picture = el('span', icon, 'helper-piece');
+    const picture = thingArt(id) ?? el('span', icon, 'helper-piece');
     scene.append(piece(id, name, picture, () => {
       move(picture, moveId);
       owner.play(sound);

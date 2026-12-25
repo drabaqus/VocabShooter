@@ -25,7 +25,9 @@ html, body {
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: url('./paper/grain.webp') var(--bg);
+  /* The valley of the game, behind a veil that keeps texts easy to read. */
+  background: linear-gradient(var(--veil), var(--veil)), url('./paper/field.webp') center bottom / cover var(--light);
+  background-blend-mode: normal, multiply;
   z-index: 10;
 }
 .menu[hidden] { display: none; }

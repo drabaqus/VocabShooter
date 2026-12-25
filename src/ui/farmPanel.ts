@@ -12,7 +12,21 @@ const MEDALS = ['first-sprout', 'first-order', 'ten-words', 'first-water', 'stre
   'streak-30', 'helper', 'two-hundred-words', 'hundred-flowers', 'all-plots'];
 const EXTRAS = ['streak-100', 'five-hundred-words', 'lock', 'everyday', 'work', 'travel', 'migration', 'study'];
 
+const things = import.meta.glob<string>('./paper/farm/*.webp', { query: '?url', import: 'default', eager: true });
+
+/** The paper picture of an animal or a thing; null while it has none. */
+export function thingArt(id: string): HTMLElement | null {
+  const file = things[`./paper/farm/${id}.webp`];
+  if (file === undefined) return null;
+  const node = el('span', '', 'decoration thing');
+  node.setAttribute('aria-hidden', 'true');
+  node.style.backgroundImage = `url("${file}")`;
+  return node;
+}
+
 export function farmArt(kind: 'decor' | 'medal' | 'plot', id: string, icon: string): HTMLElement {
+  const thing = kind === 'decor' ? thingArt(id) : null;
+  if (thing !== null) return thing;
   const extra = EXTRAS.indexOf(id);
   const usesExtra = kind === 'plot' ? extra >= 3 : kind === 'medal' && (extra === 0 || extra === 1);
   const index = usesExtra ? extra : kind === 'decor' ? DECOR.indexOf(id) : kind === 'medal' ? MEDALS.indexOf(id) : -1;

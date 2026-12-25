@@ -20,6 +20,8 @@ most parts as separate pictures; the rest was drawn to match.
 
 ## Consequences
 
+- The landscapes `field.webp` (game, farm, pages) and `meadow.webp` (home) are put together from cut-outs
+  of the owner's chosen drawing and painted hills; the road and its steps are drawn over them by code.
 - A new picture is a new file; a new icon also needs one line in `config/icons.ts`.
 - An emoji without a picture still shows as an emoji.
 - The build grows by about 0.8 MB of pictures, which are also saved for playing offline.

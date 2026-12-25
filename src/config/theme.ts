@@ -39,7 +39,7 @@ export const CANNON_SKINS: readonly (string | null)[] = [null, '#c9442f', '#7d56
 
 export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
   day: {
-    background: '#a9dcfb',
+    background: '#a1c9e6',
     pill: 0xfdf5e3,
     edge: 0xf0b02c,
     icon: 0x2b4590,

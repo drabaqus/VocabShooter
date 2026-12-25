@@ -11,7 +11,7 @@ import type { SayWord } from './listenButton';
 import { feedbackPanel, type Feedback } from './feedbackPanel';
 import { coinWallet } from './coinFlight';
 import { mascot } from './mascot';
-import { pathMap, type PathView } from './pathMap';
+import { nextStep, pathMap, type PathView } from './pathMap';
 import { shareButton } from './shareButton';
 import { soundButton, type SoundSwitch } from './soundButton';
 import { onSwipe, type SwipeStep } from './swipe';
@@ -100,13 +100,16 @@ export class Menu {
     const goalDone = progress.correctToday >= progress.dailyGoal;
     // Regular players know the rules; they stay available in the settings page.
     const words = isFirstVisit ? 'mascot.first' : goalDone ? 'mascot.goalDone' : due > 0 ? 'mascot.due' : 'mascot.hello';
+    const guide = this.elephant(this.text.t(words, { due }));
+    const land = tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap());
+    // The elephant stands at the start of the road, over the part that opens the map.
+    if (!isFirstVisit) land.append(guide);
+    const start = isFirstVisit ? button(this.text.t('menu.play'), 'primary', () => actions.play()) : nextStep(this.text, map, () => actions.play());
     this.showScreen([
       facts,
-      ...(isFirstVisit ? [el('h1', this.text.t('app.title'))] : []),
-      ...(isFirstVisit ? [] : [tappable(pathMap(this.text, map), this.text.t('home.openMap'), () => actions.openMap())]),
-      this.elephant(this.text.t(words, { due })),
+      ...(isFirstVisit ? [el('h1', this.text.t('app.title')), guide] : [land]),
       ...(isFirstVisit ? [] : [tappable(dailyPanel(this.text, progress), this.text.t('home.openProfile'), () => actions.openProfile())]),
-    ], { actions: [button(this.text.t('menu.play'), 'primary', () => actions.play())], hasTabs: true });
+    ], { actions: [start], hasTabs: true });
     this.root.classList.add('home');
   }
 

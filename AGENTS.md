@@ -79,7 +79,8 @@ lets us swap Phaser, storage or hosting without touching it.
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |
 | Colours, new theme | DOM colours are variables in `src/ui/theme.css`, canvas colours are in `src/config/theme.ts`; never write a colour elsewhere in new code |
-| Mascot picture | replace the parts in `src/ui/paper/elephant/`; their places and movements are in `src/ui/mascot.css`; its words are locale texts `mascot.*` |
+| Mascot picture | replace the parts in `src/ui/paper/elephant/`, all of one size so that they fit; their movements are in `src/ui/mascot.css`, the end of the trunk (where water leaves) is `NOZZLE` in `src/ui/mascot.ts`; its words are locale texts `mascot.*` |
+| Picture of a farm decoration or helper | add `src/ui/paper/farm/<id>.webp`; it is used by itself. Without one, the older sheet or the emoji is shown |
 | Icon | add its picture to `src/ui/paper/icons/` and its emoji to `src/config/icons.ts`; texts and settings keep the emoji (ADR 0017) |
 | Picture in the game | add it to `src/ui/paper/parts/` and to `PARTS` in `src/ui/views/textures.ts`, its size to `src/config/layout.ts`; pictures hold no text |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |

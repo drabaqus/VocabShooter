@@ -1,5 +1,5 @@
 import type { UiText } from '../core/text';
-import { el } from './dom';
+import { button, el } from './dom';
 import { BOSS_PICTURES } from './views/bossPictures';
 
 export interface PathView {
@@ -18,8 +18,12 @@ export const stepGoal = (text: UiText, { steps, current, bossId }: PathView): st
 
 /** Where the road is, in percent of its scene, from the elephant (0) up to the boss (1). It swings to both sides. */
 const roadX = (t: number): number => 50 - 35 * Math.cos(t * 3 * Math.PI);
-const roadY = (t: number): number => 88 - 70 * t;
+const roadY = (t: number): number => 70 - 54 * t;
 const ROAD_POINTS = 60;
+/** The first step is a little way up the road, where the elephant does not hide it. */
+const FIRST_STEP = 0.19;
+/** Pixels at the elephant and at the boss: what is far away looks narrow. */
+const ROAD_WIDTH = { near: 38, far: 20, edge: 5 };
 const SVG = 'http://www.w3.org/2000/svg';
 
 function road(): SVGElement {
@@ -27,12 +31,16 @@ function road(): SVGElement {
   picture.setAttribute('viewBox', '0 0 100 100');
   picture.setAttribute('preserveAspectRatio', 'none');
   picture.setAttribute('aria-hidden', 'true');
-  const points = Array.from({ length: ROAD_POINTS + 1 }, (_, i) => `${roadX(i / ROAD_POINTS)},${roadY(i / ROAD_POINTS)}`).join(' ');
   for (const name of ['road-shadow', 'road']) {
-    const line = document.createElementNS(SVG, 'polyline');
-    line.setAttribute('points', points);
-    line.setAttribute('class', name);
-    picture.append(line);
+    for (let i = 0; i < ROAD_POINTS; i++) {
+      const [from, to] = [i / ROAD_POINTS, (i + 1) / ROAD_POINTS];
+      const line = document.createElementNS(SVG, 'path');
+      line.setAttribute('d', `M${roadX(from)} ${roadY(from)}L${roadX(to)} ${roadY(to)}`);
+      line.setAttribute('class', name);
+      const width = ROAD_WIDTH.near + (ROAD_WIDTH.far - ROAD_WIDTH.near) * from + (name === 'road' ? 0 : ROAD_WIDTH.edge);
+      line.style.strokeWidth = `${width}px`;
+      picture.append(line);
+    }
   }
   return picture;
 }
@@ -44,7 +52,7 @@ function stepNode(text: UiText, view: PathView, index: number): HTMLElement {
   if (index === view.current) node.setAttribute('aria-current', 'step');
   // Pictures say nothing to a screen reader.
   node.setAttribute('aria-label', text.t(`step.${kind}`));
-  const along = index / Math.max(1, view.steps.length - 1);
+  const along = FIRST_STEP + ((1 - FIRST_STEP) * index) / Math.max(1, view.steps.length - 1);
   node.style.left = `${roadX(along)}%`;
   node.style.top = `${roadY(along)}%`;
   // The boss waits at the end of every land.
@@ -57,16 +65,25 @@ function stepNode(text: UiText, view: PathView, index: number): HTMLElement {
   return node;
 }
 
-/** The land the player is in: a road with its steps, and what the next one asks. */
+/** What the next step asks, and the button that starts it. */
+export function nextStep(text: UiText, view: PathView, onPlay: () => void): HTMLElement {
+  const kind = view.steps[view.current]?.kind ?? 'normal';
+  const node = el('div', '', 'panel path-next');
+  const words = el('div');
+  words.append(el('p', text.t('path.step', { step: view.current + 1, name: text.t(`step.${kind}`) }), 'due'), el('p', stepGoal(text, view), 'small'));
+  const play = button('', 'play', onPlay);
+  play.setAttribute('aria-label', text.t('menu.play'));
+  node.append(words, play);
+  return node;
+}
+
+/** The land the player is in: a road with its steps. */
 export function pathMap(text: UiText, view: PathView): HTMLElement {
   const panel = el('section', '', 'path-panel');
   const scene = el('div', '', 'path-scene');
   const steps = el('ol', '', 'path-steps');
   steps.append(...view.steps.map((_, index) => stepNode(text, view, index)));
   scene.append(road(), steps);
-  const kind = view.steps[view.current]?.kind ?? 'normal';
-  const next = el('div', '', 'panel path-next');
-  next.append(el('p', text.t('path.step', { step: view.current + 1, name: text.t(`step.${kind}`) }), 'due'), el('p', stepGoal(text, view), 'small'));
-  panel.append(el('h3', text.t('path.land', { number: view.landNumber, land: text.t(`land.${view.landId}`) }), 'ribbon'), scene, next);
+  panel.append(el('h3', text.t('path.land', { number: view.landNumber, land: text.t(`land.${view.landId}`) }), 'ribbon'), scene);
   return panel;
 }

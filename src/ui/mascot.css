@@ -1,30 +1,49 @@
-/* The paper elephant. Every part keeps its place in a square; all but the body belong to the head. */
+/* The paper elephant, seen from the side. Its parts are pictures of one size, laid over each other. */
 .mascot { display: flex; flex-direction: column; align-items: center; margin: 8px 0 12px; }
-.mascot-art { position: relative; width: min(210px, 24svh); aspect-ratio: 1; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
-.mascot-art img { position: absolute; height: auto; filter: drop-shadow(0 1px 1px #0b1a3d40); }
-.mascot-art .body { left: 27%; top: 52%; width: 46%; }
-.elephant-head { position: absolute; inset: 0; }
-.mascot-art .ear-left { left: 1%; top: 14%; width: 37%; }
-.mascot-art .ear-right { right: 1%; top: 14%; width: 37%; }
-.mascot-art :is(.head, .head-laughing) { left: 24%; top: 16%; width: 52%; }
-.mascot-art .trunk { left: 41%; top: 37%; width: 18%; transform-origin: 50% 12%; transition: transform .25s ease-out; }
-.mascot-art .beret { left: 30%; top: 2%; width: 42%; transform: rotate(-7deg); }
-.mascot-art .head-laughing { opacity: 0; }
-.mascot-art.laughing .head-laughing { opacity: 1; animation: none; }
-.laughing .trunk { transform: rotate(100deg); }
+.mascot-art { position: relative; width: min(230px, 27svh); aspect-ratio: 600 / 523; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+.elephant, .trunk, .mascot-art img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.elephant { transform-origin: 45% 96%; filter: drop-shadow(0 2px 2px #0b1a3d55); }
+.trunk { transform-origin: 79% 38%; }
+.mascot-art .tail { transform-origin: 19% 54%; }
+.mascot-art .leg { transform-origin: 63% 63%; }
+.mascot-art .ear { transform-origin: 57% 32%; }
+.mascot-art .flower { z-index: 1; transform-origin: 90% 18%; }
+.mascot-art .eye-closed { opacity: 0; }
+.mascot-art.laughing .eye-closed { opacity: 1; animation: none; }
+/* The water itself: it opens at the top like a folded fan. */
+.jet { position: absolute; width: 17%; margin-left: -8.5%; background: linear-gradient(90deg, #8fd6f8 0 28%, #5fb9ec 28% 50%, #a9e2fb 50% 74%, #4aa3dc 74%); clip-path: polygon(38% 100%, 30% 45%, 0 9%, 14% 0, 34% 8%, 50% 0, 66% 8%, 86% 0, 100% 9%, 70% 45%, 62% 100%); transform-origin: 50% 100%; pointer-events: none; }
+.drop { position: absolute; border-radius: 50% 50% 50% 50% / 65% 65% 40% 40%; background: linear-gradient(120deg, #a5e0fb, #4aa9e2); pointer-events: none; }
+
 @media (prefers-reduced-motion: no-preference) {
-  .mascot-art .body { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite; }
-  .elephant-head { animation: nod 3.4s ease-in-out infinite; }
-  .mascot-art .head-laughing { animation: blink 4.6s infinite; }
-  .mascot-art .ear-left { transform-origin: 92% 45%; animation: flap-left 5.2s ease-in-out infinite; }
-  .mascot-art .ear-right { transform-origin: 8% 45%; animation: flap-right 5.2s ease-in-out infinite; }
-  .mascot-art:not(.laughing) .trunk { animation: swing 4.2s ease-in-out infinite; }
-  .mascot-art.laughing .elephant-head { animation: laugh .3s ease-in-out 5; }
-  @keyframes breathe { 50% { transform: scale(1.025, 1.02); } }
-  @keyframes nod { 50% { transform: translateY(-1.4%); } }
+  .elephant { animation: stroll 3.4s ease-in-out infinite; }
+  .trunk { animation: swing 4.2s ease-in-out infinite; }
+  .mascot-art .tail { animation: wag 2.3s ease-in-out infinite; }
+  .mascot-art .leg { animation: step 3.4s ease-in-out infinite; }
+  .mascot-art .ear { animation: flap 5.2s ease-in-out infinite; }
+  .mascot-art .eye-closed { animation: blink 4.6s infinite; }
+  .laughing .elephant { animation: laugh .35s ease-in-out 6; }
+  /* A deep breath, then the trunk goes up and pushes the water out. */
+  .laughing .trunk { animation: spray 2.1s ease-in-out; }
+  .mascot-art.laughing .flower { animation: dance 2.1s ease-in-out; }
+  @keyframes stroll { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(1deg) translateY(-1%); } }
+  @keyframes swing { 0%, 100% { transform: rotate(2.5deg); } 50% { transform: rotate(-3deg); } }
+  @keyframes wag { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(9deg); } }
+  @keyframes step { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-5deg); } }
+  @keyframes flap { 0%, 64%, 100% { transform: none; } 72%, 88% { transform: scaleX(1.1) rotate(2deg); } 80% { transform: none; } }
   @keyframes blink { 0%, 95%, 98.5%, 100% { opacity: 0; } 95.5%, 98% { opacity: 1; } }
-  @keyframes flap-left { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(9deg) scaleX(.86); } 85% { transform: rotate(-4deg); } }
-  @keyframes flap-right { 0%, 70%, 100% { transform: none; } 78%, 92% { transform: rotate(-9deg) scaleX(.86); } 85% { transform: rotate(4deg); } }
-  @keyframes swing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-6deg); } }
-  @keyframes laugh { 50% { transform: translateY(-3%) rotate(2.5deg); } }
+  @keyframes laugh { 50% { transform: translateY(-2%) rotate(-2deg); } }
+  @keyframes spray {
+    0%, 100% { transform: rotate(2.5deg); }
+    14% { transform: rotate(8deg); }
+    24%, 40%, 56%, 72% { transform: rotate(-6deg); }
+    32%, 48%, 64% { transform: rotate(-4deg); }
+  }
+  /* The flower rides on the water and lands in the trunk again. */
+  @keyframes dance {
+    0%, 17%, 90%, 100% { transform: none; }
+    30% { transform: translateY(-34%) rotate(-16deg); }
+    44% { transform: translateY(-25%) rotate(14deg); }
+    58% { transform: translateY(-35%) rotate(-12deg); }
+    72% { transform: translateY(-26%) rotate(10deg); }
+  }
 }

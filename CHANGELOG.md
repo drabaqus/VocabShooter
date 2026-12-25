@@ -5,6 +5,17 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (the valley)
+
+- A richer paper landscape behind the game, the home screen, the farm and, under a light veil, every
+  page: wheat hills, a village, cypresses, apple trees, poppies and sunflowers.
+- The home screen: a road that gets narrower towards the boss, the elephant at its start, and a round
+  play button beside the next step.
+- A new elephant with a decorated ear, a blanket and a flower in its raised trunk. When it is tapped
+  the water leaves the end of the trunk, and the flower dances on it.
+- Paper pictures for the house, chicken, mushroom, bee, sheep, butterfly, fountain, horse, apple tree
+  and guard dog of the farm.
+
 ### Changed (paper look)
 
 - The whole app looks like folded paper, by day and by night: new colours, buttons, tabs, icons and

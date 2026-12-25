@@ -1,3 +1,4 @@
+import { thingArt } from '../farmPanel';
 import type { UiText } from '../../core/text';
 import { button, el } from '../dom';
 import { coinsLabel } from '../farmPanel';
@@ -64,7 +65,7 @@ export const workshopPage: MenuPage = {
         ...(cannon.next === null ? [] : [next(cannonEffect(text, cannon.next, cannon.now))]),
       ]),
       ...helpers.map((helper) => {
-        const picture = el('span', helper.icon, 'helper-picture');
+        const picture = thingArt(helper.id) ?? el('span', helper.icon, 'helper-picture');
         picture.setAttribute('aria-hidden', 'true');
         const about = (count: number): string => text.t(`helper.${helper.id}.about`, { count });
         const lines = [
