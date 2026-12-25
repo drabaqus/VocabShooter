@@ -48,7 +48,7 @@ import { TabNav } from './ui/TabNav';
 import { ThemeSwitch } from './ui/theme';
 import type { SoundSwitch } from './ui/soundButton';
 import { createFarmWords } from './wiring/farmWords';
-import { startCards } from './wiring/cards';
+import { cardGames } from './wiring/cards';
 import { loadLanguageChoice } from './wiring/language';
 import { createRound, type RoundKind } from './wiring/rounds';
 
@@ -112,6 +112,7 @@ async function main(): Promise<void> {
     battle: score(STORAGE_KEYS.bestGames.battle),
     defence: score(STORAGE_KEYS.bestGames.defence),
     pairs: score(STORAGE_KEYS.bestGames.pairs),
+    letters: score(STORAGE_KEYS.bestGames.letters),
   });
   await prefs.load();
   theme.set(prefs.get('theme'));
@@ -249,7 +250,7 @@ async function main(): Promise<void> {
     round.start();
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: id });
     backStack.assign(showStart);
-    startCards(id, {
+    cardGames[id].start({
       menu, text, library, progress, round, rng, playSound,
       sayItem: (itemId) => {
         if (sound.isOn()) say(spokenById.get(itemId) ?? '');
@@ -329,7 +330,7 @@ async function main(): Promise<void> {
       playFromMenu({ type: 'watering' });
     },
     games: () => PRACTICE_GAME_LIST.map(({ id, icon, minWords }) => {
-      const known = library.allWords().filter((item) => progress.record(item.id) !== undefined).length;
+      const known = library.allWords().filter((item) => progress.record(item.id) !== undefined && (!isCardGame(id) || cardGames[id].suits(item))).length;
       return { id, icon, best: prefs.get(id), wordsNeeded: Math.max(0, minWords - known) };
     }),
     playGame: (id) => {

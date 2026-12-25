@@ -15,6 +15,8 @@ All games so far shoot. The owner wants one that feels different: joining words 
   memory, coins, daily goal and best scores.
 - A word counts once per game: wrong at its first mistake, right when joined without one. The
   last pair of a board does not count for the word memory, because nothing else is left.
+- Word building (`src/core/letters.ts`) accepts only the right next letter. One slip per word is
+  forgiven; with more, the word counts as missed and comes back for review sooner.
 
 ## Consequences
 

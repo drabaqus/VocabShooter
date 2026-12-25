@@ -1,15 +1,12 @@
-import { isDue, type LearningView } from './learning/memory';
+import { knownWords, pointsFor, type CardGameOver, type CardScoring } from './cardGame';
+import type { LearningView } from './learning/memory';
 import { shuffle, type Rng } from './rng';
 import type { LanguageCode, WordItem } from './types';
 
 /** Tunable numbers of the card game; values live in src/config. */
-export interface PairsRules {
+export interface PairsRules extends CardScoring {
   readonly boards: number;
   readonly pairsPerBoard: number;
-  readonly points: number;
-  /** Extra points for every pair in a row before this one, up to `maxStreak` of them. */
-  readonly streakPoints: number;
-  readonly maxStreak: number;
 }
 
 export type CardSide = 'word' | 'meaning';
@@ -31,18 +28,13 @@ export type PairsEvent =
   /** `isFirst` is false when this word was already missed. */
   | { readonly type: 'mismatched'; readonly wordId: string; readonly meaningId: string; readonly isFirst: boolean }
   | { readonly type: 'boardDone' }
-  | { readonly type: 'gameOver'; readonly score: number; readonly correct: number; readonly answered: number };
+  | CardGameOver;
 
 /** Words for a game, those due for review first. No two share a text or meaning, so every pair is clear. */
 export function pickPairs(items: readonly WordItem[], learning: LearningView, native: LanguageCode, rules: PairsRules, rng: Rng): WordItem[] {
-  const now = learning.now();
-  const known = shuffle(rng, items).flatMap((item) => {
-    const record = learning.record(item.id);
-    return record === undefined ? [] : [{ item, due: isDue(record, now) }];
-  }).sort((a, b) => Number(b.due) - Number(a.due));
   const seen = new Set<string>();
   const picked: WordItem[] = [];
-  for (const { item } of known) {
+  for (const item of knownWords(items, learning, rng)) {
     const faces = [item.target.text, item.translations[native] ?? ''];
     if (faces.some((face) => face === '' || seen.has(face))) continue;
     faces.forEach((face) => seen.add(face));
@@ -108,7 +100,7 @@ export class PairsGame {
     this.open.delete(itemId);
     const isMissed = this.missed.has(itemId);
     if (!isMissed) {
-      this.score += this.rules.points + Math.min(this.streak, this.rules.maxStreak) * this.rules.streakPoints;
+      this.score += pointsFor(this.streak, this.rules);
       this.streak += 1;
     }
     const events: PairsEvent[] = [{ type: 'matched', itemId, proof: isMissed || isLeftOver ? null : 'known' }];

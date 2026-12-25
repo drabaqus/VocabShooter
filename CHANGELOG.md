@@ -5,6 +5,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (word building)
+
+- "Build the word" in the practice tab: the meaning is shown, and the player taps the mixed letters
+  in order. After two wrong tries the right letter is marked, so nobody gets stuck.
+
 ### Added (card pairs)
 
 - "Card pairs" in the practice tab: join known words with their meanings, up to four boards of

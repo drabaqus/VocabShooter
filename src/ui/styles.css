@@ -233,3 +233,15 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 .pair-card.mismatched { border-color: var(--mistake); color: var(--mistake); animation: pair-shake 0.3s; }
 @keyframes pair-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .pair-card.mismatched { animation: none; } }
+
+.letter-meaning { margin: 14px 0 18px; font-size: 1.7rem; }
+.letter-slots { display: flex; justify-content: center; gap: 4px; margin-bottom: 28px; }
+.letter-slot { flex: 0 1 40px; min-width: 0; height: 48px; border-bottom: 4px solid var(--line); font-size: 1.6rem; font-weight: 700; line-height: 44px; text-align: center; }
+.letter-slot.filled { border-color: var(--accent); }
+.letter-slot.done { border-color: var(--strong); color: var(--strong); }
+.letter-tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.letter-tile { width: 58px; height: 60px; border: 2px solid var(--line); border-bottom-width: 5px; border-radius: 14px; background: var(--card); color: var(--text); font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.letter-tile:disabled { opacity: 0.25; cursor: default; }
+.letter-tile.hint { border-color: var(--accent); background: var(--accent-soft); }
+.letter-tile.mismatched { border-color: var(--mistake); color: var(--mistake); animation: pair-shake 0.3s; }
+@media (prefers-reduced-motion: reduce) { .letter-tile.mismatched { animation: none; } }

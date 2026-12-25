@@ -179,6 +179,8 @@
     "game.defence.about": "نگذار کلاغ‌ها گیاهانت را ببرند",
     "game.pairs": "جفت‌کردن کارت‌ها",
     "game.pairs.about": "هر واژه را به معنی‌اش وصل کن",
+    "game.letters": "ساختن واژه",
+    "game.letters.about": "حرف‌ها را به ترتیب بزن تا واژه ساخته شود",
     "pairs.board": "دسته‌ی {board} از {total}",
     "pairs.quit": "پایان بازی",
     "gameOver.plants": "🌻 {saved} از {total} گیاه را نجات دادی",
