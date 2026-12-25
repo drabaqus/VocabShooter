@@ -6,11 +6,13 @@ import type { CanvasTheme } from '../../config/theme';
 import { FONT, LAYOUT, optionWidth, TREMBLE } from '../../config/layout';
 import type { LaneLayout } from '../LaneLayout';
 import { addText } from './addText';
+import { Butterfly } from './Butterfly';
 import { crackStage } from './cracks';
 import { Shatter } from './Shatter';
 import { crackTexture, TEXTURES, WHOLE_FRAME, type BoxTexture } from './textures';
 
 interface Slot {
+  readonly butterfly: Butterfly;
   readonly root: Phaser.GameObjects.Container;
   readonly box: Phaser.GameObjects.Image;
   readonly crack: Phaser.GameObjects.Image;
@@ -30,7 +32,7 @@ export class TargetRow {
   private face: BoxTexture = TEXTURES.target;
   private prompts: readonly string[] = [];
 
-  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
+  constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme, private hasButterflies: boolean) {
     const width = optionWidth(lanes.laneCount);
     this.row = scene.add.container(0, 0);
     this.aimFrame = scene.add.image(0, 0, TEXTURES.aimFrame).setVisible(false);
@@ -42,8 +44,9 @@ export class TargetRow {
       const label = this.addLabel(theme.text);
       const meaning = this.addLabel(theme.prompt);
       // Each option in its own container so it scales around its own centre.
-      const root = scene.add.container(lanes.centerX(lane), 0, [box, crack, label, meaning]);
-      this.slots.push({ root, box, crack, label, meaning });
+      const butterfly = new Butterfly(scene, lane);
+      const root = scene.add.container(lanes.centerX(lane), 0, [box, butterfly.root, crack, label, meaning]);
+      this.slots.push({ butterfly, root, box, crack, label, meaning });
       this.row.add(root);
     }
     this.shatter = new Shatter(scene, width, LAYOUT.targetHeight);
@@ -54,9 +57,10 @@ export class TargetRow {
     this.scene.events.emit(POWER_EVENT, question.hitsNeeded);
     this.prompts = question.optionPrompts;
     this.face = isGolden ? TEXTURES.golden : TEXTURES.target;
-    this.slots.forEach(({ root, box, crack, label, meaning }, lane) => {
+    this.slots.forEach(({ butterfly, root, box, crack, label, meaning }, lane) => {
+      butterfly.arrive(this.hasButterflies);
       this.write(label, question.options[lane] ?? '', FONT.optionSize);
-      label.setY(-3);
+      label.setY(LAYOUT.targetLabelY);
       meaning.setVisible(false);
       this.scene.tweens.killTweensOf(root);
       root.setY(0).setScale(1).setAlpha(1).setVisible(true);
@@ -83,9 +87,16 @@ export class TargetRow {
     if (root !== undefined) this.aimFrame.setPosition(root.x, root.y).setScale(root.scaleX, root.scaleY).setAngle(root.angle);
   }
 
+  /** Something else brings the options from now on. */
+  sendButterfliesAway(): void {
+    this.hasButterflies = false;
+    for (const { butterfly } of this.slots) butterfly.flee();
+  }
+
   /** Options that are about to trade places tremble, so nobody shoots the wrong one by surprise. */
-  tremble(lanes: readonly number[], time: number): void {
-    this.slots.forEach(({ root, box }, lane) => {
+  animate(lanes: readonly number[], time: number): void {
+    this.slots.forEach(({ butterfly, root, box }, lane) => {
+      butterfly.flap(time);
       const isRestless = lanes.includes(lane);
       root.setAngle(isRestless ? Math.sin(time / TREMBLE.beatMs) * TREMBLE.degrees : 0);
       if (isRestless) box.setTint(TREMBLE.tint);
@@ -134,14 +145,15 @@ export class TargetRow {
       this.scene.tweens.add({
         targets: slot.root, y: isCorrect ? -16 : 8, duration: 170, yoyo: true, ease: 'Sine.InOut',
       });
+      if (lane === chosenLane) slot.butterfly.flee();
       if (lane === chosenLane) this.shatter.play(slot.root.x, this.row.y, slot.root.scale, this.face);
       const prompt = this.prompts[lane] ?? '';
       // A letter has no meaning of its own to show.
       if (prompt === '') return;
       this.write(slot.label, slot.label.text, FONT.resultSize);
       this.write(slot.meaning, prompt, FONT.resultSize);
-      slot.label.setY(-LAYOUT.resultLineOffset);
-      slot.meaning.setY(LAYOUT.resultLineOffset).setVisible(true);
+      slot.label.setY(LAYOUT.targetLabelY - LAYOUT.resultLineOffset);
+      slot.meaning.setY(LAYOUT.targetLabelY + LAYOUT.resultLineOffset).setVisible(true);
     });
   }
 

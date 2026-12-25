@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
-import { VIEW } from '../config/layout';
+import { optionWidth, VIEW } from '../config/layout';
+import { createTextures } from './views/textures';
 import { GameScene, GAME_SCENE_KEY, type GameSceneDeps } from './GameScene';
 
 export interface GameHandle {
@@ -24,14 +25,33 @@ export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle
     render: { powerPreference: 'high-performance' },
     scene: [],
   });
-  game.scene.add(GAME_SCENE_KEY, new GameScene(deps), false);
+  const scene = new GameScene(deps);
+  game.scene.add(GAME_SCENE_KEY, scene, false);
+  let isPaused = false;
+  let starts = 0;
 
   return {
     play() {
-      // SceneManager.start restarts a running or paused scene.
-      game.scene.start(GAME_SCENE_KEY);
+      isPaused = false;
+      starts += 1;
+      const thisStart = starts;
+      const start = (): void => {
+        // The player may have left or started again while the pictures were loading.
+        if (thisStart !== starts) return;
+        if (isPaused) scene.events.once(Phaser.Scenes.Events.CREATE, () => game.scene.pause(GAME_SCENE_KEY));
+        // SceneManager.start restarts a running or paused scene.
+        game.scene.start(GAME_SCENE_KEY);
+      };
+      // A game without some of its pictures is better than none.
+      createTextures(game.textures, optionWidth(deps.laneCount), deps.theme(), deps.cannonSkin()).then(start, start);
     },
-    pause: () => void game.scene.pause(GAME_SCENE_KEY),
-    resume: () => void game.scene.resume(GAME_SCENE_KEY),
+    pause() {
+      isPaused = true;
+      game.scene.pause(GAME_SCENE_KEY);
+    },
+    resume() {
+      isPaused = false;
+      game.scene.resume(GAME_SCENE_KEY);
+    },
   };
 }

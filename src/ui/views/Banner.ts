@@ -3,6 +3,7 @@ import type { UiText } from '../../core/text';
 import type { CanvasTheme } from '../../config/theme';
 import { BANNER, FONT, VIEW } from '../../config/layout';
 import { addText } from './addText';
+import { paperPill } from './paperPill';
 
 /** A short message over the field, for power-ups, the golden word and the boss. */
 export class Banner {
@@ -30,7 +31,7 @@ export class Banner {
     });
     const width = Math.max(...this.lines.slice(0, lines.length).map((label) => label.displayWidth)) + BANNER.padX * 2;
     const height = lines.length * BANNER.lineHeight + BANNER.padY * 2;
-    this.pill.clear().fillStyle(this.theme.pill, BANNER.pillAlpha).fillRoundedRect(-width / 2, -height / 2, width, height, BANNER.radius);
+    paperPill(this.pill.clear(), this.theme, -width / 2, -height / 2, width, height, BANNER.radius);
     this.scene.tweens.killTweensOf(this.root);
     this.root.setVisible(true).setAlpha(1).setScale(BANNER.startScale);
     this.scene.tweens.add({ targets: this.root, scale: 1, duration: BANNER.popMs, ease: 'Back.Out' });

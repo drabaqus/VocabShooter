@@ -4,58 +4,70 @@ export type ThemeChoice = (typeof THEME_CHOICES)[number];
 export const DEFAULT_THEME: ThemeChoice = 'auto';
 export type ThemeId = Exclude<ThemeChoice, 'auto'>;
 
+/** The paper of an answer box: its face, its outline and the coloured paper below it. */
+export interface BoxColors {
+  readonly face: string;
+  readonly line: string;
+  readonly edge: string;
+}
+
 /** Colours the canvas draws with. The same themes for the DOM are in ui/theme.css; keep them close. */
 export interface CanvasTheme {
+  /** The phone's own bars; the picture behind the game is in ui/styles.css. */
   readonly background: string;
-  readonly ground: number;
   readonly pill: number;
+  /** Coloured paper below labels, and the fire button. */
+  readonly edge: number;
+  /** Outlines and symbols. */
   readonly icon: number;
   readonly text: string;
   readonly prompt: string;
-  /** Top light, face and lower edge of the answer boxes. */
-  readonly target: readonly [string, string, string];
-  readonly correct: readonly [string, string, string];
-  readonly wrong: readonly [string, string, string];
+  readonly fireText: string;
+  readonly target: BoxColors;
+  readonly correct: BoxColors;
+  readonly wrong: BoxColors;
   /** The right option when the player did not hit it; green is only for what they got right. */
-  readonly answer: readonly [string, string, string];
+  readonly answer: BoxColors;
   /** The options of a golden question. */
-  readonly golden: readonly [string, string, string];
+  readonly golden: BoxColors;
   readonly crack: string;
   readonly crackGlow: string;
 }
 
-/** The cannon's paint by number of strong hits (red, green, blue); null keeps the picture's orange. */
-export const CANNON_SKINS: ReadonlyArray<readonly [number, number, number] | null> = [null, [52, 138, 214], [146, 88, 214], [44, 176, 112]];
+/** The barrel's paint by number of strong hits; null keeps the picture's navy. */
+export const CANNON_SKINS: readonly (string | null)[] = [null, '#c9442f', '#7d56c2', '#2f8f63'];
 
 export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
   day: {
-    background: '#f7f1e6',
-    ground: 0xe9deca,
-    pill: 0xfffdf8,
-    icon: 0x1f7a78,
-    text: '#26332f',
-    prompt: '#145553',
-    target: ['#ffffff', '#fffdf8', '#cdbfa5'],
-    correct: ['#eafaf0', '#bfe8cf', '#3f9468'],
-    wrong: ['#fff1ec', '#f9cdbf', '#bb5a43'],
-    answer: ['#eef7ff', '#c3e0fb', '#4a86bf'],
-    golden: ['#fff7d6', '#ffe08a', '#c98f1e'],
+    background: '#a9dcfb',
+    pill: 0xfdf5e3,
+    edge: 0xf0b02c,
+    icon: 0x2b4590,
+    text: '#22305e',
+    prompt: '#1d2c63',
+    fireText: '#22305e',
+    target: { face: '#fdf5e3', line: '#2b4590', edge: '#f0b02c' },
+    correct: { face: '#d5eab5', line: '#4d7a2b', edge: '#4d7a2b' },
+    wrong: { face: '#fbd0c0', line: '#b23b27', edge: '#b23b27' },
+    answer: { face: '#c9e3fb', line: '#2b66b3', edge: '#2b66b3' },
+    golden: { face: '#ffdf80', line: '#b36b0c', edge: '#c9442f' },
     crack: '#7d6f58',
     crackGlow: '#ffffff',
   },
   night: {
-    background: '#18213a',
-    ground: 0x212b49,
-    pill: 0x25304f,
-    icon: 0xffb545,
-    text: '#f2f4fb',
-    prompt: '#ffcf85',
-    target: ['#51629a', '#3a4875', '#232d4d'],
-    correct: ['#58a87c', '#2f7a54', '#1a4a32'],
-    wrong: ['#cc7564', '#994435', '#5f251b'],
-    answer: ['#5f9ad6', '#2f6299', '#1a3b60'],
-    golden: ['#d9a83f', '#94691a', '#523808'],
-    crack: '#c9d2ee',
-    crackGlow: '#18213a',
+    background: '#17234a',
+    pill: 0x26356a,
+    edge: 0xc98f1e,
+    icon: 0xf3d9a0,
+    text: '#f8f0dd',
+    prompt: '#ffe3a6',
+    fireText: '#22305e',
+    target: { face: '#2f4180', line: '#f3d9a0', edge: '#c98f1e' },
+    correct: { face: '#3f7040', line: '#b7e08f', edge: '#2b4d2c' },
+    wrong: { face: '#8f3d30', line: '#ffb3a0', edge: '#5f251b' },
+    answer: { face: '#2f6299', line: '#a9d4ff', edge: '#1a3b60' },
+    golden: { face: '#94691a', line: '#ffe08a', edge: '#c9442f' },
+    crack: '#dfe5f7',
+    crackGlow: '#17234a',
   },
 };

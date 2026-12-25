@@ -58,7 +58,7 @@ describe('the lands', () => {
       ...[...Object.keys(BOSSES), 'forget'].flatMap((id) => [`boss.${id}`, `news.boss.${id}`]),
     ];
     expect(keys.filter((key) => !strings[key])).toEqual([]);
-    expect(Object.keys(BOSSES).filter((id) => !existsSync(`src/ui/views/bosses/${id}.svg`))).toEqual([]);
+    expect(Object.keys(BOSSES).filter((id) => !existsSync(`src/ui/views/bosses/${id}.webp`))).toEqual([]);
   });
 
   it('have bosses that can be beaten and get stronger every lap', () => {

@@ -1,0 +1,77 @@
+/* The home screen: a meadow with the road of the land, the elephant and today's goal. */
+.menu.home { background: url('./paper/meadow.webp') center / cover var(--light); background-blend-mode: multiply; }
+.home .card { justify-content: start; padding-block: 10px 4px; }
+.home-facts { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.home-link { min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: url('./paper/grain.webp') var(--card); box-shadow: 0 3px var(--edge), 0 6px 6px var(--shadow); color: inherit; font-size: 0.95rem; font-weight: 700; white-space: nowrap; }
+/* A long plan gives way to the coins. */
+.home-link:first-child { overflow: hidden; text-overflow: ellipsis; }
+.home-link:last-child { flex: none; }
+.home-facts + h1 { margin: auto 0 8px; }
+.home h1 ~ .mascot { margin-bottom: auto; }
+
+.path-panel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+/* A strip of paper with cut ends. */
+.ribbon { align-self: center; z-index: 1; padding: 3px 30px 5px; background: url('./paper/grain.webp') var(--outline); clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 50%, 100% 100%, 0 100%, 13px 50%); font-size: 1.05rem; }
+.card .ribbon { margin: 13px 0 0; color: #fff7e4; }
+:root[data-theme='night'] .card .ribbon { background-color: #40539c; }
+.path-scene { position: relative; flex: 1; min-height: 190px; max-height: 320px; }
+.path-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 3px var(--shadow)); }
+.road, .road-shadow { fill: none; stroke: var(--road); stroke-width: 24px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.road-shadow { stroke: var(--road-edge); stroke-width: 29px; }
+.path-steps { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.path-steps li {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  background: url('./paper/rosette-pale.webp') center / contain no-repeat;
+  color: #22305e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+.path-steps .icon { vertical-align: 0; }
+.path-steps .done { background-image: url('./paper/rosette-blue.webp'); }
+.path-steps .current { z-index: 1; width: 68px; height: 68px; background-image: url('./paper/rosette-yellow.webp'); font-size: 25px; }
+.path-steps .boss { width: 104px; height: 88px; background-size: contain; }
+.path-next { margin: 0 0 12px; padding: 6px 14px; }
+.path-next p { margin: 0; }
+.home .panel { margin-bottom: 10px; padding-block: 8px; }
+.home .path-next { padding-block: 5px; }
+.path-panel.tappable::after { display: none; }
+
+/* The elephant stands beside its words, which leaves the height to the road. */
+.home:has(.path-panel) .mascot, .card:has(.guide) .mascot { flex-direction: row-reverse; justify-content: center; gap: 12px; margin: 0 0 6px; }
+.home:has(.path-panel) .mascot-art, .card:has(.guide) .mascot-art { flex: none; width: 104px; }
+.home:has(.path-panel) .bubble, .card:has(.guide) .bubble { margin: 0; padding: 6px 14px; }
+.home:has(.path-panel) .bubble::after, .card:has(.guide) .bubble::after { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .path-steps .current { animation: step-calls 1.6s ease-in-out infinite; }
+  .path-steps .boss { animation: boss-waits 2.6s ease-in-out infinite; }
+  @keyframes step-calls { 50% { transform: translate(-50%, -50%) scale(1.1) rotate(8deg); } }
+  @keyframes boss-waits { 50% { transform: translate(-50%, -54%) rotate(-3deg); } }
+}
+
+/* Small phones: the whole home screen stays in view. */
+@media (max-height: 740px) {
+  .home:has(.path-panel) .mascot-art { width: 84px; }
+  .home .panel { margin-bottom: 8px; padding-block: 5px; }
+  .home .panel p { margin-bottom: 2px; line-height: 1.5; }
+  .home .panel .bar { margin-bottom: 4px; }
+  .home .path-scene { min-height: 170px; }
+}
+@media (max-height: 640px) {
+  .home .card { padding-block: 6px 2px; }
+  .home:has(.path-panel) .mascot-art { width: 60px; }
+  .home:has(.path-panel) .bubble { font-size: 0.9rem; padding-block: 2px; }
+  .home .path-scene { min-height: 116px; }
+  .card .ribbon { margin-top: 8px; font-size: 0.95rem; }
+  .home :is(.bar ~ .small, .path-next .small) { display: none; }
+  .path-steps li { width: 40px; height: 40px; font-size: 15px; }
+  .path-steps .current { width: 54px; height: 54px; font-size: 20px; }
+  .path-steps .boss { width: 78px; height: 66px; }
+  .home-link { min-height: 40px; padding: 0 10px; font-size: 0.82rem; }
+}

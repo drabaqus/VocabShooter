@@ -1,33 +1,51 @@
 /* The two themes. The canvas uses the same colours from config/theme.ts; keep them close. */
 :root {
   color-scheme: light;
-  --bg: #f7f1e6;
-  --card: #fffdf8;
-  --line: #e0d7c6;
-  --accent: #1f7a78;
-  --accent-deep: #145553;
-  --accent-soft: #d9e9e5;
-  --on-accent: #ffffff;
-  --text: #26332f;
-  --muted: #5f6a65;
-  --mistake: #ad3f2d;
-  --learning: #2a5f9e;
-  --strong: #2a7444;
+  --bg: #a9dcfb;
+  --card: #fdf5e3;
+  --line: #dccba5;
+  /* Outline of the important pieces of paper, and the coloured paper below them. */
+  --outline: #2b4590;
+  --edge: #f0b02c;
+  --accent: #2b4590;
+  --accent-soft: #ffe19a;
+  --on-accent: #fff7e4;
+  --button: #f8c03a;
+  --button-deep: #c27d12;
+  --on-button: #22305e;
+  --text: #22305e;
+  --muted: #465279;
+  --mistake: #ad3823;
+  --learning: #1f5fa8;
+  --strong: #2f6f35;
   --soil: #a9743f40;
+  --shadow: #1d2c6333;
+  --road: #fbf1d8;
+  --road-edge: #b98a3a;
+  /* Multiplied with the pictures behind the screens. */
+  --light: #ffffff;
 }
 :root[data-theme='night'] {
   color-scheme: dark;
-  --bg: #18213a;
-  --card: #25304f;
-  --line: #3d4b73;
-  --accent: #ffb545;
-  --accent-deep: #b87a1f;
-  --accent-soft: #45433f;
-  --on-accent: #3b2500;
-  --text: #f2f4fb;
-  --muted: #b1bad4;
-  --mistake: #ff9d8a;
-  --learning: #9cc3ff;
-  --strong: #7fd89b;
+  --bg: #17234a;
+  --card: #26356a;
+  --line: #45568f;
+  --outline: #8d9bd0;
+  --edge: #c98f1e;
+  --accent: #ffc862;
+  --accent-soft: #4b4d6b;
+  --on-accent: #22305e;
+  --button: #f3b52f;
+  --button-deep: #9c630b;
+  --on-button: #1b2750;
+  --text: #f8f0dd;
+  --muted: #bcc6e6;
+  --mistake: #ffa28f;
+  --learning: #a3c9ff;
+  --strong: #94da9b;
   --soil: #a9743f66;
+  --shadow: #0006;
+  --road: #cdbf9d;
+  --road-edge: #6d5322;
+  --light: #5568ab;
 }

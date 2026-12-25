@@ -1,4 +1,5 @@
 import { el } from './dom';
+import { write } from './icons';
 import { animate } from './motion';
 
 const MOST_COINS = 12;
@@ -19,12 +20,12 @@ export function coinWallet(label: (coins: number) => string, total: number, earn
       const start = from.getBoundingClientRect();
       const end = node.getBoundingClientRect();
       const screen = document.body;
-      node.textContent = label(total - earned);
+      write(node, label(total - earned));
       for (let i = 0; i < count; i++) {
         const arrive = (): void => {
           coin.remove();
           if (!node.isConnected) return;
-          node.textContent = label(total - earned + Math.round((earned * (i + 1)) / count));
+          write(node, label(total - earned + Math.round((earned * (i + 1)) / count)));
           onCoin(i);
           animate(node, [{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 160 });
         };

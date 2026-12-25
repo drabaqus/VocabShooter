@@ -2,6 +2,7 @@ import { DECORATIONS } from '../config/farm';
 import { HELPERS, type HelperId } from '../config/upgrades';
 import type { FarmView } from '../services';
 import { button, el } from './dom';
+import { write } from './icons';
 import { farmArt } from './farmPanel';
 import type { SayWord } from './listenButton';
 import { elephant, type Elephant } from './mascot';
@@ -38,7 +39,7 @@ export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, far
   bubble.hidden = true;
   let timer = 0;
   const say = (message: string): void => {
-    bubble.textContent = message;
+    write(bubble, message);
     bubble.hidden = false;
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {

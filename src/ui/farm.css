@@ -5,7 +5,7 @@
 .shop .step strong { font-size: 1.05rem; }
 .shop .step.owned { opacity: 1; border-color: var(--accent); }
 
-.plot { margin: 0 0 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); }
+.plot { margin: 0 0 12px; border: 2px solid var(--line); border-radius: 16px; background: url('./paper/grain.webp') var(--card); box-shadow: 0 3px 5px var(--shadow); }
 .plot summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 10px; min-height: 56px; padding: 12px 14px; cursor: pointer; }
 .plot summary strong { flex: 1 1 60%; text-align: start; font-size: 1.15rem; }
 .plot summary::-webkit-details-marker { display: none; }
@@ -38,10 +38,11 @@
   aspect-ratio: 1;
   margin-bottom: 14px;
   overflow: hidden;
+  border: 2px solid var(--outline);
   border-radius: 16px;
   background:
     radial-gradient(ellipse 17% 7% at 79% 73%, #90e2ed, #50b9dc 80%, #66943a 85%, transparent 95%),
-    url("./views/garden.webp") bottom / 100% auto no-repeat,
+    url("./paper/field.webp") bottom / 100% auto no-repeat,
     #ffe4a0;
 }
 .farm-scene::before, .farm-scene::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
@@ -70,7 +71,7 @@
 .piece > .decoration { display: block; width: 100%; filter: drop-shadow(0 2px 1px #46240945); }
 .shed { display: block; aspect-ratio: 12 / 11; background: url('./farm-shed.svg') center / contain no-repeat; }
 .piece .mascot-art { width: 100%; }
-[data-piece="elephant"]  { --x: 57%; --y: -9%; --w: 23%; }
+[data-piece="elephant"]  { --x: 53%; --y: -9%; --w: 25%; }
 [data-piece="dog"]       { --x: 34%; --y: -12%; --w: 13%; }
 [data-piece="owl"]       { --x: 8%; --y: 118%; --w: 10%; }
 [data-piece="squirrel"]  { --x: 73%; --y: 81%; --w: 10%; }
