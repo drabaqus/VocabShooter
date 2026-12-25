@@ -279,3 +279,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added (Spanish A2 vocabulary)
 
 - Added 150 Spanish A2 words with Persian and English meanings and spoken articles for all 75 nouns.
+
+### Added (Spanish B1 vocabulary)
+
+- Added 150 Spanish B1 words with Persian and English meanings and spoken articles for all 65 nouns.

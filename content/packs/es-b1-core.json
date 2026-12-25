@@ -1,0 +1,2176 @@
+{
+  "schemaVersion": 1,
+  "id": "es-b1-core",
+  "targetLanguage": "es",
+  "level": "B1",
+  "topics": [
+    "daily-life"
+  ],
+  "items": [
+    {
+      "id": "consejo",
+      "target": {
+        "text": "consejo",
+        "pos": "noun",
+        "spoken": "el consejo"
+      },
+      "translations": {
+        "fa": "نصیحت",
+        "en": "advice"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "queja",
+      "target": {
+        "text": "queja",
+        "pos": "noun",
+        "spoken": "la queja"
+      },
+      "translations": {
+        "fa": "شکایت",
+        "en": "complaint"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "acuerdo",
+      "target": {
+        "text": "acuerdo",
+        "pos": "noun",
+        "spoken": "el acuerdo"
+      },
+      "translations": {
+        "fa": "توافق",
+        "en": "agreement"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "propuesta",
+      "target": {
+        "text": "propuesta",
+        "pos": "noun",
+        "spoken": "la propuesta"
+      },
+      "translations": {
+        "fa": "پیشنهاد",
+        "en": "proposal"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "duda",
+      "target": {
+        "text": "duda",
+        "pos": "noun",
+        "spoken": "la duda"
+      },
+      "translations": {
+        "fa": "تردید",
+        "en": "doubt"
+      },
+      "distractorHints": [
+        "communication"
+      ]
+    },
+    {
+      "id": "desempleo",
+      "target": {
+        "text": "desempleo",
+        "pos": "noun",
+        "spoken": "el desempleo"
+      },
+      "translations": {
+        "fa": "بیکاری",
+        "en": "unemployment"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "huelga",
+      "target": {
+        "text": "huelga",
+        "pos": "noun",
+        "spoken": "la huelga"
+      },
+      "translations": {
+        "fa": "اعتصاب",
+        "en": "strike"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "ascenso",
+      "target": {
+        "text": "ascenso",
+        "pos": "noun",
+        "spoken": "el ascenso"
+      },
+      "translations": {
+        "fa": "ارتقای شغلی",
+        "en": "promotion"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "jubilacion",
+      "target": {
+        "text": "jubilación",
+        "pos": "noun",
+        "spoken": "la jubilación"
+      },
+      "translations": {
+        "fa": "بازنشستگی",
+        "en": "retirement"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "despido",
+      "target": {
+        "text": "despido",
+        "pos": "noun",
+        "spoken": "el despido"
+      },
+      "translations": {
+        "fa": "اخراج از کار",
+        "en": "dismissal"
+      },
+      "distractorHints": [
+        "work"
+      ]
+    },
+    {
+      "id": "beca",
+      "target": {
+        "text": "beca",
+        "pos": "noun",
+        "spoken": "la beca"
+      },
+      "translations": {
+        "fa": "بورسیه‌ی تحصیلی",
+        "en": "scholarship"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "matricula",
+      "target": {
+        "text": "matrícula",
+        "pos": "noun",
+        "spoken": "la matrícula"
+      },
+      "translations": {
+        "fa": "ثبت‌نام",
+        "en": "enrollment"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "asignatura",
+      "target": {
+        "text": "asignatura",
+        "pos": "noun",
+        "spoken": "la asignatura"
+      },
+      "translations": {
+        "fa": "درس",
+        "en": "school subject"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "resumen",
+      "target": {
+        "text": "resumen",
+        "pos": "noun",
+        "spoken": "el resumen"
+      },
+      "translations": {
+        "fa": "خلاصه",
+        "en": "summary"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "investigacion",
+      "target": {
+        "text": "investigación",
+        "pos": "noun",
+        "spoken": "la investigación"
+      },
+      "translations": {
+        "fa": "پژوهش",
+        "en": "research"
+      },
+      "distractorHints": [
+        "study"
+      ]
+    },
+    {
+      "id": "matrimonio",
+      "target": {
+        "text": "matrimonio",
+        "pos": "noun",
+        "spoken": "el matrimonio"
+      },
+      "translations": {
+        "fa": "ازدواج",
+        "en": "marriage"
+      },
+      "distractorHints": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "divorcio",
+      "target": {
+        "text": "divorcio",
+        "pos": "noun",
+        "spoken": "el divorcio"
+      },
+      "translations": {
+        "fa": "طلاق",
+        "en": "divorce"
+      },
+      "distractorHints": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "confianza",
+      "target": {
+        "text": "confianza",
+        "pos": "noun",
+        "spoken": "la confianza"
+      },
+      "translations": {
+        "fa": "اعتماد",
+        "en": "trust"
+      },
+      "distractorHints": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "pariente",
+      "target": {
+        "text": "pariente",
+        "pos": "noun",
+        "spoken": "el pariente"
+      },
+      "translations": {
+        "fa": "خویشاوند",
+        "en": "relative"
+      },
+      "distractorHints": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "infancia",
+      "target": {
+        "text": "infancia",
+        "pos": "noun",
+        "spoken": "la infancia"
+      },
+      "translations": {
+        "fa": "دوران کودکی",
+        "en": "childhood"
+      },
+      "distractorHints": [
+        "relationships"
+      ]
+    },
+    {
+      "id": "orgullo",
+      "target": {
+        "text": "orgullo",
+        "pos": "noun",
+        "spoken": "el orgullo"
+      },
+      "translations": {
+        "fa": "غرور",
+        "en": "pride"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "envidia",
+      "target": {
+        "text": "envidia",
+        "pos": "noun",
+        "spoken": "la envidia"
+      },
+      "translations": {
+        "fa": "حسادت",
+        "en": "envy"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "alivio",
+      "target": {
+        "text": "alivio",
+        "pos": "noun",
+        "spoken": "el alivio"
+      },
+      "translations": {
+        "fa": "آسودگی خاطر",
+        "en": "relief"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "decepcion",
+      "target": {
+        "text": "decepción",
+        "pos": "noun",
+        "spoken": "la decepción"
+      },
+      "translations": {
+        "fa": "ناامیدی",
+        "en": "disappointment"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "culpa",
+      "target": {
+        "text": "culpa",
+        "pos": "noun",
+        "spoken": "la culpa"
+      },
+      "translations": {
+        "fa": "احساس گناه",
+        "en": "guilt"
+      },
+      "distractorHints": [
+        "feelings"
+      ]
+    },
+    {
+      "id": "ciudadano",
+      "target": {
+        "text": "ciudadano",
+        "pos": "noun",
+        "spoken": "el ciudadano"
+      },
+      "translations": {
+        "fa": "شهروند",
+        "en": "citizen"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "igualdad",
+      "target": {
+        "text": "igualdad",
+        "pos": "noun",
+        "spoken": "la igualdad"
+      },
+      "translations": {
+        "fa": "برابری",
+        "en": "equality"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "libertad",
+      "target": {
+        "text": "libertad",
+        "pos": "noun",
+        "spoken": "la libertad"
+      },
+      "translations": {
+        "fa": "آزادی",
+        "en": "freedom"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "gobierno",
+      "target": {
+        "text": "gobierno",
+        "pos": "noun",
+        "spoken": "el gobierno"
+      },
+      "translations": {
+        "fa": "دولت",
+        "en": "government"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "pobreza",
+      "target": {
+        "text": "pobreza",
+        "pos": "noun",
+        "spoken": "la pobreza"
+      },
+      "translations": {
+        "fa": "فقر",
+        "en": "poverty"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "campana",
+      "target": {
+        "text": "campaña",
+        "pos": "noun",
+        "spoken": "la campaña"
+      },
+      "translations": {
+        "fa": "پویش",
+        "en": "campaign"
+      },
+      "distractorHints": [
+        "news"
+      ]
+    },
+    {
+      "id": "titular",
+      "target": {
+        "text": "titular",
+        "pos": "noun",
+        "spoken": "el titular"
+      },
+      "translations": {
+        "fa": "تیتر",
+        "en": "headline"
+      },
+      "distractorHints": [
+        "news"
+      ]
+    },
+    {
+      "id": "documental",
+      "target": {
+        "text": "documental",
+        "pos": "noun",
+        "spoken": "el documental"
+      },
+      "translations": {
+        "fa": "مستند",
+        "en": "documentary"
+      },
+      "distractorHints": [
+        "news"
+      ]
+    },
+    {
+      "id": "publicidad",
+      "target": {
+        "text": "publicidad",
+        "pos": "noun",
+        "spoken": "la publicidad"
+      },
+      "translations": {
+        "fa": "تبلیغات",
+        "en": "advertising"
+      },
+      "distractorHints": [
+        "news"
+      ]
+    },
+    {
+      "id": "encuesta",
+      "target": {
+        "text": "encuesta",
+        "pos": "noun",
+        "spoken": "la encuesta"
+      },
+      "translations": {
+        "fa": "نظرسنجی",
+        "en": "survey"
+      },
+      "distractorHints": [
+        "news"
+      ]
+    },
+    {
+      "id": "contaminacion",
+      "target": {
+        "text": "contaminación",
+        "pos": "noun",
+        "spoken": "la contaminación"
+      },
+      "translations": {
+        "fa": "آلودگی",
+        "en": "pollution"
+      },
+      "distractorHints": [
+        "environment"
+      ]
+    },
+    {
+      "id": "sequia",
+      "target": {
+        "text": "sequía",
+        "pos": "noun",
+        "spoken": "la sequía"
+      },
+      "translations": {
+        "fa": "خشکسالی",
+        "en": "drought"
+      },
+      "distractorHints": [
+        "environment"
+      ]
+    },
+    {
+      "id": "incendio",
+      "target": {
+        "text": "incendio",
+        "pos": "noun",
+        "spoken": "el incendio"
+      },
+      "translations": {
+        "fa": "آتش‌سوزی",
+        "en": "fire"
+      },
+      "distractorHints": [
+        "environment"
+      ]
+    },
+    {
+      "id": "inundacion",
+      "target": {
+        "text": "inundación",
+        "pos": "noun",
+        "spoken": "la inundación"
+      },
+      "translations": {
+        "fa": "سیل",
+        "en": "flood"
+      },
+      "distractorHints": [
+        "environment"
+      ]
+    },
+    {
+      "id": "reciclaje",
+      "target": {
+        "text": "reciclaje",
+        "pos": "noun",
+        "spoken": "el reciclaje"
+      },
+      "translations": {
+        "fa": "بازیافت",
+        "en": "recycling"
+      },
+      "distractorHints": [
+        "environment"
+      ]
+    },
+    {
+      "id": "sintoma",
+      "target": {
+        "text": "síntoma",
+        "pos": "noun",
+        "spoken": "el síntoma"
+      },
+      "translations": {
+        "fa": "نشانه‌ی بیماری",
+        "en": "symptom"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "tratamiento",
+      "target": {
+        "text": "tratamiento",
+        "pos": "noun",
+        "spoken": "el tratamiento"
+      },
+      "translations": {
+        "fa": "درمان",
+        "en": "treatment"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "alergia",
+      "target": {
+        "text": "alergia",
+        "pos": "noun",
+        "spoken": "la alergia"
+      },
+      "translations": {
+        "fa": "حساسیت",
+        "en": "allergy"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "vacuna",
+      "target": {
+        "text": "vacuna",
+        "pos": "noun",
+        "spoken": "la vacuna"
+      },
+      "translations": {
+        "fa": "واکسن",
+        "en": "vaccine"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "embarazo",
+      "target": {
+        "text": "embarazo",
+        "pos": "noun",
+        "spoken": "el embarazo"
+      },
+      "translations": {
+        "fa": "بارداری",
+        "en": "pregnancy"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "deuda",
+      "target": {
+        "text": "deuda",
+        "pos": "noun",
+        "spoken": "la deuda"
+      },
+      "translations": {
+        "fa": "بدهی",
+        "en": "debt"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "prestamo",
+      "target": {
+        "text": "préstamo",
+        "pos": "noun",
+        "spoken": "el préstamo"
+      },
+      "translations": {
+        "fa": "وام",
+        "en": "loan"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "impuesto",
+      "target": {
+        "text": "impuesto",
+        "pos": "noun",
+        "spoken": "el impuesto"
+      },
+      "translations": {
+        "fa": "مالیات",
+        "en": "tax"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "presupuesto",
+      "target": {
+        "text": "presupuesto",
+        "pos": "noun",
+        "spoken": "el presupuesto"
+      },
+      "translations": {
+        "fa": "بودجه",
+        "en": "budget"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "multa",
+      "target": {
+        "text": "multa",
+        "pos": "noun",
+        "spoken": "la multa"
+      },
+      "translations": {
+        "fa": "جریمه",
+        "en": "fine"
+      },
+      "distractorHints": [
+        "money"
+      ]
+    },
+    {
+      "id": "objetivo",
+      "target": {
+        "text": "objetivo",
+        "pos": "noun",
+        "spoken": "el objetivo"
+      },
+      "translations": {
+        "fa": "هدف",
+        "en": "goal"
+      },
+      "distractorHints": [
+        "plans"
+      ]
+    },
+    {
+      "id": "plazo",
+      "target": {
+        "text": "plazo",
+        "pos": "noun",
+        "spoken": "el plazo"
+      },
+      "translations": {
+        "fa": "مهلت",
+        "en": "time limit"
+      },
+      "distractorHints": [
+        "plans"
+      ]
+    },
+    {
+      "id": "oportunidad",
+      "target": {
+        "text": "oportunidad",
+        "pos": "noun",
+        "spoken": "la oportunidad"
+      },
+      "translations": {
+        "fa": "فرصت",
+        "en": "opportunity"
+      },
+      "distractorHints": [
+        "plans"
+      ]
+    },
+    {
+      "id": "proyecto",
+      "target": {
+        "text": "proyecto",
+        "pos": "noun",
+        "spoken": "el proyecto"
+      },
+      "translations": {
+        "fa": "پروژه",
+        "en": "project"
+      },
+      "distractorHints": [
+        "plans"
+      ]
+    },
+    {
+      "id": "intencion",
+      "target": {
+        "text": "intención",
+        "pos": "noun",
+        "spoken": "la intención"
+      },
+      "translations": {
+        "fa": "قصد",
+        "en": "intention"
+      },
+      "distractorHints": [
+        "plans"
+      ]
+    },
+    {
+      "id": "exito",
+      "target": {
+        "text": "éxito",
+        "pos": "noun",
+        "spoken": "el éxito"
+      },
+      "translations": {
+        "fa": "موفقیت",
+        "en": "success"
+      },
+      "distractorHints": [
+        "experience"
+      ]
+    },
+    {
+      "id": "fracaso",
+      "target": {
+        "text": "fracaso",
+        "pos": "noun",
+        "spoken": "el fracaso"
+      },
+      "translations": {
+        "fa": "شکست",
+        "en": "failure"
+      },
+      "distractorHints": [
+        "experience"
+      ]
+    },
+    {
+      "id": "esfuerzo",
+      "target": {
+        "text": "esfuerzo",
+        "pos": "noun",
+        "spoken": "el esfuerzo"
+      },
+      "translations": {
+        "fa": "تلاش",
+        "en": "effort"
+      },
+      "distractorHints": [
+        "experience"
+      ]
+    },
+    {
+      "id": "ventaja",
+      "target": {
+        "text": "ventaja",
+        "pos": "noun",
+        "spoken": "la ventaja"
+      },
+      "translations": {
+        "fa": "مزیت",
+        "en": "advantage"
+      },
+      "distractorHints": [
+        "experience"
+      ]
+    },
+    {
+      "id": "reto",
+      "target": {
+        "text": "reto",
+        "pos": "noun",
+        "spoken": "el reto"
+      },
+      "translations": {
+        "fa": "چالش",
+        "en": "challenge"
+      },
+      "distractorHints": [
+        "experience"
+      ]
+    },
+    {
+      "id": "causa",
+      "target": {
+        "text": "causa",
+        "pos": "noun",
+        "spoken": "la causa"
+      },
+      "translations": {
+        "fa": "علت",
+        "en": "cause"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "consecuencia",
+      "target": {
+        "text": "consecuencia",
+        "pos": "noun",
+        "spoken": "la consecuencia"
+      },
+      "translations": {
+        "fa": "پیامد",
+        "en": "consequence"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "costumbre",
+      "target": {
+        "text": "costumbre",
+        "pos": "noun",
+        "spoken": "la costumbre"
+      },
+      "translations": {
+        "fa": "عادت",
+        "en": "habit"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "responsabilidad",
+      "target": {
+        "text": "responsabilidad",
+        "pos": "noun",
+        "spoken": "la responsabilidad"
+      },
+      "translations": {
+        "fa": "مسئولیت",
+        "en": "responsibility"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "solucion",
+      "target": {
+        "text": "solución",
+        "pos": "noun",
+        "spoken": "la solución"
+      },
+      "translations": {
+        "fa": "راه‌حل",
+        "en": "solution"
+      },
+      "distractorHints": [
+        "abstract-idea"
+      ]
+    },
+    {
+      "id": "convencer",
+      "target": {
+        "text": "convencer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قانع کردن",
+        "en": "to convince"
+      },
+      "distractorHints": [
+        "discussion"
+      ]
+    },
+    {
+      "id": "opinar",
+      "target": {
+        "text": "opinar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نظر دادن",
+        "en": "to give an opinion"
+      },
+      "distractorHints": [
+        "discussion"
+      ]
+    },
+    {
+      "id": "negar",
+      "target": {
+        "text": "negar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انکار کردن",
+        "en": "to deny"
+      },
+      "distractorHints": [
+        "discussion"
+      ]
+    },
+    {
+      "id": "interrumpir",
+      "target": {
+        "text": "interrumpir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حرف را قطع کردن",
+        "en": "to interrupt"
+      },
+      "distractorHints": [
+        "discussion"
+      ]
+    },
+    {
+      "id": "demostrar",
+      "target": {
+        "text": "demostrar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اثبات کردن",
+        "en": "to prove"
+      },
+      "distractorHints": [
+        "discussion"
+      ]
+    },
+    {
+      "id": "dirigir",
+      "target": {
+        "text": "dirigir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مدیریت کردن",
+        "en": "to manage"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "renunciar",
+      "target": {
+        "text": "renunciar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "استعفا دادن",
+        "en": "to resign"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "negociar",
+      "target": {
+        "text": "negociar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مذاکره کردن",
+        "en": "to negotiate"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "firmar",
+      "target": {
+        "text": "firmar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "امضا کردن",
+        "en": "to sign"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "solicitar",
+      "target": {
+        "text": "solicitar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "درخواست دادن",
+        "en": "to apply for"
+      },
+      "distractorHints": [
+        "work-action"
+      ]
+    },
+    {
+      "id": "repasar",
+      "target": {
+        "text": "repasar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مرور کردن",
+        "en": "to review"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "traducir",
+      "target": {
+        "text": "traducir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ترجمه کردن",
+        "en": "to translate"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "comparar",
+      "target": {
+        "text": "comparar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مقایسه کردن",
+        "en": "to compare"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "concentrarse",
+      "target": {
+        "text": "concentrarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمرکز کردن",
+        "en": "to concentrate"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "pronunciar",
+      "target": {
+        "text": "pronunciar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تلفظ کردن",
+        "en": "to pronounce"
+      },
+      "distractorHints": [
+        "study-action"
+      ]
+    },
+    {
+      "id": "apoyar",
+      "target": {
+        "text": "apoyar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حمایت کردن",
+        "en": "to support"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "perdonar",
+      "target": {
+        "text": "perdonar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بخشیدن",
+        "en": "to forgive"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "respetar",
+      "target": {
+        "text": "respetar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "احترام گذاشتن",
+        "en": "to respect"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "enganar",
+      "target": {
+        "text": "engañar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فریب دادن",
+        "en": "to deceive"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "prometer",
+      "target": {
+        "text": "prometer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "قول دادن",
+        "en": "to promise"
+      },
+      "distractorHints": [
+        "social-action"
+      ]
+    },
+    {
+      "id": "mudarse",
+      "target": {
+        "text": "mudarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اسباب‌کشی کردن",
+        "en": "to relocate"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "atreverse",
+      "target": {
+        "text": "atreverse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جرئت کردن",
+        "en": "to dare"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "repartir",
+      "target": {
+        "text": "repartir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "توزیع کردن",
+        "en": "to distribute"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "pertenecer",
+      "target": {
+        "text": "pertenecer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تعلق داشتن",
+        "en": "to belong"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "comportarse",
+      "target": {
+        "text": "comportarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رفتار کردن",
+        "en": "to behave"
+      },
+      "distractorHints": [
+        "daily-action"
+      ]
+    },
+    {
+      "id": "aumentar",
+      "target": {
+        "text": "aumentar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "افزایش دادن",
+        "en": "to increase"
+      },
+      "distractorHints": [
+        "change"
+      ]
+    },
+    {
+      "id": "reducir",
+      "target": {
+        "text": "reducir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کاهش دادن",
+        "en": "to reduce"
+      },
+      "distractorHints": [
+        "change"
+      ]
+    },
+    {
+      "id": "mejorar",
+      "target": {
+        "text": "mejorar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بهبود دادن",
+        "en": "to improve"
+      },
+      "distractorHints": [
+        "change"
+      ]
+    },
+    {
+      "id": "empeorar",
+      "target": {
+        "text": "empeorar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بدتر شدن",
+        "en": "to get worse"
+      },
+      "distractorHints": [
+        "change"
+      ]
+    },
+    {
+      "id": "desaparecer",
+      "target": {
+        "text": "desaparecer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ناپدید شدن",
+        "en": "to disappear"
+      },
+      "distractorHints": [
+        "change"
+      ]
+    },
+    {
+      "id": "organizar",
+      "target": {
+        "text": "organizar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سازمان‌دهی کردن",
+        "en": "to organize"
+      },
+      "distractorHints": [
+        "planning"
+      ]
+    },
+    {
+      "id": "aplazar",
+      "target": {
+        "text": "aplazar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به تعویق انداختن",
+        "en": "to postpone"
+      },
+      "distractorHints": [
+        "planning"
+      ]
+    },
+    {
+      "id": "cancelar",
+      "target": {
+        "text": "cancelar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "لغو کردن",
+        "en": "to cancel"
+      },
+      "distractorHints": [
+        "planning"
+      ]
+    },
+    {
+      "id": "aprovechar",
+      "target": {
+        "text": "aprovechar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بهره بردن",
+        "en": "to make use of"
+      },
+      "distractorHints": [
+        "planning"
+      ]
+    },
+    {
+      "id": "participar",
+      "target": {
+        "text": "participar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شرکت کردن",
+        "en": "to participate"
+      },
+      "distractorHints": [
+        "planning"
+      ]
+    },
+    {
+      "id": "evitar",
+      "target": {
+        "text": "evitar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اجتناب کردن",
+        "en": "to avoid"
+      },
+      "distractorHints": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "proteger",
+      "target": {
+        "text": "proteger",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "محافظت کردن",
+        "en": "to protect"
+      },
+      "distractorHints": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "permitir",
+      "target": {
+        "text": "permitir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اجازه دادن",
+        "en": "to allow"
+      },
+      "distractorHints": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "prohibir",
+      "target": {
+        "text": "prohibir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ممنوع کردن",
+        "en": "to forbid"
+      },
+      "distractorHints": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "danar",
+      "target": {
+        "text": "dañar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "آسیب زدن",
+        "en": "to damage"
+      },
+      "distractorHints": [
+        "everyday"
+      ]
+    },
+    {
+      "id": "imaginar",
+      "target": {
+        "text": "imaginar",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تصور کردن",
+        "en": "to imagine"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "reconocer",
+      "target": {
+        "text": "reconocer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تشخیص دادن",
+        "en": "to recognize"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "suponer",
+      "target": {
+        "text": "suponer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فرض کردن",
+        "en": "to assume"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "descubrir",
+      "target": {
+        "text": "descubrir",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "کشف کردن",
+        "en": "to discover"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "equivocarse",
+      "target": {
+        "text": "equivocarse",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اشتباه کردن",
+        "en": "to make a mistake"
+      },
+      "distractorHints": [
+        "thinking"
+      ]
+    },
+    {
+      "id": "sincero",
+      "target": {
+        "text": "sincero",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "صادق",
+        "en": "honest"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "egoista",
+      "target": {
+        "text": "egoísta",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خودخواه",
+        "en": "selfish"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "curioso",
+      "target": {
+        "text": "curioso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کنجکاو",
+        "en": "curious"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "carinoso",
+      "target": {
+        "text": "cariñoso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "بامحبت",
+        "en": "affectionate"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "terco",
+      "target": {
+        "text": "terco",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "لجباز",
+        "en": "stubborn"
+      },
+      "distractorHints": [
+        "character"
+      ]
+    },
+    {
+      "id": "agradecido",
+      "target": {
+        "text": "agradecido",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سپاسگزار",
+        "en": "grateful"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "satisfecho",
+      "target": {
+        "text": "satisfecho",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "راضی",
+        "en": "satisfied"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "confundido",
+      "target": {
+        "text": "confundido",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سردرگم",
+        "en": "confused"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "desanimado",
+      "target": {
+        "text": "desanimado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دلسرد",
+        "en": "discouraged"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "ilusionado",
+      "target": {
+        "text": "ilusionado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ذوق‌زده",
+        "en": "excited"
+      },
+      "distractorHints": [
+        "feeling"
+      ]
+    },
+    {
+      "id": "flexible",
+      "target": {
+        "text": "flexible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "انعطاف‌پذیر",
+        "en": "flexible"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "eficaz",
+      "target": {
+        "text": "eficaz",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مؤثر",
+        "en": "effective"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "urgente",
+      "target": {
+        "text": "urgente",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فوری",
+        "en": "urgent"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "disponible",
+      "target": {
+        "text": "disponible",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "در دسترس",
+        "en": "available"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "obligatorio",
+      "target": {
+        "text": "obligatorio",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "اجباری",
+        "en": "mandatory"
+      },
+      "distractorHints": [
+        "work-quality"
+      ]
+    },
+    {
+      "id": "publico",
+      "target": {
+        "text": "público",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عمومی",
+        "en": "public"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "privado",
+      "target": {
+        "text": "privado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خصوصی",
+        "en": "private"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "extranjero",
+      "target": {
+        "text": "extranjero",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خارجی",
+        "en": "foreign"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "local",
+      "target": {
+        "text": "local",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "محلی",
+        "en": "local"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "legal",
+      "target": {
+        "text": "legal",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "قانونی",
+        "en": "legal"
+      },
+      "distractorHints": [
+        "public-adj"
+      ]
+    },
+    {
+      "id": "adecuado",
+      "target": {
+        "text": "adecuado",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مناسب",
+        "en": "suitable"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "permanente",
+      "target": {
+        "text": "permanente",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دائمی",
+        "en": "permanent"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "escaso",
+      "target": {
+        "text": "escaso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "کمیاب",
+        "en": "scarce"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "exacto",
+      "target": {
+        "text": "exacto",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دقیق",
+        "en": "exact"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "temporal",
+      "target": {
+        "text": "temporal",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "موقت",
+        "en": "temporary"
+      },
+      "distractorHints": [
+        "description"
+      ]
+    },
+    {
+      "id": "injusto",
+      "target": {
+        "text": "injusto",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ناعادلانه",
+        "en": "unfair"
+      },
+      "distractorHints": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "valioso",
+      "target": {
+        "text": "valioso",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ارزشمند",
+        "en": "valuable"
+      },
+      "distractorHints": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "impresionante",
+      "target": {
+        "text": "impresionante",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "چشمگیر",
+        "en": "impressive"
+      },
+      "distractorHints": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "ridiculo",
+      "target": {
+        "text": "ridículo",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مسخره",
+        "en": "ridiculous"
+      },
+      "distractorHints": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "agradable",
+      "target": {
+        "text": "agradable",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دلپذیر",
+        "en": "pleasant"
+      },
+      "distractorHints": [
+        "evaluation"
+      ]
+    },
+    {
+      "id": "ultimamente",
+      "target": {
+        "text": "últimamente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "اخیراً",
+        "en": "lately"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "anualmente",
+      "target": {
+        "text": "anualmente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "سالانه",
+        "en": "annually"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "enseguida",
+      "target": {
+        "text": "enseguida",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "فوراً",
+        "en": "immediately"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "finalmente",
+      "target": {
+        "text": "finalmente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "سرانجام",
+        "en": "finally"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "previamente",
+      "target": {
+        "text": "previamente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "از قبل",
+        "en": "beforehand"
+      },
+      "distractorHints": [
+        "time"
+      ]
+    },
+    {
+      "id": "apenas",
+      "target": {
+        "text": "apenas",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "به‌سختی",
+        "en": "barely"
+      },
+      "distractorHints": [
+        "degree"
+      ]
+    },
+    {
+      "id": "totalmente",
+      "target": {
+        "text": "totalmente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "کاملاً",
+        "en": "completely"
+      },
+      "distractorHints": [
+        "degree"
+      ]
+    },
+    {
+      "id": "especialmente",
+      "target": {
+        "text": "especialmente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "به‌ویژه",
+        "en": "especially"
+      },
+      "distractorHints": [
+        "degree"
+      ]
+    },
+    {
+      "id": "aproximadamente",
+      "target": {
+        "text": "aproximadamente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "تقریباً",
+        "en": "approximately"
+      },
+      "distractorHints": [
+        "degree"
+      ]
+    },
+    {
+      "id": "probablemente",
+      "target": {
+        "text": "probablemente",
+        "pos": "adverb"
+      },
+      "translations": {
+        "fa": "احتمالاً",
+        "en": "probably"
+      },
+      "distractorHints": [
+        "degree"
+      ]
+    }
+  ]
+}
