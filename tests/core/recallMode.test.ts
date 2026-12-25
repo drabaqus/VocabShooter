@@ -35,7 +35,7 @@ describe('recall mode', () => {
 
   it('asks for fewer hits the better the word is known', () => {
     const hits = (record?: WordRecord) => question(record ? { apple: record } : {}, record ? 0 : 1)?.hitsNeeded;
-    const known = seen(1, 5);
+    const known = seen(2, -1);
     expect(hits()).toBe(RULES.hitsToSelect.new);
     expect(hits({ ...known, lastCorrect: false })).toBe(RULES.hitsToSelect.mistake);
     expect(hits(known)).toBe(RULES.hitsToSelect.learning);
@@ -58,8 +58,25 @@ describe('recall mode', () => {
     expect(share(0.6)).toBeCloseTo(0.6, 1);
   });
 
-  it('practises known words once the daily limit of new words is used up', () => {
-    expect(ask({ apple: seen(1, 5) }, 0)).toBe('apple');
+  it('brings more new words rather than one the player just knew, even over the daily number', () => {
+    for (let seed = 0; seed < 10; seed++) expect(ask({ apple: seen(0, 1) }, 0, [], seed)).not.toBe('apple');
+    const all = Object.fromEntries(ITEMS.map(({ id }) => [id, seen(1, 5)]));
+    expect(ask({ ...all, dog: seen(4, 1) }, 0)).toBe('dog');
+  });
+
+  it('lets reviews and new words take turns, up to the daily number', () => {
+    const share = (left: number): number => {
+      const learning: LearningView = { now: () => NOW, record: (id) => ({ cat: seen(2, -1) })[id], status: () => undefined, newWordsLeft: () => left };
+      const ctx = { items: ITEMS, nativeLanguage: 'fa', rules: { ...RULES, newWordShare: 0.5 }, rng: createSeededRng(5), learning };
+      return Array.from({ length: 400 }, () => recallMode.nextQuestion(ctx, [])!.itemId === 'cat').filter(Boolean).length / 400;
+    };
+    expect(share(5)).toBeCloseTo(0.5, 1);
+    expect(share(0)).toBe(1);
+  });
+
+  it('brings a word missed in this round back before anything else', () => {
+    const records = { cat: seen(9, -8), dog: { ...seen(0, -0.001), lastCorrect: false } };
+    expect(ask(records, 5, ['dog', 'run', 'eat'])).toBe('dog');
   });
 
   it('asks a word at most twice in a round, even one that stays wrong', () => {

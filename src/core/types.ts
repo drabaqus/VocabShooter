@@ -82,6 +82,8 @@ export interface GameRules {
   readonly noRepeatWindow: number;
   /** A missed word returns within its round, but no word is asked more often than this. */
   readonly maxAsksPerWord: number;
+  /** Share of new words while others wait for review (0..1), up to the daily number of new words. */
+  readonly newWordShare: number;
   /** The cannon fires on its own; the player only aims. */
   readonly fireIntervalMs: number;
   /** Bullets per shot, next to each other. */

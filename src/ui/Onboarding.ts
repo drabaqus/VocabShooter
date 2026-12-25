@@ -39,8 +39,9 @@ export class Onboarding {
   }
 
   /** The only question for a player who starts another language. */
-  askOnlyLevel(onDone: (level: CefrLevel | null) => void): void {
-    this.ask(null, 'plan.level', this.levelChoices((level) => () => onDone(level)));
+  askOnlyLevel(onDone: (level: CefrLevel | null) => void, others: { readonly codes: readonly LanguageCode[]; choose(code: LanguageCode): void }): void {
+    const wayBack = others.codes.map((code) => button(this.text.t('plan.backTo', { name: this.text.t(`language.${code}`) }), 'secondary', () => others.choose(code)));
+    this.ask(null, 'plan.level', this.levelChoices((level) => () => onDone(level)), wayBack);
   }
 
   start(): void {

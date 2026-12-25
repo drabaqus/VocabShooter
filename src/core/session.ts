@@ -2,7 +2,7 @@ import type { GameMode, ModeContext } from './modes/GameMode';
 import type { GameRules } from './types';
 import { advanceBullets } from './bullets';
 import { newVolley } from './volley';
-import { planSwaps, positionsAt, type Swap } from './swaps';
+import { planSwaps, positionsAt, restlessAt, type Swap } from './swaps';
 import { pickPower, removedOptions, type PowerUp } from './powerups';
 import { randomInt } from './rng';
 import type { SessionEvent, SessionState } from './sessionTypes';
@@ -60,6 +60,7 @@ export class GameSession {
       hits: new Array<number>(laneCount).fill(0),
       bullets: [],
       centres: positionsAt(0, laneCount, []),
+      restless: [],
       removed: [],
       power: null,
       powerCharge: Math.min(variety?.startCharge ?? 0, Math.max(0, (variety?.streakForPower ?? 0) - 1)),
@@ -99,6 +100,20 @@ export class GameSession {
     return this.ctx.variety?.bossId ?? '';
   }
 
+  /** A test only measures; it has no twists and no way around a word. */
+  get isTest(): boolean {
+    return this.ctx.variety === undefined;
+  }
+
+  /** The player knows this word well: another one takes its place, and nothing is won or lost. */
+  skipKnown(): SessionEvent[] {
+    const { question, phase, questionIndex, power } = this.s;
+    if (phase !== 'falling' || question === null || this.isTest) return [];
+    this.waitingPower = power;
+    this.s = { ...this.s, questionIndex: questionIndex - 1 };
+    return [{ type: 'known', itemId: question.itemId }, ...this.nextQuestion()];
+  }
+
   start(): SessionEvent[] {
     if (this.s.phase !== 'idle') return [];
     return this.nextQuestion();
@@ -108,6 +123,11 @@ export class GameSession {
   aim(x: number): void {
     if (!Number.isFinite(x)) return;
     this.aimX = Math.min(this.ctx.rules.laneCount, Math.max(0, x));
+  }
+
+  /** How long the answer stays on the screen. */
+  pauseMs(isCorrect: boolean): number {
+    return isCorrect ? this.rules.feedbackMs : this.rules.mistakeFeedbackMs;
   }
 
   /** Bullets are fired only while the trigger is held. Safe to call every frame. */
@@ -162,7 +182,7 @@ export class GameSession {
     });
     const hits = [...this.s.hits];
     const hitsNeeded = this.s.question?.hitsNeeded ?? Infinity;
-    this.s = { ...this.s, progress, centres, bullets: step.flying, hits, timeLeftMs, visibility: this.visibilityAt(progress) };
+    this.s = { ...this.s, progress, centres, bullets: step.flying, hits, timeLeftMs, restless: restlessAt(progress, this.swaps, this.ctx.variety?.swapWarning ?? 0), visibility: this.visibilityAt(progress) };
     for (const lane of step.hitLanes) {
       const count = (hits[lane] ?? 0) + 1;
       hits[lane] = count;
@@ -250,7 +270,7 @@ export class GameSession {
   private enterFeedback(durationMs: number): void {
     // Options that were passing each other finish first, so the result can be read.
     const centres = positionsAt(this.s.progress, this.rules.laneCount, this.swaps, true);
-    this.s = { ...this.s, phase: 'feedback', bullets: [], centres, visibility: 1 };
+    this.s = { ...this.s, phase: 'feedback', bullets: [], restless: [], centres, visibility: 1 };
     this.feedbackLeftMs = durationMs;
   }
 
@@ -271,10 +291,12 @@ export class GameSession {
     this.fallMs = Math.max(1, this.mode.fallDurationMs(questionIndex, rules));
     this.fireCooldownMs = rules.firstShotDelayMs;
     this.swaps = variety === undefined || questionIndex < variety.firstSwapQuestion ? [] : planSwaps(rules.laneCount, variety, rng);
-    const bossHealth = questionIndex === this.bossIndex ? (variety?.bossHealth ?? null) : this.s.bossHealth;
-    const bossShield = questionIndex === this.bossIndex ? (variety?.bossShield ?? 0) : this.s.bossShield;
+    // A word may be passed over, so the boss's first question can come twice.
+    const isBossNew = questionIndex === this.bossIndex && this.s.bossHealth === null;
+    const bossHealth = isBossNew ? (variety?.bossHealth ?? null) : this.s.bossHealth;
+    const bossShield = isBossNew ? (variety?.bossShield ?? 0) : this.s.bossShield;
     this.s = {
-      ...this.s, phase: 'falling', question, questionIndex, progress: 0, bossShield, visibility: 1, bullets: [], power, bossHealth,
+      ...this.s, phase: 'falling', question, questionIndex, progress: 0, restless: [], bossShield, visibility: 1, bullets: [], power, bossHealth,
       hits: new Array<number>(rules.laneCount).fill(0),
       centres: positionsAt(0, rules.laneCount, []),
       removed: removedOptions(isHint ? HINT : power, question.correctLane, rules.laneCount, rng),
@@ -284,7 +306,7 @@ export class GameSession {
       { type: 'question', question, fallMs: this.fallMs },
       ...(power === null ? [] : [{ type: 'power', power } as const]),
       ...(isHint ? [{ type: 'hint' } as const] : []),
-      ...(questionIndex === this.bossIndex && bossHealth !== null ? [{ type: 'boss', health: bossHealth } as const] : []),
+      ...(isBossNew && bossHealth !== null ? [{ type: 'boss', health: bossHealth } as const] : []),
     ];
   }
 

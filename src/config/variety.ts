@@ -22,6 +22,7 @@ export const VARIETY: Omit<VarietyRules, 'canListen'> = {
   swapShare: 0.35,
   swapStarts: [0.18, 0.42],
   swapLength: 0.12,
+  swapWarning: 0.09,
   firstSwapQuestion: 2,
   // s, c and z are never offered against each other: practice/practise, realise/realize.
   letterGroups: ['aeiou', 'bdpqgt', 'mnlrhvw', 'kfjx'],

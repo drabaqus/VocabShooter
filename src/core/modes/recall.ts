@@ -17,8 +17,9 @@ function pickFresh(fresh: readonly WordItem[], { focus, rng }: ModeContext): Wor
 }
 
 /**
- * Words about to be forgotten first, then new words up to the daily limit, then known words
- * this round has not asked yet. A round never fills up with repeats: more new words are better.
+ * Mistakes of this round come back first. Then words about to be forgotten take turns with new ones, up
+ * to the daily number of new words. With nothing to review, new words go on: a word the player
+ * just knew is only asked again when no new one is left.
  */
 function chooseWord(items: readonly WordItem[], asked: readonly string[], learning: LearningView, ctx: ModeContext): WordItem | undefined {
   const now = learning.now();
@@ -41,9 +42,11 @@ function chooseWord(items: readonly WordItem[], asked: readonly string[], learni
     }
     return best;
   };
-  if (due.length > 0) return mostOverdue(due);
-  if (fresh.length > 0 && learning.newWordsLeft() > 0) return pickFresh(fresh, ctx);
-  return mostOverdue(rested) ?? pickFresh(fresh, ctx);
+  const missed = due.filter((item) => asked.includes(item.id));
+  if (missed.length > 0) return mostOverdue(missed);
+  const isNewTurn = fresh.length > 0 && learning.newWordsLeft() > 0 && ctx.rng.next() < ctx.rules.newWordShare;
+  if (due.length > 0 && !isNewTurn) return mostOverdue(due);
+  return pickFresh(fresh, ctx) ?? mostOverdue(rested);
 }
 
 /** Classic play, but the player's memory decides which word comes next. */

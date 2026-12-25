@@ -1,6 +1,6 @@
 import { addCorrectAnswer, correctToday, currentStreak, dayNumber, shieldsInUse, type DailyProgress } from '../core/learning/daily';
 import { plantOf, type Plant } from '../core/learning/garden';
-import { isDue, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
+import { isDue, knowWord, reviewWord, wordStatus, type LearningRules, type LearningView, type WordRecord, type WordStatus } from '../core/learning/memory';
 import { readDaily, readWords } from './readProgress';
 import type { StorageService } from './StorageService';
 
@@ -55,6 +55,12 @@ export class ProgressService implements LearningView {
       this.storage.save(this.keys.words, Object.fromEntries(this.words)),
       this.storage.save(this.keys.daily, this.daily),
     ]);
+  }
+
+  /** The player says they know the word, so it need not be asked for a long time. */
+  async markKnown(itemId: string): Promise<void> {
+    this.words.set(itemId, knowWord(this.words.get(itemId), this.now(), this.rules));
+    await this.storage.save(this.keys.words, Object.fromEntries(this.words));
   }
 
   /** How the word looks in the garden; undefined for a word never answered. */

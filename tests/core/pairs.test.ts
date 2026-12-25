@@ -60,11 +60,11 @@ describe('PairsGame', () => {
     expect(last(join(g, 'w0'))).toEqual({ type: 'matched', itemId: 'w0', proof: null });
   });
 
-  it('does not count the last pair of a board as known', () => {
+  it('counts the last pair of a board too, so the daily goal agrees with the result', () => {
     const g = game();
     join(g, 'w0');
     join(g, 'w1');
-    expect(join(g, 'w2').slice(1)).toEqual([{ type: 'matched', itemId: 'w2', proof: null }, { type: 'boardDone' }]);
+    expect(join(g, 'w2').slice(1)).toEqual([{ type: 'matched', itemId: 'w2', proof: 'known' }, { type: 'boardDone' }]);
   });
 
   it('deals the next board only when this one is done, and ends after the last', () => {

@@ -1,4 +1,5 @@
 import { DECORATIONS } from '../config/farm';
+import { HELPERS, type HelperId } from '../config/upgrades';
 import type { FarmView } from '../services';
 import { button, el } from './dom';
 import { farmArt } from './farmPanel';
@@ -6,10 +7,13 @@ import type { SayWord } from './listenButton';
 import { elephant, type Elephant } from './mascot';
 import { move } from './motion';
 import type { WordInfo } from './pages/MenuPage';
+import type { SoundSwitch } from './soundButton';
 import { plantArt } from './plants';
 
 const BED_PLACES = 7;
 const BUBBLE_MS = 2800;
+/** The thing makes its own sound first. */
+const WORD_DELAY_MS = 500;
 
 /** Thirsty plants first, because they need the player; then the grown ones. */
 function bedPlants(words: readonly WordInfo[]): WordInfo[] {
@@ -17,8 +21,16 @@ function bedPlants(words: readonly WordInfo[]): WordInfo[] {
   return [...words].sort((a, b) => rank(b) - rank(a)).slice(0, BED_PLACES);
 }
 
+export interface FarmTalk {
+  readonly sayWord: SayWord;
+  /** What a thing is called in the taught language, if known. */
+  nameOf(id: string): string | undefined;
+  /** Those the player has. */
+  readonly helpers: readonly HelperId[];
+}
+
 /** The farm as a place: what was bought, the elephant and the player's own plants. Everything answers a tap. */
-export function farmScene(owner: Elephant, farm: FarmView, words: readonly WordInfo[], sayWord: SayWord): HTMLElement {
+export function farmScene(owner: Elephant & { readonly sound: SoundSwitch }, farm: FarmView, words: readonly WordInfo[], { sayWord, nameOf, helpers }: FarmTalk): HTMLElement {
   const { text } = owner;
   const scene = el('div', '', 'farm-scene');
   const bubble = el('p', '', 'scene-bubble');
@@ -41,12 +53,19 @@ export function farmScene(owner: Elephant, farm: FarmView, words: readonly WordI
     return node;
   };
 
+  /** Names a thing in the taught language, so that playing here teaches too. */
+  const tell = (id: string, meaning: string): void => {
+    const word = nameOf(id);
+    say(word === undefined ? meaning : text.t('farm.plant', { word, answer: meaning }));
+    if (word !== undefined && owner.sound.isOn()) window.setTimeout(() => sayWord(word), WORD_DELAY_MS);
+  };
+
   if (!farm.owned.includes('house')) {
     const name = text.t('farm.shed');
     scene.append(piece('shed', name, el('span', '', 'shed'), (picture) => {
       move(picture, 'bounce');
       owner.play('knock');
-      say(text.t('farm.shed.about'));
+      tell('shed', name);
     }));
   }
   for (const { id, icon, move: moveId, sound } of DECORATIONS.filter((item) => farm.owned.includes(item.id))) {
@@ -54,7 +73,18 @@ export function farmScene(owner: Elephant, farm: FarmView, words: readonly WordI
     scene.append(piece(id, name, farmArt('decor', id, icon), (picture) => {
       move(picture, moveId);
       owner.play(sound);
-      say(name);
+      tell(id, name);
+    }));
+  }
+
+  for (const id of helpers) {
+    const { icon, move: moveId, sound } = HELPERS[id];
+    const name = text.t(`helper.${id}`);
+    const picture = el('span', icon, 'helper-piece');
+    scene.append(piece(id, name, picture, () => {
+      move(picture, moveId);
+      owner.play(sound);
+      tell(id, name);
     }));
   }
 

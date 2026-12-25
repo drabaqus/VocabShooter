@@ -3,6 +3,8 @@ export const VIEW = { width: 720, height: 1280 } as const;
 
 export const LAYOUT = {
   promptY: 130,
+  /** Leaves room for the present and the "I know it" button beside it. */
+  promptMaxWidth: 450,
   captionY: 198,
   hudY: 48,
   fallTopY: 360,
@@ -84,7 +86,7 @@ export const CROWS = {
 
 /** The button under a word that is only heard. */
 export const SKIP = {
-  width: 330,
+  width: 470,
   height: 62,
   touchHeight: 92,
   offsetY: 14,
@@ -101,12 +103,18 @@ export const BANNER = {
   maxWidth: 680,
   startScale: 0.6,
   popMs: 260,
-  stayMs: 1500,
+  stayMs: 2400,
   fadeMs: 350,
 } as const;
 
-/** On the cannon's track, in front of the cannon. */
-export const METER = { y: 1236, depth: 0 } as const;
+/** The present and its dots, beside the prompt, away from the cannon. */
+export const METER = { x: 68, y: 138, depth: 0 } as const;
+
+/** The button for a word the player knows well, on the other side of the prompt. */
+export const KNOWN = { x: 650, y: 138, width: 112, height: 78, touchHeight: 104 } as const;
+
+/** How options tremble before they trade places. */
+export const TREMBLE = { degrees: 5, beatMs: 45, tint: 0xffe08a } as const;
 
 export const HUD = {
   gap: 16,
@@ -133,7 +141,8 @@ export const FONT = {
   promptSize: 72,
   captionSize: 38,
   bannerSize: 46,
-  meterSize: 40,
+  meterSize: 34,
+  knownSize: 30,
   skipSize: 30,
   optionSize: 44,
   optionMinSize: 22,

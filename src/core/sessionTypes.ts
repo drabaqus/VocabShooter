@@ -21,6 +21,8 @@ export interface SessionState {
   readonly bullets: readonly Bullet[];
   /** Where each option's centre is now, in lane units; options are named by their starting lane. */
   readonly centres: readonly number[];
+  /** Options about to trade places, so the player can wait. */
+  readonly restless: readonly number[];
   /** Options taken away by a power-up or a hint. */
   readonly removed: readonly number[];
   /** The power-up at work in this question. */
@@ -61,6 +63,8 @@ export type SessionEvent =
   | { readonly type: 'bossHit'; readonly health: number; readonly isStrong: boolean }
   /** The shield took a right answer, or is whole again after a mistake. */
   | { readonly type: 'shield'; readonly left: number }
+  /** The player said they know this word; another question follows in its place. */
+  | { readonly type: 'known'; readonly itemId: string }
   | { readonly type: 'fired'; readonly x: number }
   | { readonly type: 'hit'; readonly lane: number; readonly hits: number; readonly hitsNeeded: number }
   | { readonly type: 'correct'; readonly lane: number; readonly points: number }

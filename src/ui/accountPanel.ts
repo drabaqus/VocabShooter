@@ -8,6 +8,8 @@ export interface AccountActions {
   email(): string | null;
   status(): AccountStatus;
   onChange(listener: () => void): void;
+  /** The player may sign in soon; fetches the code, without contacting Google. */
+  expectSignIn(): void;
   openSignIn(): void;
   openDelete(): void;
   openPrivacy(): void;
@@ -32,6 +34,7 @@ export function accountPanel(text: UiText, account: AccountActions): HTMLElement
     panel.replaceChildren(el('h3', text.t('account.title')), ...parts, privacy);
   };
   draw();
+  if (!account.isSignedIn()) account.expectSignIn();
   account.onChange(draw);
   return panel;
 }

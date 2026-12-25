@@ -13,6 +13,8 @@ export interface LearningRules {
   /** Share of stability kept after forgetting. */
   readonly lapseFactor: number;
   readonly maxStabilityDays: number;
+  /** A word the player says they know comes back after this long, to be sure. */
+  readonly knownDays: number;
   /** A forgotten word comes back this soon, usually in the same game. */
   readonly relearnDelayMs: number;
   /** From this stability on, a word counts as strong. */
@@ -80,6 +82,13 @@ export function reviewWord(
   }
   const dueAt = now + stabilityDays * DAY_MS;
   return { firstSeen, lastSeen: now, dueAt, stabilityDays, lapses, correct: correctCount + 1, lastCorrect: true, ...origin };
+}
+
+/** The player says they know this word. It counts as strong, but not as an answer or as a new word of the day. */
+export function knowWord(previous: WordRecord | undefined, now: number, rules: LearningRules): WordRecord {
+  const stabilityDays = Math.max(previous?.stabilityDays ?? 0, rules.knownDays);
+  const base = previous ?? { firstSeen: now, lapses: 0, correct: 0, fromTest: true as const };
+  return { ...base, lastSeen: now, dueAt: now + stabilityDays * DAY_MS, stabilityDays, lastCorrect: true };
 }
 
 /** 1 = due right now; 2 = waited twice as long as planned. Orders reviews fairly. */

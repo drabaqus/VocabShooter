@@ -5,6 +5,27 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (fresh words)
+
+- Far fewer repeats: a word known twice stays away for days, every game brings new words of the
+  current level and goal, and a word just known is not asked again while new ones are left.
+- "I know it" beside the word puts it away for two months and brings another one.
+- All shooting games are open from the start.
+- The right answer is shown in blue when the player missed it; green is only for what they got right.
+- Options tremble before they trade places.
+- The present and its dots are beside the word instead of on top of the cannon.
+- Things on the farm say their name in the taught language, and bought helpers live there.
+- The watering button is always there and says when the plants are thirsty next.
+- The pause screen explains the present, and the cannon's levels say what they are good for.
+
+### Fixed (fresh words)
+
+- A spoken word that comes too late is dropped instead of being said over the next question.
+- The last pair of a card board counts towards the daily goal.
+- Bullets no longer seem to fly into options that have grown.
+- Starting another language by mistake has a way back.
+- The code for signing in is fetched when the settings open, so signing in starts sooner.
+
 ### Added (living farm)
 
 - The elephant blinks, breathes and moves its ears; when tapped it laughs and sprays water.

@@ -70,6 +70,10 @@ export interface PageContext {
   setListening(choice: ListeningChoice): void;
   readonly sound: SoundSwitch;
   readonly say: SayWord;
+  /** What a thing on the farm is called in the taught language. */
+  thingName(id: string): string | undefined;
+  /** Hours until the next word is due; at least 1. */
+  hoursToWater(): number;
   play(sound: SoundId): void;
   readonly voice: VoiceTest;
   /** Languages the player can learn; a choice is only shown when there are several. */

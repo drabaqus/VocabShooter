@@ -45,6 +45,22 @@ describe('WebSpeechService', () => {
     expect(speech.status()).toBe('started');
   });
 
+  it('drops a word that has not begun, but lets one finish that has', async () => {
+    const late = device(['en-US']);
+    const waiting = late.speech.say('apple');
+    late.synth.pending = true;
+    late.speech.dropWaiting();
+    expect(await waiting).toBe('stopped');
+    expect(late.synth.cancel).toHaveBeenCalledTimes(1);
+
+    const heard = device(['en-US']);
+    void heard.speech.say('apple');
+    heard.synth.speaking = true;
+    heard.spoken[0]!.onstart?.();
+    heard.speech.dropWaiting();
+    expect(heard.synth.cancel).not.toHaveBeenCalled();
+  });
+
   it('stays silent without an English voice', async () => {
     const { speech, spoken } = device(['fi-FI']);
     expect(await speech.say('apple')).toBe('noVoice');

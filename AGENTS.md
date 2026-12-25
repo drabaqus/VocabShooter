@@ -42,6 +42,7 @@ offline/      service worker and the build step that lists its files (ADR 0015)
 content/
   packs/      word packs (JSON)
   locales/    UI text per language (JSON)
+  things/     what things on the farm are called in each taught language (JSON)
 docs/
   decisions/  ADRs
 tests/
@@ -56,7 +57,7 @@ lets us swap Phaser, storage or hosting without touching it.
 | Future feature | How it is added |
 |---|---|
 | New native language | add `content/locales/<lang>.json` + translations in packs. No code change |
-| New taught language | add a pack, its name as locale text `language.<code>`, and its accents to `SPEECH_LOCALES` in `src/config/speech.ts`. The choice appears by itself (ADR 0010) |
+| New taught language | add a pack, its name as locale text `language.<code>`, `content/things/<code>.json` with the names of the farm's things, and its accents to `SPEECH_LOCALES` in `src/config/speech.ts`. The choice appears by itself (ADR 0010) |
 | New CEFR level / topic | add a pack or entries. No code change |
 | New game mode | add a file in `src/core/modes/` implementing `GameMode`, register it in `src/core/modes/index.ts` |
 | Game in the practice tab | add an entry to `PRACTICE_GAMES` in `src/config/games.ts` + a best score key in `src/config/settings.ts` and `main.ts` + locale texts `game.<id>` and `game.<id>.about` (ADR 0009) |
@@ -72,8 +73,8 @@ lets us swap Phaser, storage or hosting without touching it.
 | Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
 | Cannon level | edit `CANNON_LEVELS` in `src/config/upgrades.ts`; its looks are `CANNON_SKINS` in `src/config/theme.ts` (ADR 0016) |
-| Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
-| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + locale text `decoration.<id>` |
+| Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about` + its name in every `content/things/*.json`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
+| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + locale text `decoration.<id>` + its name in every `content/things/*.json` |
 | Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |

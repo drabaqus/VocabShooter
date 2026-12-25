@@ -3,7 +3,7 @@ import { VARIETY } from '../../src/config/variety';
 import { classicMode } from '../../src/core/modes/classic';
 import { createSeededRng } from '../../src/core/rng';
 import { GameSession, type SessionEvent } from '../../src/core/session';
-import { planSwaps, positionsAt } from '../../src/core/swaps';
+import { planSwaps, positionsAt, restlessAt } from '../../src/core/swaps';
 import type { VarietyRules } from '../../src/core/variety';
 import { newVolley } from '../../src/core/volley';
 import { ITEMS, PLAIN_VARIETY, RULES } from '../helpers';
@@ -183,4 +183,11 @@ describe('cannon and helpers', () => {
     };
     expect([firstPower(0), firstPower(1), firstPower(9)]).toEqual([0, 1, 1]);
   });
+});
+
+it('options tremble shortly before they trade places, not during or after', () => {
+  const swaps = [{ a: 0, b: 2, from: 0.2, to: 0.4 }];
+  expect(restlessAt(0.05, swaps, 0.1)).toEqual([]);
+  expect(restlessAt(0.15, swaps, 0.1)).toEqual([0, 2]);
+  expect(restlessAt(0.2, swaps, 0.1)).toEqual([]);
 });

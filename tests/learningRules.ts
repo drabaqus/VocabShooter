@@ -7,6 +7,7 @@ export const LEARNING: LearningRules = {
   maxOverdueBoost: 2,
   lapseFactor: 0.2,
   maxStabilityDays: 365,
+  knownDays: 60,
   relearnDelayMs: 60_000,
   strongStabilityDays: 6,
   budStabilityDays: 2,

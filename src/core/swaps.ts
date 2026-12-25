@@ -21,6 +21,11 @@ export function planSwaps(laneCount: number, rules: SwapRules, rng: Rng): Swap[]
   });
 }
 
+/** The options that will trade places within `warning` (0..1) from now. */
+export function restlessAt(progress: number, swaps: readonly Swap[], warning: number): number[] {
+  return swaps.flatMap(({ a, b, from }) => (progress >= from - warning && progress < from ? [a, b] : []));
+}
+
 /** Slow start and end, so the eye can follow. */
 const ease = (t: number): number => t * t * (3 - 2 * t);
 

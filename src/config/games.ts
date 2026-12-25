@@ -7,14 +7,12 @@ import { GAME_RULES } from './game';
 /** What every game in the practice tab has. Texts are `game.<id>` and `game.<id>.about`. */
 interface GameCard {
   readonly icon: string;
-  /** Words the player must have met before; these games never teach new ones. */
+  /** Words the player must have met before. Only card games need any: they never teach new ones. */
   readonly minWords: number;
 }
 
 /** A shooting game. It only differs in its words, rules and twists. */
 export interface PracticeGame extends GameCard {
-  /** Asks only this many of the player's hardest words; every known word when missing. */
-  readonly hardestWords?: number;
   readonly rules: Partial<GameRules>;
   readonly variety: Partial<VarietyRules>;
 }
@@ -23,7 +21,7 @@ export interface PracticeGame extends GameCard {
 export const PRACTICE_GAMES = {
   sprint: {
     icon: '⏱️',
-    minWords: 20,
+    minWords: 0,
     rules: {
       timeLimitMs: 60_000,
       // More than anyone can answer in time.
@@ -40,15 +38,14 @@ export const PRACTICE_GAMES = {
   },
   battle: {
     icon: '👾',
-    minWords: 10,
-    hardestWords: 10,
+    minWords: 0,
     // Four mistakes are allowed.
     rules: { wordsPerRound: 12, baseFallMs: GAME_RULES.minFallMs + 2500 },
     variety: { bossFromStart: true, minWordsForBoss: 0, bossHealth: 8, bossPoints: 150, swapShare: 0.5 },
   },
   defence: {
     icon: '🐦‍⬛',
-    minWords: 10,
+    minWords: 0,
     rules: { baseFallMs: GAME_RULES.minFallMs + 3000 },
     variety: { minWordsForBoss: Infinity, plants: 5, swapShare: 0.6 },
   },
