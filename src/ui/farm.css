@@ -118,3 +118,9 @@
     to { transform: none; opacity: 1; }
   }
 }
+
+.upgrade { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 4px 12px; text-align: start; }
+.upgrade h3, .upgrade p { margin: 0 0 4px; }
+.upgrade .upgrade-buy { grid-column: 1 / -1; margin: 6px 0 0; text-align: center; }
+.cannon-picture { width: 84px; height: 84px; }
+.helper-picture { font-size: 3.4rem; line-height: 1.2; text-align: center; }

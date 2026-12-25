@@ -156,3 +156,31 @@ it('fires the bullets of a volley side by side with their own ids', () => {
   expect(volley.map((b) => b.id)).toEqual([7, 8, 9]);
   expect(volley.map((b) => b.x)).toEqual([1.4, 1.5, 1.6]);
 });
+
+describe('cannon and helpers', () => {
+  it('strong hits take two from the boss, never more than is left', () => {
+    const { of } = playRound({ minWordsForBoss: 0, bossFromStart: true, bossHealth: 3, strongHits: 9 }, () => true);
+    expect(of('bossHit').map((e) => [e.health, e.isStrong])).toEqual([[1, true], [0, true]]);
+    expect(of('gameOver')[0]).toMatchObject({ boss: 'defeated', correct: 2 });
+  });
+
+  it('guards save plants from the first mistakes only', () => {
+    const { of } = playRound({ plants: 3, guards: 1 }, (i) => i > 2);
+    expect(of('guarded')).toHaveLength(1);
+    expect(of('gameOver')[0]).toMatchObject({ plants: { saved: 1, total: 3 } });
+  });
+
+  it('a hint takes one wrong option away after a mistake, a few times', () => {
+    const { of } = playRound({ hints: 1 }, (i) => i !== 0 && i !== 2);
+    expect(of('hint')).toHaveLength(1);
+    expect(playRound({ hints: 3 }, () => true).of('hint')).toHaveLength(0);
+  });
+
+  it('a head start brings the first power-up sooner, but not before an answer', () => {
+    const firstPower = (startCharge: number) => {
+      const { of } = playRound({ streakForPower: 3, startCharge }, () => true, 3);
+      return of('power').length;
+    };
+    expect([firstPower(0), firstPower(1), firstPower(9)]).toEqual([0, 1, 1]);
+  });
+});

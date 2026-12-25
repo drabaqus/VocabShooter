@@ -63,6 +63,7 @@ import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
 import { isStepPassed, pathView, rewardFor, stepAt } from './wiring/path';
 import { loadLanguageChoice } from './wiring/language';
+import { cannonSkin, canUpgrade, gearOf, UPGRADES, workshopView } from './wiring/upgrades';
 import { createRound, type RoundKind } from './wiring/rounds';
 
 /** How a game ended; boss and plants only where there were any. */
@@ -190,10 +191,11 @@ async function main(): Promise<void> {
     audio,
     laneCount: GAME_RULES.laneCount,
     theme: () => theme.current(),
+    cannonSkin: () => cannonSkin(farm.view()),
     createSession: () => {
       round.start();
       placementAnswers.length = 0;
-      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed'), canListen });
+      return createRound(kind, { library, progress, mode, rng, nativeLanguage: text.lang, level, goal, speed: () => prefs.get('speed'), gear: () => gearOf(farm.view()), canListen });
     },
     sayWord: async (itemId) => {
       const spoken = spokenById.get(itemId);
@@ -253,14 +255,16 @@ async function main(): Promise<void> {
   }
 
   const showStart = (): void => {
+    const farmNow = farm.view();
     menu.showStart({
       map: pathView(prefs.get('path')),
       plan: text.t(languages.length > 1 ? 'menu.path.language' : 'menu.path', { goal: goalName(), level: level() }),
-      coins: farm.view().coins,
+      coins: farmNow.coins,
+      canUpgrade: canUpgrade(farmNow),
       isFirstVisit: !progress.hasAnswers(),
       due: progress.summary(library.allWords().map((item) => item.id)).due,
       progress: levelProgress(level()),
-    }, play);
+    }, play, () => nav.openPage('workshop'));
   };
   const showPause = (): void => {
     menu.showPause(sound, () => flow.resume(), () => backStack.back());
@@ -425,6 +429,11 @@ async function main(): Promise<void> {
       playCards(id);
     },
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
+    workshop: () => workshopView(farm.view()),
+    buyUpgrade: (id) => {
+      const upgrade = UPGRADES.get(id);
+      return withBuySound(upgrade !== undefined && farm.buyUpgrade(upgrade));
+    },
     buyPlot: (id) => withBuySound(farm.buyPlot(id)),
     farm: () => {
       // A language may have no words yet for some goals; their plots wait until it does.

@@ -25,6 +25,8 @@ export interface GameSceneDeps {
   readonly laneCount: number;
   /** Asked at the start of every round. */
   theme(): ThemeId;
+  /** The cannon's look, also asked every round. */
+  cannonSkin(): number;
   createSession(): GameSession;
   /** Says a word aloud. */
   /** Resolves to false when nothing could be heard. */
@@ -65,7 +67,7 @@ export class GameScene extends Phaser.Scene {
     this.lanes = new LaneLayout(this.deps.laneCount);
     const themeId = this.deps.theme();
     const theme = CANVAS_THEMES[themeId];
-    createTextures(this, optionWidth(this.deps.laneCount), themeId);
+    createTextures(this, optionWidth(this.deps.laneCount), themeId, this.deps.cannonSkin());
     this.field = new Field(this, this.lanes, theme, (pointer) => {
       if (this.sayPrompt()) this.busyPointer = pointer;
     });
@@ -176,6 +178,7 @@ export class GameScene extends Phaser.Scene {
 
   private handle(events: readonly SessionEvent[]): void {
     const news: string[] = [];
+    const isRaid = events.some((e) => e.type === 'raid');
     for (const e of events) {
       switch (e.type) {
         case 'question':
@@ -196,6 +199,14 @@ export class GameScene extends Phaser.Scene {
           this.boss.appear(e.health, this.session.state.bossShield);
           news.push(`news.boss.${this.session.bossId}`);
           break;
+        case 'hint':
+          this.playSound('power');
+          news.push('news.hint');
+          for (const lane of this.session.state.removed) this.targets.remove(lane);
+          break;
+        case 'guarded':
+          news.push('news.guarded');
+          break;
         case 'raid':
           this.playSound('caw');
           break;
@@ -205,6 +216,7 @@ export class GameScene extends Phaser.Scene {
           break;
         case 'bossHit':
           this.boss.takeHit(e.health);
+          if (e.isStrong) news.push('news.strongHit');
           if (e.health > 0) break;
           this.playSound('bossDown');
           news.push('news.bossDefeated');
@@ -228,13 +240,13 @@ export class GameScene extends Phaser.Scene {
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, e.lane);
-          this.crows.leave(e.lane, this.session.state.plantsLeft ?? 0);
+          this.crows.leave(isRaid ? e.lane : null, this.session.state.plantsLeft ?? 0);
           break;
         case 'missed':
           this.reportAnswer(false);
           this.playSound('wrong');
           this.targets.showResult(e.correctLane, null);
-          this.crows.leave(e.correctLane, this.session.state.plantsLeft ?? 0);
+          this.crows.leave(isRaid ? e.correctLane : null, this.session.state.plantsLeft ?? 0);
           break;
         case 'gameOver':
           this.scene.pause();

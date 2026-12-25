@@ -71,6 +71,8 @@ lets us swap Phaser, storage or hosting without touching it.
 | Learning rules (review spacing, new words per day, daily goal) | edit `src/config/learning.ts`; the model is in `src/core/learning/` (ADR 0003) |
 | Learning goal | add an entry in `src/config/goals.ts` + locale text; it also becomes a farm plot; its words are packs whose `topics` name the goal id. Packs that name no goal are base words for everyone |
 | Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
+| Cannon level | edit `CANNON_LEVELS` in `src/config/upgrades.ts`; its looks are `CANNON_SKINS` in `src/config/theme.ts` (ADR 0016) |
+| Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
 | Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` + locale text `decoration.<id>` |
 | Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |

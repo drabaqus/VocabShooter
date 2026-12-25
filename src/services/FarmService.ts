@@ -1,4 +1,4 @@
-import { applyAnswer, badgeStats, buy, buyPlot, catchUp, farmLevel, isPlotOpen, NEW_FARM, newOrders, nextPlotPrice, plotLevel, type AnswerEvent, type BadgeStats, type FarmFacts, type FarmRules, type FarmState, type Order, type OrderChances } from '../core/farm';
+import { applyAnswer, badgeStats, buy, buyPlot, buyUpgrade, catchUp, farmLevel, isPlotOpen, NEW_FARM, newOrders, nextPlotPrice, plotLevel, type AnswerEvent, type BadgeStats, type FarmFacts, type FarmRules, type FarmState, type Order, type OrderChances, type Upgrade } from '../core/farm';
 import { readFarm } from './readFarm';
 import type { StorageService } from './StorageService';
 
@@ -18,6 +18,8 @@ export interface FarmView {
   /** Flowers needed for the next level; null at the highest one. */
   readonly nextLevelAt: number | null;
   readonly owned: readonly string[];
+  /** Levels bought of each upgrade. */
+  readonly upgrades: Readonly<Record<string, number>>;
   readonly orders: readonly Order[];
   readonly plots: readonly PlotView[];
   /** What the next plot costs. */
@@ -56,6 +58,7 @@ export class FarmService {
     return {
       coins: state.coins,
       owned: state.owned,
+      upgrades: state.upgrades,
       orders: state.orders,
       badges: state.badges,
       mostFlowers: state.mostFlowers,
@@ -87,6 +90,10 @@ export class FarmService {
 
   buy(item: { readonly id: string; readonly price: number; readonly level: number }): boolean {
     return this.trySave(buy(this.state, item, this.rules));
+  }
+
+  buyUpgrade(upgrade: Upgrade): boolean {
+    return this.trySave(buyUpgrade(this.state, upgrade));
   }
 
   buyPlot(id: string): boolean {

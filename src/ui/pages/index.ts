@@ -7,8 +7,9 @@ import { profilePage } from './profile';
 import { settingsPage } from './settings';
 import { shopPage } from './shop';
 import { wordsPage } from './words';
+import { workshopPage } from './workshop';
 
-export type { LevelInfo, MenuPage, PageContext, WordInfo } from './MenuPage';
+export type { LevelInfo, MenuPage, PageContext, WordInfo, WorkshopView } from './MenuPage';
 
 export interface Tab {
   /** Its label is the locale text `tab.<id>`. */
@@ -24,7 +25,7 @@ export const HOME_TAB_ID = 'home';
 export const tabs: readonly Tab[] = [
   { id: HOME_TAB_ID, icon: '🏠', pages: [] },
   { id: 'practice', icon: '🎯', pages: [practicePage] },
-  { id: 'farm', icon: '🌾', pages: [gardenPage, plotsPage, shopPage] },
+  { id: 'farm', icon: '🌾', pages: [gardenPage, plotsPage, workshopPage, shopPage] },
   { id: 'words', icon: '📖', pages: [wordsPage] },
   { id: 'me', icon: '👤', pages: [profilePage, badgesPage, settingsPage] },
 ];

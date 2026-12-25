@@ -22,6 +22,9 @@ export interface CanvasTheme {
   readonly crackGlow: string;
 }
 
+/** The cannon's paint by number of strong hits (red, green, blue); null keeps the picture's orange. */
+export const CANNON_SKINS: ReadonlyArray<readonly [number, number, number] | null> = [null, [52, 138, 214], [146, 88, 214], [44, 176, 112]];
+
 export const CANVAS_THEMES: Readonly<Record<ThemeId, CanvasTheme>> = {
   day: {
     background: '#f7f1e6',

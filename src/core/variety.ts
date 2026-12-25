@@ -23,6 +23,14 @@ export interface VarietyRules {
   readonly minWordsForBoss: number;
   /** Plants to defend: every mistake costs one, but never ends the round. 0 in other games. */
   readonly plants: number;
+  /** Mistakes per round that cost no plant. */
+  readonly guards: number;
+  /** Mistakes per round after which the next question has one wrong option less. */
+  readonly hints: number;
+  /** Right answers that already count towards the first power-up when the round starts. */
+  readonly startCharge: number;
+  /** Right answers that take two from the boss's health instead of one. */
+  readonly strongHits: number;
   /** Share of the questions whose options trade places while falling (0..1). */
   readonly swapShare: number;
   /** When they do so, as positions in the fall (0..1), in order and not overlapping. */
