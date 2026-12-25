@@ -1,5 +1,5 @@
 import type { GameMode, ModeContext } from './modes/GameMode';
-import type { GameRules } from './types';
+import type { GameRules, Pace } from './types';
 import { advanceBullets } from './bullets';
 import { newVolley } from './volley';
 import { planSwaps, positionsAt, restlessAt, type Swap } from './swaps';
@@ -20,6 +20,9 @@ export class GameSession {
   private fallMs = 1;
   private feedbackLeftMs = 0;
   private fireCooldownMs = 0;
+  /** Until the last shot is over; letting go and pressing again does not fire faster. */
+  private reloadMs = 0;
+  private pace: Pace = { fallTime: 1, shotTime: 1 };
   private triggerHeld = false;
   private nextBulletId = 0;
   /** Where the player points; the cannon glides there. */
@@ -81,6 +84,11 @@ export class GameSession {
     return this.s;
   }
 
+  /** For showing what the cannon points at. */
+  get targetHalfWidth(): number {
+    return this.ctx.rules.targetHalfWidth;
+  }
+
   get wordsPerRound(): number {
     return this.ctx.rules.wordsPerRound;
   }
@@ -125,6 +133,11 @@ export class GameSession {
     this.aimX = Math.min(this.ctx.rules.laneCount, Math.max(0, x));
   }
 
+  /** Takes effect at once, also in the middle of a question. */
+  setPace(pace: Pace): void {
+    this.pace = pace;
+  }
+
   /** How long the answer stays on the screen. */
   pauseMs(isCorrect: boolean): number {
     return isCorrect ? this.rules.feedbackMs : this.rules.mistakeFeedbackMs;
@@ -132,7 +145,7 @@ export class GameSession {
 
   /** Bullets are fired only while the trigger is held. Safe to call every frame. */
   setTrigger(held: boolean): void {
-    if (held && !this.triggerHeld) this.fireCooldownMs = this.ctx.rules.triggerDelayMs;
+    if (held && !this.triggerHeld) this.fireCooldownMs = Math.max(this.ctx.rules.triggerDelayMs, this.reloadMs);
     this.triggerHeld = held;
   }
 
@@ -159,10 +172,12 @@ export class GameSession {
   private fall(dt: number): SessionEvent[] {
     const { rules } = this;
     const events: SessionEvent[] = [];
-    const progress = Math.min(1, this.s.progress + dt / this.fallMs);
+    const progress = Math.min(1, this.s.progress + dt / (this.fallMs * this.pace.fallTime));
     const timeLeftMs = this.s.timeLeftMs === null ? null : Math.max(0, this.s.timeLeftMs - dt);
 
     const bullets = [...this.s.bullets];
+    const shotMs = rules.fireIntervalMs * this.pace.shotTime;
+    this.reloadMs = Math.max(0, this.reloadMs - dt);
     if (this.triggerHeld) this.fireCooldownMs -= dt;
     while (this.triggerHeld && this.fireCooldownMs <= 0) {
       // A bullet fired part-way through this tick has already flown for the rest of it.
@@ -170,7 +185,8 @@ export class GameSession {
       bullets.push(...newVolley(this.nextBulletId, this.s.cannonX, flownMs, rules));
       this.nextBulletId += rules.bulletsPerShot;
       events.push({ type: 'fired', x: this.s.cannonX });
-      this.fireCooldownMs += rules.fireIntervalMs;
+      this.fireCooldownMs += shotMs;
+      this.reloadMs = this.fireCooldownMs;
     }
 
     const centres = positionsAt(progress, rules.laneCount, this.swaps);

@@ -1,3 +1,4 @@
+import { GAME_RULES } from '../../config/game';
 import { COLORS, LAYOUT } from '../../config/layout';
 
 // Only the question-wide hit requirement crosses the view boundary.
@@ -9,8 +10,9 @@ export const POWERS = [normal, strong, strongest] as const;
 type Power = typeof normal;
 
 export function powerFor(hitsNeeded: number): Power {
-  if (hitsNeeded === 5) return strongest;
-  if (hitsNeeded === 8) return strong;
+  const { learning, strong: known } = GAME_RULES.hitsToSelect;
+  if (hitsNeeded <= known) return strongest;
+  if (hitsNeeded <= learning) return strong;
   return normal;
 }
 

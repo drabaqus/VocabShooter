@@ -23,6 +23,7 @@ export const STORAGE_KEYS = {
   sound: 'sound',
   theme: 'theme',
   listening: 'listening',
+  firing: 'firing',
   /** Belongs to this device, so it is never part of a backup. */
   account: 'account',
 } as const;

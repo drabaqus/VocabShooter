@@ -24,6 +24,7 @@ export class TargetRow {
   private readonly slots: Slot[] = [];
   private readonly row: Phaser.GameObjects.Container;
   private readonly shatter: Shatter;
+  private readonly aimFrame: Phaser.GameObjects.Image;
   private readonly maxTextWidth: number;
   /** The look of an unbroken option. */
   private face: BoxTexture = TEXTURES.target;
@@ -32,6 +33,8 @@ export class TargetRow {
   constructor(private readonly scene: Phaser.Scene, private readonly lanes: LaneLayout, theme: CanvasTheme) {
     const width = optionWidth(lanes.laneCount);
     this.row = scene.add.container(0, 0);
+    this.aimFrame = scene.add.image(0, 0, TEXTURES.aimFrame).setVisible(false);
+    this.row.add(this.aimFrame);
     this.maxTextWidth = width - LAYOUT.targetPaddingX * 2;
     for (let lane = 0; lane < lanes.laneCount; lane++) {
       const box = scene.add.image(0, 0, TEXTURES.target, WHOLE_FRAME);
@@ -71,6 +74,13 @@ export class TargetRow {
     });
     this.row.setY(this.lanes.fallY(progress));
     return this.row.y;
+  }
+
+  /** Frames the option the cannon points at; it says nothing about whether that is the right one. */
+  aimAt(lane: number | null): void {
+    const root = lane === null ? undefined : this.slots[lane]?.root;
+    this.aimFrame.setVisible(root !== undefined);
+    if (root !== undefined) this.aimFrame.setPosition(root.x, root.y).setScale(root.scaleX, root.scaleY).setAngle(root.angle);
   }
 
   /** Options that are about to trade places tremble, so nobody shoots the wrong one by surprise. */

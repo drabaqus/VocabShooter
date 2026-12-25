@@ -1,4 +1,4 @@
-import { rulesForSpeed, type GameSpeed } from '../config/game';
+import { GAME_RULES } from '../config/game';
 import { GOAL_WORD_SHARE, PLACEMENT, type GoalId } from '../config/goals';
 import type { WordLibrary } from '../content';
 import { PRACTICE_GAMES, type PracticeGame, type ShootingGameId } from '../config/games';
@@ -27,7 +27,6 @@ export interface RoundDeps {
   readonly nativeLanguage: string;
   level(): CefrLevel;
   goal(): GoalId;
-  speed(): GameSpeed;
   /** The player's cannon and helpers. */
   gear(): Gear;
   /** Whether words can be heard right now. */
@@ -38,9 +37,9 @@ export interface RoundDeps {
 export function createRound(kind: RoundKind, deps: RoundDeps): GameSession {
   const { library, progress, mode, rng, nativeLanguage } = deps;
   const gear = deps.gear();
-  const rulesWith = (changes?: Partial<GameRules>): GameRules => gear.apply(rulesForSpeed(deps.speed(), changes));
+  const rulesWith = (changes?: Partial<GameRules>): GameRules => gear.apply({ ...GAME_RULES, ...changes });
   const rules = rulesWith();
-  const plain = { nativeLanguage, rng, learning: progress, rules: rulesForSpeed(deps.speed()) };
+  const plain = { nativeLanguage, rng, learning: progress, rules: GAME_RULES };
   const common = { ...plain, rules, variety: { ...VARIETY, ...gear.variety, canListen: () => deps.canListen() } };
   /** Words of the player's level and goal, for every game: new ones keep coming, whatever is played. */
   const levelWords = () => {

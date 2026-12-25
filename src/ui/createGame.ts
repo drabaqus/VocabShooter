@@ -18,7 +18,7 @@ export function createGame(parent: HTMLElement, deps: GameSceneDeps): GameHandle
     // The page behind shows the theme's background, also around the canvas.
     transparent: true,
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    input: { activePointers: 2 },
+    input: { activePointers: 3 },
     // Sound goes through AudioService, so Phaser's own audio system would only cost start-up time.
     audio: { noAudio: true },
     render: { powerPreference: 'high-performance' },

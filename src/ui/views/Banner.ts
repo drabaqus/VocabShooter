@@ -9,9 +9,13 @@ export class Banner {
   private readonly root: Phaser.GameObjects.Container;
   /** One label per line, because Phaser cannot centre lines of right-to-left text. */
   private readonly lines: Phaser.GameObjects.Text[] = [];
+  /** Keeps the words readable over the dots of the aim. */
+  private readonly pill: Phaser.GameObjects.Graphics;
 
   constructor(private readonly scene: Phaser.Scene, private readonly text: UiText, private readonly theme: CanvasTheme) {
     this.root = scene.add.container(VIEW.width / 2, 0).setVisible(false);
+    this.pill = scene.add.graphics();
+    this.root.add(this.pill);
   }
 
   show(keys: readonly string[], rowY: number): void {
@@ -24,6 +28,9 @@ export class Banner {
       label.setText(lines[i] ?? '').setY((i - (lines.length - 1) / 2) * BANNER.lineHeight);
       label.setScale(Math.min(1, BANNER.maxWidth / Math.max(1, label.width)));
     });
+    const width = Math.max(...this.lines.slice(0, lines.length).map((label) => label.displayWidth)) + BANNER.padX * 2;
+    const height = lines.length * BANNER.lineHeight + BANNER.padY * 2;
+    this.pill.clear().fillStyle(this.theme.pill, BANNER.pillAlpha).fillRoundedRect(-width / 2, -height / 2, width, height, BANNER.radius);
     this.scene.tweens.killTweensOf(this.root);
     this.root.setVisible(true).setAlpha(1).setScale(BANNER.startScale);
     this.scene.tweens.add({ targets: this.root, scale: 1, duration: BANNER.popMs, ease: 'Back.Out' });

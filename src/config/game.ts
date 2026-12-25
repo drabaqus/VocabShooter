@@ -1,4 +1,4 @@
-import type { GameRules } from '../core/types';
+import type { GameRules, Pace } from '../core/types';
 import { LAYOUT, optionWidth, VIEW } from './layout';
 
 /** Pixels per field unit: the distance an option falls before it is missed. */
@@ -21,13 +21,14 @@ export const GAME_RULES: GameRules = {
   noRepeatWindow: 5,
   maxAsksPerWord: 2,
   newWordShare: 0.5,
-  fireIntervalMs: 160,
+  // Few, heavy shots: the player can follow each one and think in between.
+  fireIntervalMs: 420,
   bulletsPerShot: 1,
-  bulletSpread: 0.14,
+  bulletSpread: 0.18,
   // Only matters when the finger stays down from the previous question.
   firstShotDelayMs: 1500,
   triggerDelayMs: 120,
-  hitsToSelect: { new: 10, mistake: 10, learning: 8, strong: 5 },
+  hitsToSelect: { new: 4, mistake: 4, learning: 3, strong: 2 },
   // Core works in field units; derive them from the layout so the picture and the rules agree.
   cannonPosition: (LAYOUT.cannonY - LAYOUT.fallTopY) / FIELD_UNIT_PX,
   bulletSpeed: 3.2,
@@ -38,15 +39,24 @@ export const GAME_RULES: GameRules = {
   cannonSpeed: 14,
 };
 
-/** How long options take to fall, compared with normal. Order is the order in the settings. */
-const FALL_TIME_SCALE = { slow: 1.4, normal: 1, fast: 0.7 } as const;
+interface Speed extends Pace {
+  /** On the button in the game. */
+  readonly icon: string;
+}
 
-export type GameSpeed = keyof typeof FALL_TIME_SCALE;
-export const GAME_SPEEDS = ['slow', 'normal', 'fast'] as const satisfies readonly GameSpeed[];
+/** Order is the order in the settings and of the button in the game. */
+export const SPEEDS = {
+  slow: { icon: '🐢', fallTime: 1.4, shotTime: 1.35 },
+  normal: { icon: '🐘', fallTime: 1, shotTime: 1 },
+  fast: { icon: '🐇', fallTime: 0.7, shotTime: 0.75 },
+} as const satisfies Record<string, Speed>;
+
+export type GameSpeed = keyof typeof SPEEDS;
+export const GAME_SPEEDS = Object.keys(SPEEDS) as GameSpeed[];
 export const DEFAULT_SPEED: GameSpeed = 'normal';
 
-export function rulesForSpeed(speed: GameSpeed, changes: Partial<GameRules> = {}): GameRules {
-  const scale = FALL_TIME_SCALE[speed];
-  const rules = { ...GAME_RULES, ...changes };
-  return { ...rules, baseFallMs: rules.baseFallMs * scale, minFallMs: rules.minFallMs * scale };
-}
+export const nextSpeed = (speed: GameSpeed): GameSpeed => GAME_SPEEDS[(GAME_SPEEDS.indexOf(speed) + 1) % GAME_SPEEDS.length] ?? DEFAULT_SPEED;
+
+/** 'auto' fires while the aiming finger is down; 'button' has a button of its own. */
+export const FIRING_CHOICES = ['auto', 'button'] as const;
+export type FiringChoice = (typeof FIRING_CHOICES)[number];

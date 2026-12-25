@@ -13,16 +13,16 @@ export const LAYOUT = {
   targetHeight: 110,
   targetPaddingX: 8,
   targetCornerRadius: 22,
-  bulletRadius: 15,
+  bulletRadius: 22,
   /** Bullets drawn at once; more than can be in flight with the fire rate in game.ts. */
   bulletPoolSize: 24,
   cannonWidth: 174,
   cannonHeight: 174,
-  recoilPx: 8,
+  recoilPx: 16,
   recoilMs: 135,
   /** How much an option grows by the time it has taken all the hits it needs. */
   targetGrowMax: 0.25,
-  hitPunchScale: 0.032,
+  hitPunchScale: 0.07,
   hitPunchMs: 125,
   crackWidth: 3,
   /** Distance of the two result lines (word and meaning) from the option's centre. */
@@ -100,7 +100,11 @@ export const BANNER = {
   /** Lowest place; when the options are further down it goes above them. */
   maxY: 1040,
   lineHeight: 72,
-  maxWidth: 680,
+  maxWidth: 650,
+  padX: 16,
+  padY: 6,
+  radius: 30,
+  pillAlpha: 0.94,
   startScale: 0.6,
   popMs: 260,
   stayMs: 2400,
@@ -113,6 +117,14 @@ export const METER = { x: 68, y: 138, depth: 0 } as const;
 /** The button for a word the player knows well, on the other side of the prompt. */
 export const KNOWN = { x: 650, y: 138, width: 112, height: 78, touchHeight: 104 } as const;
 
+export const SPEED_BUTTON = { x: 406, width: 124, height: 72, touchHeight: 88, radius: 22, line: 3 } as const;
+
+/** Dots between the cannon and the options, and the frame around the option that would be hit. */
+export const AIM = { dots: 16, gapPx: 44, startY: 1064, dotRadius: 7, alpha: 0.5, weakAlpha: 0.18, depth: -3, framePx: 9, frameLine: 6 } as const;
+
+/** Lies below the field, in the room that a smaller zoom leaves. */
+export const FIRE_BAR = { zoom: 0.87, y: 1366, height: 156, margin: 24, radius: 44, pressedScale: 0.96, pressMs: 160 } as const;
+
 /** How options tremble before they trade places. */
 export const TREMBLE = { degrees: 5, beatMs: 45, tint: 0xffe08a } as const;
 
@@ -121,7 +133,7 @@ export const HUD = {
   padding: 18,
   height: 72,
   radius: 22,
-  pillWidth: 262,
+  pillWidth: 214,
   /** Height of the ground the cannon stands on. */
   groundHeight: 96,
   menuSize: 76,
@@ -142,6 +154,8 @@ export const FONT = {
   captionSize: 38,
   bannerSize: 46,
   meterSize: 34,
+  speedSize: 44,
+  fireSize: 56,
   knownSize: 30,
   skipSize: 30,
   optionSize: 44,

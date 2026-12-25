@@ -2,19 +2,24 @@ import Phaser from 'phaser';
 import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
+import { SPEEDS, type FiringChoice, type GameSpeed } from '../config/game';
+import { optionHitAt } from '../core/bullets';
 import { optionWidth } from '../config/layout';
 import { COUNTDOWN_SECONDS, HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
 import { SPEECH } from '../config/speech';
 import { LaneLayout } from './LaneLayout';
+import { AimLine } from './views/AimLine';
 import { Banner } from './views/Banner';
 import { Boss } from './views/Boss';
 import { Crows } from './views/Crows';
 import { Field } from './views/Field';
+import { FireBar } from './views/FireBar';
 import { Hud } from './views/Hud';
 import { PowerMeter } from './views/PowerMeter';
 import { addKnownButton } from './views/KnownButton';
 import { SkipButton } from './views/SkipButton';
+import { SpeedButton } from './views/SpeedButton';
 import { TargetRow } from './views/TargetRow';
 import { createTextures } from './views/textures';
 
@@ -28,6 +33,11 @@ export interface GameSceneDeps {
   theme(): ThemeId;
   /** The cannon's look, also asked every round. */
   cannonSkin(): number;
+  speed(): GameSpeed;
+  /** The next one, which is then the player's choice. */
+  changeSpeed(): GameSpeed;
+  /** Asked every round. */
+  firing(): FiringChoice;
   createSession(): GameSession;
   /** Says a word aloud. */
   /** Resolves to false when nothing could be heard. */
@@ -57,6 +67,9 @@ export class GameScene extends Phaser.Scene {
   private banner!: Banner;
   private meter!: PowerMeter;
   private skip!: SkipButton;
+  private aimLine!: AimLine;
+  /** Null when the aiming finger fires. */
+  private fireBar: FireBar | null = null;
   /** A finger that pressed a button must not fire as well. */
   private busyPointer: Phaser.Input.Pointer | null = null;
   private arrows: Phaser.Types.Input.Keyboard.CursorKeys | undefined;
@@ -80,6 +93,16 @@ export class GameScene extends Phaser.Scene {
     this.targets = new TargetRow(this, this.lanes, theme);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
     this.session = this.deps.createSession();
+    this.session.setPace(SPEEDS[this.deps.speed()]);
+    this.aimLine = new AimLine(this, this.lanes);
+    this.fireBar = this.deps.firing() === 'button' ? new FireBar(this, this.deps.text, theme) : null;
+    const speedButton = new SpeedButton(this, theme, this.deps.speed(), (pointer) => {
+      this.busyPointer = pointer;
+      const speed = this.deps.changeSpeed();
+      this.session.setPace(SPEEDS[speed]);
+      speedButton.show(speed);
+      this.showNews([`news.speed.${speed}`]);
+    });
     this.boss = new Boss(this, this.deps.text, theme, this.session.bossId);
     this.crows = new Crows(this, this.lanes, this.session.plants);
     this.meter = new PowerMeter(this, theme, this.session.streakForPower);
@@ -93,7 +116,9 @@ export class GameScene extends Phaser.Scene {
 
     // The cannon follows the finger; update() keeps it firing while the finger is down.
     const aimAtPointer = (p: Phaser.Input.Pointer): void => {
-      if (p.isDown && p !== this.busyPointer) this.session.aim(this.lanes.toLaneX(p.x));
+      if (!p.isDown || p === this.busyPointer || this.fireBar?.owns(p)) return;
+      // The field may be drawn smaller than the canvas.
+      this.session.aim(this.lanes.toLaneX(this.cameras.main.getWorldPoint(p.x, p.y).x));
     };
     this.input.on('pointerdown', aimAtPointer);
     this.input.on('pointermove', aimAtPointer);
@@ -119,6 +144,11 @@ export class GameScene extends Phaser.Scene {
     this.field.drawBullets(state.bullets);
     const rowY = this.targets.place(state.progress, state.centres, state.visibility);
     this.targets.tremble(state.restless, time);
+    const isFalling = state.phase === 'falling';
+    const centres = state.centres.map((centre, lane) => (state.removed.includes(lane) ? null : centre));
+    const aimedAt = isFalling ? optionHitAt(state.cannonX, centres, this.session.targetHalfWidth) : null;
+    this.targets.aimAt(aimedAt);
+    this.aimLine.draw(state.cannonX, rowY, aimedAt !== null, isFalling);
     this.boss.follow(rowY);
     this.crows.follow(rowY, state.centres, state.removed, time);
     this.meter.update(state.powerCharge, state.power?.icon ?? null);
@@ -130,7 +160,9 @@ export class GameScene extends Phaser.Scene {
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
   private isFiring(): boolean {
-    return (this.fireKey?.isDown ?? false) || this.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
+    if (this.fireKey?.isDown) return true;
+    if (this.fireBar !== null) return this.fireBar.isPressed();
+    return this.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
   }
 
   /** Digit keys send the cannon to the middle of a lane. */
