@@ -31,6 +31,11 @@ export const CANNON_LEVELS: readonly CannonLevel[] = [
   { price: 800, fireRate: 1.5, strongHits: 3 },
 ];
 
+export const RAPID_ID = 'rapid';
+
+/** Bought once: a held trigger fires as fast as a quick thumb. Cheap, because tapping gets tiring early. */
+export const RAPID = { price: 25, fireRate: 2.2, leastIntervalMs: 115 } as const;
+
 export interface Helper {
   readonly icon: string;
   /** How it answers a tap on the farm. */

@@ -5,6 +5,13 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Changed (easier firing)
+
+- With two buttons options fall a fifth slower, and new words break after three shots instead of four.
+- Holding the fire button goes on firing calmly, so nobody has to tap all the time.
+- Rapid fire can be bought in the workshop: a held button fires as fast as a quick thumb. Better
+  cannons make it faster still (ADR 0020).
+
 ### Changed (two buttons)
 
 - Two buttons below the field: one thumb steers the cannon, the other fires. Every tap is one shot, so

@@ -21,7 +21,7 @@ export const GAME_RULES: GameRules = {
   noRepeatWindow: 5,
   maxAsksPerWord: 2,
   newWordShare: 0.5,
-  // Few, heavy shots: the player can follow each one and think in between.
+  // Few, heavy shots: the player can follow each one and think in between. Rapid fire is bought, see upgrades.ts.
   fireIntervalMs: 420,
   bulletsPerShot: 1,
   bulletSpread: 0.18,
@@ -32,7 +32,8 @@ export const GAME_RULES: GameRules = {
   tapIntervalMs: 160,
   waitingTaps: 2,
   firstTapDelayMs: 300,
-  hitsToSelect: { new: 4, mistake: 4, learning: 3, strong: 2 },
+  // Never one: a stray shot must not answer.
+  hitsToSelect: { new: 3, mistake: 3, learning: 2, strong: 2 },
   // Core works in field units; derive them from the layout so the picture and the rules agree.
   cannonPosition: (LAYOUT.cannonY - LAYOUT.fallTopY) / FIELD_UNIT_PX,
   bulletSpeed: 3.2,
@@ -64,20 +65,25 @@ export const nextSpeed = (speed: GameSpeed): GameSpeed => GAME_SPEEDS[(GAME_SPEE
 interface Firing {
   /** Two buttons below the field: one steers, one fires. */
   readonly hasPanel: boolean;
-  /** What a finger on the field does besides aiming: nothing, one shot, or shots until it is lifted. */
+  /** What a finger on the field does besides aiming: nothing, a shot at once and more while it stays, or only shots while it stays. */
   readonly field: 'aim' | 'tap' | 'hold';
+  /** Factor on the time an option falls: two thumbs have more to do. */
+  readonly fallTime: number;
 }
 
 /** Ways to fire. Order is the order in the settings; each has a guide of the same name in guides.ts. */
 export const FIRING = {
-  buttons: { hasPanel: true, field: 'aim' },
-  tap: { hasPanel: false, field: 'tap' },
-  hold: { hasPanel: false, field: 'hold' },
+  buttons: { hasPanel: true, field: 'aim', fallTime: 1.2 },
+  tap: { hasPanel: false, field: 'tap', fallTime: 1 },
+  hold: { hasPanel: false, field: 'hold', fallTime: 1 },
 } as const satisfies Record<string, Firing>;
 
 export type FiringChoice = keyof typeof FIRING;
 export const FIRING_CHOICES = Object.keys(FIRING) as FiringChoice[];
 export const DEFAULT_FIRING: FiringChoice = 'buttons';
+
+/** The player's speed, as it is for this way to fire. */
+export const paceOf = (speed: GameSpeed, firing: FiringChoice): Pace => ({ ...SPEEDS[speed], fallTime: SPEEDS[speed].fallTime * FIRING[firing].fallTime });
 
 /** Where the fire button is; the other thumb steers. */
 export const FIRE_SIDES = ['left', 'right'] as const;

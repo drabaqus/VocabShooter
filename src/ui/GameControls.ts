@@ -64,8 +64,8 @@ export class GameControls {
 
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
   private isHeld(): boolean {
-    if (FIRING[this.firing].field !== 'hold') return false;
-    return (this.fireKey?.isDown ?? false) || this.scene.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
+    if (this.fireKey?.isDown || this.panel?.isFiring()) return true;
+    return FIRING[this.firing].field !== 'aim' && this.scene.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
   }
 
   /** Digit keys send the cannon to the middle of a lane. */

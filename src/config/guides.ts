@@ -4,7 +4,7 @@
  */
 export const GUIDES = {
   // One for every way to fire, by its id in FIRING.
-  buttons: { titleKey: 'guide.controls', icons: ['↔️', '👆', '👍'] },
+  buttons: { titleKey: 'guide.controls', icons: ['↔️', '👆', '💥'] },
   tap: { titleKey: 'guide.controls', icons: ['👆', '💥'] },
   hold: { titleKey: 'guide.controls', icons: ['👆', '🎯'] },
   normal: { titleKey: 'step.normal', icons: ['🔍', '🎯', '💛', '✓'] },

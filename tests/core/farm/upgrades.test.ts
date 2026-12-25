@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CANNON_ID, CANNON_LEVELS, HELPER_IDS, HELPERS } from '../../../src/config/upgrades';
+import { CANNON_ID, CANNON_LEVELS, HELPER_IDS, HELPERS, RAPID, RAPID_ID } from '../../../src/config/upgrades';
 import { CANNON_SKINS } from '../../../src/config/theme';
 import { bundledLocaleSources } from '../../../src/content/bundled';
 import { boughtLevels, buyUpgrade, NEW_FARM, nextPrice } from '../../../src/core/farm';
@@ -29,7 +29,7 @@ describe('upgrades', () => {
 });
 
 describe('gear', () => {
-  const full = { coins: 0, upgrades: { [CANNON_ID]: 99, ...Object.fromEntries(HELPER_IDS.map((id) => [id, 99])) } };
+  const full = { coins: 0, upgrades: { [CANNON_ID]: 99, [RAPID_ID]: 1, ...Object.fromEntries(HELPER_IDS.map((id) => [id, 99])) } };
 
   it('changes nothing for a new player', () => {
     const gear = gearOf(NEW_FARM);
@@ -43,6 +43,16 @@ describe('gear', () => {
     expect(gear.variety).toEqual({ strongHits: 3, guards: 3, hints: 3, startCharge: 2 });
     expect(canUpgrade({ ...full, coins: 1e6 })).toBe(false);
     expect(workshopView(full).cannon).toMatchObject({ level: CANNON_LEVELS.length, price: null, next: null });
+  });
+
+  it('fires faster while held once rapid fire is bought, but not without end', () => {
+    const held = (upgrades: Record<string, number>, fireIntervalMs = 420) => gearOf({ coins: 0, upgrades }).apply({ ...RULES, fireIntervalMs }).fireIntervalMs;
+    expect(held({ [RAPID_ID]: 1 })).toBeCloseTo(420 / RAPID.fireRate);
+    expect(held({ [RAPID_ID]: 1, [CANNON_ID]: 9 })).toBeLessThan(held({ [RAPID_ID]: 1 }));
+    expect(held({ [RAPID_ID]: 1 }, 150)).toBe(RAPID.leastIntervalMs);
+    expect(held({ [RAPID_ID]: 1 }, 90)).toBe(90);
+    expect(workshopView({ coins: 0, upgrades: {} }).rapid).toMatchObject({ level: 0, price: RAPID.price });
+    expect(workshopView(full).rapid.price).toBeNull();
   });
 
   it('gets better and dearer with every level', () => {

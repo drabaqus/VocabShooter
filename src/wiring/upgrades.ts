@@ -1,4 +1,4 @@
-import { CANNON_ID, CANNON_LEVELS, HELPER_IDS, HELPERS } from '../config/upgrades';
+import { CANNON_ID, CANNON_LEVELS, HELPER_IDS, HELPERS, RAPID, RAPID_ID } from '../config/upgrades';
 import { boughtLevels, nextPrice, type FarmState, type Upgrade } from '../core/farm';
 import type { GameRules, VarietyRules } from '../core';
 import type { WorkshopView } from '../ui/pages/MenuPage';
@@ -8,6 +8,7 @@ type Bought = Pick<FarmState, 'upgrades' | 'coins'>;
 /** Everything that can be bought in levels. */
 export const UPGRADES: ReadonlyMap<string, Upgrade> = new Map([
   { id: CANNON_ID, prices: CANNON_LEVELS.slice(1).map(({ price }) => price) },
+  { id: RAPID_ID, prices: [RAPID.price] },
   ...HELPER_IDS.map((id) => ({ id, prices: HELPERS[id].levels.map(({ price }) => price) })),
 ].map((upgrade) => [upgrade.id, upgrade]));
 
@@ -33,7 +34,9 @@ export function gearOf(farm: Bought): Gear {
     variety: { strongHits: cannon?.strongHits ?? 0, ...Object.fromEntries(helpers) },
     apply: (rules) => {
       const rate = cannon?.fireRate ?? 1;
-      return { ...rules, fireIntervalMs: rules.fireIntervalMs / rate, tapIntervalMs: rules.tapIntervalMs / rate };
+      const held = rules.fireIntervalMs / rate;
+      const fireIntervalMs = levelsOf(farm, RAPID_ID) > 0 ? Math.min(held, Math.max(RAPID.leastIntervalMs, held / RAPID.fireRate)) : held;
+      return { ...rules, fireIntervalMs, tapIntervalMs: rules.tapIntervalMs / rate };
     },
   };
 }
@@ -54,6 +57,7 @@ export function workshopView(farm: Bought): WorkshopView {
       now: CANNON_LEVELS[cannonLevel] ?? null,
       next: CANNON_LEVELS[cannonLevel + 1] ?? null,
     },
+    rapid: { id: RAPID_ID, level: levelsOf(farm, RAPID_ID), maxLevel: 1, price: priceOf(farm, RAPID_ID) },
     helpers: HELPER_IDS.map((id) => {
       const { icon, levels } = HELPERS[id];
       const level = levelsOf(farm, id);

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { GameSession, SessionEvent } from '../core/session';
 import type { UiText } from '../core/text';
 import type { AudioService } from '../services/AudioService';
-import { SPEEDS, type FireSide, type FiringChoice, type GameSpeed } from '../config/game';
+import { paceOf, type FireSide, type FiringChoice, type GameSpeed } from '../config/game';
 import { optionHitAt } from '../core/bullets';
 import { COUNTDOWN_SECONDS, HIT_PITCH_RISE, type SoundId } from '../config/sounds';
 import { CANVAS_THEMES, type ThemeId } from '../config/theme';
@@ -88,14 +88,14 @@ export class GameScene extends Phaser.Scene {
     // In the defence of the farm crows bring the options.
     this.targets = new TargetRow(this, this.lanes, theme, this.session.plants === 0);
     this.hud = new Hud(this, this.deps.text, theme, () => this.deps.onMenu());
-    this.session.setPace(SPEEDS[this.deps.speed()]);
+    this.session.setPace(paceOf(this.deps.speed(), this.deps.firing()));
     this.aimLine = new AimLine(this, this.lanes);
     this.controls = new GameControls(this, this.session, this.lanes, this.deps.text, theme, this.deps.firing(), this.deps.fireSide());
     this.shotPitch = createShotPitch();
     const speedButton = new SpeedButton(this, theme, this.deps.speed(), (pointer) => {
       this.controls.ignore(pointer);
       const speed = this.deps.changeSpeed();
-      this.session.setPace(SPEEDS[speed]);
+      this.session.setPace(paceOf(speed, this.deps.firing()));
       speedButton.show(speed);
       this.showNews([`news.speed.${speed}`]);
     });
