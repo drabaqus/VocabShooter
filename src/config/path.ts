@@ -28,6 +28,9 @@ export const LANDS = [
   { id: 'whirl', boss: 'whirl', steps: ['defence', 'normal', 'sprint', 'normal', 'defence', 'boss'] },
 ] as const satisfies readonly Land[];
 
+/** Lands shown on the map around the one the player is in. */
+export const MAP_LANDS = { behind: 3, ahead: 2 } as const;
+
 export const PATH_RULES = {
   coinsForStep: 5,
   coinsForBoss: 30,

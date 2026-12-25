@@ -83,6 +83,8 @@ lets us swap Phaser, storage or hosting without touching it.
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Speed on the button in the game, ways to fire | `SPEEDS` and `FIRING_CHOICES` in `src/config/game.ts` + locale texts `settings.speed.<id>`, `news.speed.<id>` and `settings.firing.<id>` |
+| Guide shown before a game | `GUIDES` in `src/config/guides.ts` + locale texts `guide.<id>.<line>`; which round has which guide is in `src/wiring/guides.ts` |
+| Panel over a screen | open it with `Sheet` in `src/ui/Sheet.ts`; the phone's back button closes it |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |
 | New saved value | add its key to `STORAGE_KEYS` and say in `src/wiring/backup.ts` how two devices are merged (ADR 0012) |
 | Another server or database | implement `CloudBackend` in `src/services/cloud/` and load it in `src/wiring/account.ts`; `core` and `ui` unchanged (ADR 0013) |

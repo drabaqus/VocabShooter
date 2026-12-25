@@ -15,6 +15,15 @@ export function button(label: string, className: string, onClick: () => void): H
   return node;
 }
 
+/** Makes a whole panel open something; its text stays readable for screen readers. */
+export function tappable(panel: HTMLElement, label: string, onClick: () => void): HTMLElement {
+  const cover = button('', 'cover', onClick);
+  cover.setAttribute('aria-label', label);
+  panel.classList.add('tappable');
+  panel.append(cover);
+  return panel;
+}
+
 /** Runs after a pause, unless the player has left the screen that holds this element by then. */
 export function whenStillShown(node: HTMLElement | undefined, delayMs: number, then: () => void): void {
   setTimeout(() => {

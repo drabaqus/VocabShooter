@@ -84,6 +84,7 @@ export interface PageContext {
   setLanguage(code: LanguageCode): void;
   /** The goal and daily time, ready to show. */
   plan(): { readonly goal: string; readonly time: string };
+  /** Opens the sheet with everything the player chose at the start. */
   changePlan(): void;
   readonly backup: BackupActions;
   readonly feedback: Feedback;

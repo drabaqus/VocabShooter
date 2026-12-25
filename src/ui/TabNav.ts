@@ -46,9 +46,21 @@ export class TabNav {
     }
     // Drawing the same page again, as after buying something, must not jump to the top.
     const isRedraw = this.currentPage === id;
+    const siblings = tabOf(id)?.pages ?? [];
+    const index = siblings.indexOf(page);
+    const from = siblings.findIndex((sibling) => sibling.id === this.currentPage);
     this.currentPage = id;
     const action = page.action?.(this.ctx) ?? null;
-    this.menu.showScreen([...this.heading(page), ...page.render(this.ctx)], { actions: action === null ? [] : [action], hasTabs: true, keepScroll: isRedraw });
+    this.menu.showScreen([...this.heading(page), ...page.render(this.ctx)], {
+      actions: action === null ? [] : [action],
+      hasTabs: true,
+      keepScroll: isRedraw,
+      enterFrom: isRedraw || from < 0 ? null : index > from ? 1 : -1,
+      onSwipe: (step) => {
+        const next = siblings[index + step];
+        if (next !== undefined) this.openPage(next.id);
+      },
+    });
   }
 
   /** Forgets the open page without going back, for when a new game takes over its history entry. */

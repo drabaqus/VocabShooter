@@ -1,3 +1,4 @@
+import { GUIDE_IDS } from '../config/guides';
 import { LEARNING_RULES } from '../config/learning';
 import { levelKey, pathKey, STORAGE_KEYS, STORAGE_NAMESPACE, wordMemoryKey } from '../config/settings';
 import { CEFR_LEVELS, mergeDaily, mergeFarm, mergeWords, type LanguageCode } from '../core';
@@ -21,6 +22,12 @@ const best = (key: string): BackupField => ({
 /** What the player chose on this device stays; the backup only fills what is still open. */
 const choice = (key: string): BackupField => ({ key, merge: (a, b) => a ?? b });
 
+/** Seen on one device is seen. */
+const seen = (key: string): BackupField => ({
+  key,
+  merge: (a, b) => GUIDE_IDS.filter((id) => [a, b].some((ids) => Array.isArray(ids) && ids.includes(id))),
+});
+
 export interface Backup {
   create(): Promise<string>;
   read(content: string): BackupData | null;
@@ -31,13 +38,14 @@ export interface Backup {
 }
 
 export function createBackup(storage: StorageService, languages: readonly LanguageCode[]): Backup {
-  const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing } = STORAGE_KEYS;
+  const { daily, farm, bestScore, bestGames, targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing, guides } = STORAGE_KEYS;
   const service = new BackupService(storage, STORAGE_NAMESPACE, [
     ...languages.flatMap((code) => [words(wordMemoryKey(code)), level(levelKey(code)), best(pathKey(code))]),
     { key: daily, merge: (a, b) => mergeDaily(readDaily(a, LEARNING_RULES), readDaily(b, LEARNING_RULES)) },
     { key: farm, merge: (a, b, base) => mergeFarm(readFarm(a), readFarm(b), base === undefined ? undefined : readFarm(base)) },
     ...[bestScore, ...Object.values(bestGames)].map(best),
     ...[targetLanguage, goal, dailyMinutes, speed, sound, theme, listening, firing].map(choice),
+    seen(guides),
   ]);
   return {
     create: () => service.create(),

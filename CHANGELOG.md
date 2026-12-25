@@ -5,6 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (comfort)
+
+- The line at the top of the home screen opens a sheet with language, goal, level and daily time.
+- The land on the home screen opens a map of the lands, and the streak opens the profile.
+- Swiping sideways moves between the pages of a tab.
+- Every game explains itself in three or four lines before the first time, and again when paused.
+
+### Changed (comfort)
+
+- Games and levels are two pages of the practice tab.
+- "My words" shows one group at a time, with the counts of all three on top.
+- Stopping a game from the practice tab or the farm leads back there.
+- The home screen fits small phones.
+
 ### Added (calm shooting)
 
 - A dotted line and a frame show which option the next shot hits.

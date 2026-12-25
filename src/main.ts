@@ -23,6 +23,7 @@ import {
   NoopAnalyticsService,
   oneOf,
   score,
+  someOf,
   PreferencesService,
   ProgressService,
   RoundLog,
@@ -39,6 +40,7 @@ import {
   type StorageService,
 } from './services';
 import { DEFAULT_SPEED, FIRING_CHOICES, GAME_RULES, GAME_SPEEDS, nextSpeed, type FiringChoice } from './config/game';
+import { GUIDE_IDS, type GuideId } from './config/guides';
 import { isCardGame, PRACTICE_GAME_LIST, type CardGameId, type PracticeGameId } from './config/games';
 import { BASE_GOAL, DAILY_MINUTES, DAILY_PLANS, GOAL_IDS, PLACEMENT, type DailyMinutes, type GoalId } from './config/goals';
 import { LEARNING_RULES } from './config/learning';
@@ -52,6 +54,10 @@ import { restoreButton } from './ui/backupPanel';
 import { createGame } from './ui/createGame';
 import type { RoundResult } from './ui/GameScene';
 import { button, el } from './ui/dom';
+import { guideLines, guideTitle } from './ui/guide';
+import { landsList } from './ui/landsSheet';
+import { planSheet } from './ui/planSheet';
+import { Sheet } from './ui/Sheet';
 import { GameFlow } from './ui/GameFlow';
 import { Menu, type StepOutcome } from './ui/menu';
 import { stepGoal } from './ui/pathMap';
@@ -64,7 +70,8 @@ import { createFarmWords } from './wiring/farmWords';
 import { fetchFirebaseCode, loadFirebase, PlayerAccount } from './wiring/account';
 import { createBackup } from './wiring/backup';
 import { cardGames } from './wiring/cards';
-import { isStepPassed, pathView, rewardFor, stepAt } from './wiring/path';
+import { guideOf, guideOfGame, pageOf } from './wiring/guides';
+import { isStepPassed, landViews, pathView, rewardFor, stepAt } from './wiring/path';
 import { loadLanguageChoice } from './wiring/language';
 import { cannonSkin, canUpgrade, gearOf, UPGRADES, workshopView } from './wiring/upgrades';
 import { createRound, type RoundKind } from './wiring/rounds';
@@ -130,6 +137,7 @@ async function main(): Promise<void> {
     theme: oneOf(STORAGE_KEYS.theme, THEME_CHOICES, DEFAULT_THEME),
     listening: oneOf<ListeningChoice>(STORAGE_KEYS.listening, LISTENING_CHOICES, 'on'),
     firing: oneOf<FiringChoice>(STORAGE_KEYS.firing, FIRING_CHOICES, 'auto'),
+    guides: someOf(STORAGE_KEYS.guides, GUIDE_IDS),
     sound: oneOf<boolean>(STORAGE_KEYS.sound, [true, false], true),
     best: score(STORAGE_KEYS.bestScore),
     path: score(pathKey(targetLanguage)),
@@ -181,6 +189,7 @@ async function main(): Promise<void> {
     link: () => mailLink(CONTACT_EMAIL, text.t('feedback.subject'), text.t('feedback.letter', { level: level(), steps: prefs.get('path'), device: navigator.userAgent })),
   };
   const backStack = createBrowserBackStack();
+  const sheet = new Sheet(host, backStack, text.t('sheet.close'));
   let kind: RoundKind = { type: 'normal' };
   const placementAnswers: boolean[] = [];
   const level = (): CefrLevel => prefs.get('level') ?? firstLevel;
@@ -282,10 +291,17 @@ async function main(): Promise<void> {
       isFirstVisit: !progress.hasAnswers(),
       due: progress.summary(library.allWords().map((item) => item.id)).due,
       progress: levelProgress(level()),
-    }, play, () => nav.openPage('workshop'));
+    }, {
+      play,
+      openPlan: () => openPlan(showStart),
+      openShop: () => nav.openPage('workshop'),
+      openMap: () => sheet.open(text.t('home.openMap'), [landsList(text, landViews(prefs.get('path')))]),
+      openProfile: () => nav.openPage('profile'),
+    });
   };
   const showPause = (): void => {
-    menu.showPause(sound, () => flow.resume(), () => backStack.back());
+    const page = pageOf(kind);
+    menu.showPause(guideOf(kind), sound, () => flow.resume(), () => backStack.back(page === null ? undefined : () => nav.openPage(page)));
   };
   const flow = new GameFlow(game, menu, backStack, showStart, showPause);
 
@@ -294,8 +310,29 @@ async function main(): Promise<void> {
     startRound({ type: 'step', done: prefs.get('path') });
   }
 
-  function startRound(next: RoundKind): void {
-    kind = next;
+  /** Explains a game before the first time it is played. */
+  function withGuide(id: GuideId | null, start: () => void): void {
+    if (id === null || prefs.get('guides').includes(id)) return start();
+    sheet.open(guideTitle(text, id), [guideLines(text, id), button(text.t('guide.start'), 'primary', () => {
+      prefs.set('guides', [...prefs.get('guides'), id]);
+      start();
+    })]);
+  }
+
+  /** On top of whatever is open: a sheet gives its place in the history to the game. */
+  function startRound(next: RoundKind, prepare: () => void = () => undefined): void {
+    withGuide(guideOf(next), () => {
+      const begin = (): void => {
+        prepare();
+        kind = next;
+        startNow();
+      };
+      if (sheet.isOpen()) sheet.leave(begin);
+      else begin();
+    });
+  }
+
+  function startNow(): void {
     analytics.track(ANALYTICS_EVENTS.gameStart, { mode: mode?.id ?? '' });
     flow.play();
   }
@@ -309,7 +346,7 @@ async function main(): Promise<void> {
       sayItem: (itemId) => {
         if (sound.isOn()) say(spokenById.get(itemId) ?? '');
       },
-      onQuit: () => backStack.back(),
+      onQuit: () => backStack.back(() => nav.openPage('practice')),
       onGameOver: (result) => {
         endRound(result, id);
         resultScreen(id, result, () => playCards(id))();
@@ -317,9 +354,30 @@ async function main(): Promise<void> {
     });
   }
 
-  function showPlacementIntro(): void {
+  function showPlacementIntro(others: readonly HTMLElement[] = []): void {
     const count = levels.length * PLACEMENT.wordsPerLevel;
-    menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => startRound({ type: 'placement' }));
+    menu.showMessage('placement.title', [text.t('placement.intro', { count }), text.t('menu.howToPlay')], 'placement.start', () => startRound({ type: 'placement' }), others);
+  }
+
+  /** Language, goal, level and daily time on one sheet; `after` redraws the screen below it. */
+  function openPlan(after: () => void): void {
+    sheet.open(text.t('sheet.plan'), planSheet(text, {
+      languages, language: targetLanguage, levels,
+      goal: goal(), level: level(), minutes: prefs.get('minutes') ?? DAILY_MINUTES[0],
+      setLanguage: (code) => sheet.leave(() => pages.setLanguage(code)),
+      setGoal: (value) => prefs.set('goal', value),
+      setLevel: (value) => prefs.set('level', value),
+      setMinutes: (value) => {
+        prefs.set('minutes', value);
+        applyDailyPlan();
+      },
+      test: () => sheet.leave(() => {
+        nav.release();
+        backStack.replaceTop(showStart);
+        showPlacementIntro([button(text.t('placement.later'), 'secondary', () => backStack.back())]);
+      }),
+      done: () => sheet.close(),
+    }), after);
   }
 
   const backup = createBackup(storage, languages);
@@ -373,7 +431,7 @@ async function main(): Promise<void> {
     prefs.set('minutes', plan.minutes);
     if (plan.level !== null) prefs.set('level', plan.level);
     applyDailyPlan();
-    backStack.unwind(plan.level === null ? showPlacementIntro : showStart);
+    backStack.unwind(plan.level === null ? () => showPlacementIntro() : showStart);
   }, () => (prefs.get('goal') === null ? [
     accountButton(text, { isSignedIn: accountActions.isSignedIn, openSignIn: () => accountScreens.signIn(startOnboarding) }),
     ...restoreButton(text, (content) => openBackup(content, startOnboarding)),
@@ -382,8 +440,7 @@ async function main(): Promise<void> {
   const plotIds = GOAL_IDS.map((id) => ({ id, words: new Set(library.plotWords(id).map((item) => item.id)) }));
   const plotsOf = (itemId: string) => plotIds.filter(({ words }) => words.has(itemId)).map(({ id }) => id);
   const playFromMenu = (next: RoundKind): void => {
-    nav.release();
-    startRound(next);
+    startRound(next, () => nav.release());
   };
   const withBuySound = (isBought: boolean): boolean => {
     if (isBought) playSound('buy');
@@ -433,9 +490,7 @@ async function main(): Promise<void> {
     },
     plan: () => ({ goal: goalName(), time: text.t('plan.answers', { count: levelProgress(level()).dailyGoal }) }),
     changePlan: () => {
-      nav.release();
-      backStack.replaceTop(showStart);
-      onboarding.start();
+      openPlan(openSettings);
     },
     backup: {
       save: async () => files.save(`${STORAGE_NAMESPACE}-${new Date().toLocaleDateString('sv')}.txt`, await backup.create()),
@@ -454,8 +509,15 @@ async function main(): Promise<void> {
     }),
     playGame: (id) => {
       if (!isCardGame(id)) return playFromMenu({ type: 'game', id });
-      nav.release();
-      playCards(id);
+      withGuide(guideOfGame(id), () => {
+        const begin = (): void => {
+          nav.release();
+          playCards(id);
+        };
+        // Cards need one place in the history, the one the page has.
+        if (sheet.isOpen()) sheet.close(begin);
+        else begin();
+      });
     },
     playPlot: (plot) => playFromMenu({ type: 'plot', plot }),
     workshop: () => workshopView(farm.view()),
