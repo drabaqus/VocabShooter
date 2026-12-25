@@ -1,5 +1,6 @@
 import type { Badge, FarmRules } from '../core/farm';
 import { GOAL_IDS } from './goals';
+import type { SoundId } from './sounds';
 
 /** Easy ones first, so the first days have something to reach. Never rename an id. */
 export const BADGES: readonly Badge[] = [
@@ -40,28 +41,33 @@ export const FARM_RULES: FarmRules = {
   badges: BADGES,
 };
 
+/** How a thing answers a tap; drawn in src/ui/motion.ts. */
+export type MoveId = 'hop' | 'sway' | 'flutter' | 'drive' | 'bounce';
+
 export interface Decoration {
   readonly id: string;
   readonly icon: string;
   readonly price: number;
   /** Farm level that unlocks it, counted from 1. */
   readonly level: number;
+  readonly move: MoveId;
+  readonly sound: SoundId;
 }
 
 /** Things to buy for the farm. They are only for looks. Never rename an id: players own them by id. */
 export const DECORATIONS: readonly Decoration[] = [
-  { id: 'mushroom', icon: '🍄', price: 20, level: 1 },
-  { id: 'butterfly', icon: '🦋', price: 30, level: 1 },
-  { id: 'chicken', icon: '🐔', price: 50, level: 1 },
-  { id: 'bee', icon: '🐝', price: 60, level: 2 },
-  { id: 'rabbit', icon: '🐇', price: 80, level: 2 },
-  { id: 'tree', icon: '🌳', price: 120, level: 3 },
-  { id: 'sheep', icon: '🐑', price: 150, level: 3 },
-  { id: 'fountain', icon: '⛲', price: 200, level: 4 },
-  { id: 'horse', icon: '🐴', price: 260, level: 5 },
-  { id: 'house', icon: '🏡', price: 400, level: 6 },
-  { id: 'tractor', icon: '🚜', price: 500, level: 7 },
-  { id: 'boat', icon: '⛵', price: 700, level: 8 },
-  { id: 'wheel', icon: '🎡', price: 1000, level: 9 },
-  { id: 'castle', icon: '🏰', price: 1500, level: 10 },
+  { id: 'mushroom', icon: '🍄', price: 20, level: 1, move: 'bounce', sound: 'pop' },
+  { id: 'butterfly', icon: '🦋', price: 30, level: 1, move: 'flutter', sound: 'chirp' },
+  { id: 'chicken', icon: '🐔', price: 50, level: 1, move: 'hop', sound: 'cluck' },
+  { id: 'bee', icon: '🐝', price: 60, level: 2, move: 'flutter', sound: 'buzz' },
+  { id: 'rabbit', icon: '🐇', price: 80, level: 2, move: 'hop', sound: 'pop' },
+  { id: 'tree', icon: '🌳', price: 120, level: 3, move: 'sway', sound: 'rustle' },
+  { id: 'sheep', icon: '🐑', price: 150, level: 3, move: 'hop', sound: 'baa' },
+  { id: 'fountain', icon: '⛲', price: 200, level: 4, move: 'bounce', sound: 'water' },
+  { id: 'horse', icon: '🐴', price: 260, level: 5, move: 'hop', sound: 'neigh' },
+  { id: 'house', icon: '🏡', price: 400, level: 6, move: 'bounce', sound: 'knock' },
+  { id: 'tractor', icon: '🚜', price: 500, level: 7, move: 'drive', sound: 'motor' },
+  { id: 'boat', icon: '⛵', price: 700, level: 8, move: 'sway', sound: 'water' },
+  { id: 'wheel', icon: '🎡', price: 1000, level: 9, move: 'sway', sound: 'chirp' },
+  { id: 'castle', icon: '🏰', price: 1500, level: 10, move: 'bounce', sound: 'trumpet' },
 ];

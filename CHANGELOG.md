@@ -5,6 +5,19 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (living farm)
+
+- The elephant blinks, breathes and moves its ears; when tapped it laughs and sprays water.
+- Everything on the farm answers a tap with a movement and a sound. The player's own plants grow in a
+  bed there and tell their word.
+- After a round the new coins fly into the player's purse.
+
+### Changed (living farm)
+
+- The farm no longer starts as an empty field: a shed, a fence, the elephant and the bed are there from
+  the first day. Its picture is no longer squeezed, and at night it is lit by the moon.
+- The night theme is set before the first paint.
+
 ### Added (feedback)
 
 - Players can say what they think: on their profile and after freeing a land, a link opens an email

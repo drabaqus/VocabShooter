@@ -73,12 +73,12 @@ lets us swap Phaser, storage or hosting without touching it.
 | Garden plant look | edit `src/ui/plants.ts` and `.plant-art` in `src/ui/styles.css`; growth rules are in `src/core/learning/garden.ts` |
 | Cannon level | edit `CANNON_LEVELS` in `src/config/upgrades.ts`; its looks are `CANNON_SKINS` in `src/config/theme.ts` (ADR 0016) |
 | Helper animal | add an entry to `HELPERS` in `src/config/upgrades.ts` + locale texts `helper.<id>` and `helper.<id>.about`; a new kind of help is a new rule in `src/core/variety.ts` (ADR 0016) |
-| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` + locale text `decoration.<id>` |
+| Farm decoration | add an entry to `DECORATIONS` in `src/config/farm.ts` (it names how the thing moves and sounds when tapped; moves are in `src/ui/motion.ts`) + locale text `decoration.<id>` |
 | Badge | add an entry to `BADGES` in `src/config/farm.ts` + locale text `badge.<id>`; a new kind of number goes in `src/core/farm/badges.ts` |
 | Daily farm order | add an entry to `ORDER_KINDS` in `src/core/farm/orders.ts`, its size in `src/config/farm.ts` + locale text `orders.<id>` (ADR 0005) |
 | Page or bottom tab | add a file in `src/ui/pages/` implementing `MenuPage`, register it in a tab in `src/ui/pages/index.ts` + locale text `tab.<id>` for a new tab (ADR 0007) |
 | Colours, new theme | DOM colours are variables in `src/ui/theme.css`, canvas colours are in `src/config/theme.ts`; never write a colour elsewhere in new code |
-| Mascot picture | replace `src/ui/mascot.svg`; its words are locale texts `mascot.*` |
+| Mascot picture | replace `src/ui/mascot.svg`; its parts move by their classes (`body`, `head`, `ear-left`, `ear-right`, `eyes`, `happy-eyes`, `trunk`); its words are locale texts `mascot.*` |
 | Sound effect | add an entry to `SOUNDS` in `src/config/sounds.ts`, play it by id through `AudioService` |
 | Pronunciation (accent, speed) | edit `src/config/speech.ts`; recorded or paid voices are a new `SpeechService` |
 | Lane count, speed, scoring | edit `src/config/`, never hard-code numbers in logic |

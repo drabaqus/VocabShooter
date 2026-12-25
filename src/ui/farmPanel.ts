@@ -1,4 +1,4 @@
-import { BADGES, DECORATIONS } from '../config/farm';
+import { BADGES } from '../config/farm';
 import { isOrderDone } from '../core/farm';
 import type { UiText } from '../core/text';
 import type { FarmView } from '../services';
@@ -37,21 +37,13 @@ export function coinsLabel(text: UiText, coins: number): HTMLElement {
   return el('p', text.t('farm.coins', { coins }), 'coins');
 }
 
-/** The farm at a glance: its level and everything bought for it. */
-export function farmScene(text: UiText, farm: FarmView): HTMLElement {
+/** The farm at a glance: the place itself, its level and the coins. */
+export function farmPanel(text: UiText, farm: FarmView, scene: HTMLElement): HTMLElement {
   const panel = el('section', '', 'panel');
-  const scene = el('div', '', 'farm-scene');
-  for (const { id, icon } of DECORATIONS.filter((item) => farm.owned.includes(item.id))) {
-    const node = farmArt('decor', id, icon);
-    node.removeAttribute('aria-hidden');
-    if (node.classList.contains('clay')) node.dataset.piece = id;
-    node.setAttribute('role', 'img');
-    node.setAttribute('aria-label', text.t(`decoration.${id}`));
-    scene.append(node);
-  }
-  if (scene.childElementCount === 0) scene.append(el('p', text.t('farm.emptyScene'), 'small'));
   const { level, mostFlowers, nextLevelAt } = farm;
-  panel.append(scene, el('h3', text.t('farm.level', { level, name: text.t(`farm.level.${level}`) })));
+  panel.append(scene);
+  if (farm.owned.length === 0) panel.append(el('p', text.t('farm.emptyScene'), 'small'));
+  panel.append(el('h3', text.t('farm.level', { level, name: text.t(`farm.level.${level}`) })));
   if (nextLevelAt !== null) {
     panel.append(el('p', text.t('farm.next', { left: nextLevelAt - mostFlowers })), bar([['goal', mostFlowers]], nextLevelAt));
   }

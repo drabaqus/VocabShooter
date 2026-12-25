@@ -8,6 +8,7 @@ import type { CefrLevel, LanguageCode } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
 import type { PracticeGameId } from '../../config/games';
 import type { ListeningChoice } from '../../config/speech';
+import type { SoundId } from '../../config/sounds';
 import type { ThemeChoice } from '../../config/theme';
 import type { Decoration } from '../../config/farm';
 import type { CannonLevel } from '../../config/upgrades';
@@ -69,6 +70,7 @@ export interface PageContext {
   setListening(choice: ListeningChoice): void;
   readonly sound: SoundSwitch;
   readonly say: SayWord;
+  play(sound: SoundId): void;
   readonly voice: VoiceTest;
   /** Languages the player can learn; a choice is only shown when there are several. */
   readonly languages: readonly LanguageCode[];
