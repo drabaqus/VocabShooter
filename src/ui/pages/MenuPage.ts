@@ -2,6 +2,7 @@ import type { Plant } from '../../core/learning/garden';
 import type { WordStatus } from '../../core/learning/memory';
 import type { UiText } from '../../core/text';
 import type { AccountActions } from '../accountPanel';
+import type { Feedback } from '../feedbackPanel';
 import type { BackupActions } from '../backupPanel';
 import type { CefrLevel, LanguageCode } from '../../core/types';
 import type { GameSpeed } from '../../config/game';
@@ -77,6 +78,7 @@ export interface PageContext {
   plan(): { readonly goal: string; readonly time: string };
   changePlan(): void;
   readonly backup: BackupActions;
+  readonly feedback: Feedback;
   readonly account: AccountActions;
   readonly app: AppService;
   /** Starts a round of the words that are due for review, from all levels. */

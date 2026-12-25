@@ -5,6 +5,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
+### Added (feedback)
+
+- Players can say what they think: on their profile and after freeing a land, a link opens an email
+  with three short questions. The game itself sends nothing.
+
+### Changed (feedback)
+
+- The privacy page names the game's own email address instead of the public GitHub page.
+
 ### Added (workshop)
 
 - A workshop in the farm tab, where coins make the cannon stronger in ten levels: it fires faster, hits

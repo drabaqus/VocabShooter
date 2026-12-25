@@ -14,6 +14,3 @@ export const EMULATORS = { host: '127.0.0.1', authPort: 9099, storePort: 8080 } 
 
 /** Players must be at least this old to sign in (Finnish Data Protection Act, section 5). */
 export const MIN_ACCOUNT_AGE = 13;
-
-/** Where players can ask about their data. */
-export const CONTACT_URL = 'https://github.com/drabaqus/VocabShooter/issues';

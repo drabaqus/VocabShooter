@@ -249,6 +249,7 @@ button:focus-visible, summary:focus-visible { outline: 3px solid var(--learning)
 @media (prefers-reduced-motion: reduce) { .letter-tile.mismatched { animation: none; } }
 
 .primary:disabled { opacity: 0.6; cursor: default; }
+.address { user-select: all; -webkit-user-select: all; }
 .card a { display: inline-block; padding: 8px 0; color: var(--accent); font-weight: 700; }
 
 /* The path on the home screen: steps in a gentle wave, the boss at the end. */
