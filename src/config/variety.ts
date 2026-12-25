@@ -26,7 +26,7 @@ export const VARIETY: Omit<VarietyRules, 'canListen'> = {
   firstSwapQuestion: 2,
   // s, c and z are never offered against each other: practice/practise, realise/realize.
   letterGroups: ['aeiou', 'bdpqgt', 'mnlrhvw', 'kfjx'],
-  twoSpellings: new Set(['grey', 'practise', 'café', 'résumé', 'emphasize', 'install', 'rumor', 'mobilize', 'coordinate', 'skeptical', 'scrutinize', 'ostracize', 'jail']),
-  soundAlike: new Set(['sea', 'see', 'meet', 'meat', 'son', 'sun', 'board', 'bored', 'read', 'red', 'patient', 'patience', 'sensor', 'bail', 'seize', 'flee', 'weave', 'heed', 'hoard', 'pray', 'bite', 'roll', 'pour', 'freeze', 'bury', 'weigh', 'pale', 'loan', 'fare', 'principle', 'mayor', 'wrap', 'stare', 'owe']),
+  twoSpellings: new Set(['grey', 'practise', 'café', 'résumé', 'emphasize', 'install', 'rumor', 'mobilize', 'coordinate', 'skeptical', 'scrutinize', 'ostracize', 'jail', 'fulfill', 'license', 'offense', 'enroll', 'specialize']),
+  soundAlike: new Set(['sea', 'see', 'meet', 'meat', 'son', 'sun', 'board', 'bored', 'read', 'red', 'patient', 'patience', 'sensor', 'bail', 'seize', 'flee', 'weave', 'heed', 'hoard', 'pray', 'bite', 'roll', 'pour', 'freeze', 'bury', 'weigh', 'pale', 'loan', 'fare', 'principle', 'mayor', 'wrap', 'stare', 'owe', 'phase', 'lane', 'shore', 'council', 'heal', 'draft', 'peer', 'cite', 'sum', 'oral']),
   listenPrompt: '🔊',
 };

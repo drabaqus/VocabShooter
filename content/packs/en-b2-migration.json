@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b2-migration",
+  "targetLanguage": "en",
+  "level": "B2",
+  "topics": [
+    "migration"
+  ],
+  "items": [
+    {
+      "id": "status",
+      "target": {
+        "text": "status",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "وضعیت اقامت"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "license",
+      "target": {
+        "text": "license",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مجوز رسمی"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "agency",
+      "target": {
+        "text": "agency",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سازمان دولتی"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "regulation",
+      "target": {
+        "text": "regulation",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مقررات"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "appeal",
+      "target": {
+        "text": "appeal",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "درخواست تجدیدنظر"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "offense",
+      "target": {
+        "text": "offense",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تخلف"
+      },
+      "distractorHints": [
+        "legal-status"
+      ]
+    },
+    {
+      "id": "council",
+      "target": {
+        "text": "council",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شورا"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "district",
+      "target": {
+        "text": "district",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "منطقه‌ی شهری"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "suburb",
+      "target": {
+        "text": "suburb",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حومه‌ی شهر"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "household",
+      "target": {
+        "text": "household",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خانوار"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "shelter",
+      "target": {
+        "text": "shelter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پناهگاه"
+      },
+      "distractorHints": [
+        "society"
+      ]
+    },
+    {
+      "id": "basement",
+      "target": {
+        "text": "basement",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "زیرزمین"
+      },
+      "distractorHints": [
+        "housing"
+      ]
+    },
+    {
+      "id": "brick",
+      "target": {
+        "text": "brick",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آجر"
+      },
+      "distractorHints": [
+        "housing"
+      ]
+    },
+    {
+      "id": "concrete",
+      "target": {
+        "text": "concrete",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بتن"
+      },
+      "distractorHints": [
+        "housing"
+      ]
+    },
+    {
+      "id": "facility",
+      "target": {
+        "text": "facility",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مرکز خدماتی"
+      },
+      "distractorHints": [
+        "housing"
+      ]
+    },
+    {
+      "id": "cable",
+      "target": {
+        "text": "cable",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کابل"
+      },
+      "distractorHints": [
+        "housing"
+      ]
+    },
+    {
+      "id": "ambulance",
+      "target": {
+        "text": "ambulance",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آمبولانس"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "clinic",
+      "target": {
+        "text": "clinic",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "درمانگاه"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "disorder",
+      "target": {
+        "text": "disorder",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اختلال"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "physician",
+      "target": {
+        "text": "physician",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پزشک"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "disability",
+      "target": {
+        "text": "disability",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معلولیت"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "anxiety",
+      "target": {
+        "text": "anxiety",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "اضطراب"
+      },
+      "distractorHints": [
+        "health"
+      ]
+    },
+    {
+      "id": "obtain",
+      "target": {
+        "text": "obtain",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به دست آوردن"
+      },
+      "distractorHints": [
+        "permit-action"
+      ]
+    },
+    {
+      "id": "issue",
+      "target": {
+        "text": "issue",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "صادر کردن"
+      },
+      "distractorHints": [
+        "permit-action"
+      ]
+    },
+    {
+      "id": "extend",
+      "target": {
+        "text": "extend",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تمدید کردن"
+      },
+      "distractorHints": [
+        "permit-action"
+      ]
+    },
+    {
+      "id": "submit",
+      "target": {
+        "text": "submit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارائه دادن"
+      },
+      "distractorHints": [
+        "permit-action"
+      ]
+    },
+    {
+      "id": "object",
+      "target": {
+        "text": "object",
+        "pos": "verb",
+        "spoken": "to object"
+      },
+      "translations": {
+        "fa": "اعتراض کردن"
+      },
+      "distractorHints": [
+        "legal-action"
+      ]
+    },
+    {
+      "id": "seek",
+      "target": {
+        "text": "seek",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "در جست‌وجو بودن"
+      },
+      "distractorHints": [
+        "legal-action"
+      ]
+    },
+    {
+      "id": "grant",
+      "target": {
+        "text": "grant",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "اعطا کردن"
+      },
+      "distractorHints": [
+        "legal-action"
+      ]
+    },
+    {
+      "id": "resolve",
+      "target": {
+        "text": "resolve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حل‌وفصل کردن"
+      },
+      "distractorHints": [
+        "legal-action"
+      ]
+    },
+    {
+      "id": "heal",
+      "target": {
+        "text": "heal",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "التیام یافتن"
+      },
+      "distractorHints": [
+        "health-action"
+      ]
+    },
+    {
+      "id": "wound",
+      "target": {
+        "text": "wound",
+        "pos": "verb",
+        "spoken": "to wound"
+      },
+      "translations": {
+        "fa": "زخمی کردن"
+      },
+      "distractorHints": [
+        "health-action"
+      ]
+    },
+    {
+      "id": "transmit",
+      "target": {
+        "text": "transmit",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "انتقال دادن"
+      },
+      "distractorHints": [
+        "health-action"
+      ]
+    },
+    {
+      "id": "vaccinate",
+      "target": {
+        "text": "vaccinate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "واکسینه کردن"
+      },
+      "distractorHints": [
+        "health-action"
+      ]
+    },
+    {
+      "id": "enroll",
+      "target": {
+        "text": "enroll",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ثبت‌نام کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "construct",
+      "target": {
+        "text": "construct",
+        "pos": "verb",
+        "spoken": "to construct"
+      },
+      "translations": {
+        "fa": "ساختن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "establish",
+      "target": {
+        "text": "establish",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تأسیس کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "process",
+      "target": {
+        "text": "process",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "پردازش کردن"
+      },
+      "distractorHints": [
+        "settle-action"
+      ]
+    },
+    {
+      "id": "civil",
+      "target": {
+        "text": "civil",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "مدنی"
+      },
+      "distractorHints": [
+        "legal-adj"
+      ]
+    },
+    {
+      "id": "federal",
+      "target": {
+        "text": "federal",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فدرال"
+      },
+      "distractorHints": [
+        "legal-adj"
+      ]
+    },
+    {
+      "id": "racial",
+      "target": {
+        "text": "racial",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نژادی"
+      },
+      "distractorHints": [
+        "legal-adj"
+      ]
+    },
+    {
+      "id": "dependent",
+      "target": {
+        "text": "dependent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "وابسته"
+      },
+      "distractorHints": [
+        "legal-adj"
+      ]
+    },
+    {
+      "id": "damp",
+      "target": {
+        "text": "damp",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نمناک"
+      },
+      "distractorHints": [
+        "housing-adj"
+      ]
+    },
+    {
+      "id": "vacant",
+      "target": {
+        "text": "vacant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خالی از سکنه"
+      },
+      "distractorHints": [
+        "housing-adj"
+      ]
+    },
+    {
+      "id": "decent",
+      "target": {
+        "text": "decent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "آبرومند"
+      },
+      "distractorHints": [
+        "housing-adj"
+      ]
+    },
+    {
+      "id": "spacious",
+      "target": {
+        "text": "spacious",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "جادار"
+      },
+      "distractorHints": [
+        "housing-adj"
+      ]
+    },
+    {
+      "id": "pregnant",
+      "target": {
+        "text": "pregnant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "باردار"
+      },
+      "distractorHints": [
+        "health-adj"
+      ]
+    },
+    {
+      "id": "blind",
+      "target": {
+        "text": "blind",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نابینا"
+      },
+      "distractorHints": [
+        "health-adj"
+      ]
+    },
+    {
+      "id": "elderly",
+      "target": {
+        "text": "elderly",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سالمند"
+      },
+      "distractorHints": [
+        "health-adj"
+      ]
+    },
+    {
+      "id": "deaf",
+      "target": {
+        "text": "deaf",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ناشنوا"
+      },
+      "distractorHints": [
+        "health-adj"
+      ]
+    }
+  ]
+}

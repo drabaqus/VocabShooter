@@ -1,0 +1,664 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b2-study",
+  "targetLanguage": "en",
+  "level": "B2",
+  "topics": [
+    "study"
+  ],
+  "items": [
+    {
+      "id": "hypothesis",
+      "target": {
+        "text": "hypothesis",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "فرضیه"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "criterion",
+      "target": {
+        "text": "criterion",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "معیار"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "bias",
+      "target": {
+        "text": "bias",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سوگیری"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "questionnaire",
+      "target": {
+        "text": "questionnaire",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پرسش‌نامه"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "approach",
+      "target": {
+        "text": "approach",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "رویکرد"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "instance",
+      "target": {
+        "text": "instance",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نمونه"
+      },
+      "distractorHints": [
+        "research"
+      ]
+    },
+    {
+      "id": "thesis",
+      "target": {
+        "text": "thesis",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پایان‌نامه"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "metaphor",
+      "target": {
+        "text": "metaphor",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "استعاره"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "extract",
+      "target": {
+        "text": "extract",
+        "pos": "noun",
+        "spoken": "an extract"
+      },
+      "translations": {
+        "fa": "گزیده‌ی متن"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "edition",
+      "target": {
+        "text": "edition",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ویرایش"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "index",
+      "target": {
+        "text": "index",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نمایه"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "draft",
+      "target": {
+        "text": "draft",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیش‌نویس"
+      },
+      "distractorHints": [
+        "writing"
+      ]
+    },
+    {
+      "id": "proportion",
+      "target": {
+        "text": "proportion",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "نسبت"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "fraction",
+      "target": {
+        "text": "fraction",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کسر"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "sequence",
+      "target": {
+        "text": "sequence",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "توالی"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "frequency",
+      "target": {
+        "text": "frequency",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بسامد"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "trend",
+      "target": {
+        "text": "trend",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "روند"
+      },
+      "distractorHints": [
+        "study-concept"
+      ]
+    },
+    {
+      "id": "curriculum",
+      "target": {
+        "text": "curriculum",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برنامه‌ی درسی"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "scholar",
+      "target": {
+        "text": "scholar",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پژوهشگر"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "peer",
+      "target": {
+        "text": "peer",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هم‌رده"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "session",
+      "target": {
+        "text": "session",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جلسه"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "institute",
+      "target": {
+        "text": "institute",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مؤسسه"
+      },
+      "distractorHints": [
+        "uni-life"
+      ]
+    },
+    {
+      "id": "classify",
+      "target": {
+        "text": "classify",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "طبقه‌بندی کردن"
+      },
+      "distractorHints": [
+        "research-action"
+      ]
+    },
+    {
+      "id": "sample",
+      "target": {
+        "text": "sample",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نمونه‌برداری کردن"
+      },
+      "distractorHints": [
+        "research-action"
+      ]
+    },
+    {
+      "id": "derive",
+      "target": {
+        "text": "derive",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "استخراج کردن"
+      },
+      "distractorHints": [
+        "research-action"
+      ]
+    },
+    {
+      "id": "survey",
+      "target": {
+        "text": "survey",
+        "pos": "verb",
+        "spoken": "to survey"
+      },
+      "translations": {
+        "fa": "نظرسنجی کردن"
+      },
+      "distractorHints": [
+        "research-action"
+      ]
+    },
+    {
+      "id": "cite",
+      "target": {
+        "text": "cite",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ارجاع دادن"
+      },
+      "distractorHints": [
+        "writing-action"
+      ]
+    },
+    {
+      "id": "outline",
+      "target": {
+        "text": "outline",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "طرح کلی دادن"
+      },
+      "distractorHints": [
+        "writing-action"
+      ]
+    },
+    {
+      "id": "illustrate",
+      "target": {
+        "text": "illustrate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "با مثال توضیح دادن"
+      },
+      "distractorHints": [
+        "writing-action"
+      ]
+    },
+    {
+      "id": "compose",
+      "target": {
+        "text": "compose",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "نگارش کردن"
+      },
+      "distractorHints": [
+        "writing-action"
+      ]
+    },
+    {
+      "id": "master",
+      "target": {
+        "text": "master",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مسلط شدن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "specialize",
+      "target": {
+        "text": "specialize",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تخصص گرفتن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "debate",
+      "target": {
+        "text": "debate",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مناظره کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "contribute",
+      "target": {
+        "text": "contribute",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "مشارکت کردن"
+      },
+      "distractorHints": [
+        "study-verb"
+      ]
+    },
+    {
+      "id": "multiply",
+      "target": {
+        "text": "multiply",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ضرب کردن"
+      },
+      "distractorHints": [
+        "math-action"
+      ]
+    },
+    {
+      "id": "sum",
+      "target": {
+        "text": "sum",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "جمع زدن"
+      },
+      "distractorHints": [
+        "math-action"
+      ]
+    },
+    {
+      "id": "rank",
+      "target": {
+        "text": "rank",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رتبه‌بندی کردن"
+      },
+      "distractorHints": [
+        "math-action"
+      ]
+    },
+    {
+      "id": "plot",
+      "target": {
+        "text": "plot",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "رسم کردن"
+      },
+      "distractorHints": [
+        "math-action"
+      ]
+    },
+    {
+      "id": "abstract",
+      "target": {
+        "text": "abstract",
+        "pos": "adjective",
+        "spoken": "an abstract idea"
+      },
+      "translations": {
+        "fa": "انتزاعی"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "logical",
+      "target": {
+        "text": "logical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "منطقی"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "core",
+      "target": {
+        "text": "core",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "اصلی"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "critical",
+      "target": {
+        "text": "critical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "نقادانه"
+      },
+      "distractorHints": [
+        "study-adj"
+      ]
+    },
+    {
+      "id": "significant",
+      "target": {
+        "text": "significant",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "معنادار"
+      },
+      "distractorHints": [
+        "research-adj"
+      ]
+    },
+    {
+      "id": "ethical",
+      "target": {
+        "text": "ethical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "اخلاقی"
+      },
+      "distractorHints": [
+        "research-adj"
+      ]
+    },
+    {
+      "id": "numerical",
+      "target": {
+        "text": "numerical",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "عددی"
+      },
+      "distractorHints": [
+        "research-adj"
+      ]
+    },
+    {
+      "id": "intellectual",
+      "target": {
+        "text": "intellectual",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "فکری"
+      },
+      "distractorHints": [
+        "research-adj"
+      ]
+    },
+    {
+      "id": "audio",
+      "target": {
+        "text": "audio",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "صوتی"
+      },
+      "distractorHints": [
+        "subject-adj"
+      ]
+    },
+    {
+      "id": "oral",
+      "target": {
+        "text": "oral",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "شفاهی"
+      },
+      "distractorHints": [
+        "subject-adj"
+      ]
+    },
+    {
+      "id": "graphic",
+      "target": {
+        "text": "graphic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "تصویری"
+      },
+      "distractorHints": [
+        "subject-adj"
+      ]
+    },
+    {
+      "id": "genetic",
+      "target": {
+        "text": "genetic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "ژنتیکی"
+      },
+      "distractorHints": [
+        "subject-adj"
+      ]
+    }
+  ]
+}

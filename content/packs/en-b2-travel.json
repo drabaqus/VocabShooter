@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "id": "en-b2-travel",
+  "targetLanguage": "en",
+  "level": "B2",
+  "topics": [
+    "travel"
+  ],
+  "items": [
+    {
+      "id": "highway",
+      "target": {
+        "text": "highway",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "بزرگراه"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "lane",
+      "target": {
+        "text": "lane",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خط عبور"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "tunnel",
+      "target": {
+        "text": "tunnel",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "تونل"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "canal",
+      "target": {
+        "text": "canal",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "آبراه"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "rail",
+      "target": {
+        "text": "rail",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "راه‌آهن"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "exit",
+      "target": {
+        "text": "exit",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خروجی"
+      },
+      "distractorHints": [
+        "journey-route"
+      ]
+    },
+    {
+      "id": "crew",
+      "target": {
+        "text": "crew",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خدمه"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "jet",
+      "target": {
+        "text": "jet",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "هواپیمای جت"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "counter",
+      "target": {
+        "text": "counter",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "پیشخوان"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "duration",
+      "target": {
+        "text": "duration",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مدت زمان"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "tag",
+      "target": {
+        "text": "tag",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "برچسب شناسایی"
+      },
+      "distractorHints": [
+        "flight-airport"
+      ]
+    },
+    {
+      "id": "incident",
+      "target": {
+        "text": "incident",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "حادثه"
+      },
+      "distractorHints": [
+        "travel-problem"
+      ]
+    },
+    {
+      "id": "tsunami",
+      "target": {
+        "text": "tsunami",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "سونامی"
+      },
+      "distractorHints": [
+        "travel-problem"
+      ]
+    },
+    {
+      "id": "shortage",
+      "target": {
+        "text": "shortage",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "کمبود"
+      },
+      "distractorHints": [
+        "travel-problem"
+      ]
+    },
+    {
+      "id": "breakdown",
+      "target": {
+        "text": "breakdown",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "خرابی خودرو"
+      },
+      "distractorHints": [
+        "travel-problem"
+      ]
+    },
+    {
+      "id": "forecast",
+      "target": {
+        "text": "forecast",
+        "pos": "noun",
+        "spoken": "a forecast"
+      },
+      "translations": {
+        "fa": "پیش‌بینی هوا"
+      },
+      "distractorHints": [
+        "travel-problem"
+      ]
+    },
+    {
+      "id": "landscape",
+      "target": {
+        "text": "landscape",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "چشم‌انداز"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "slope",
+      "target": {
+        "text": "slope",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "شیب"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "stream",
+      "target": {
+        "text": "stream",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "جویبار"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "deck",
+      "target": {
+        "text": "deck",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "عرشه"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "shore",
+      "target": {
+        "text": "shore",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "ساحل"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "sculpture",
+      "target": {
+        "text": "sculpture",
+        "pos": "noun"
+      },
+      "translations": {
+        "fa": "مجسمه"
+      },
+      "distractorHints": [
+        "sight-nature"
+      ]
+    },
+    {
+      "id": "accompany",
+      "target": {
+        "text": "accompany",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "همراهی کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "convert",
+      "target": {
+        "text": "convert",
+        "pos": "verb",
+        "spoken": "to convert"
+      },
+      "translations": {
+        "fa": "تبدیل کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "proceed",
+      "target": {
+        "text": "proceed",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به راه ادامه دادن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "rush",
+      "target": {
+        "text": "rush",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "عجله کردن"
+      },
+      "distractorHints": [
+        "travel-verb"
+      ]
+    },
+    {
+      "id": "steer",
+      "target": {
+        "text": "steer",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "هدایت کردن"
+      },
+      "distractorHints": [
+        "road-action"
+      ]
+    },
+    {
+      "id": "crash",
+      "target": {
+        "text": "crash",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "تصادف کردن"
+      },
+      "distractorHints": [
+        "road-action"
+      ]
+    },
+    {
+      "id": "load",
+      "target": {
+        "text": "load",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "بار زدن"
+      },
+      "distractorHints": [
+        "road-action"
+      ]
+    },
+    {
+      "id": "overtake",
+      "target": {
+        "text": "overtake",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "سبقت گرفتن"
+      },
+      "distractorHints": [
+        "road-action"
+      ]
+    },
+    {
+      "id": "erupt",
+      "target": {
+        "text": "erupt",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "فوران کردن"
+      },
+      "distractorHints": [
+        "nature-action"
+      ]
+    },
+    {
+      "id": "dive",
+      "target": {
+        "text": "dive",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شیرجه زدن"
+      },
+      "distractorHints": [
+        "nature-action"
+      ]
+    },
+    {
+      "id": "float",
+      "target": {
+        "text": "float",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "شناور شدن"
+      },
+      "distractorHints": [
+        "nature-action"
+      ]
+    },
+    {
+      "id": "surround",
+      "target": {
+        "text": "surround",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "احاطه کردن"
+      },
+      "distractorHints": [
+        "nature-action"
+      ]
+    },
+    {
+      "id": "capture",
+      "target": {
+        "text": "capture",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "به تصویر کشیدن"
+      },
+      "distractorHints": [
+        "sightseeing"
+      ]
+    },
+    {
+      "id": "encounter",
+      "target": {
+        "text": "encounter",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "روبه‌رو شدن"
+      },
+      "distractorHints": [
+        "sightseeing"
+      ]
+    },
+    {
+      "id": "preserve",
+      "target": {
+        "text": "preserve",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "حفظ کردن"
+      },
+      "distractorHints": [
+        "sightseeing"
+      ]
+    },
+    {
+      "id": "pose",
+      "target": {
+        "text": "pose",
+        "pos": "verb"
+      },
+      "translations": {
+        "fa": "ژست گرفتن"
+      },
+      "distractorHints": [
+        "sightseeing"
+      ]
+    },
+    {
+      "id": "exotic",
+      "target": {
+        "text": "exotic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "خاص و غیرمعمول"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "vast",
+      "target": {
+        "text": "vast",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پهناور"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "downtown",
+      "target": {
+        "text": "downtown",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "واقع در مرکز شهر"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "regional",
+      "target": {
+        "text": "regional",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "منطقه‌ای"
+      },
+      "distractorHints": [
+        "travel-adj"
+      ]
+    },
+    {
+      "id": "magnificent",
+      "target": {
+        "text": "magnificent",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "باشکوه"
+      },
+      "distractorHints": [
+        "sight-adj"
+      ]
+    },
+    {
+      "id": "lively",
+      "target": {
+        "text": "lively",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "سرزنده"
+      },
+      "distractorHints": [
+        "sight-adj"
+      ]
+    },
+    {
+      "id": "artistic",
+      "target": {
+        "text": "artistic",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "هنری"
+      },
+      "distractorHints": [
+        "sight-adj"
+      ]
+    },
+    {
+      "id": "memorable",
+      "target": {
+        "text": "memorable",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "به‌یادماندنی"
+      },
+      "distractorHints": [
+        "sight-adj"
+      ]
+    },
+    {
+      "id": "unexpected",
+      "target": {
+        "text": "unexpected",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "غیرمنتظره"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    },
+    {
+      "id": "bumpy",
+      "target": {
+        "text": "bumpy",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "پردست‌انداز"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    },
+    {
+      "id": "charming",
+      "target": {
+        "text": "charming",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "دل‌نشین"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    },
+    {
+      "id": "spare",
+      "target": {
+        "text": "spare",
+        "pos": "adjective"
+      },
+      "translations": {
+        "fa": "یدکی"
+      },
+      "distractorHints": [
+        "trip-state"
+      ]
+    }
+  ]
+}
