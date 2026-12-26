@@ -31,9 +31,13 @@ export class GameControls {
       steer: (x) => session.aim(x),
     });
     scene.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
+      if (p !== this.busyPointer) this.panel?.press(p);
       if (this.aimAt(p) && field === 'tap') session.tapTrigger();
     });
-    scene.input.on('pointermove', (p: Phaser.Input.Pointer) => this.aimAt(p));
+    scene.input.on('pointermove', (p: Phaser.Input.Pointer) => {
+      this.panel?.move(p);
+      this.aimAt(p);
+    });
     scene.input.on('pointerup', (p: Phaser.Input.Pointer) => {
       if (p === this.busyPointer) this.busyPointer = null;
     });
@@ -51,12 +55,12 @@ export class GameControls {
   update(): void {
     this.steerByArrows();
     this.session.setTrigger(this.isHeld());
-    this.panel?.follow(this.session.state.cannonX);
+    this.panel?.update(this.session.state.cannonX);
   }
 
-  /** The cannon follows a finger on the field. False when the finger is on something else. */
+  /** The cannon follows a finger on the field. False when the finger does not aim. */
   private aimAt(p: Phaser.Input.Pointer): boolean {
-    if (!p.isDown || p === this.busyPointer || this.panel?.owns(p)) return false;
+    if (FIRING[this.firing].field === 'none' || !p.isDown || p === this.busyPointer) return false;
     // The field may be drawn smaller than the canvas.
     this.session.aim(this.lanes.toLaneX(this.scene.cameras.main.getWorldPoint(p.x, p.y).x));
     return true;
@@ -65,7 +69,7 @@ export class GameControls {
   /** Asked every frame rather than tracked by events, so a cancelled touch cannot leave it firing. */
   private isHeld(): boolean {
     if (this.fireKey?.isDown || this.panel?.isFiring()) return true;
-    return FIRING[this.firing].field !== 'aim' && this.scene.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
+    return FIRING[this.firing].field !== 'none' && this.scene.input.manager.pointers.some((p) => p.isDown && p !== this.busyPointer);
   }
 
   /** Digit keys send the cannon to the middle of a lane. */

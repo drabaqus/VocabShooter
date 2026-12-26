@@ -48,14 +48,13 @@ describe('Trigger', () => {
     expect(count(trigger, 20)).toBe(1);
   });
 
-  it('drops taps that were meant for the question before', () => {
+  it('keeps the start of a question quiet, then fires a single one of the early taps', () => {
     const trigger = new Trigger(RULES);
     trigger.tap();
     trigger.reset();
-    trigger.tap();
-    expect(count(trigger, 300)).toBe(0);
-    trigger.tap();
-    expect(count(trigger, 100)).toBe(1);
+    for (let i = 0; i < 5; i++) trigger.tap();
+    expect(count(trigger, RULES.firstTapDelayMs - 20)).toBe(0);
+    expect(count(trigger, 1000)).toBe(1);
   });
 
   it('goes on by itself when the finger stays down after a tap', () => {

@@ -1,6 +1,6 @@
 import type { GameMode, ModeContext } from './modes/GameMode';
 import type { GameRules, Pace } from './types';
-import { advanceBullets } from './bullets';
+import { advanceBullets, type Bullet } from './bullets';
 import { Trigger } from './trigger';
 import { newVolley } from './volley';
 import { planSwaps, positionsAt, restlessAt, type Swap } from './swaps';
@@ -149,7 +149,7 @@ export class GameSession {
 
   /** One shot, as soon as the cannon is where the player points. */
   tapTrigger(): void {
-    if (this.s.phase === 'falling') this.trigger.tap();
+    if (this.s.phase !== 'over') this.trigger.tap();
   }
 
   tick(dtMs: number): SessionEvent[] {
@@ -160,6 +160,7 @@ export class GameSession {
     if (this.s.phase === 'feedback') {
       this.feedbackLeftMs -= dt;
       if (this.feedbackLeftMs <= 0) return this.isRoundDone() ? this.finish() : this.nextQuestion();
+      return this.fireForFun(dt);
     }
     return [];
   }
@@ -172,20 +173,34 @@ export class GameSession {
     this.s = { ...this.s, cannonX };
   }
 
+  /** The bullets in flight, together with those that leave in this tick. */
+  private fire(dt: number, events: SessionEvent[]): Bullet[] {
+    const { rules } = this;
+    const bullets = [...this.s.bullets];
+    for (const flownMs of this.trigger.shots(dt, rules.fireIntervalMs * this.pace.shotTime, this.s.cannonX === this.aimX)) {
+      bullets.push(...newVolley(this.nextBulletId, this.s.cannonX, flownMs, rules));
+      this.nextBulletId += rules.bulletsPerShot;
+      events.push({ type: 'fired', x: this.s.cannonX });
+    }
+    return bullets;
+  }
+
+  /** While a result is shown shots fly on and hit nothing, so the cannon never feels switched off. */
+  private fireForFun(dt: number): SessionEvent[] {
+    const events: SessionEvent[] = [];
+    const { bulletSpeed, targetHalfWidth, bulletExitY: exitY } = this.rules;
+    const bullets = this.fire(dt, events);
+    this.s = { ...this.s, bullets: advanceBullets(bullets, (bulletSpeed * dt) / 1000, { hitLine: exitY, centres: [], targetHalfWidth, exitY }).flying };
+    return events;
+  }
+
   private fall(dt: number): SessionEvent[] {
     const { rules } = this;
     const events: SessionEvent[] = [];
     const progress = Math.min(1, this.s.progress + dt / (this.fallMs * this.pace.fallTime));
     const timeLeftMs = this.s.timeLeftMs === null ? null : Math.max(0, this.s.timeLeftMs - dt);
 
-    const bullets = [...this.s.bullets];
-    const shotMs = rules.fireIntervalMs * this.pace.shotTime;
-    for (const flownMs of this.trigger.shots(dt, shotMs, this.s.cannonX === this.aimX)) {
-      bullets.push(...newVolley(this.nextBulletId, this.s.cannonX, flownMs, rules));
-      this.nextBulletId += rules.bulletsPerShot;
-      events.push({ type: 'fired', x: this.s.cannonX });
-    }
-
+    const bullets = this.fire(dt, events);
     const centres = positionsAt(progress, rules.laneCount, this.swaps);
     const step = advanceBullets(bullets, (rules.bulletSpeed * dt) / 1000, {
       hitLine: progress + rules.targetHalfHeight,
@@ -283,7 +298,7 @@ export class GameSession {
   private enterFeedback(durationMs: number): void {
     // Options that were passing each other finish first, so the result can be read.
     const centres = positionsAt(this.s.progress, this.rules.laneCount, this.swaps, true);
-    this.s = { ...this.s, phase: 'feedback', bullets: [], restless: [], centres, visibility: 1 };
+    this.s = { ...this.s, phase: 'feedback', restless: [], centres, visibility: 1 };
     this.feedbackLeftMs = durationMs;
   }
 

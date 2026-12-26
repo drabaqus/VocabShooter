@@ -12,65 +12,71 @@ interface PanelActions {
   steer(x: number): void;
 }
 
-/** Two buttons below the field: one thumb moves the cannon, the other fires. Every place of the panel belongs to one of them. */
-export class ControlPanel {
-  private readonly bar: SteerBar;
-  /** Fingers that went down on the panel; pointers are reused, so the moment counts too. */
-  private readonly fingers = new Map<Phaser.Input.Pointer, number>();
-  private steering: Phaser.Input.Pointer | null = null;
-  private firing: Phaser.Input.Pointer | null = null;
+/** Pointers are reused, so the moment it went down belongs to a finger too. */
+interface Finger {
+  readonly pointer: Phaser.Input.Pointer;
+  readonly since: number;
+}
 
-  constructor(scene: Phaser.Scene, text: UiText, theme: CanvasTheme, side: FireSide, laneCount: number, private readonly actions: PanelActions) {
+const isDown = (finger: Finger | null): finger is Finger => finger !== null && finger.pointer.isDown && finger.pointer.downTime === finger.since;
+
+/** Two buttons below the field: one thumb moves the cannon, the other fires. */
+export class ControlPanel {
+  private readonly button: FireButton;
+  private readonly bar: SteerBar;
+  /** Whether a touch at this place, with no other finger down, is meant for the fire button. */
+  private readonly isFireSide: (x: number) => boolean;
+  private steering: Finger | null = null;
+  private firing: Finger | null = null;
+
+  constructor(private readonly scene: Phaser.Scene, text: UiText, theme: CanvasTheme, side: FireSide, laneCount: number, private readonly actions: PanelActions) {
     const { height, margin, gap } = CONTROL_PANEL;
     const width = VIEW.width / scene.cameras.main.zoom;
     const left = (VIEW.width - width) / 2;
     const y = VIEW.height + height / 2;
-    const fireWidth = margin + FIRE_BUTTON.radius * 2 + gap / 2;
-    const steerWidth = width - fireWidth;
+    const { radius } = FIRE_BUTTON;
+    const barWidth = width - margin * 2 - radius * 2 - gap;
     const isLeft = side === 'left';
-    const fireX = isLeft ? left + margin + FIRE_BUTTON.radius : left + width - margin - FIRE_BUTTON.radius;
-    const steerLeft = isLeft ? left + fireWidth : left;
-
-    const button = new FireButton(scene, text, theme, fireX, y);
-    this.bar = new SteerBar(scene, theme, steerLeft + (isLeft ? gap / 2 : margin), y, steerWidth - margin - gap / 2, laneCount);
-    this.zone(scene, isLeft ? left : left + steerWidth, fireWidth, (pointer) => {
-      this.firing = pointer;
-      if (this.steering === pointer) this.steering = null;
-      button.press();
-      actions.fire();
-    });
-    this.zone(scene, steerLeft, steerWidth, (pointer) => {
-      this.steering = pointer;
-      if (this.firing === pointer) this.firing = null;
-      this.steer(pointer);
-    });
-    scene.input.on('pointermove', (pointer: Phaser.Input.Pointer) => {
-      if (pointer === this.steering && pointer.isDown && this.owns(pointer)) this.steer(pointer);
-    });
+    const barLeft = isLeft ? left + width - margin - barWidth : left + margin;
+    this.button = new FireButton(scene, text, theme, isLeft ? left + margin + radius : left + width - margin - radius, y);
+    this.bar = new SteerBar(scene, theme, barLeft, y, barWidth, laneCount);
+    // The whole gap belongs to the fire button: that thumb taps without looking.
+    this.isFireSide = (x) => (isLeft ? x < barLeft : x > barLeft + barWidth);
   }
 
-  private zone(scene: Phaser.Scene, left: number, width: number, onDown: (pointer: Phaser.Input.Pointer) => void): void {
-    scene.add.zone(left, VIEW.height, width, CONTROL_PANEL.height).setOrigin(0).setInteractive().on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      this.fingers.set(pointer, pointer.downTime);
-      onDown(pointer);
-    });
+  /** A finger went down somewhere on the screen. */
+  press(pointer: Phaser.Input.Pointer): void {
+    const { x, y } = this.worldPoint(pointer);
+    if (y < VIEW.height - CONTROL_PANEL.reach) return;
+    const finger = { pointer, since: pointer.downTime };
+    // While one thumb steers, the other can only mean to fire, wherever it lands.
+    if (isDown(this.steering) || this.isFireSide(x)) {
+      this.firing = finger;
+      this.button.press();
+      this.actions.fire();
+    } else {
+      this.steering = finger;
+      this.move(pointer);
+    }
   }
 
-  private steer(pointer: Phaser.Input.Pointer): void {
-    this.actions.steer(this.bar.laneXAt(pointer.camera?.getWorldPoint(pointer.x, pointer.y).x ?? pointer.worldX));
+  move(pointer: Phaser.Input.Pointer): void {
+    if (isDown(this.steering) && this.steering.pointer === pointer) this.actions.steer(this.bar.laneXAt(this.worldPoint(pointer).x));
   }
 
-  owns(pointer: Phaser.Input.Pointer): boolean {
-    return this.fingers.get(pointer) === pointer.downTime;
+  private worldPoint(pointer: Phaser.Input.Pointer): Phaser.Math.Vector2 {
+    // The field may be drawn smaller than the canvas.
+    return this.scene.cameras.main.getWorldPoint(pointer.x, pointer.y);
   }
 
   /** Whether a finger stays on the fire button; asked rather than tracked, so a cancelled touch cannot leave it firing. */
   isFiring(): boolean {
-    return this.firing !== null && this.firing.isDown && this.owns(this.firing);
+    return isDown(this.firing);
   }
 
-  follow(laneX: number): void {
+  update(laneX: number): void {
     this.bar.follow(laneX);
+    if (!this.isFiring()) this.button.release();
   }
 }
 

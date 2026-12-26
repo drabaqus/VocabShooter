@@ -57,25 +57,18 @@ describe('GameSession', () => {
     expect(runFor(s, 300).filter((e) => e.type === 'fired')).toEqual([]);
   });
 
-  it('fires where the player points for a tap, but not between two questions', () => {
-    const s = newSession(ITEMS, { ...RULES, cannonSpeed: 5, hitsToSelect: hitsFor(1) }, false);
+  it('fires where the player points for a tap', () => {
+    const s = newSession(ITEMS, { ...RULES, cannonSpeed: 5 }, false);
     s.start();
     s.aim(0.5);
     s.tapTrigger();
-    const shot = runUntil(s, 'fired').find((e) => e.type === 'fired');
-    expect(shot).toEqual({ type: 'fired', x: 0.5 });
-    runUntil(s, 'question');
-    expect(s.state.phase).toBe('falling');
-    runFor(s, RULES.baseFallMs - 100);
-    runUntil(s, 'missed');
-    s.tapTrigger();
-    expect(runFor(s, RULES.mistakeFeedbackMs + 200).some((e) => e.type === 'fired')).toBe(false);
+    expect(runUntil(s, 'fired').find((e) => e.type === 'fired')).toEqual({ type: 'fired', x: 0.5 });
   });
 
   it('fires at the configured rate while the trigger is held', () => {
-    const s = newSession();
+    const s = newSession(ITEMS, { ...RULES, hitsToSelect: hitsFor(99) });
     s.start();
-    const fired = runFor(s, 300).filter((e) => e.type === 'fired');
+    const fired = runFor(s, 280).filter((e) => e.type === 'fired');
     expect(fired).toHaveLength(3);
     expect(fired.every((e) => e.type === 'fired' && e.x === 1.5)).toBe(true);
   });
@@ -107,7 +100,6 @@ describe('GameSession', () => {
     expect(events.at(-1)).toEqual({ type: 'correct', lane, points: 10 });
     expect(s.state.score).toBe(10);
     expect(s.state.phase).toBe('feedback');
-    expect(s.state.bullets).toEqual([]);
   });
 
   it('breaks an option of a strong word with fewer hits', () => {
@@ -120,14 +112,17 @@ describe('GameSession', () => {
     expect(runUntil(s, 'wrong').filter((e) => e.type === 'hit')).toHaveLength(RULES.hitsToSelect.strong);
   });
 
-  it('stops firing during feedback, then asks the next question', () => {
+  it('goes on firing during feedback without hitting anything, then asks the next question', () => {
     const s = newSession();
     s.start();
     s.aim(s.state.question!.correctLane + 0.5);
     runUntil(s, 'correct');
     const events = runFor(s, RULES.feedbackMs);
-    expect(events.filter((e) => e.type === 'fired')).toEqual([]);
+    expect(events.some((e) => e.type === 'fired')).toBe(true);
+    expect(events.some((e) => e.type === 'hit')).toBe(false);
     expect(events.filter((e) => e.type === 'question')).toHaveLength(1);
+    // What was still flying does not reach the new options.
+    expect(s.state.bullets.length).toBeLessThanOrEqual(1);
     expect(s.state.hits).toEqual([0, 0, 0]);
   });
 
